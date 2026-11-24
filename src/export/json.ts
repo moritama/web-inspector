@@ -3,7 +3,7 @@
  * JSONエクスポート (src/export/json.ts)
  */
 
-import { resolveTechAdvisoryDisplayInfo } from '../detection/advisory';
+import { resolveTechAdvisoryDisplayInfo } from '../shared/advisory-display';
 import { InspectionReport } from '../shared/types';
 import { sanitizeReportUrls } from '../storage/history';
 

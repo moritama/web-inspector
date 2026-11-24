@@ -61,6 +61,9 @@ jobs:
       - name: Check content-script is an IIFE
         run: node scripts/ci/check-content-script-iife.mjs
 
+      - name: Check advisory DB is not bundled into popup/dashboard
+        run: node scripts/ci/check-db-chunks.mjs
+
       - name: Check bundled data sources and licenses
         run: node scripts/ci/check-data-sources.mjs
 

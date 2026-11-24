@@ -55,3 +55,14 @@
   - v1.7.0 より前の履歴のレポート（収録件数などを持たない）は、DB からの補いが無くなるため「この技術の脆弱性は収録していません」と出る（今は同梱 DB から補った件数が出る）。新しい文言を作らないためこの形にした。より断定しない文言にするかは人が判断する
   - popup.ts・dashboard.ts（`'2026-10-23'`）と csv.ts（`'2026.10'`）の DB の版の後退は、DB を import していないので H7 の対象外として変えない。markdown.ts と同じく「不明」にそろえるかは人が判断する
 
+## T02 実装  (2026-11-25 06:14)
+- 変更ファイル: src/shared/advisory-display.ts (新規), src/shared/evidence-display.ts (新規), scripts/ci/check-db-chunks.mjs (新規), src/detection/advisory.ts, src/detection/engine.ts, src/popup/render.ts, src/dashboard/render.ts, src/export/csv.ts, src/export/json.ts, src/export/markdown.ts, .github/workflows/ci.yml
+- 判断したこと:
+  - 設計メモ docs/dev/v1.8.3/design/T02.md に従い、脆弱性 DB を import しない表示・エクスポート用関数群（`resolveTechAdvisoryDisplayInfo`, `formatAdvisoryRecommendation`, `getEffectiveFixStatus`, `resolveRecommendedVersion`, `sortAdvisoriesByPriority`）を `src/shared/advisory-display.ts` に、表示用エビデンスフィルタ関数群（`filterDisplayEvidences`, `isGenericClassEvidence`）を `src/shared/evidence-display.ts` に新設した。
+  - `src/detection/advisory.ts` および `src/detection/engine.ts` からは該当関数を再 export し、既存の参照元モジュールとの後方互換性を維持した。また `src/detection/advisory.ts` で関数移動に伴い未使用となった `DetectedTechnology` の import を削除し、TypeScript の strict 型検査をパスさせた。
+  - `src/popup/render.ts`、`src/dashboard/render.ts`、`src/export/{csv,json,markdown}.ts` の import 元を新設の shared モジュールに切り替え、脆弱性 DB および検出ルールが推移的にバンドルされないようにした。
+  - `src/export/markdown.ts` の `formatAdvisoryDbVersion` における `ADVISORY_DB_VERSION` および固定日付への後退を撤廃し、レポートに版情報が無い場合は「不明」を表示するように変更した。
+  - `scripts/ci/check-db-chunks.mjs` を作成し、DB の `integrity.digest` / `distroDigest`（64桁の16進ハッシュ）を印として、popup/dashboard チャンクへの混入がないことおよび service worker への含有を検証可能とした。また `.github/workflows/ci.yml` の build 後に当検証ステップを追加した。
+- 未解決: なし
+
+

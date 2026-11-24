@@ -13,7 +13,7 @@ import {
   formatAdvisoryRecommendation,
   getEffectiveFixStatus,
   resolveTechAdvisoryDisplayInfo,
-} from '../detection/advisory';
+} from '../shared/advisory-display';
 import { formatCookieCategory, normalizeCookieCategory } from '../security/cookies';
 import { DetectedTechnology, InspectionReport } from '../shared/types';
 import { sanitizeReportUrls } from '../storage/history';

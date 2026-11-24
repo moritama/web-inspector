@@ -7,8 +7,8 @@ import {
   formatAdvisoryRecommendation,
   resolveTechAdvisoryDisplayInfo,
   sortAdvisoriesByPriority,
-} from '../detection/advisory';
-import { filterDisplayEvidences } from '../detection/engine';
+} from '../shared/advisory-display';
+import { filterDisplayEvidences } from '../shared/evidence-display';
 import { formatCookieCategory, normalizeCookieCategory } from '../security/cookies';
 import { escapeHtml, renderSafeExternalLink, safeHref } from '../shared/html';
 import { formatCookieScopeNote } from '../shared/cookie-scope-note';

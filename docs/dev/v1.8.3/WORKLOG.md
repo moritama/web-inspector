@@ -39,3 +39,19 @@
   - `src/security/headers.ts` の `parsePermissionsPolicy` および `src/security/csp-extras.ts` の `parseReportingEndpoints` を共通パーサーを利用する形に置き換え、構文解析処理を一本化した。
 - 未解決: なし
 
+## T02 設計  (2026-11-25 06:01)
+- 変更ファイル: docs/dev/v1.8.3/design/T02.md（新規）, tests/advisory-display-split.test.ts（新規）, tests/display-output-golden.test.ts（新規）, tests/ci-db-chunks.test.ts（新規）, tests/helpers/display-outputs.ts（新規）, tests/fixtures/display-outputs/（新規。合成レポート 1 件と、5 件のレポート × 5 種類の保存済み出力）
+- 判断したこと:
+  - 移す先は `src/shared/advisory-display.ts`（resolveTechAdvisoryDisplayInfo・formatAdvisoryRecommendation・getEffectiveFixStatus・resolveRecommendedVersion・sortAdvisoriesByPriority）と `src/shared/evidence-display.ts`（filterDisplayEvidences・isGenericClassEvidence）。advisory.ts・engine.ts は同じ関数を再 export する
+  - `sortAdvisoriesByPriority` は引数の配列だけを並べる純粋関数で DB を引かないので、そのまま移す
+  - `resolveTechAdvisoryDisplayInfo` は、技術が収録件数などを持たないときに DB から補っていた（指示書 §4.1 の表は「使わない」としていた点と違う）。H7 を守るため DB からの補いをやめ、値が無ければ収録件数 0・dataVersion「不明」とする。v1.7.0 以降のレポートは値を持つので表示は変わらない。作業用の実験（コミットしない）で、DB を引かない形にしても画面・出力に関係する既存テスト 25 ファイルがすべて通ることを確かめた
+  - Markdown の DB の版は、レポートが持つ版だけを使い、無ければ「不明」（`ADVISORY_DB_VERSION` と固定の日付への後退をやめる）
+  - 出力が今と同じことは、移す前のコードで作った保存済み出力（ポップアップの一覧とモーダル、ダッシュボードの 4 つの描画、CSV、JSON、Markdown）との全体比較で確かめる。CVE が複数出る合成レポートは固定 DB の照合結果から作った（ホスト名は *.example.test）。照合の DB を空にしても同じ出力になることも確かめる
+  - CI のチェックは `scripts/ci/check-db-chunks.mjs`。DB の見分け方は、チェックのときに DB のファイルから読む `integrity.digest`・`integrity.distroDigest`（64 桁の 16 進）。DB の更新で値が変わっても壊れない。service worker に印が無いときも不合格にする
+  - チェックのテストは、偽の DB と偽の dist（os.tmpdir）での陽性・陰性と、テストの中で `vite.config.ts` を使って os.tmpdir にビルドした実際の出力の両方で行う。作業用の参照実装（コミットしない）でテストの写しを流し、偽の dist と CLI のケースがすべて通ること、今のビルドでは service worker の DB を見分けられ、ポップアップとダッシュボードが DB を読むので不合格になることを確かめた
+- 外部の事実: Vite 5 の json.stringify・json.namedExports の既定 — https://v5.vite.dev/config/shared-options （2026-11-25）／JSON の import と modulepreload の自動生成 — https://v5.vite.dev/guide/features （2026-11-25）
+- 期待値を変えた既存テスト: なし
+- 未解決:
+  - v1.7.0 より前の履歴のレポート（収録件数などを持たない）は、DB からの補いが無くなるため「この技術の脆弱性は収録していません」と出る（今は同梱 DB から補った件数が出る）。新しい文言を作らないためこの形にした。より断定しない文言にするかは人が判断する
+  - popup.ts・dashboard.ts（`'2026-10-23'`）と csv.ts（`'2026.10'`）の DB の版の後退は、DB を import していないので H7 の対象外として変えない。markdown.ts と同じく「不明」にそろえるかは人が判断する
+

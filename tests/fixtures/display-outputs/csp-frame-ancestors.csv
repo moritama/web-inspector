@@ -1,0 +1,28 @@
+﻿"Web Technology & Security Inspector 調査レポート (v1.7.0)"
+"調査日時","2026-11-01T00:00:00.000Z"
+"調査対象URL","https://csp-fa.example.test/"
+"ホスト名","csp-fa.example.test"
+"ツールバージョン","1.7.0"
+"ルールバージョン","1.7.0"
+"脆弱性DBバージョン","2026-10-31"
+"HTTPS利用","はい"
+"要確認項目数","1"
+"EOL該当数","0"
+"脆弱性該当数","0"
+
+"'--- 検出技術 & ライブラリセキュリティ ---"
+"技術名","カテゴリ","代表バージョン","バージョン検出元","ディストリ版ヒント","OSの推定","ディストリの判定","確信度スコア","検出方式","連動種別","推論元","ランタイム状態","CSS側バージョン","JS側バージョン","バージョン整合性","サポート状態 (EOL)","EOL日付","脆弱性照合状態","該当CVE/GHSA識別子","最大CVSS","修正状況 (fixStatus)","CISA KEV","判定根拠の概要","推奨対応"
+"Nginx","web-server","1.24.0","header","'-","'-","'-","95","直接検出","'-","'-","稼働確認済","'-","'-","'-","Supported","'-","収録 DB 上は該当なし（収録 3 件・取得元: curated / NVD・dataVersion: 20261031）","収録 DB 上は該当なし","'-","'-","'-","[response-header] Server: nginx/1.24.0","現状維持"
+
+"'--- セキュリティ設定診断結果 ---"
+"項目ID","カテゴリ","診断項目名","ステータス","重大度","観測された設定","現状・問題点の説明","推奨対応・改善策","参考資料URL"
+"SEC-HTTPS-01","https-communication","HTTPS暗号化通信","pass","info","HTTPSで接続（証明書の有効性は対象外）","ページはHTTPSで暗号化されて配信されています。","現状の設定を維持してください。",""
+"SEC-HSTS-01","http-headers","HSTS (Strict-Transport-Security)","pass","info","max-age=31536000; includeSubDomains","十分な有効期間を持つHSTSヘッダーが設定されています。","現状の設定を維持してください。",""
+"SEC-XFO-01","http-headers","X-Frame-Options","pass","info","CSP frame-ancestors により保護 (frame-ancestors 'self')","CSP の frame-ancestors ディレクティブによってクリックジャッキング対策が有効です。","現状の設定を維持してください。",""
+"SEC-XCTO-01","http-headers","X-Content-Type-Options","pass","info","nosniff","MIMEタイプスニッフィング防止が有効です。","現状の設定を維持してください。",""
+"SEC-REF-01","http-headers","Referrer-Policy","info","info","ヘッダー未設定（ブラウザ既定: strict-origin-when-cross-origin 相当）","Referrer-Policy ヘッダーは未設定ですが、モダンブラウザの既定値によりクロスオリジンへのパス送信は制限されます。","明示的に strict-origin-when-cross-origin 以上のポリシーを設定することを検討してください。",""
+"SEC-PERM-01","http-headers","Permissions-Policy","info","info","ヘッダー未設定","Permissions-Policy ヘッダーが設定されていません。","カメラ・マイク・位置情報など不要なブラウザAPIを制限する設定を検討してください。",""
+"SEC-CSP-03","http-headers","CSP (Content-Security-Policy)","warning","medium","script-src 未指定 / object-src 未指定 / base-uri 未指定","CSPポリシーが検出されましたが、以下のディレクティブ設定に注意・改善点があります:
+・[script-src / default-src] script-src および default-src が定義されていないため、スクリプトの読み込み元が制限されていません。
+・[object-src] object-src (および default-src) が未指定です。
+・[base-uri] base-uri ディレクティブが未指定です。","信頼できるオリジンを指定した script-src または default-src を設定してください。 object-src 'none' を指定してプラグイン実行を完全に無効化してください。","https://developer.mozilla.org/ja/docs/Web/HTTP/CSP"

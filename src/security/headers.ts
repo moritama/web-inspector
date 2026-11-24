@@ -4,6 +4,7 @@
  */
 
 import { SecurityCheckResult } from '../shared/types';
+import { parseSfDictionary, type SfItem, type SfMember } from '../shared/structured-fields';
 import { analyzeCSPPolicies, parseCSPHeaderValues } from './csp-parser';
 import { classifyCookieAdvanced } from './cookies';
 
@@ -54,253 +55,74 @@ export function isValidXFrameOptions(xfo: string | null | undefined): boolean {
 }
 
 /**
- * RFC 9651 (Structured Fields) に基づく Permissions-Policy Dictionary 解析結果 (v1.8.0 T06)
+ * RFC 9651 (Structured Fields) に基づく Permissions-Policy Dictionary 解析結果 (v1.8.0 T06, v1.8.3 T01)
  */
 export interface PermissionsPolicyAllowlist {
-  /** トークン * か、* を含む Inner List */
+  /** トークン * か、トークン * を含む Inner List（string の "*" は含めない） */
   all: boolean;
-  /** 値に含まれていた項目（self や "https://…" など。表示用） */
+  /** 値に含まれていた項目（表示用）。token はそのまま、string は "…" で囲む。Inner List なら各項目、空の Inner List なら [] */
   items: string[];
+  /** 共通パーサーの結果（項目の種類を T03 が使う。v1.8.3 T01） */
+  member: SfMember;
+}
+
+function formatItem(item: SfItem): string {
+  switch (item.value.type) {
+    case 'string':
+      return `"${item.value.value}"`;
+    case 'token':
+      return item.value.value;
+    case 'boolean':
+      return item.value.value ? '?1' : '?0';
+    case 'integer':
+    case 'decimal':
+      return String(item.value.value);
+    case 'binary': {
+      let b64 = '';
+      try {
+        b64 = btoa(String.fromCharCode(...item.value.value));
+      } catch {
+        // ignore
+      }
+      return `:${b64}:`;
+    }
+    case 'date':
+      return `@${item.value.value}`;
+    case 'displaystring':
+      return `%"${item.value.value}"`;
+  }
 }
 
 /**
- * Permissions-Policy の値を RFC 9651 の Dictionary として解析する (v1.8.0 T06)。
+ * Permissions-Policy の値を RFC 9651 の Dictionary として解析する (v1.8.0 T06, v1.8.3 T01)。
  * 構文エラーがある場合は null を返す。
  */
 export function parsePermissionsPolicy(value: string): Map<string, PermissionsPolicyAllowlist> | null {
-  const input = value;
-  const len = input.length;
-  let pos = 0;
+  if (typeof value !== 'string') return null;
 
-  const skipSP = (): void => {
-    while (pos < len && (input[pos] === ' ' || input[pos] === '\t')) {
-      pos++;
-    }
-  };
-
-  skipSP();
-  if (pos >= len) {
+  if (value.trim() === '') {
     return new Map();
   }
 
-  const result = new Map<string, PermissionsPolicyAllowlist>();
-
-  // トークン文字判定 (RFC 9651 §4.2.6)
-  const isTokenChar = (c: string): boolean => {
-    return /[a-zA-Z0-9!#$%&'*+\-.^_`|~:/]/.test(c);
-  };
-
-  const parseKey = (): string | null => {
-    if (pos >= len) return null;
-    const first = input[pos];
-    // key は lcalpha または * で始まる
-    if (!(/[a-z*]/.test(first))) return null;
-    let key = '';
-    while (pos < len) {
-      const c = input[pos];
-      if (/[a-z0-9_\-.*]/.test(c)) {
-        key += c;
-        pos++;
-      } else {
-        break;
-      }
-    }
-    return key;
-  };
-
-  const parseBareItem = (): { type: 'token' | 'string' | 'other'; value: string } | null => {
-    if (pos >= len) return null;
-    const c = input[pos];
-
-    if (c === '"') {
-      // 文字列
-      pos++;
-      let str = '';
-      let closed = false;
-      while (pos < len) {
-        const ch = input[pos];
-        if (ch === '\\') {
-          pos++;
-          if (pos >= len) return null;
-          const next = input[pos];
-          if (next !== '"' && next !== '\\') return null;
-          str += next;
-          pos++;
-        } else if (ch === '"') {
-          pos++;
-          closed = true;
-          break;
-        } else if (ch < ' ' || ch > '~') {
-          return null;
-        } else {
-          str += ch;
-          pos++;
-        }
-      }
-      if (!closed) return null;
-      return { type: 'string', value: str };
-    }
-
-    if (c === '?') {
-      // boolean
-      pos++;
-      if (pos < len && (input[pos] === '0' || input[pos] === '1')) {
-        const v = input[pos];
-        pos++;
-        return { type: 'other', value: `?${v}` };
-      }
-      return null;
-    }
-
-    if (c === ':') {
-      // byte sequence
-      pos++;
-      let b64 = '';
-      let closed = false;
-      while (pos < len) {
-        const ch = input[pos];
-        if (ch === ':') {
-          pos++;
-          closed = true;
-          break;
-        }
-        b64 += ch;
-        pos++;
-      }
-      if (!closed) return null;
-      return { type: 'other', value: `:${b64}:` };
-    }
-
-    if (c === '-' || /[0-9]/.test(c)) {
-      // integer / decimal
-      let num = '';
-      while (pos < len && /[0-9.\-]/.test(input[pos])) {
-        num += input[pos];
-        pos++;
-      }
-      return { type: 'other', value: num };
-    }
-
-    if (/[a-zA-Z*]/.test(c)) {
-      // token
-      let tok = '';
-      while (pos < len && isTokenChar(input[pos])) {
-        tok += input[pos];
-        pos++;
-      }
-      return { type: 'token', value: tok };
-    }
-
+  const dict = parseSfDictionary(value);
+  if (dict === null) {
     return null;
-  };
+  }
 
-  const parseParameters = (): boolean => {
-    while (pos < len && input[pos] === ';') {
-      pos++;
-      skipSP();
-      const pKey = parseKey();
-      if (!pKey) return false;
-      skipSP();
-      if (pos < len && input[pos] === '=') {
-        pos++;
-        skipSP();
-        const pVal = parseBareItem();
-        if (!pVal) return false;
-      }
-      skipSP();
-    }
-    return true;
-  };
+  const result = new Map<string, PermissionsPolicyAllowlist>();
+  for (const [key, member] of dict.entries()) {
+    let all = false;
+    let items: string[] = [];
 
-  while (pos < len) {
-    const key = parseKey();
-    if (!key) return null;
-    skipSP();
-
-    let allowlist: PermissionsPolicyAllowlist = { all: false, items: [] };
-
-    if (pos < len && input[pos] === '=') {
-      pos++;
-      skipSP();
-      if (pos >= len) return null;
-
-      if (input[pos] === '(') {
-        // Inner List
-        pos++;
-        let closed = false;
-        const innerItems: string[] = [];
-        let hasAll = false;
-
-        while (pos < len) {
-          skipSP();
-          if (pos < len && input[pos] === ')') {
-            pos++;
-            closed = true;
-            break;
-          }
-          const item = parseBareItem();
-          if (!item) return null;
-
-          if (item.type === 'token' && item.value === '*') {
-            hasAll = true;
-          }
-          innerItems.push(item.type === 'string' ? `"${item.value}"` : item.value);
-
-          if (!parseParameters()) return null;
-
-          if (pos >= len) return null;
-
-          const nextChar = input[pos];
-          if (nextChar === ')') {
-            pos++;
-            closed = true;
-            break;
-          } else if (nextChar === ' ' || nextChar === '\t') {
-            skipSP();
-          } else {
-            // Inner List のアイテム区切りは SP のみ（',' などは不正）
-            return null;
-          }
-        }
-
-        if (!closed) return null;
-        if (!parseParameters()) return null;
-
-        allowlist = { all: hasAll, items: innerItems };
-      } else {
-        // Item
-        const item = parseBareItem();
-        if (!item) return null;
-        if (!parseParameters()) return null;
-
-        const isAll = item.type === 'token' && item.value === '*';
-        allowlist = {
-          all: isAll,
-          items: [item.type === 'string' ? `"${item.value}"` : item.value],
-        };
-      }
+    if (member.kind === 'innerlist') {
+      items = member.items.map(formatItem);
+      all = member.items.some((i) => i.value.type === 'token' && i.value.value === '*');
     } else {
-      // '=' がない場合は Boolean true (?1)
-      if (!parseParameters()) return null;
-      allowlist = { all: false, items: ['?1'] };
+      items = [formatItem(member)];
+      all = member.value.type === 'token' && member.value.value === '*';
     }
 
-    result.set(key, allowlist);
-
-    skipSP();
-    if (pos >= len) break;
-
-    if (input[pos] === ',') {
-      pos++;
-      skipSP();
-      if (pos >= len) {
-        // 末尾のカンマ (trailing comma) はエラー
-        return null;
-      }
-    } else {
-      // カンマでもなく終端でもない場合はエラー
-      return null;
-    }
+    result.set(key, { all, items, member });
   }
 
   return result;

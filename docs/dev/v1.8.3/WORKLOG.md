@@ -29,3 +29,13 @@
 - 外部の事実: RFC 9651 §3.3.1・§4.2〜§4.2.10 — https://www.rfc-editor.org/rfc/rfc9651 （2026-11-25）／W3C Permissions Policy §5.2・§9.1・§9.2 — https://w3c.github.io/webappsec-permissions-policy/ （2026-11-25）／W3C Reporting §3.2・§3.3 — https://w3c.github.io/reporting/ （2026-11-25）／TextDecoder の fatal・ignoreBOM — https://encoding.spec.whatwg.org/#interface-textdecoder （2026-11-25）
 - 期待値を変えた既存テスト: なし
 - 未解決: W3C Reporting §3.3 では値が string でない Reporting-Endpoints の項目は読み飛ばされるが、T01 では警告を増やさないよう、解析できたキーはすべて定義ありとした（今と同じ）。仕様に合わせるかは人が判断する
+
+## T01 実装  (2026-11-25 05:46)
+- 変更ファイル: src/shared/structured-fields.ts, src/security/headers.ts, src/security/csp-extras.ts
+- 判断したこと:
+  - 設計メモ docs/dev/v1.8.3/design/T01.md に従い、RFC 9651 準拠の共通パーサー（`parseSfItem`, `parseSfList`, `parseSfDictionary`）を `src/shared/structured-fields.ts` に実装。
+  - 入力検証（ASCII 検証、型検査、try/catch による例外の遮断）を徹底し、不正な入力や例外発生時は null（Reporting-Endpoints は空 Set）を返すようにした。
+  - Base64 復号はビットストリーム展開を自前で実装し、パディングなしやパディング余剰等の can_fail / must_fail を RFC 9651 仕様に準拠させた。
+  - `src/security/headers.ts` の `parsePermissionsPolicy` および `src/security/csp-extras.ts` の `parseReportingEndpoints` を共通パーサーを利用する形に置き換え、構文解析処理を一本化した。
+- 未解決: なし
+

@@ -160,3 +160,18 @@
 - 外部の事実: 設計メモ記載のとおり（JSON.stringify の空白なし挙動、Buffer.byteLength の UTF-8 バイト数）。
 - 未解決: なし
 
+## T06 設計  (2026-11-25 15:52)
+- 変更ファイル: docs/dev/v1.8.3/design/T06.md（新規）, tests/helpers/test-hygiene.ts（行ごとの印と規則 version-allow-mark）, tests/test-hygiene.test.ts（印のケースを追加）, tests/advisory.test.ts（AngularJS の最終版を照合する行の末尾に印）, tests/release-docs-permissions-policy.test.ts（新規）
+- 判断したこと:
+  - 印は行末の二重スラッシュのコメントで、印の文字列の直後が空白か行末のときだけ印とする。理由があり、印より前に版らしい文字列がある印だけが有効で、その行だけを current-version-literal から外す。理由の無い印・版の文字列の無い行の印（理由の中にしか版が無いものを含む）は version-allow-mark の違反で、その行は外さない。同梱 DB の検査には使わない。VERSION_LITERAL_ALLOWLIST は空のまま
+  - 「衛生チェックが 1.8.3 で通る」は、テストに版を書けないので「package.json の版と、その次のパッチ版の両方で違反 0 件」と言い直した。版上げの前でも上げた後の検査を先取りでき、上げた後もそのまま成り立つ
+  - 印は tests/advisory.test.ts の 1 行だけに付けた（今の tests/ で、引用符で囲んで書いた行はこの 1 行だけ）
+  - 版を書く場所（package.json・lock の 2 か所・manifest・RULES_VERSION・予備の文字列 5 ファイル・バッジ 2 つ・README のバッジと見出しと目次・仕様書の対象バージョン）を設計メモに全件書いた。既存の版の一致のテストは package.json から読むので変えない
+  - 文書の ID と重さは、仕様書の SEC-PERM-02〜05 の定義の行の (`status` / `severity`) を、checkHttpHeaders を実際に動かした結果と比べて確かめる
+  - PRIVACY_POLICY は変えない（読むヘッダーも通信も増えない）。テストは Feature-Policy・Permissions-Policy-Report-Only を読むヘッダーに加えていないことだけを確かめる
+  - 目視の「レポート §2 の拡張機能の版」は、今のレポートでは冒頭の「Inspector バージョン」の行にある。レポートの形は変えず、冒頭の行を見ることにした
+  - `npx vitest run` で、tests/test-hygiene.test.ts（30 件）・tests/advisory.test.ts は通り、tests/release-docs-permissions-policy.test.ts は文書がまだ無いことが理由で 15 件落ちる（8 件は通る）ことを確かめた。版の一致の既存テスト（spec-integrity・release-docs・release-docs-spec-guide・release-docs-distro・release-version）は通る。`npx tsc --noEmit` も通る
+- 外部の事実: なし（文書に書く値は指示書 §2 と T03〜T05 の実装から取る）
+- 期待値を変えた既存テスト: なし（tests/advisory.test.ts は行末に印のコメントを足しただけ）
+- 未解決: 指示書の「レポート §2 の拡張機能の版」と今のレポートの形（版は冒頭）が合わない。冒頭の行を見ることにしたが、§2 に版を出すべきかは人が判断する
+

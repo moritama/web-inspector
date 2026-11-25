@@ -5,6 +5,7 @@
  *
  * build の後に実行し、同梱脆弱性 DB および dist ディレクトリのサイズが
  * G7 の上限値を超えていないかを検証する。
+ * DB は空白なし (JSON.stringify) で判定し、整形済みの大きさは記録だけ。
  * 上限の 80% を超えたら警告 (warn)、上限を超えたら失敗 (fail) とする。
  */
 
@@ -25,6 +26,109 @@ export const SIZE_LIMITS = {
 
 /** 警告しきい値の比率 (80%) */
 export const WARN_RATIO = 0.8;
+
+/**
+ * DB の文字列（整形済みでもよい）の大きさを測る。JSON として読めなければ例外（SyntaxError）を投げる。
+ * @param {string} text
+ * @returns {{ fileBytes: number, compactBytes: number, distroBytes: number | null }}
+ *   fileBytes    … Buffer.byteLength(text)（整形済みの大きさ。記録だけ）
+ *   compactBytes … Buffer.byteLength(JSON.stringify(JSON.parse(text)))（空白なし。判定に使う）
+ *   distroBytes  … DB が distro を持てば Buffer.byteLength(JSON.stringify(db.distro))、無ければ null
+ */
+export function measureDbText(text) {
+  const db = JSON.parse(text);
+  const fileBytes = Buffer.byteLength(text);
+  const compactBytes = Buffer.byteLength(JSON.stringify(db));
+  let distroBytes = null;
+  if (db && typeof db === 'object' && db.distro) {
+    distroBytes = Buffer.byteLength(JSON.stringify(db.distro));
+  }
+  return { fileBytes, compactBytes, distroBytes };
+}
+
+/**
+ * 前回との差。
+ * @param {number} current
+ * @param {number | null | undefined} previous  前回が分からないときは null
+ * @returns {{ current: number, previous: number | null, delta: number | null,
+ *             direction: 'increase' | 'decrease' | 'same' | 'unknown' }}
+ *   previous が null（または undefined）なら delta: null, direction: 'unknown'
+ *   それ以外は delta = current - previous、正なら increase、負なら decrease、0 なら same
+ *   戻り値はこの 4 つのキーだけ（テストは toEqual で比べる）
+ */
+export function compareSize(current, previous) {
+  if (previous === null || previous === undefined) {
+    return { current, previous: null, delta: null, direction: 'unknown' };
+  }
+  const delta = current - previous;
+  let direction = 'same';
+  if (delta > 0) {
+    direction = 'increase';
+  } else if (delta < 0) {
+    direction = 'decrease';
+  }
+  return { current, previous, delta, direction };
+}
+
+/**
+ * 差の数値を Markdown 用にフォーマットする補助関数。
+ * @param {{ delta: number | null, direction: 'increase' | 'decrease' | 'same' | 'unknown' }} comp
+ * @returns {string}
+ */
+function formatDelta(comp) {
+  if (comp.direction === 'unknown' || comp.delta === null) {
+    return '不明';
+  }
+  if (comp.direction === 'same' || comp.delta === 0) {
+    return '±0 bytes';
+  }
+  if (comp.direction === 'increase') {
+    return `+${comp.delta} bytes`;
+  }
+  if (comp.direction === 'decrease') {
+    return `-${Math.abs(comp.delta)} bytes`;
+  }
+  return '不明';
+}
+
+/**
+ * PR の本文に追記する差の表（Markdown）。
+ * @param {{ fileBytes: number, compactBytes: number, distroBytes: number | null } | null} current
+ * @param {{ fileBytes: number, compactBytes: number, distroBytes: number | null } | null} previous
+ * @returns {string}
+ */
+export function renderSizeDiffMarkdown(current, previous) {
+  const lines = [
+    '### 同梱 DB の大きさ（空白なし）',
+    '',
+    '| 対象 | 今回（空白なし） | 前回（origin/main） | 差 |',
+    '| --- | --- | --- | --- |',
+  ];
+
+  const currentCompact = current ? current.compactBytes : null;
+  const previousCompact = previous ? previous.compactBytes : null;
+  const currentText = currentCompact !== null ? `${currentCompact} bytes` : '不明';
+  const previousText = previousCompact !== null ? `${previousCompact} bytes` : '不明';
+  const diffComp = currentCompact !== null ? compareSize(currentCompact, previousCompact) : { delta: null, direction: 'unknown' };
+  const diffText = formatDelta(diffComp);
+
+  lines.push(`| DB 全体 | ${currentText} | ${previousText} | ${diffText} |`);
+
+  if (current && current.distroBytes !== null) {
+    const currentDistro = current.distroBytes;
+    const previousDistro = previous ? previous.distroBytes : null;
+    const currDistroText = `${currentDistro} bytes`;
+    const prevDistroText = previousDistro !== null ? `${previousDistro} bytes` : '不明';
+    const distroDiffComp = compareSize(currentDistro, previousDistro);
+    const distroDiffText = formatDelta(distroDiffComp);
+    lines.push(`| distro 節 | ${currDistroText} | ${prevDistroText} | ${distroDiffText} |`);
+  }
+
+  lines.push('');
+  lines.push('判定は空白なしの大きさで行います（上限: DB 2 MiB、distro 節 800 KiB）。整形済みファイルの大きさは参考です。');
+
+  return lines.join('\n');
+}
 
 /**
  * サイズが上限に対してどの区分に属するか判定する。
@@ -67,9 +171,10 @@ export function measureDirBytes(dir) {
  * @returns {{
  *   ok: boolean,
  *   results: Array<{
- *     target: 'advisoryDb' | 'dist',
+ *     target: 'advisoryDb' | 'dist' | 'distro',
  *     path: string,
  *     bytes: number | null,
+ *     fileBytes?: number | null,
  *     limit: number,
  *     level: 'ok' | 'warn' | 'fail'
  *   }>
@@ -83,44 +188,53 @@ export function checkSizes(options = {}) {
     ? path.resolve(options.distDir)
     : path.join(REPO_ROOT, 'dist');
 
-  /** @type {Array<{ target: 'advisoryDb' | 'dist' | 'distro', path: string, bytes: number | null, limit: number, level: 'ok' | 'warn' | 'fail' }>} */
+  /** @type {Array<{ target: 'advisoryDb' | 'dist' | 'distro', path: string, bytes: number | null, fileBytes?: number | null, limit: number, level: 'ok' | 'warn' | 'fail' }>} */
   const results = [];
 
   // 1. 同梱 DB のサイズ検査
   if (fs.existsSync(advisoryDbPath) && fs.statSync(advisoryDbPath).isFile()) {
-    const bytes = fs.statSync(advisoryDbPath).size;
-    const level = classifySize(bytes, SIZE_LIMITS.advisoryDb);
-    results.push({
-      target: 'advisoryDb',
-      path: advisoryDbPath,
-      bytes,
-      limit: SIZE_LIMITS.advisoryDb,
-      level,
-    });
-
-    // 1.1 distro 節のサイズ検査 (JSON として読めて distro を持つ場合のみ)
+    const fileBytes = fs.statSync(advisoryDbPath).size;
     try {
       const raw = fs.readFileSync(advisoryDbPath, 'utf-8');
-      const db = JSON.parse(raw);
-      if (db && typeof db === 'object' && db.distro) {
-        const distroBytes = Buffer.byteLength(JSON.stringify(db.distro));
-        const distroLevel = classifySize(distroBytes, SIZE_LIMITS.distro);
+      const m = measureDbText(raw);
+      const level = classifySize(m.compactBytes, SIZE_LIMITS.advisoryDb);
+      results.push({
+        target: 'advisoryDb',
+        path: advisoryDbPath,
+        bytes: m.compactBytes,
+        fileBytes,
+        limit: SIZE_LIMITS.advisoryDb,
+        level,
+      });
+
+      // 1.1 distro 節のサイズ検査
+      if (m.distroBytes !== null) {
+        const distroLevel = classifySize(m.distroBytes, SIZE_LIMITS.distro);
         results.push({
           target: 'distro',
           path: advisoryDbPath,
-          bytes: distroBytes,
+          bytes: m.distroBytes,
           limit: SIZE_LIMITS.distro,
           level: distroLevel,
         });
       }
     } catch {
-      // JSON として読めない、または distro を持たない場合は distro 節の検査は行わない
+      // JSON として読めないときは fail
+      results.push({
+        target: 'advisoryDb',
+        path: advisoryDbPath,
+        bytes: null,
+        fileBytes,
+        limit: SIZE_LIMITS.advisoryDb,
+        level: 'fail',
+      });
     }
   } else {
     results.push({
       target: 'advisoryDb',
       path: advisoryDbPath,
       bytes: null,
+      fileBytes: null,
       limit: SIZE_LIMITS.advisoryDb,
       level: 'fail',
     });
@@ -154,7 +268,7 @@ export function checkSizes(options = {}) {
 /**
  * CLI コマンドライン引数をパースする
  * @param {string[]} args
- * @returns {{ advisoryDbPath?: string, distDir?: string }}
+ * @returns {{ advisoryDbPath?: string, distDir?: string, baseDbPath?: string, mdPath?: string }}
  */
 function parseArgs(args) {
   const options = {};
@@ -163,6 +277,10 @@ function parseArgs(args) {
       options.advisoryDbPath = path.resolve(args[++i]);
     } else if (args[i] === '--dist' && i + 1 < args.length) {
       options.distDir = path.resolve(args[++i]);
+    } else if (args[i] === '--base-db' && i + 1 < args.length) {
+      options.baseDbPath = path.resolve(args[++i]);
+    } else if (args[i] === '--md' && i + 1 < args.length) {
+      options.mdPath = path.resolve(args[++i]);
     }
   }
   return options;
@@ -186,18 +304,56 @@ function main() {
 
   for (const res of report.results) {
     if (res.bytes === null) {
-      console.error(`::error file=${res.path}::[${res.target}] 対象ファイルまたはディレクトリが存在しません: ${res.path}`);
-    } else if (res.level === 'fail') {
-      console.error(
-        `::error file=${res.path}::[${res.target}] サイズが上限を超えています: ${res.bytes} bytes (上限: ${res.limit} bytes)`
-      );
-    } else if (res.level === 'warn') {
-      console.warn(
-        `::warning file=${res.path}::[${res.target}] サイズが上限の80%を超えています: ${res.bytes} bytes (上限: ${res.limit} bytes)`
-      );
+      const msg = res.fileBytes !== undefined && res.fileBytes !== null
+        ? `JSON として読めないか、破損しています: ${res.path}`
+        : `対象ファイルまたはディレクトリが存在しません: ${res.path}`;
+      console.error(`::error file=${res.path}::[${res.target}] ${msg}`);
     } else {
-      console.log(`[${res.target}] OK: ${res.bytes} bytes (上限: ${res.limit} bytes)`);
+      const sizeInfo = res.target === 'advisoryDb' && res.fileBytes !== undefined && res.fileBytes !== null
+        ? `${res.bytes} bytes（空白なし。整形済み ${res.fileBytes} bytes）`
+        : `${res.bytes} bytes`;
+
+      if (res.level === 'fail') {
+        console.error(
+          `::error file=${res.path}::[${res.target}] サイズが上限を超えています: ${sizeInfo} (上限: ${res.limit} bytes)`
+        );
+      } else if (res.level === 'warn') {
+        console.warn(
+          `::warning file=${res.path}::[${res.target}] サイズが上限の80%を超えています: ${sizeInfo} (上限: ${res.limit} bytes)`
+        );
+      } else {
+        console.log(`[${res.target}] OK: ${sizeInfo} (上限: ${res.limit} bytes)`);
+      }
     }
+  }
+
+  if (options.mdPath) {
+    let currentMeasure = null;
+    const advisoryDbPath = options.advisoryDbPath || path.join(REPO_ROOT, 'src', 'detection', 'advisory-db.json');
+    try {
+      if (fs.existsSync(advisoryDbPath) && fs.statSync(advisoryDbPath).isFile()) {
+        const text = fs.readFileSync(advisoryDbPath, 'utf-8');
+        currentMeasure = measureDbText(text);
+      }
+    } catch {
+      currentMeasure = null;
+    }
+
+    let previousMeasure = null;
+    if (options.baseDbPath) {
+      try {
+        if (fs.existsSync(options.baseDbPath) && fs.statSync(options.baseDbPath).isFile()) {
+          const text = fs.readFileSync(options.baseDbPath, 'utf-8');
+          previousMeasure = measureDbText(text);
+        }
+      } catch {
+        previousMeasure = null;
+      }
+    }
+
+    const mdContent = renderSizeDiffMarkdown(currentMeasure, previousMeasure);
+    fs.mkdirSync(path.dirname(options.mdPath), { recursive: true });
+    fs.writeFileSync(options.mdPath, mdContent, 'utf-8');
   }
 
   process.exit(report.ok ? 0 : 1);

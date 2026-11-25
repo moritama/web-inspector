@@ -145,3 +145,18 @@
 - 理由: 実装の担当が、テストの期待値の変更が必要と判断した: tests/ci-check-size-compact.test.ts L191 で 900 KiB の DB に対し advisoryDb の level が warn と期待されていますが、2 MiB の 80% 未満のため仕様上 ok が正しく、テスト側の期待値修正が必要です。
 - 変更の退避先: git stash の「v1.8.3 T05 stop 20261125-131518」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
 - 人間に判断してほしいこと: 設計メモとテストを読み、期待値を変えるべきか判断する。変えるなら人がテストを直してコミットし、RETRY_STOPPED=1 で再実行
+
+## T05 実装  (2026-11-25 15:05)
+- 変更ファイル: scripts/ci/check-size.mjs, .github/workflows/advisory-db-update.yml
+- 判断したこと:
+  - 設計メモ docs/dev/v1.8.3/design/T05.md に従い、`scripts/ci/check-size.mjs` を改修：
+    - 公開 API `measureDbText`, `compareSize`, `renderSizeDiffMarkdown` を新設 export し、DB の大きさを JSON.stringify（空白なし）の UTF-8 バイト数で判定するようにした。
+    - `checkSizes` において、整形済みファイルのバイト数を `fileBytes` に記録し、DB が JSON として解析できない場合は例外を捕捉して `advisoryDb` を `fail` とする安全側の処理を実装した。
+    - CLI に `--base-db` および `--md` 引数を追加し、`[advisoryDb]` のログ出力行に空白なしの大きさと整形済みの大きさの両方を出力するようにした。また、`--md` 指定時は終了コード 1 の場合も含め Markdown 差分表を出力するようにした。
+    - 前回の DB が未指定または破損している場合は差分や前回値を「不明」とし、差分の正負に関わらず判定には影響させないようにした。
+  - `.github/workflows/advisory-db-update.yml` に「Append DB size diff to PR body」ステップを追加：
+    - `pr-plan.mjs` の後・PR 作成の前に配置し、`git show origin/main:src/detection/advisory-db.json` で取得した前回 DB との差分を `--md` で生成して `pr-body.md` へ追記するようにした。
+    - `set +e` と `::warning::` により、上限超過時でも PR 作成を阻害せず CI（`ci.yml`）側で判定させるようにした（`|| true` や `continue-on-error` は不使用）。
+- 外部の事実: 設計メモ記載のとおり（JSON.stringify の空白なし挙動、Buffer.byteLength の UTF-8 バイト数）。
+- 未解決: なし
+

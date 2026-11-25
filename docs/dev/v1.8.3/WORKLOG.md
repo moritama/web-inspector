@@ -65,4 +65,19 @@
   - `scripts/ci/check-db-chunks.mjs` を作成し、DB の `integrity.digest` / `distroDigest`（64桁の16進ハッシュ）を印として、popup/dashboard チャンクへの混入がないことおよび service worker への含有を検証可能とした。また `.github/workflows/ci.yml` の build 後に当検証ステップを追加した。
 - 未解決: なし
 
+## T03 設計  (2026-11-25 11:06)
+- 変更ファイル: docs/dev/v1.8.3/design/T03.md（新規）, tests/permissions-policy-features.test.ts（新規）, tests/permissions-policy-findings.test.ts（新規）, tests/test-server-permissions-policy.test.ts（新規）
+- 判断したこと:
+  - 機能名の一覧は `src/shared/permissions-policy-features.json`（データ。T04 の照合スクリプトが読みやすい形）と `src/shared/permissions-policy-features.ts`（`PERMISSIONS_POLICY_FEATURES`・`PERMISSIONS_POLICY_FEATURES_SOURCE_URL`・`PERMISSIONS_POLICY_FEATURES_CHECKED_AT`・`getPermissionsPolicyFeatureCategory`）に分ける。確認日は指示書 §3.3 の 2026-11-24 のまま
+  - SEC-PERM-04 は値の形（token・string・それ以外、Item か Inner List か）だけで判定し、Parameters は見ない。string の中身（オリジンとして正しいか）は、仕様が CSP の source expression を参照するだけで手順が無く、ブラウザの扱いも未確認なので判定しない（§3.2 の「設計で決める」行。`camera=("*.example")` は指摘なし）
+  - Inner List に token の `*` があれば、ほかの項目が無視されても結果は `*` なので SEC-PERM-04 にしない（SEC-PERM-02 の対象。警告を増やしすぎない）
+  - SEC-PERM-04・05 の observed は該当したものだけを並べる。文面は一字一句ではなく、語句（指定全体・既定の許可・項目だけ・ブラウザが認識しない可能性・廃止・確認日）をテストで確かめる
+  - SEC-PERM-03 の案内は recommendation に入れ、当てはまるものをすべて並べる。検出の規則と、案内ごとの見分けの語句（単引用符・機能ごとに・小文字・余分なカンマ）を設計メモに書いた
+  - `src/storage/exceptions.ts` は変えない。04・05 は今の checkId の照合で許容でき、`KNOWN_SECURITY_CHECK_SPECS` に足すと項目名「Permissions-Policy」の旧形式の許容設定が一意に移行できなくなるため。これを確かめるテストを置いた
+  - ポップアップ 450px は Vitest で確かめられないので、E2E の検証 9 の仕様を設計メモに書いた（実装の工程で足し、実行は人）
+  - 参照実装で確かめる一時ディレクトリの作成は許可されなかったため行っていない。代わりに共通パーサーのコードを読み、テストの入力が意図どおりに解析される（単引用符・大文字のキー・`;` 区切りは失敗、`https://…` は token）ことを確かめた。新しいテストは、モジュールと確認ページが無いことだけが理由で失敗することを `npx vitest run` で確かめた。影響しそうな既存テスト 5 ファイルは通る
+- 外部の事実: W3C Permissions Policy §4.7・§5.2・§9.1・§9.2 — https://w3c.github.io/webappsec-permissions-policy/ （Editor's Draft, 16 November 2026。2026-11-25）／features.md の 4 区分の機能名が §3.3 と一致 — https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md （2026-11-25）／RFC 9651 §4.2.2・§4.2.3.3・§4.2.6 — https://www.rfc-editor.org/rfc/rfc9651 （T01 の設計で確認、2026-11-25）
+- 期待値を変えた既存テスト: なし
+- 未解決: string の中身がオリジンとして不正な場合（`"*.example"` など）のブラウザごとの扱いは未確認のため判定しない。指摘するかは人が判断する
+
 

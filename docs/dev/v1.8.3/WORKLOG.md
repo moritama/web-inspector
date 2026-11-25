@@ -80,4 +80,20 @@
 - 期待値を変えた既存テスト: なし
 - 未解決: string の中身がオリジンとして不正な場合（`"*.example"` など）のブラウザごとの扱いは未確認のため判定しない。指摘するかは人が判断する
 
+## T03 実装  (2026-11-25 11:15)
+- 変更ファイル: src/shared/permissions-policy-features.json（新規）, src/shared/permissions-policy-features.ts（新規）, src/security/headers.ts, test-server/server.mjs, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - 設計メモ docs/dev/v1.8.3/design/T03.md に従い、機能名一覧データ `src/shared/permissions-policy-features.json` および公開 API `src/shared/permissions-policy-features.ts` を新設した（脆弱性 DB は import せず、照合には Map を用いてプロトタイプ汚染を防止）。
+  - `src/security/headers.ts` において、`checkHttpHeaders` 内の Permissions-Policy 診断を拡張：
+    - SEC-PERM-02: 強い権限を H5 の 9 つ（camera, microphone, geolocation, payment, usb, hid, serial, bluetooth, display-capture）に拡大し、文面を「端末や画面に触れる権限」に修正（「カメラ・マイク・位置情報等」を除外）。
+    - SEC-PERM-03: 構文エラー時の recommendation について、単引用符（'）・旧 Feature-Policy 構文（; 区切り/空白区切り）・大文字キー・余分なカンマのパターンを検出し、該当する個別案内を順に提示（該当なし時は既存の Dictionary 構文案内）。
+    - SEC-PERM-04: 無視される許可項目（指定全体が無視される bare token/primitive 等、および inner list 内で無視される項目）を検出し、info / info で出力。observed には該当メンバーのみを抽出。
+    - SEC-PERM-05: 廃止された機能名（retired）および一覧にない機能名を検出し、確認日（2026-11-24）を明記した上で断定を避けた文面（「ブラウザが認識しない可能性」）で info / info で出力。referenceUrls に出典 URL を追加。
+  - `test-server/server.mjs` に確認ページ 4 つ（`/permissions-policy-unquoted-origin`, `/permissions-policy-retired`, `/permissions-policy-csp-style`, `/permissions-policy-ok`）を追加し、`TEST_PAGES` に登録して起動時の一覧へ出力されるようにした。
+  - `scripts/test-e2e-smoke.mjs` に「検証 11: Permissions-Policy の確認ページ」を追加し、幅 450px・横スクロールなし・モーダル表示・要確認件数の不変を検証可能とした。
+  - `src/storage/exceptions.ts` は設計メモの指示どおり変更せず（既存の checkId マッチングで許容可能かつ旧形式移行の一意性を維持）。
+- 外部の事実: 設計メモ記載のとおり（W3C Permissions Policy §4.7・§5.2・§9.1・§9.2, features.md, RFC 9651）。
+- 未解決: なし
+
+
 

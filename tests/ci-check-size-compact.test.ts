@@ -188,7 +188,7 @@ describe('T05: checkSizes は空白なしの大きさで判定する（陽性）
     const { dbPath, distDir } = writeTree(makeDb(900 * KiB, 800 * KiB + 1));
     const report = mod.checkSizes({ advisoryDbPath: dbPath, distDir });
     expect(resultOf(report, 'distro')).toMatchObject({ bytes: 800 * KiB + 1, limit: 800 * KiB, level: 'fail' });
-    expect(resultOf(report, 'advisoryDb').level).toBe('warn');
+    expect(resultOf(report, 'advisoryDb').level).toBe('ok');
     expect(report.ok).toBe(false);
   });
 

@@ -122,6 +122,21 @@
 - 外部の事実: 設計メモ記載のとおり（https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md, 2026-11-25）。
 - 未解決: なし
 
+## T05 設計  (2026-11-25 13:24)
+- 変更ファイル: docs/dev/v1.8.3/design/T05.md（新規）, tests/ci-check-size-compact.test.ts（新規）, tests/advisory-db-size-diff-workflow.test.ts（新規）, tests/ci-check-size.test.ts（補助関数 makeTree の合成 DB を JSON に。期待値は変えていない）
+- 判断したこと:
+  - DB は JSON.parse してから JSON.stringify（空白なし）の UTF-8 のバイト数（Buffer.byteLength）で判定する。整形済みの大きさは checkSizes の結果の `fileBytes` と CLI の `[advisoryDb]` の行に記録だけ。上限の値・WARN_RATIO・classifySize は変えない
+  - 「上限ちょうどは ok」は、今の classifySize の境界（ちょうど上限は warn、fail ではない）に合わせ、「失敗にしない（全体の ok が true）」と読んだ
+  - distro 節は今もすでに JSON.stringify(db.distro) で空白なし。測り方は変えない
+  - DB が JSON として読めないときは、大きさを推測せず advisoryDb を fail にする（安全側）
+  - 新しい export: measureDbText・compareSize・renderSizeDiffMarkdown。CLI に --base-db（前回の DB）と --md（差の表）を足す。前回が分からないときは「不明」と書き、「同じ」と断定しない。差は判定に使わず、終了コードは今のまま。--md は終了コード 1 のときも書く
+  - PR の本文は今の手順どおり pr-plan.mjs が作る（T05 の範囲外なので変えない）。advisory-db-update.yml の pr-plan の後・PR の作成の前に 1 ステップを足し、`git show origin/main:src/detection/advisory-db.json` で前回の DB を取り出して check-size に渡し、差の表を pr-body.md に追記する。上限超えの判定は PR の CI（ci.yml）に任せ、このステップは set +e で終了コードを受けて ::warning を出す（continue-on-error・終了コードの握りつぶしは使わない）
+  - 既存の tests/ci-check-size.test.ts は合成 DB が JSON でない（0x61 の連続）ため、T05 の実装後に 5 件（checkSizes の 3 件と CLI の 2 件）が落ちる。同じバイト数の空白なしの JSON に変えた（ファイルの大きさ＝空白なしの大きさなので、期待値はそのまま）。変更後も今の実装で通ることを確かめた
+  - 新しいテストが、機能（export・引数・ワークフローのステップ）が無いことだけを理由に失敗することを `npx vitest run` で確かめた（ci-check-size-compact 32 件・size-diff-workflow 6 件が失敗。残りは今の実装でも成り立つ陰性・境界の確認）。tests/ci-check-size.test.ts・ci-check-size-distro・ci-workflow・advisory-db-update-workflow・permissions-policy-features-workflow・test-hygiene は通る。`npx tsc --noEmit` も通る
+- 外部の事実: JSON.stringify は space を渡さないと空白を入れない — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify （2026-11-25）／Buffer.byteLength の既定は utf8 でバイト数を返す — https://nodejs.org/api/buffer.html （2026-11-25）。ECMAScript の仕様書の該当する手順は未確認（判定はテストで実際の大きさを確かめる形にした）
+- 期待値を変えた既存テスト: なし（tests/ci-check-size.test.ts は合成データの作り方だけを変えた。設計メモの「期待値を変えた既存テスト」に記載）
+- 未解決: scripts/validate-advisories.mjs（週次ワークフローの Validate advisory DB）と tests/advisory-db-invariants.test.ts は、今も整形済みのファイルの大きさを 2 MiB と比べている。今の DB の整形済みは上限の約半分なので当面は問題ないが、整形済みだけが 2 MiB を超えると、H9 に反してこちらで落ちる。validate-advisories.mjs は T05 の変更範囲（scripts/ci/ と advisory-db-update.yml）の外なので変えていない。次の版で人が判断する
+
 
 
 

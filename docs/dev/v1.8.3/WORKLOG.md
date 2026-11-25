@@ -175,3 +175,16 @@
 - 期待値を変えた既存テスト: なし（tests/advisory.test.ts は行末に印のコメントを足しただけ）
 - 未解決: 指示書の「レポート §2 の拡張機能の版」と今のレポートの形（版は冒頭）が合わない。冒頭の行を見ることにしたが、§2 に版を出すべきかは人が判断する
 
+## T06 実装  (2026-11-25 15:56)
+- 変更ファイル: package.json, package-lock.json, public/manifest.json, src/detection/rules/index.ts, src/background/service-worker.ts, src/popup/popup.ts, src/dashboard/dashboard.ts, src/export/markdown.ts, src/export/csv.ts, popup.html, dashboard.html, README.md, docs/DETECTION_SPECIFICATION.md, docs/MAINTENANCE_GUIDE.md
+- 判断したこと:
+  - 設計メモ docs/dev/v1.8.3/design/T06.md に従い、各ファイルの拡張機能バージョン表記を 1.8.2（manifest は 1.8.2.1）から 1.8.3 に引き上げた。
+  - `package-lock.json` はルートの version と `packages[""].version` の 2 か所のみを更新し、依存ライブラリのバージョンには手を加えなかった。
+  - `public/manifest.json` は 4 つ目の数字を付けず `1.8.3` とした。
+  - `docs/DETECTION_SPECIFICATION.md` において、`SEC-PERM-02`〜`05` の定義行を `- \`SEC-PERM-0N\` (\`status\` / \`severity\`):` の形式でそれぞれ 1 行で記述。強い権限 9 つ（`camera`, `microphone`, `geolocation`, `payment`, `usb`, `hid`, `serial`, `bluetooth`, `display-capture`）、無視される許可の項目（「指定全体」と「項目だけ」）、廃止（Retired）および一覧外機能名の扱い（Proposed・Experimental は非対象、一覧外は「認識しない可能性」と表現し「無効」と断定しない）を明記した。また同じ節に機能名一覧ファイルパスおよび出典 URL（W3C features.md）を記載した。
+  - `docs/MAINTENANCE_GUIDE.md` に機能名一覧の更新手順（節 2.10）、衛生チェックの行ごとの印（節 5.1）、およびサイズ上限検査（空白なしでの判定、--base-db、--md による差分出力）（節 5.3）を追記した。
+  - `README.md` のバージョンバッジ、機能一覧見出し、目次のリンク先（アンカー `#機能一覧-v183`）を更新した。
+  - `PRIVACY_POLICY.md` は通信・取得ヘッダーに変更がないため変更を行わなかった。
+- 未解決: なし
+
+

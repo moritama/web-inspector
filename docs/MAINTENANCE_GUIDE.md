@@ -341,6 +341,22 @@ OS ディストリビューション（Debian / Ubuntu）のパッケージ版�
 
 ---
 
+### 2.10 Permissions-Policy の機能名の一覧（permissions-policy-features.json）の更新手順 (v1.8.3)
+
+`Permissions-Policy` で指定される機能名の正当性判定（`SEC-PERM-05`）に使用する機能名一覧ファイル `src/shared/permissions-policy-features.json` は、W3C の `features.md`（一次資料）に基づいて管理されています。
+
+#### ① 週次での突き合わせとずれの検知
+週次の脆弱性 DB 自動更新ジョブ（`.github/workflows/advisory-db-update.yml`）内で実行される照合スクリプト `scripts/advisories/check-permissions-policy-features.mjs` は、W3C の `features.md` と `src/shared/permissions-policy-features.json` を突き合わせ、新しい機能名や状態の変化（Retired など）がないかを検査します。
+差分が検出された場合、ずれとして `data/advisories/build-report.json` の `permissionsPolicyFeaturesDrift` に記録され、週次 PR の本文等で報告されます。
+
+#### ② 人による機能名一覧の更新手順
+照合スクリプトは `src/shared/permissions-policy-features.json` を自動では書き換えません。ずれが報告された場合は、以下の手順で人が更新します：
+1. **一次資料の確認**: W3C の `features.md` の原文などの一次資料を確認し、追加・変更された機能名の定義やステータス（Retired など）を確かめます。
+2. **機能名一覧の編集**: `src/shared/permissions-policy-features.json` を修正し、確認日 `checkedAt`（YYYY-MM-DD）を更新します（人が一次資料で確かめた事実のみを反映します）。
+3. **テストの実行**: `npm test` を実行して整合性とテストの合格を確認します。
+
+---
+
 
 ## 3. Chrome Web Store 申請・リリースフロー
 
@@ -581,6 +597,11 @@ npm run reports:collect -- --sites scripts/report-sites.example.txt --snapshot -
    - 脆弱性照合（Advisory）機能のテストには、固定の検証用 DB である [`tests/fixtures/advisory-db.fixture.json`](../tests/fixtures/advisory-db.fixture.json) を使用します。
    - 同梱の本番 DB（`src/detection/advisory-db.json`）をテスト内で直接読み込んではなりません（同梱 DB の参照が許可されているのは、スキーマ検証などの許可リストに限定されたテストのみです）。
 
+3. **技術の版と拡張機能バージョンの重複回避と行ごとの印 (v1.8.3 / H10)**:
+   - 検出対象技術のバージョン（例: AngularJS 1.8.3 等）が本拡張機能のバージョン番号と一致する場合、衛生チェックで誤検知されるのを防ぐため、当該行の末尾に `// hygiene-allow: technology-version <理由>` の形式で印を付けます。
+   - 印には理由（何の技術の版か等）の記載が必須です（理由のない印や、バージョン文字列のない行への印は違反となります）。
+   - ファイル単位の許可リスト `VERSION_LITERAL_ALLOWLIST` には追加せず、必ずこの行ごとの印を使用します（同梱 DB の検査には適用されません）。
+
 ### 5.2 脆弱性 DB 自動リリースの予行 (`scripts/ci/rehearse-db-release.mjs`)
 
 脆弱性 DB の自動更新パイプラインおよび週次自動リリース（例: `v1.8.0.1` などの 4 桁パッチリリース）が正常に機能するかを事前に検証するため、予行スクリプトが用意されています。
@@ -592,7 +613,7 @@ node scripts/ci/rehearse-db-release.mjs
 - **スクリプトの動作**: 元の作業ツリーは変更せず、一時コピーを作成して `public/manifest.json` の 4 つ目の数字（DB の版）を採番し、`dataVersion` を進めて integrity を計算し直したうえで、テストを実行します。
 - **CI での実行**: GitHub Actions の `ci.yml` ワークフロー内の `db-release-rehearsal` ジョブで自動実行され、プッシュおよび Pull Request ごとに DB 単独リリースの検証フローが破壊されていないかを検査します。
 
-### 5.3 パッケージおよびデータベースのサイズ上限検査 (`scripts/ci/check-size.mjs`) (G7)
+### 5.3 パッケージおよびデータベースのサイズ上限検査 (`scripts/ci/check-size.mjs`) (G7, v1.8.3)
 
 拡張機能の配布パッケージサイズおよび同梱されるオフライン脆弱性データベースの肥大化を防ぐため、サイズ上限検査スクリプトが CI で自動実行されます。
 
@@ -601,8 +622,10 @@ node scripts/ci/check-size.mjs
 ```
 
 - **内蔵脆弱性データベース (`src/detection/advisory-db.json`)**: 上限 **2 MB**（2 MiB）
+  - サイズの判定は整形前の `JSON.stringify` の出力（空白なし）のバイト数で行います。整形済みのファイルサイズは記録のみ行われます。
 - **ビルド成果物合計 (`dist/` ディレクトリ全体)**: 上限 **3 MB**（3 MiB）
 - **早期警告**: 各上限の 80% を超過した場合、警告（WARN）が出力されます。
+- **前回との比較**: `--base-db`（前回の DB）と `--md`（Markdown 形式の差分出力）オプションを使用することで、DB 更新の PR 本文に前回とのサイズ差分を出力できます（前回の DB が指定されない、または取得できない場合は「不明」として出力）。
 
 ### 5.4 content-script の IIFE の検査 (`scripts/ci/check-content-script-iife.mjs`)
 

@@ -129,7 +129,7 @@ if (typeof document !== 'undefined') {
 function setupVersionBadge(): void {
   const badgeEl = document.getElementById('dashboardVersion');
   if (badgeEl) {
-    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.2';
+    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.3';
     badgeEl.textContent = `v${ver}`;
   }
 }

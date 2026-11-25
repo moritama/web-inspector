@@ -1,0 +1,221 @@
+{
+  "checkedAt": "2026-11-25T07:06:24.070Z",
+  "targetVersion": "1.8.3",
+  "baseRef": "b0dd879",
+  "mode": "full",
+  "passed": 34,
+  "failed": 0,
+  "warned": 1,
+  "results": [
+    {
+      "id": "C01",
+      "title": "feature/v1.8.3 が b0dd879 の子孫である",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C02",
+      "title": "npm test が全件合格し、skip が 0 件",
+      "status": "PASS",
+      "detail": "Tests  4445 passed (4445) (6s)"
+    },
+    {
+      "id": "C03a",
+      "title": "npm run build",
+      "status": "PASS",
+      "detail": "(2s)"
+    },
+    {
+      "id": "C03b",
+      "title": "サイズ上限（scripts/ci/check-size.mjs）に収まる",
+      "status": "PASS",
+      "detail": "(0s)"
+    },
+    {
+      "id": "C04",
+      "title": "DB だけのリリースの予行（scripts/ci/rehearse-db-release.mjs）が合格",
+      "status": "PASS",
+      "detail": "Tests  4445 passed (4445) (6s)"
+    },
+    {
+      "id": "C05",
+      "title": "作業ツリーに未コミットの変更が無い",
+      "status": "WARN",
+      "detail": "2 件（ほかの項目は途中の変更を見ている可能性があります）: docs/dev/v1.8.3/WORKLOG.md, docs/dev/v1.8.3/COMPLETION_REPORT.md"
+    },
+    {
+      "id": "C06",
+      "title": "test-hygiene（tests/test-hygiene.test.ts）があり、合格する",
+      "status": "PASS",
+      "detail": "Tests  30 passed (30) (1s)"
+    },
+    {
+      "id": "C07",
+      "title": "実装の工程のコミットが tests/ を変更していない（設計・データの工程は許可された場所だけ）",
+      "status": "PASS",
+      "detail": "実装 6 件・設計 13 件・データ 0 件を確認"
+    },
+    {
+      "id": "C08",
+      "title": "新しいチェック ID を含め、仕様書のカタログが最新（spec:generate で差分が出ない）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C09",
+      "title": "ヘッダーに依存する新しいチェックの接頭辞が HEADER_DEPENDENT_CHECK_PREFIXES にある（未観測なら unknown）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C10",
+      "title": "npm run reports:lint が回帰用フィクスチャで全項目合格",
+      "status": "PASS",
+      "detail": "(0s)"
+    },
+    {
+      "id": "C11",
+      "title": "actionlint",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C12",
+      "title": "package.json・lock・manifest・RULES_VERSION などが 1.8.3 で一致",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C13",
+      "title": "curated.json と advisory-db.json が b0dd879 から変わらず、DB のスキーマが 2.4 のまま",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C13b",
+      "title": "build-db --check（DB が手編集されていない）",
+      "status": "PASS",
+      "detail": "(0s)"
+    },
+    {
+      "id": "C14",
+      "title": "完了報告書があり、件数・skip のテスト名が REPORT_DATA.json と一致し、TODO(報告書) が残っていない",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C15",
+      "title": "キットのログに、全タスクのモデル・retry 回数・所要時間がある",
+      "status": "PASS",
+      "detail": "7 タスク分"
+    },
+    {
+      "id": "C18",
+      "title": "推定にもとづく結果の文言に「該当なし」「安全」「Not Affected」が無い（distro 関係の文字列。v1.8.1 から継続）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C20",
+      "title": "dist/content/content-script.js がトップレベルの const / let / class / import を持たない（IIFE に包まれている）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C21",
+      "title": "E2E（scripts/test-e2e-smoke.mjs）に v1.8.2 の T01・T02 のケースが残っている（退行の確認。実行は --e2e）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C22",
+      "title": "DB の sources がすべて license か licenseNote を持ち、THIRD_PARTY_NOTICES.md に載り、NVD の表示文・PSL の MPL 表示・zip への同梱がある",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C23",
+      "title": "scripts/report-lint.mjs に R10（総数 = First-Party + Third-Party + Local）がある",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C24",
+      "title": "完了報告書 §8 の画面を見る項目に、確認する URL がある",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C25",
+      "title": "ビルド後、popup.html・dashboard.html から読み込まれるチャンクに DB が無く、service worker には DB がある",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C26",
+      "title": "SEC-PERM-04・05 があり、強い権限が 9 つ（文書にも載っている）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C27",
+      "title": "機能名の一覧に出典 URL と確認日があり、週次の照合が advisory-db-update.yml にある",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C28",
+      "title": "サイズの監視が空白なしの大きさで判定し、DB 更新の PR に差を出す",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C29",
+      "title": "RFC 9651 の公式テストケースが LICENSE.md ごとあり、T00 のコミットから変わっていない",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C30",
+      "title": "衛生チェックの行ごとの印に理由があり、VERSION_LITERAL_ALLOWLIST が空",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "K01",
+      "title": "キットが改変されていない",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R01",
+      "title": "review-v1.6.5-acceptance.test.ts に it.skip / describe.skip が無い",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R02",
+      "title": "src/ 配下に HTML が無く、インラインイベントハンドラも無い",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R03",
+      "title": "コミット対象に禁止語・実サイトのホスト名・キットのファイル・変更禁止領域の変更が無い",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R03b",
+      "title": "WORKLOG に 6 タスクすべての記録がある",
+      "status": "PASS",
+      "detail": "記録済み: 6/6"
+    },
+    {
+      "id": "R04",
+      "title": "manifest の権限が b0dd879 と同じで、content_scripts が無い",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

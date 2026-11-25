@@ -95,5 +95,19 @@
 - 外部の事実: 設計メモ記載のとおり（W3C Permissions Policy §4.7・§5.2・§9.1・§9.2, features.md, RFC 9651）。
 - 未解決: なし
 
+## T04 設計  (2026-11-25 11:23)
+- 変更ファイル: docs/dev/v1.8.3/design/T04.md（新規）, tests/permissions-policy-features-drift.test.mjs（新規）, tests/permissions-policy-features-workflow.test.ts（新規）
+- 判断したこと:
+  - 照合スクリプトは `scripts/advisories/check-permissions-policy-features.mjs`。check-distro-map.mjs と同じ形にする: 純粋な突き合わせ関数（`checkPermissionsPolicyFeatures`）と、ファイルを読み build-report.json に記録する関数（`runPermissionsPolicyFeaturesCheck`）を分け、CLI は状態の 1 行と `::warning::` を出して必ず 0 で終わる。結果は build-report.json の `permissionsPolicyFeaturesDrift`
+  - ボット PR の本文には載せない（本文を作る pr-plan.mjs は既存のスクリプトで、K2.2 により変えない）。ずれはワークフローの警告の注釈と build-report.json で見る
+  - 4 区分のどれか 1 つでも見出しが無い・名前が 0 件なら全体を「未確認」にする（部分的に比べると、欠けた区分の名前が「消えた」と誤報されるため。安全側）
+  - 取得先は原文の Markdown（raw.githubusercontent.com）。再試行しない。取得関数は `createFetchText({ fetchImpl })` で、テストは偽の fetch を渡す。CLI のテストは一時ディレクトリにコピーし、preload で globalThis.fetch を差し替える
+  - 名前は 1 列目のバッククォートの中だけを数え、前後の空白を除き、`^[a-z0-9]+(?:-[a-z0-9]+)*$` に合うものだけを残す（原文の `conversion-measurement ` の形と、任意の文字列を報告に載せないため）
+  - ワークフローは「Check distro map drift」の直後に 1 ステップを足すだけ。`if:`・`continue-on-error`・`|| true`・`set +e` は使わない
+  - 新しいテストが、モジュールとステップが無いことだけが理由で失敗することを `npx vitest run` で確かめた。既存の tests/advisory-db-update-workflow.test.ts・tests/test-hygiene.test.ts は通る。参照実装で確かめる一時ディレクトリの作成は許可されなかったため行っていない（テストの入力と期待値は手で見直した）
+- 外部の事実: features.md の見出し・表の形・注の印・4 区分の機能名（src の一覧と一致）— https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md （2026-11-25）／features.md の最後の変更のコミット 8f465be（2026-10-26）— https://api.github.com/repos/w3c/webappsec-permissions-policy/commits?path=features.md&per_page=1 （2026-11-25）
+- 期待値を変えた既存テスト: なし
+- 未解決: ボット PR の本文に照合の結果の節を足すには pr-plan.mjs の変更が要る（次の版で人が判断する）。raw.githubusercontent.com の応答の Content-Type は未確認（実装は見ない）
+
 
 

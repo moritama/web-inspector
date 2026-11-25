@@ -109,5 +109,19 @@
 - 期待値を変えた既存テスト: なし
 - 未解決: ボット PR の本文に照合の結果の節を足すには pr-plan.mjs の変更が要る（次の版で人が判断する）。raw.githubusercontent.com の応答の Content-Type は未確認（実装は見ない）
 
+## T04 実装  (2026-11-25 11:30)
+- 変更ファイル: scripts/advisories/check-permissions-policy-features.mjs（新規）, .github/workflows/advisory-db-update.yml
+- 判断したこと:
+  - 設計メモ docs/dev/v1.8.3/design/T04.md に従い、週次の機能名一覧照合スクリプト `scripts/advisories/check-permissions-policy-features.mjs` を新規作成した。
+  - `parseFeaturesMarkdown` では `## (Standardized|Proposed|Experimental|Retired) Features` の各見出し配下の表の1列目からバッククォートで囲まれた機能名を抽出し、前後の空白を除去して正規表現（`^[a-z0-9]+(?:-[a-z0-9]+)*$`）に合致するもののみを区分ごとに分類・格納するようにした。見出し未検出時や不正入力時は `missingHeadings` に記録。
+  - `compareFeatureLists` では local と upstream の一覧を比較し、`added`・`removed`・`moved` の3キーのみを持つ差分オブジェクトを生成するようにした。
+  - `createFetchText` では最大 5 MiB 制限と 60 秒タイムアウトを設け、再試行は行わず、HTTP エラー時は例外を投げるように実装した。
+  - `checkPermissionsPolicyFeatures` および `runPermissionsPolicyFeaturesCheck` では、例外を外に漏らさず安全に捕捉して「未確認」（status: unchecked）として処理し、src 側の一覧は一切書き換えず `build-report.json` の `permissionsPolicyFeaturesDrift` に結果を記録するようにした。
+  - CLI 実行部では終了コードを常に 0 とし、結果に応じて状態や警告メッセージ（`::warning::`）を出力するようにした。
+  - `.github/workflows/advisory-db-update.yml` に「Check Permissions-Policy feature list drift」ステップを「Check distro map drift」の直後・「Diff against main」の直前に追加した（`if:`、`continue-on-error`、`|| true`、`set +e` は不使用）。
+- 外部の事実: 設計メモ記載のとおり（https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md, 2026-11-25）。
+- 未解決: なし
+
+
 
 

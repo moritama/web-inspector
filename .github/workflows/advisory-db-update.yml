@@ -100,6 +100,11 @@ jobs:
       - name: Check distro map drift
         run: node scripts/advisories/check-distro-map.mjs
 
+      # Permissions-Policy の機能名の一覧と W3C の features.md の突き合わせ (H6)。
+      # 取得に失敗しても「未確認」を build-report.json に記録して 0 で終わる。一覧は書き換えない
+      - name: Check Permissions-Policy feature list drift
+        run: node scripts/advisories/check-permissions-policy-features.mjs
+
       - name: Diff against main
         id: diff
         run: node scripts/advisories/diff-db.mjs --base-ref origin/main --refresh-days 21 --md "$RUNNER_TEMP/db-diff.md" --json "$RUNNER_TEMP/db-diff.json"

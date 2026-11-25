@@ -302,14 +302,14 @@ flowchart TD
 - 夜間に止まったタスクごとの原因と対処（WORKLOG の自動記録と kit-summary.json から 1 件ずつ。無ければ「なし」）:
   - **T05（サイズの監視を空白なしの大きさで）**:
     - **原因（食い違いの内容）**: 設計の工程で作成された受け入れテスト `tests/ci-check-size-compact.test.ts` L191 において、空白なし 900 KiB の DB に対し判定レベルが `warn` と期待されていた。しかし、advisoryDb のサイズ上限は 2 MiB であり、WARN のしきい値は 80%（1.6 MiB）であるため、900 KiB は 80% 未満であり仕様上は `ok` が正しい。実装の担当はテストの期待値と仕様の食い違いを正しく検知し、AGENTS.md のルール（実装担当はテストを変更しない）に従って `needsTestChange: true` と報告して処理を停止（自動記録コミット `b725bfd`）した。
-    - **解決方法**: 変更を git stash（`v1.8.3 T05 stop 20261125-131518`）に退避後、設計担当がテストの期待値を修正するコミット `00e5618`（期待値を `ok` に変更）を作成してロックした。その後 `RETRY_STOPPED=1` で再実行され、試行 1 回で無事合格しコミット `5fc103f` にて完了した。
+    - **解決方法**: 変更を git stash（`v1.8.3 T05 stop 20261125-131518`）に退避後、人がテストの期待値を `ok` に直してコミット `00e5618`（Phase: design）を作成し、退避した実装は捨てた。その後 `RETRY_STOPPED=1` で再実行され、試行 1 回で無事合格しコミット `5fc103f` にて完了した。
   - **T02（表示用の関数の分離と DB の読み込みのチェック）**:
     - **原因**: 初回試行時に TypeScript strict の型検査エラー（`src/detection/advisory.ts` で関数移動に伴い未使用となった `DetectedTechnology` の import が残存）が発生した。
     - **解決方法**: 実装の担当が retry（試行 2 回目）において未使用 import を削除し、型検査およびテスト全件に合格してコミット `321f129` にて完了した。
 - 一般公開（1.8.4）に向けた残り（Debian の表記、THIRD_PARTY_NOTICES.md の文面、PRIVACY_POLICY のシークレットの履歴、ストアの掲載情報）:
-  - **Debian の表記**: 同梱 DB の distro 節に収録されている Debian Security Tracker 由来のデータについて、一次資料でライセンスが明記されていないため `license: null`（`licenseNote: "ライセンスの明記なし（出典のみ表示）"`）としている。一般公開に向けて、Debian プロジェクトの利用条件を再確認し、表示文や帰属方針を確定する。
-  - **THIRD_PARTY_NOTICES.md の文面**: 出典データのライセンス（OSV.dev、Ubuntu Security Notices の CC-BY-SA-4.0、endoflife.date の MIT、RFC 9651 公式テストケースの BSD-2-Clause、PSL の MPL 2.0、NVD の表示文）が網羅されているが、一般公開リリース前に最新の同梱物と照合して文面の最終確認を行う。
-  - **PRIVACY_POLICY のシークレットの履歴**: 過去のリポジトリコミット履歴やドキュメントに不要な情報が含まれていないか、公開前にシークレットスキャン等の確認を行う。
+  - **Debian の表記**: 同梱 DB の distro 節に収録されている Debian Security Tracker 由来のデータについて、一次資料でライセンスが明記されていないため `license: null`（`licenseNote: "ライセンスの明記なし（出典のみ表示）"`）としている。2026-11-22 に debian-security-tracker@lists.debian.org へ利用条件を問い合わせ済み（返事待ち）。返事を受けて、THIRD_PARTY_NOTICES.md・`src/shared/data-sources.ts`・`scripts/advisories/lib/sources.mjs`・catalog.json の distroSources の表記を直す。
+  - **THIRD_PARTY_NOTICES.md の文面**: 出典データのライセンス（OSV.dev、Ubuntu Security Notices の CC-BY-SA-4.0、endoflife.date の MIT、PSL の MPL 2.0、NVD の表示文）が網羅されているが、KEV・PSL の行の「（加工）」の言い回しが不自然（テストが「加工」の語を探すため）なので、一般公開の前に文面を手直しする。RFC 9651 の公式テストケース（`tests/fixtures/structured-field-tests/`、IETF Trust の修正 BSD 系）はテストにだけ使い配布物に入らないので、THIRD_PARTY_NOTICES.md の対象外（リポジトリには LICENSE.md と UPSTREAM.txt を置いている）。
+  - **PRIVACY_POLICY のシークレットの履歴**: シークレットウィンドウのタブを調べた結果も、通常の履歴（`chrome.storage.local`）に残る。このことを PRIVACY_POLICY に書くか、シークレットのタブの結果を履歴に保存しないように実装を変えるかを、一般公開の前に決める。
   - **ストアの掲載情報**: Chrome Web Store / Edge アドオンストアのスクリーンショット、機能説明文（日本語・英語）の更新。
 - 機能名の一覧（features.md）の保守（週次のずれの報告を受けて人が更新）:
   - T04 で構築した週次 CI（`advisory-db-update.yml`）により、W3C の `features.md` と `src/shared/permissions-policy-features.json` の差分が定期的に検出され、`build-report.json` や Actions 警告に報告される。

@@ -192,7 +192,7 @@ describe('オフライン既知脆弱性・EOL照合テスト (Rev.2.1 IMP-06 / 
   });
 
   it('AngularJS 1.8.3 に対して全バージョン影響のCVE-2022-25869が検出され、修正版なし(null)および移行推奨案内が出力されること', () => {
-    const result = matchOfflineAdvisories('AngularJS', '1.8.3', fixtureDb);
+    const result = matchOfflineAdvisories('AngularJS', '1.8.3', fixtureDb); // hygiene-allow: technology-version AngularJS の最終版
 
     expect(result.technology).toBe('AngularJS');
     expect(result.offlineMatchStatus).toBe('Matched');

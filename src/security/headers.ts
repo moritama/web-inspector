@@ -4,6 +4,12 @@
  */
 
 import { SecurityCheckResult } from '../shared/types';
+import { parseSfDictionary, type SfItem, type SfMember } from '../shared/structured-fields';
+import {
+  PERMISSIONS_POLICY_FEATURES_CHECKED_AT,
+  PERMISSIONS_POLICY_FEATURES_SOURCE_URL,
+  getPermissionsPolicyFeatureCategory,
+} from '../shared/permissions-policy-features';
 import { analyzeCSPPolicies, parseCSPHeaderValues } from './csp-parser';
 import { classifyCookieAdvanced } from './cookies';
 
@@ -54,256 +60,123 @@ export function isValidXFrameOptions(xfo: string | null | undefined): boolean {
 }
 
 /**
- * RFC 9651 (Structured Fields) に基づく Permissions-Policy Dictionary 解析結果 (v1.8.0 T06)
+ * RFC 9651 (Structured Fields) に基づく Permissions-Policy Dictionary 解析結果 (v1.8.0 T06, v1.8.3 T01)
  */
 export interface PermissionsPolicyAllowlist {
-  /** トークン * か、* を含む Inner List */
+  /** トークン * か、トークン * を含む Inner List（string の "*" は含めない） */
   all: boolean;
-  /** 値に含まれていた項目（self や "https://…" など。表示用） */
+  /** 値に含まれていた項目（表示用）。token はそのまま、string は "…" で囲む。Inner List なら各項目、空の Inner List なら [] */
   items: string[];
+  /** 共通パーサーの結果（項目の種類を T03 が使う。v1.8.3 T01） */
+  member: SfMember;
+}
+
+function formatItem(item: SfItem): string {
+  switch (item.value.type) {
+    case 'string':
+      return `"${item.value.value}"`;
+    case 'token':
+      return item.value.value;
+    case 'boolean':
+      return item.value.value ? '?1' : '?0';
+    case 'integer':
+    case 'decimal':
+      return String(item.value.value);
+    case 'binary': {
+      let b64 = '';
+      try {
+        b64 = btoa(String.fromCharCode(...item.value.value));
+      } catch {
+        // ignore
+      }
+      return `:${b64}:`;
+    }
+    case 'date':
+      return `@${item.value.value}`;
+    case 'displaystring':
+      return `%"${item.value.value}"`;
+  }
 }
 
 /**
- * Permissions-Policy の値を RFC 9651 の Dictionary として解析する (v1.8.0 T06)。
+ * Permissions-Policy の値を RFC 9651 の Dictionary として解析する (v1.8.0 T06, v1.8.3 T01)。
  * 構文エラーがある場合は null を返す。
  */
 export function parsePermissionsPolicy(value: string): Map<string, PermissionsPolicyAllowlist> | null {
-  const input = value;
-  const len = input.length;
-  let pos = 0;
+  if (typeof value !== 'string') return null;
 
-  const skipSP = (): void => {
-    while (pos < len && (input[pos] === ' ' || input[pos] === '\t')) {
-      pos++;
-    }
-  };
-
-  skipSP();
-  if (pos >= len) {
+  if (value.trim() === '') {
     return new Map();
   }
 
-  const result = new Map<string, PermissionsPolicyAllowlist>();
-
-  // トークン文字判定 (RFC 9651 §4.2.6)
-  const isTokenChar = (c: string): boolean => {
-    return /[a-zA-Z0-9!#$%&'*+\-.^_`|~:/]/.test(c);
-  };
-
-  const parseKey = (): string | null => {
-    if (pos >= len) return null;
-    const first = input[pos];
-    // key は lcalpha または * で始まる
-    if (!(/[a-z*]/.test(first))) return null;
-    let key = '';
-    while (pos < len) {
-      const c = input[pos];
-      if (/[a-z0-9_\-.*]/.test(c)) {
-        key += c;
-        pos++;
-      } else {
-        break;
-      }
-    }
-    return key;
-  };
-
-  const parseBareItem = (): { type: 'token' | 'string' | 'other'; value: string } | null => {
-    if (pos >= len) return null;
-    const c = input[pos];
-
-    if (c === '"') {
-      // 文字列
-      pos++;
-      let str = '';
-      let closed = false;
-      while (pos < len) {
-        const ch = input[pos];
-        if (ch === '\\') {
-          pos++;
-          if (pos >= len) return null;
-          const next = input[pos];
-          if (next !== '"' && next !== '\\') return null;
-          str += next;
-          pos++;
-        } else if (ch === '"') {
-          pos++;
-          closed = true;
-          break;
-        } else if (ch < ' ' || ch > '~') {
-          return null;
-        } else {
-          str += ch;
-          pos++;
-        }
-      }
-      if (!closed) return null;
-      return { type: 'string', value: str };
-    }
-
-    if (c === '?') {
-      // boolean
-      pos++;
-      if (pos < len && (input[pos] === '0' || input[pos] === '1')) {
-        const v = input[pos];
-        pos++;
-        return { type: 'other', value: `?${v}` };
-      }
-      return null;
-    }
-
-    if (c === ':') {
-      // byte sequence
-      pos++;
-      let b64 = '';
-      let closed = false;
-      while (pos < len) {
-        const ch = input[pos];
-        if (ch === ':') {
-          pos++;
-          closed = true;
-          break;
-        }
-        b64 += ch;
-        pos++;
-      }
-      if (!closed) return null;
-      return { type: 'other', value: `:${b64}:` };
-    }
-
-    if (c === '-' || /[0-9]/.test(c)) {
-      // integer / decimal
-      let num = '';
-      while (pos < len && /[0-9.\-]/.test(input[pos])) {
-        num += input[pos];
-        pos++;
-      }
-      return { type: 'other', value: num };
-    }
-
-    if (/[a-zA-Z*]/.test(c)) {
-      // token
-      let tok = '';
-      while (pos < len && isTokenChar(input[pos])) {
-        tok += input[pos];
-        pos++;
-      }
-      return { type: 'token', value: tok };
-    }
-
+  const dict = parseSfDictionary(value);
+  if (dict === null) {
     return null;
-  };
+  }
 
-  const parseParameters = (): boolean => {
-    while (pos < len && input[pos] === ';') {
-      pos++;
-      skipSP();
-      const pKey = parseKey();
-      if (!pKey) return false;
-      skipSP();
-      if (pos < len && input[pos] === '=') {
-        pos++;
-        skipSP();
-        const pVal = parseBareItem();
-        if (!pVal) return false;
-      }
-      skipSP();
-    }
-    return true;
-  };
+  const result = new Map<string, PermissionsPolicyAllowlist>();
+  for (const [key, member] of dict.entries()) {
+    let all = false;
+    let items: string[] = [];
 
-  while (pos < len) {
-    const key = parseKey();
-    if (!key) return null;
-    skipSP();
-
-    let allowlist: PermissionsPolicyAllowlist = { all: false, items: [] };
-
-    if (pos < len && input[pos] === '=') {
-      pos++;
-      skipSP();
-      if (pos >= len) return null;
-
-      if (input[pos] === '(') {
-        // Inner List
-        pos++;
-        let closed = false;
-        const innerItems: string[] = [];
-        let hasAll = false;
-
-        while (pos < len) {
-          skipSP();
-          if (pos < len && input[pos] === ')') {
-            pos++;
-            closed = true;
-            break;
-          }
-          const item = parseBareItem();
-          if (!item) return null;
-
-          if (item.type === 'token' && item.value === '*') {
-            hasAll = true;
-          }
-          innerItems.push(item.type === 'string' ? `"${item.value}"` : item.value);
-
-          if (!parseParameters()) return null;
-
-          if (pos >= len) return null;
-
-          const nextChar = input[pos];
-          if (nextChar === ')') {
-            pos++;
-            closed = true;
-            break;
-          } else if (nextChar === ' ' || nextChar === '\t') {
-            skipSP();
-          } else {
-            // Inner List のアイテム区切りは SP のみ（',' などは不正）
-            return null;
-          }
-        }
-
-        if (!closed) return null;
-        if (!parseParameters()) return null;
-
-        allowlist = { all: hasAll, items: innerItems };
-      } else {
-        // Item
-        const item = parseBareItem();
-        if (!item) return null;
-        if (!parseParameters()) return null;
-
-        const isAll = item.type === 'token' && item.value === '*';
-        allowlist = {
-          all: isAll,
-          items: [item.type === 'string' ? `"${item.value}"` : item.value],
-        };
-      }
+    if (member.kind === 'innerlist') {
+      items = member.items.map(formatItem);
+      all = member.items.some((i) => i.value.type === 'token' && i.value.value === '*');
     } else {
-      // '=' がない場合は Boolean true (?1)
-      if (!parseParameters()) return null;
-      allowlist = { all: false, items: ['?1'] };
+      items = [formatItem(member)];
+      all = member.value.type === 'token' && member.value.value === '*';
     }
 
-    result.set(key, allowlist);
-
-    skipSP();
-    if (pos >= len) break;
-
-    if (input[pos] === ',') {
-      pos++;
-      skipSP();
-      if (pos >= len) {
-        // 末尾のカンマ (trailing comma) はエラー
-        return null;
-      }
-    } else {
-      // カンマでもなく終端でもない場合はエラー
-      return null;
-    }
+    result.set(key, { all, items, member });
   }
 
   return result;
+}
+
+/**
+ * Permissions-Policy の構文エラー時に、見つかった書き方に合わせた案内を抽出する (v1.8.3 T03)
+ */
+function getPermissionsPolicySyntaxGuides(value: string): string[] {
+  const guides: string[] = [];
+
+  // 1. 単引用符: 値に ' がある
+  if (value.includes("'")) {
+    guides.push(
+      "単引用符（'）は使えません。CSP と違い、self は引用符を付けずに書き、オリジンは二重引用符で囲みます（例: camera=(self \"https://a.example\")）。"
+    );
+  }
+
+  // 2. ; 区切り・空白区切り (旧 Feature-Policy):
+  // (a) 値を , と ; で分けた断片のどれかが /^\s*[A-Za-z][A-Za-z0-9_.*-]*\s+[^\s=]/ に当たる、または
+  // (b) 値が /;\s*[A-Za-z][A-Za-z0-9_.*-]*\s*=\s*\(/ に当たる
+  const fragments = value.split(/[,;]/);
+  const hasSpaceSeparated = fragments.some((frag) => /^\s*[A-Za-z][A-Za-z0-9_.*-]*\s+[^\s=]/.test(frag));
+  const hasSemicolonAssignment = /;\s*[A-Za-z][A-Za-z0-9_.*-]*\s*=\s*\(/.test(value);
+  if (hasSpaceSeparated || hasSemicolonAssignment) {
+    guides.push(
+      '旧 Feature-Policy の書き方（; や空白での区切り）になっています。機能ごとに「機能名=値」と書き、カンマで区切ってください（例: camera=(), microphone=()）。'
+    );
+  }
+
+  // 3. 大文字のキー:
+  // 値を , で分けた各断片の先頭（trim の後）の /^[A-Za-z*][A-Za-z0-9_.*-]*/ に大文字がある
+  const commaFragments = value.split(',');
+  const hasUppercaseKey = commaFragments.some((frag) => {
+    const match = frag.trim().match(/^[A-Za-z*][A-Za-z0-9_.*-]*/);
+    return match ? /[A-Z]/.test(match[0]) : false;
+  });
+  if (hasUppercaseKey) {
+    guides.push('機能名は小文字だけで書きます（例: Camera ではなく camera）。大文字を含むとヘッダー全体が無効になります。');
+  }
+
+  // 4. 末尾・連続のカンマ:
+  // trim した値が , で始まるか終わる、または /,\s*,/ に当たる
+  const trimmed = value.trim();
+  if (trimmed.startsWith(',') || trimmed.endsWith(',') || /,\s*,/.test(value)) {
+    guides.push('末尾や連続した余分なカンマがあると、ヘッダー全体が無効になります。カンマは機能と機能の間にだけ書いてください。');
+  }
+
+  return guides;
 }
 
 const SAFE_REFERRER_POLICIES = new Set([
@@ -710,6 +583,12 @@ export function checkHttpHeaders(
   } else {
     const parsedPolicy = parsePermissionsPolicy(permissionsPolicy);
     if (parsedPolicy === null) {
+      const guides = getPermissionsPolicySyntaxGuides(permissionsPolicy);
+      const recommendation =
+        guides.length > 0
+          ? guides.join(' ')
+          : 'Permissions-Policy は Structured Fields の Dictionary 構文（例: geolocation=(), camera=()）で正しく指定してください。古い Feature-Policy 構文（セミコロン区切り等）を使用している場合は見直してください。';
+
       results.push({
         checkId: 'SEC-PERM-03',
         category: 'http-headers',
@@ -719,13 +598,23 @@ export function checkHttpHeaders(
         observed: permissionsPolicy,
         description:
           'Permissions-Policy ヘッダーの構文が RFC 9651 (Structured Fields) に準拠していないか、解釈できません。ブラウザによってヘッダー全体が無効化される可能性があります。',
-        recommendation:
-          'Permissions-Policy は Structured Fields の Dictionary 構文（例: geolocation=(), camera=()）で正しく指定してください。古い Feature-Policy 構文（セミコロン区切り等）を使用している場合は見直してください。',
+        recommendation,
         referenceUrls: ['https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy'],
         scope: url,
       });
     } else {
-      const POWERFUL_FEATURES = ['camera', 'microphone', 'geolocation', 'payment', 'usb'];
+      // 強い権限 (H5 の 9 つ)
+      const POWERFUL_FEATURES = [
+        'camera',
+        'microphone',
+        'geolocation',
+        'payment',
+        'usb',
+        'hid',
+        'serial',
+        'bluetooth',
+        'display-capture',
+      ];
       const wildcards = POWERFUL_FEATURES.filter((f) => parsedPolicy.get(f)?.all === true);
       if (wildcards.length > 0) {
         results.push({
@@ -735,10 +624,128 @@ export function checkHttpHeaders(
           status: 'warning',
           severity: 'low',
           observed: permissionsPolicy,
-          description: `Permissions-Policy において、強い権限（${wildcards.join(', ')}）がすべてのオリジン（*）に対して許可されています。不要な権限の濫用やクロスオリジン iframe からの不正アクセスのリスクがあります。`,
+          description: `Permissions-Policy において、端末や画面に触れる強い権限（${wildcards.join(', ')}）がすべてのオリジン（*）に対して許可されています。不要な権限の濫用やクロスオリジン iframe からの不正アクセスのリスクがあります。`,
           recommendation:
-            'カメラ・マイク・位置情報等の強い権限は * で無制限に許可せず、自オリジンのみ (self) に制限するか、() を指定して無効化することを推奨します。',
+            '端末や画面に触れる強い権限は * で無制限に許可せず、自オリジンのみ (self) に制限するか、() を指定して無効化することを推奨します。',
           referenceUrls: ['https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy'],
+          scope: url,
+        });
+      }
+
+      // SEC-PERM-04: 無視される許可の項目 (v1.8.3 T03 / H3, H4)
+      const wholeIgnored: { feature: string; display: string }[] = [];
+      const itemIgnored: { feature: string; display: string }[] = [];
+      const perm04Observed: string[] = [];
+
+      // SEC-PERM-05: 廃止された機能名・一覧に無い機能名 (v1.8.3 T03 / H4, §3.3)
+      const retiredFeatures: string[] = [];
+      const unlistedFeatures: string[] = [];
+      const perm05Observed: string[] = [];
+
+      for (const [feature, allowlist] of parsedPolicy.entries()) {
+        // SEC-PERM-04 の判定
+        let isWhole = false;
+        let isItem = false;
+
+        if (allowlist.member.kind === 'item') {
+          const val = allowlist.member.value;
+          const isValidItem = (val.type === 'token' && (val.value === '*' || val.value === 'self')) || val.type === 'string';
+          if (!isValidItem) {
+            isWhole = true;
+          }
+        } else if (allowlist.member.kind === 'innerlist') {
+          const hasStar = allowlist.member.items.some((i) => i.value.type === 'token' && i.value.value === '*');
+          if (!hasStar) {
+            const hasInvalidItem = allowlist.member.items.some((i) => {
+              const val = i.value;
+              const isValid = (val.type === 'token' && val.value === 'self') || val.type === 'string';
+              return !isValid;
+            });
+            if (hasInvalidItem) {
+              isItem = true;
+            }
+          }
+        }
+
+        if (isWhole) {
+          const display = `${feature}=${allowlist.items[0] ?? ''}`;
+          wholeIgnored.push({ feature, display });
+          perm04Observed.push(display);
+        } else if (isItem) {
+          const display = `${feature}=(${allowlist.items.join(' ')})`;
+          itemIgnored.push({ feature, display });
+          perm04Observed.push(display);
+        }
+
+        // SEC-PERM-05 の判定
+        const category = getPermissionsPolicyFeatureCategory(feature);
+        if (category === 'retired') {
+          retiredFeatures.push(feature);
+          perm05Observed.push(feature);
+        } else if (category === null) {
+          unlistedFeatures.push(feature);
+          perm05Observed.push(feature);
+        }
+      }
+
+      if (wholeIgnored.length > 0 || itemIgnored.length > 0) {
+        const descParts: string[] = [];
+        if (wholeIgnored.length > 0) {
+          const wholeNames = wholeIgnored.map((x) => x.feature).join(', ');
+          descParts.push(
+            `${wholeNames} の値が許可リストの形（*、self、二重引用符で囲んだオリジン、括弧のリスト）ではないため、ブラウザはその機能の指定全体を無視します。意図した制限や許可が効かず、機能は既定の許可のままです。`
+          );
+        }
+        if (itemIgnored.length > 0) {
+          const itemNames = itemIgnored.map((x) => x.feature).join(', ');
+          descParts.push(
+            `${itemNames} の括弧のリストに、許可リストとして扱われない項目（引用符の無いオリジンなど）があります。ブラウザはその項目だけを無視し、残りの項目で許可を決めます。`
+          );
+        }
+
+        results.push({
+          checkId: 'SEC-PERM-04',
+          category: 'http-headers',
+          name: 'Permissions-Policy',
+          status: 'info',
+          severity: 'info',
+          observed: perm04Observed.join(', '),
+          description: descParts.join(' '),
+          recommendation:
+            'オリジンは二重引用符で囲み、括弧のリストに入れてください（例: camera=(self "https://a.example")）。機能を無効にするなら camera=() と書きます。',
+          referenceUrls: ['https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy'],
+          scope: url,
+        });
+      }
+
+      if (retiredFeatures.length > 0 || unlistedFeatures.length > 0) {
+        const descParts: string[] = [];
+        if (retiredFeatures.length > 0) {
+          const retiredNames = retiredFeatures.join(', ');
+          descParts.push(
+            `機能名の一覧（${PERMISSIONS_POLICY_FEATURES_CHECKED_AT} 確認）で廃止とされている機能名（${retiredNames}）が指定されています。今のブラウザでは効かない可能性があります。`
+          );
+        }
+        if (unlistedFeatures.length > 0) {
+          const unlistedNames = unlistedFeatures.join(', ');
+          descParts.push(
+            `機能名の一覧（${PERMISSIONS_POLICY_FEATURES_CHECKED_AT} 確認）に無い機能名（${unlistedNames}）が指定されています。ブラウザが認識しない可能性があります（綴りの誤りのほか、確認日より後に追加された機能のこともあります）。`
+          );
+        }
+
+        results.push({
+          checkId: 'SEC-PERM-05',
+          category: 'http-headers',
+          name: 'Permissions-Policy',
+          status: 'info',
+          severity: 'info',
+          observed: perm05Observed.join(', '),
+          description: descParts.join(' '),
+          recommendation: '機能名の綴りを確かめ、不要な指定は削除してください。',
+          referenceUrls: [
+            'https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy',
+            PERMISSIONS_POLICY_FEATURES_SOURCE_URL,
+          ],
           scope: url,
         });
       }

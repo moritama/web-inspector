@@ -1,0 +1,4 @@
+httpwg/structured-field-tests
+https://github.com/httpwg/structured-field-tests
+commit 4a4782f8234512af133f6f57c4ca998578b57110 (2026-11-17)
+LICENSE.md の条件（著作権表示と条件を残す）に従い、取得したまま変更せずに置く。.git と .github は除いた。

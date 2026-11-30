@@ -93,6 +93,10 @@ export const TEST_PAGES = [
   { path: '/https-only-headers', label: 'HTTPS 専用ヘッダー (COOP / COEP 対象外検証)' },
   { path: '/parent-cookie-issuer', label: '親ドメインの Cookie の発行（サブドメインをまたぐ確認）' },
   { path: '/parent-cookie-target', label: '親ドメインの Cookie の確認先（別のサブドメイン）' },
+  { path: '/permissions-policy-unquoted-origin', label: 'Permissions-Policy 引用符なしオリジン (SEC-PERM-04)' },
+  { path: '/permissions-policy-retired', label: 'Permissions-Policy 廃止・一覧外機能名 (SEC-PERM-05)' },
+  { path: '/permissions-policy-csp-style', label: 'Permissions-Policy CSP スタイル単引用符 (SEC-PERM-03)' },
+  { path: '/permissions-policy-ok', label: 'Permissions-Policy 正常設定' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -325,6 +329,51 @@ export function createRequestHandler(options) {
         </div>
       `;
       return res.end(createLayout('親ドメイン Cookie 確認ターゲット', content));
+    }
+
+    // --- Permissions-Policy 確認ページ (v1.8.3 T03) ---
+    if (pathname === '/permissions-policy-unquoted-origin') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Permissions-Policy', 'camera=https://a.example');
+      res.writeHead(200);
+      const content = `
+        <h1>Permissions-Policy 引用符なしオリジン (/permissions-policy-unquoted-origin)</h1>
+        <p>Permissions-Policy に引用符のないオリジン (camera=https://a.example) を指定し、SEC-PERM-04（指定全体が無視）を検証するページです。</p>
+      `;
+      return res.end(createLayout('Permissions-Policy 引用符なしオリジン', content));
+    }
+
+    if (pathname === '/permissions-policy-retired') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Permissions-Policy', 'document-domain=(), interest-cohort=()');
+      res.writeHead(200);
+      const content = `
+        <h1>Permissions-Policy 廃止・一覧外機能名 (/permissions-policy-retired)</h1>
+        <p>Permissions-Policy に廃止された機能名 (document-domain) と一覧にない機能名 (interest-cohort) を指定し、SEC-PERM-05 を検証するページです。</p>
+      `;
+      return res.end(createLayout('Permissions-Policy 廃止・一覧外機能名', content));
+    }
+
+    if (pathname === '/permissions-policy-csp-style') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Permissions-Policy', "camera=('self')");
+      res.writeHead(200);
+      const content = `
+        <h1>Permissions-Policy CSP スタイル (/permissions-policy-csp-style)</h1>
+        <p>Permissions-Policy に CSP 風の単引用符 (camera=('self')) を指定し、SEC-PERM-03 の案内を検証するページです。</p>
+      `;
+      return res.end(createLayout('Permissions-Policy CSP スタイル', content));
+    }
+
+    if (pathname === '/permissions-policy-ok') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self "https://a.example"), fullscreen=self');
+      res.writeHead(200);
+      const content = `
+        <h1>Permissions-Policy 正常設定 (/permissions-policy-ok)</h1>
+        <p>Permissions-Policy に正しい書式のみを指定し、指摘が 0 件であることを検証するページです。</p>
+      `;
+      return res.end(createLayout('Permissions-Policy 正常設定', content));
     }
 
     // --- 新規確認ページ (v1.8.1 T07) ---

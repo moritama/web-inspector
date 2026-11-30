@@ -7,6 +7,7 @@
 import type { CSPIssue } from './csp-parser';
 import { parseCSPPolicy } from './csp-parser';
 import type { CSPPolicy, SecurityCheckResult, CspExtrasContext } from '../shared/types';
+import { parseSfDictionary } from '../shared/structured-fields';
 
 export type { CspExtrasContext };
 
@@ -55,72 +56,29 @@ function getDirectiveValues(directives: Record<string, string[]>, name: string):
 }
 
 /**
- * RFC 9651 Dictionary に基づく Reporting-Endpoints ヘッダーの解析
- * 定義されたエンドポイントグループのキー（小文字）を Set として返す
+ * RFC 9651 Dictionary に基づく Reporting-Endpoints ヘッダーの解析 (v1.8.0 T07 / NEW-03b, v1.8.3 T01)
+ * 定義されたエンドポイントグループのキー（小文字）を Set として返す。
+ * 構文エラーがある場合は定義なし（空の Set）を返す。
  */
 export function parseReportingEndpoints(lines?: string[]): Set<string> {
   const keys = new Set<string>();
   if (!lines || lines.length === 0) return keys;
 
-  const combined = lines.join(',');
-  let i = 0;
-  const len = combined.length;
-
-  while (i < len) {
-    // 空白・カンマをスキップ
-    while (i < len && (combined[i] === ' ' || combined[i] === '\t' || combined[i] === ',')) {
-      i++;
-    }
-    if (i >= len) break;
-
-    // キーの抽出 (lcalpha または '*' で始まり、lcalpha / 数字 / '_' / '-' / '.' / '*' が続く)
-    const keyStart = i;
-    while (i < len && /[a-zA-Z0-9_.*-]/.test(combined[i])) {
-      i++;
-    }
-    const key = combined.slice(keyStart, i).trim();
-    if (!key) {
-      while (i < len && combined[i] !== ',') i++;
-      continue;
-    }
-
-    // 空白スキップ
-    while (i < len && (combined[i] === ' ' || combined[i] === '\t')) i++;
-
-    // 次が '=' であれば値がある
-    if (i < len && combined[i] === '=') {
-      i++; // '=' スキップ
-      while (i < len && (combined[i] === ' ' || combined[i] === '\t')) i++;
-      if (i < len && combined[i] === '"') {
-        i++; // 開始引用符
-        while (i < len) {
-          if (combined[i] === '\\') {
-            i += 2;
-          } else if (combined[i] === '"') {
-            i++;
-            break;
-          } else {
-            i++;
-          }
-        }
-      } else {
-        while (i < len && combined[i] !== ',' && combined[i] !== ';') {
-          i++;
-        }
-      }
-    }
-
-    // パラメータ ';' のスキップ
-    while (i < len && combined[i] !== ',') {
-      i++;
-    }
-
-    if (key) {
-      keys.add(key.toLowerCase());
-    }
+  for (const line of lines) {
+    if (typeof line !== 'string') return keys;
   }
 
-  return keys;
+  try {
+    const combined = lines.join(', ');
+    const dict = parseSfDictionary(combined);
+    if (!dict) return keys;
+    for (const key of dict.keys()) {
+      keys.add(key);
+    }
+    return keys;
+  } catch {
+    return keys;
+  }
 }
 
 /**

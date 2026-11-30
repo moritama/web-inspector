@@ -1,0 +1,369 @@
+#!/usr/bin/env node
+/**
+ * Web Technology & Security Inspector
+ * 脆弱性 DB バンドル検証スクリプト (scripts/ci/check-db-chunks.mjs)
+ *
+ * build の後に実行し、popup.html / dashboard.html から参照される JS チャンクに
+ * 脆弱性 DB (advisory-db.json) が含まれず、background/service-worker.js にのみ
+ * 含まれていることを検証する (v1.8.3 T02 / F2 / H8、指示書 §4.2)。
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+const HEX64_RE = /^[0-9a-f]{64}$/i;
+
+/**
+ * DB（JSON を読んだ値）から印を返す。
+ * integrity.digest と integrity.distroDigest のうち、/^[0-9a-f]{64}$/i に合うもの。無ければ []
+ * @param {unknown} db
+ * @returns {string[]}
+ */
+export function extractDbMarkers(db) {
+  if (!db || typeof db !== 'object') return [];
+  const integrity = /** @type {{ digest?: unknown, distroDigest?: unknown } | undefined} */ (
+    /** @type {Record<string, unknown>} */ (db).integrity
+  );
+  if (!integrity || typeof integrity !== 'object') return [];
+
+  const markers = [];
+  if (typeof integrity.digest === 'string' && HEX64_RE.test(integrity.digest)) {
+    markers.push(integrity.digest);
+  }
+  if (typeof integrity.distroDigest === 'string' && HEX64_RE.test(integrity.distroDigest)) {
+    markers.push(integrity.distroDigest);
+  }
+  return Array.from(new Set(markers));
+}
+
+/**
+ * distDir の中の入口（'popup.html'・'dashboard.html'・'background/service-worker.js'）から届く JS を集める。
+ * 戻り値のパスは distDir からの相対パスで、区切りは '/'。
+ * chunks … 届いた JS（入口が JS ならその入口自身も含む。HTML は含まない）。
+ * missing … 参照されているのに存在しない JS。
+ * @param {string} distDir
+ * @param {string} entry
+ * @returns {{ chunks: string[], missing: string[] }}
+ */
+export function collectReachableChunks(distDir, entry) {
+  const normalizedDist = path.resolve(distDir);
+  const entryRel = entry.split(path.sep).join('/');
+  const entryAbs = path.resolve(normalizedDist, ...entryRel.split('/'));
+
+  const chunksSet = new Set();
+  const missingSet = new Set();
+  const visited = new Set();
+
+  /**
+   * 相対指定子を distDir からの正規化された相対パス（/区切り）に解決する
+   * @param {string} baseFileAbs
+   * @param {string} specifier
+   * @returns {string | null}
+   */
+  function resolveTargetRel(baseFileAbs, specifier) {
+    const cleanSpec = specifier.split('?')[0].split('#')[0].trim();
+    if (/^[a-zA-Z]+:/.test(cleanSpec) || cleanSpec.startsWith('//')) {
+      return null;
+    }
+    let targetAbs;
+    if (cleanSpec.startsWith('/')) {
+      targetAbs = path.resolve(normalizedDist, `.${cleanSpec}`);
+    } else {
+      targetAbs = path.resolve(path.dirname(baseFileAbs), cleanSpec);
+    }
+    const rel = path.relative(normalizedDist, targetAbs).split(path.sep).join('/');
+    if (rel.startsWith('..')) return null;
+    return rel;
+  }
+
+  const queue = [];
+
+  if (entryRel.endsWith('.html')) {
+    if (!fs.existsSync(entryAbs)) {
+      return { chunks: [], missing: [] };
+    }
+    const html = fs.readFileSync(entryAbs, 'utf-8');
+    // <script ... src="...">
+    const scriptRe = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+    let m;
+    while ((m = scriptRe.exec(html)) !== null) {
+      const spec = m[1];
+      if (!/\.m?js(?:[?#]|$)/i.test(spec)) continue;
+      const targetRel = resolveTargetRel(entryAbs, spec);
+      if (targetRel) queue.push(targetRel);
+    }
+    // <link ... rel="modulepreload" ... href="..."> (順不同)
+    const linkRe = /<link\b[^>]*>/gi;
+    let linkMatch;
+    while ((linkMatch = linkRe.exec(html)) !== null) {
+      const tag = linkMatch[0];
+      if (/\brel=["']modulepreload["']/i.test(tag)) {
+        const hrefMatch = /\bhref=["']([^"']+)["']/i.test(tag) ? tag.match(/\bhref=["']([^"']+)["']/i) : null;
+        if (hrefMatch) {
+          const spec = hrefMatch[1];
+          if (!/\.m?js(?:[?#]|$)/i.test(spec)) continue;
+          const targetRel = resolveTargetRel(entryAbs, spec);
+          if (targetRel) queue.push(targetRel);
+        }
+      }
+    }
+  } else if (entryRel.endsWith('.js') || entryRel.endsWith('.mjs')) {
+    queue.push(entryRel);
+  }
+
+  while (queue.length > 0) {
+    const curRel = queue.shift();
+    if (visited.has(curRel)) continue;
+    visited.add(curRel);
+
+    const curAbs = path.resolve(normalizedDist, ...curRel.split('/'));
+    if (!fs.existsSync(curAbs) || !fs.statSync(curAbs).isFile()) {
+      missingSet.add(curRel);
+      continue;
+    }
+
+    chunksSet.add(curRel);
+
+    const code = fs.readFileSync(curAbs, 'utf-8');
+    // コメント除去
+    const noComments = code
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(^|[^:'"`])\/\/[^\n]*/g, '$1');
+
+    // import ... from "..." / export ... from "..." / import "..."
+    const staticRe = /\b(?:import|export)\b[^'"]*?['"]([^'"]+)['"]/g;
+    let sm;
+    while ((sm = staticRe.exec(noComments)) !== null) {
+      const spec = sm[1];
+      const targetRel = resolveTargetRel(curAbs, spec);
+      if (targetRel && !visited.has(targetRel)) {
+        queue.push(targetRel);
+      }
+    }
+
+    // import("...")
+    const dynamicRe = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+    let dm;
+    while ((dm = dynamicRe.exec(noComments)) !== null) {
+      const spec = dm[1];
+      const targetRel = resolveTargetRel(curAbs, spec);
+      if (targetRel && !visited.has(targetRel)) {
+        queue.push(targetRel);
+      }
+    }
+  }
+
+  return {
+    chunks: Array.from(chunksSet),
+    missing: Array.from(missingSet),
+  };
+}
+
+/**
+ * @typedef {Object} EntryResult
+ * @property {string} entry
+ * @property {boolean} expectDb
+ * @property {string[]} chunks
+ * @property {string[]} dbChunks
+ * @property {boolean} ok
+ * @property {string} reason
+ */
+
+/**
+ * @typedef {Object} CheckResult
+ * @property {boolean} ok
+ * @property {string} reason
+ * @property {EntryResult[]} entries
+ */
+
+/**
+ * options.distDir 既定は <repo>/dist、options.dbPath 既定は <repo>/src/detection/advisory-db.json。
+ * @param {{ distDir?: string, dbPath?: string }} [options]
+ * @returns {CheckResult}
+ */
+export function checkDbChunks(options = {}) {
+  const distDir = options?.distDir
+    ? path.resolve(options.distDir)
+    : path.join(REPO_ROOT, 'dist');
+  const dbPath = options?.dbPath
+    ? path.resolve(options.dbPath)
+    : path.join(REPO_ROOT, 'src', 'detection', 'advisory-db.json');
+
+  if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
+    return {
+      ok: false,
+      reason: `dist ディレクトリが存在しません: ${distDir}`,
+      entries: [],
+    };
+  }
+
+  if (!fs.existsSync(dbPath) || !fs.statSync(dbPath).isFile()) {
+    return {
+      ok: false,
+      reason: `DB ファイルが存在しません: ${dbPath}`,
+      entries: [],
+    };
+  }
+
+  let dbJson;
+  try {
+    dbJson = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+  } catch (err) {
+    return {
+      ok: false,
+      reason: `DB ファイルを JSON として解析できませんでした: ${dbPath}`,
+      entries: [],
+    };
+  }
+
+  const markers = extractDbMarkers(dbJson);
+  if (markers.length === 0) {
+    return {
+      ok: false,
+      reason: `DB ファイルから印 (integrity digest) が取得できませんでした: ${dbPath}`,
+      entries: [],
+    };
+  }
+
+  const entryConfigs = [
+    { entry: 'popup.html', expectDb: false },
+    { entry: 'dashboard.html', expectDb: false },
+    { entry: 'background/service-worker.js', expectDb: true },
+  ];
+
+  /** @type {EntryResult[]} */
+  const entries = [];
+
+  for (const cfg of entryConfigs) {
+    const entryAbs = path.resolve(distDir, ...cfg.entry.split('/'));
+    if (!fs.existsSync(entryAbs)) {
+      entries.push({
+        entry: cfg.entry,
+        expectDb: cfg.expectDb,
+        chunks: [],
+        dbChunks: [],
+        ok: false,
+        reason: `入口ファイルが存在しません: ${cfg.entry}`,
+      });
+      continue;
+    }
+
+    const { chunks, missing } = collectReachableChunks(distDir, cfg.entry);
+    if (missing.length > 0) {
+      entries.push({
+        entry: cfg.entry,
+        expectDb: cfg.expectDb,
+        chunks,
+        dbChunks: [],
+        ok: false,
+        reason: `${cfg.entry} から参照されているチャンクが存在しません: ${missing.join(', ')}`,
+      });
+      continue;
+    }
+
+    const dbChunks = [];
+    for (const chunkRel of chunks) {
+      const chunkAbs = path.resolve(distDir, ...chunkRel.split('/'));
+      try {
+        const content = fs.readFileSync(chunkAbs, 'utf-8');
+        if (markers.some((m) => content.includes(m))) {
+          dbChunks.push(chunkRel);
+        }
+      } catch (err) {
+        // read error
+      }
+    }
+
+    let ok = false;
+    let reason = '';
+    if (!cfg.expectDb) {
+      if (dbChunks.length === 0) {
+        ok = true;
+      } else {
+        ok = false;
+        reason = `${cfg.entry} からたどったチャンクに DB があります: ${dbChunks.join(', ')}`;
+      }
+    } else {
+      if (dbChunks.length > 0) {
+        ok = true;
+      } else {
+        ok = false;
+        reason = `${cfg.entry} からたどったチャンクに DB が見つかりません`;
+      }
+    }
+
+    entries.push({
+      entry: cfg.entry,
+      expectDb: cfg.expectDb,
+      chunks,
+      dbChunks,
+      ok,
+      reason,
+    });
+  }
+
+  const allOk = entries.every((e) => e.ok);
+  const totalReason = allOk
+    ? ''
+    : entries
+        .filter((e) => !e.ok)
+        .map((e) => e.reason)
+        .join('; ');
+
+  return {
+    ok: allOk,
+    reason: totalReason,
+    entries,
+  };
+}
+
+/** CLI コマンドライン引数をパースする */
+function parseArgs(args) {
+  const options = {};
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--dist' && i + 1 < args.length) {
+      options.distDir = path.resolve(args[++i]);
+    } else if (args[i] === '--db' && i + 1 < args.length) {
+      options.dbPath = path.resolve(args[++i]);
+    }
+  }
+  return options;
+}
+
+/** CLI として直接実行されたかを判定する */
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    const scriptPath = fs.realpathSync(process.argv[1]);
+    return import.meta.url === pathToFileURL(scriptPath).href;
+  } catch {
+    return import.meta.url === pathToFileURL(process.argv[1]).href;
+  }
+}
+
+/** CLI メイン実行関数 */
+function main() {
+  const options = parseArgs(process.argv.slice(2));
+  const res = checkDbChunks(options);
+
+  if (res.ok) {
+    const swEntry = res.entries.find((e) => e.entry === 'background/service-worker.js');
+    const swChunks = swEntry ? swEntry.dbChunks.join(', ') : 'unknown';
+    console.log(
+      `[db-chunks] OK: popup.html と dashboard.html に DB はありません。service worker: ${swChunks}`
+    );
+    process.exit(0);
+  } else {
+    console.error(`::error::[db-chunks] ${res.reason}`);
+    process.exit(1);
+  }
+}
+
+if (isMainModule()) {
+  main();
+}

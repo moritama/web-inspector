@@ -100,6 +100,11 @@ jobs:
       - name: Check distro map drift
         run: node scripts/advisories/check-distro-map.mjs
 
+      # Permissions-Policy の機能名の一覧と W3C の features.md の突き合わせ (H6)。
+      # 取得に失敗しても「未確認」を build-report.json に記録して 0 で終わる。一覧は書き換えない
+      - name: Check Permissions-Policy feature list drift
+        run: node scripts/advisories/check-permissions-policy-features.mjs
+
       - name: Diff against main
         id: diff
         run: node scripts/advisories/diff-db.mjs --base-ref origin/main --refresh-days 21 --md "$RUNNER_TEMP/db-diff.md" --json "$RUNNER_TEMP/db-diff.json"
@@ -150,6 +155,23 @@ jobs:
             --build-report data/advisories/build-report.json \
             --out-body "$RUNNER_TEMP/pr-body.md" \
             --out-json "$RUNNER_TEMP/pr-plan.json"
+
+      # 同梱 DB の大きさ（空白なし）と前回 (origin/main) からの差を PR の本文に足す (H9)。
+      # 上限を超えたときの判定は PR の CI (ci.yml の check-size) が行うので、ここでは注釈だけ出して PR を作る
+      - name: Append DB size diff to PR body
+        if: steps.diff.outputs.classification != 'none'
+        run: |
+          git show origin/main:src/detection/advisory-db.json > "$RUNNER_TEMP/base-advisory-db.json" 2>/dev/null || rm -f "$RUNNER_TEMP/base-advisory-db.json"
+          set +e
+          node scripts/ci/check-size.mjs --base-db "$RUNNER_TEMP/base-advisory-db.json" --md "$RUNNER_TEMP/db-size.md"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::同梱 DB または dist の大きさが上限を超えているか、測れませんでした。PR の CI (check-size) で確認してください"
+          fi
+          if [ -f "$RUNNER_TEMP/db-size.md" ]; then
+            { echo; cat "$RUNNER_TEMP/db-size.md"; } >> "$RUNNER_TEMP/pr-body.md"
+          fi
 
       - name: Create or update pull request
         if: steps.diff.outputs.classification != 'none' && steps.plan.outputs.should_create_pr == 'true'

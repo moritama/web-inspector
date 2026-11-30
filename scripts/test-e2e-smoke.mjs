@@ -1114,6 +1114,119 @@ export async function runSmokeTest() {
     await popupPageT08.close();
     console.log('  ✓ ヘッダー未観測の案内のポップアップ 450px 表示検証合格 (幅正常・案内表示・横スクロールなし・陰性正常)');
 
+    // -------------------------------------------------------------
+    // 検証 11: Permissions-Policy の確認ページ (v1.8.3 T03)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [11] Permissions-Policy の確認ページ (v1.8.3 T03) を検証中...');
+    const permPolicyTargets = [
+      { url: 'http://localhost:3000/permissions-policy-ok', label: 'permissions-policy-ok', hasFinding: false },
+      { url: 'http://localhost:3000/permissions-policy-unquoted-origin', label: 'permissions-policy-unquoted-origin', hasFinding: true },
+      { url: 'http://localhost:3000/permissions-policy-retired', label: 'permissions-policy-retired', hasFinding: true },
+      { url: 'http://localhost:3000/permissions-policy-csp-style', label: 'permissions-policy-csp-style', hasFinding: true },
+    ];
+
+    let okAttentionCount = null;
+
+    for (const target of permPolicyTargets) {
+      await page.goto(target.url, { waitUntil: 'networkidle' });
+      const targetTabId = await serviceWorker.evaluate(async () => {
+        const tabs = await chrome.tabs.query({ url: '*://localhost/*' });
+        return tabs.length > 0 ? tabs[0].id : null;
+      });
+
+      const popupPage = await context.newPage();
+      await popupPage.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'networkidle' });
+
+      await popupPage.evaluate((tId) => {
+        const origSendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
+        chrome.runtime.sendMessage = function (message, ...args) {
+          if (message && message.type === 'INSPECT_CURRENT_TAB' && message.tabId === undefined) {
+            message.tabId = tId;
+          }
+          return origSendMessage(message, ...args);
+        };
+      }, targetTabId);
+
+      await popupPage.click('#rescanBtn');
+      await popupPage.click('[data-tab="securityTab"]');
+      await popupPage.waitForSelector('#securityList .item-row', { timeout: 10000 });
+
+      const evalResult = await popupPage.evaluate(async (opts) => {
+        const bodyWidth = document.body.getBoundingClientRect().width;
+        if (Math.abs(bodyWidth - 450) > 1) {
+          return { ok: false, error: `body幅が450pxではありません (実測: ${bodyWidth})` };
+        }
+
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+          return { ok: false, error: `documentElement で横スクロールが発生しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+        }
+
+        const securityList = document.querySelector('#securityList');
+        if (securityList && securityList.scrollWidth > securityList.clientWidth + 1) {
+          return { ok: false, error: `#securityList で横スクロールが発生しています (scrollWidth: ${securityList.scrollWidth}, clientWidth: ${securityList.clientWidth})` };
+        }
+
+        const rows = Array.from(document.querySelectorAll('#securityList .item-row'));
+        for (const row of rows) {
+          if (row.scrollWidth > row.clientWidth + 1) {
+            return { ok: false, error: `.item-row で横スクロールが発生しています (scrollWidth: ${row.scrollWidth}, clientWidth: ${row.clientWidth})` };
+          }
+        }
+
+        const attentionCountEl = document.getElementById('attentionCount');
+        const attentionCount = attentionCountEl ? parseInt(attentionCountEl.textContent || '0', 10) : 0;
+
+        if (opts.hasFinding) {
+          const ppRow = rows.find((r) => {
+            const nameEl = r.querySelector('.item-name');
+            return nameEl && (nameEl.textContent || '').includes('Permissions-Policy');
+          });
+          if (!ppRow) {
+            return { ok: false, error: 'Permissions-Policy の行が見つかりません' };
+          }
+          ppRow.click();
+
+          const modalBody = document.getElementById('modalBody');
+          if (!modalBody) {
+            return { ok: false, error: '#modalBody が見つかりません' };
+          }
+          if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+            return { ok: false, error: `#modalBody で横スクロールが発生しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
+          }
+          if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+            return { ok: false, error: `モーダル表示中に documentElement で横スクロールが発生しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+          }
+        }
+
+        return { ok: true, attentionCount };
+      }, { hasFinding: target.hasFinding });
+
+      if (!evalResult.ok) {
+        const shotPath = path.join(ROOT_DIR, '.tmp', `popup-450-${target.label}.png`);
+        try {
+          await popupPage.screenshot({ path: shotPath });
+        } catch {}
+        await popupPage.close();
+        throw new Error(`[Permissions-Policy 450px 検証エラー] ${target.label}: ${evalResult.error}`);
+      }
+
+      if (target.label === 'permissions-policy-ok') {
+        okAttentionCount = evalResult.attentionCount;
+      } else {
+        if (evalResult.attentionCount !== okAttentionCount) {
+          const shotPath = path.join(ROOT_DIR, '.tmp', `popup-450-${target.label}.png`);
+          try {
+            await popupPage.screenshot({ path: shotPath });
+          } catch {}
+          await popupPage.close();
+          throw new Error(`[要確認件数不一致] ${target.label}: attentionCount が ok と異なります (ok: ${okAttentionCount}, 実際: ${evalResult.attentionCount})`);
+        }
+      }
+
+      await popupPage.close();
+      console.log(`  ✓ Permissions-Policy 450px 表示検証合格: ${target.label} (幅 450px, 横スクロールなし, attentionCount=${evalResult.attentionCount})`);
+    }
+
     console.log('[e2e-smoke] ✅ 包括的スモークE2Eテスト完全合格！全検証（肯定/否定/エッジケース/CVE文言assert/エクスポート保存/Canary保護）が実機で確認されました。');
   } finally {
     if (context) {

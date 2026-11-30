@@ -1,7 +1,7 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
-**対象バージョン：** v1.8.2  
-**最終更新日：** 2026年11月22日  
+**対象バージョン：** v1.8.3  
+**最終更新日：** 2026年11月25日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
 ---
@@ -510,8 +510,11 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
   - `SEC-COEP-01` (`info` / `info` または `not-applicable` / `info`): `Cross-Origin-Embedder-Policy` に仕様で定義されていない値（`require-corp`, `credentialless`, `unsafe-none` 以外）が指定されている場合に出力します（COEP 自体の設定は外部リソースを破壊しやすいため未設定時は推奨しません）。なお、安全なコンテキスト（HTTPS・localhost など。`isSecureContextUrl`）でないページで COEP が設定されている場合、ブラウザがこれを無視するため `not-applicable`（対象外）として出力します（未設定時は出力しません。ヘッダー未観測時は `unknown` が優先）。
   - `SEC-CORP-01` (`info` / `info`): `Cross-Origin-Resource-Policy` に仕様で定義されていない値（`same-origin`, `same-site`, `cross-origin` 以外）が指定されている場合に出力します。
   - `SEC-XXSS-01` (`info` / `info`): `X-XSS-Protection` に旧式の値 `1` または `1; mode=block` が指定されている場合に出力します（モダンブラウザでは非推奨であり、`0` またはヘッダー削除を推奨）。
-  - `SEC-PERM-02` (`warning` / `low`): `Permissions-Policy` で強い権限（`camera`, `microphone`, `geolocation`, `payment`, `usb`）のいずれかが `*`（ワイルドカード）で許可されている場合に出力します（複数該当時も 1 件に集約）。
-  - `SEC-PERM-03` (`info` / `info`): `Permissions-Policy` の構文が RFC 9651 Dictionary として解析できない場合に出力します（旧 Feature-Policy 記法や構文エラー等）。
+  - `SEC-PERM-02` (`warning` / `low`): `Permissions-Policy` で強い権限 9 つ（`camera`, `microphone`, `geolocation`, `payment`, `usb`, `hid`, `serial`, `bluetooth`, `display-capture`）のいずれかが `*`（ワイルドカード）で許可されている場合に出力します（複数該当時は 1 件に集約）。
+  - `SEC-PERM-03` (`info` / `info`): `Permissions-Policy` の構文が RFC 9651 Dictionary として解析できない場合に出力します。案内は見つかった書き方（単引用符・Feature-Policy の書き方・大文字・余分なカンマ）に合わせて提示します。
+  - `SEC-PERM-04` (`info` / `info`): `Permissions-Policy` の許可の項目で無視される記述がある場合に出力します。値そのものが許可リストの形でない場合はその機能の「指定全体」が無視され既定の許可のままとなり、括弧のリスト内の引用符の無いオリジンなどの構文違反は「項目だけ」が無視されます（要確認件数は増やしません）。
+  - `SEC-PERM-05` (`info` / `info`): `Permissions-Policy` に機能名の一覧で廃止（Retired）された名前、または一覧に無い名前が指定されている場合に出力します（Proposed・Experimental の名前は指摘しません。一覧に無い名前は断定を避け「ブラウザが認識しない可能性がある」と通知します。要確認件数は増やしません）。
+  - ※機能名の判定には機能名一覧ファイル `src/shared/permissions-policy-features.json`（区分・出典 URL・確認日つき）を使用します。出典 URL は `https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md` であり、週次の照合スクリプト（`scripts/advisories/check-permissions-policy-features.mjs`）で追従を確認します。
 - **HTTPS と証明書の対象外明示・混在コンテンツ URL 表示 (T06, T11)**:
   - HTTPS 接続時（`SEC-HTTPS-00`）の観測値を `HTTPS で接続（証明書の有効性は対象外）` とし、TLS/SSL 証明書の有効期限や信頼性は受動的拡張機能の診断対象外であることをレポートの制限事項に明記します。
   - アクティブ／パッシブ混在コンテンツ（`SEC-MIXED-ACTIVE` / `SEC-MIXED-PASSIVE`）では、観測値に対象要素とクエリ・フラグメントをマスクした URL（例: `script: http://...`, `form[action]: http://...`）を最大 3 件＋「他 ○ 件」で出力します。

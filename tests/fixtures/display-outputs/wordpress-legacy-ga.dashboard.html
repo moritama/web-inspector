@@ -1,0 +1,370 @@
+<!-- overview-library -->
+<div style="color:var(--success-color);padding:12px 0;">ライブラリのサポート終了や既知脆弱性は検出されませんでした。</div>
+<!-- library-security-table -->
+
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>技術・ライブラリ名</th>
+            <th>代表バージョン</th>
+            <th>取得元</th>
+            <th>CSS/JS整合性</th>
+            <th>サポート状態 (EOL)</th>
+            <th>既知脆弱性 (CVE)</th>
+            <th>推奨対応</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td>
+            <strong>WordPress</strong>
+            
+          </td>
+          <td>v6.4.3</td>
+          <td>script-url</td>
+          <td><span style="color:var(--text-muted);font-size:11px;">-</span></td>
+          <td><span class="badge badge-high">Supported</span> </td>
+          <td><span class="badge sev-pass">収録 DB 上は該当なし</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">収録 5 件（取得元: curated / NVD・dataVersion: 20261031）</div></td>
+          <td style="font-size:12px;color:var(--accent-color);">現状維持</td>
+        </tr>
+      
+        <tr>
+          <td>
+            <strong>Google Analytics</strong>
+            
+          </td>
+          <td><span style="color:var(--text-muted);">不明</span></td>
+          <td>-</td>
+          <td><span style="color:var(--text-muted);font-size:11px;">-</span></td>
+          <td><span class="badge" style="background:var(--bg-hover);">Unknown</span> </td>
+          <td><span style="color:var(--text-muted);font-size:11px;">この技術の脆弱性は収録していません</span></td>
+          <td style="font-size:12px;color:var(--accent-color);">現状維持</td>
+        </tr>
+      
+        </tbody>
+      </table>
+    </div>
+  
+<!-- full-technologies -->
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-weight:700;font-size:15px;">WordPress</span>
+          <span class="badge badge-direct">直接</span>
+          
+          <span class="badge" style="background:var(--bg-hover);">v6.4.3</span>
+          <span style="font-size:12px;color:var(--text-muted);">CMS</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          
+          
+          
+          
+          <span class="badge badge-high">確信度 95</span>
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div style="margin-bottom:8px;padding:8px 12px;border:1px solid var(--border-color);border-radius:4px;background:var(--bg-surface);">
+          <div style="font-size:12px;margin-bottom:4px;">
+            <strong>検出方式:</strong> 直接検出
+            
+          </div>
+          
+          <div style="font-size:12px;margin-bottom:4px;">
+            <strong>ランタイム状態:</strong> 稼働確認済
+            
+          </div>
+          
+        </div>
+        
+        <div></div>
+        
+        
+        
+        
+
+        
+
+        
+          <div style="margin-top:8px;font-size:12px;">
+            <strong>脆弱性照合状況:</strong> 収録 DB 上は該当なし（収録 5 件・取得元: curated / NVD・dataVersion: 20261031）
+          </div>
+        
+
+        
+          <div style="margin-top:8px;padding:8px;border:1px solid var(--border-color);border-radius:4px;background:var(--bg-surface);">
+            <strong>WordPress プラグイン・テーマ:</strong>
+            <div style="font-size:12px;margin-top:4px;"><strong>プラグイン:</strong> <code>contact-form-7</code> (ver: <code>5.8.7</code>)</div>
+            <div style="font-size:12px;margin-top:4px;"><strong>テーマ:</strong> <code>twentytwentyfour</code> (ver: <code>1.0</code>)</div>
+          </div>
+        
+
+        
+
+        
+
+        <div style="font-weight:700;margin-top:8px;">判定根拠 (Evidence):</div>
+        <ul style="padding-left:18px;">
+          
+            <li>
+              <strong>[script-url] script[src]:</strong>
+              <code>https://wp-blog.example.test/wp-includes/js/wp-embed.min.js (v6.4.3)</code>
+              
+            </li>
+          
+            <li>
+              <strong>[css-url] link[rel=&quot;stylesheet&quot;]:</strong>
+              <code>https://wp-blog.example.test/wp-includes/css/dist/block-library/style.min.css (v6.4.3)</code>
+              
+            </li>
+          
+            <li>
+              <strong>[script-url] script[src]:</strong>
+              <code>https://wp-blog.example.test/wp-content/plugins/contact-form-7/includes/js/index.js</code>
+              
+            </li>
+          <li style="color:var(--text-muted);">他 2 件</li>
+        </ul>
+        
+      </div>
+    </div>
+  
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-weight:700;font-size:15px;">Google Analytics</span>
+          <span class="badge badge-direct">直接</span>
+          
+          <span style="font-size:11px;color:var(--text-muted);">バージョン不明</span>
+          <span style="font-size:12px;color:var(--text-muted);">アクセス解析 / タグ管理</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          
+          
+          
+          
+          <span class="badge badge-high">確信度 90</span>
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div style="margin-bottom:8px;padding:8px 12px;border:1px solid var(--border-color);border-radius:4px;background:var(--bg-surface);">
+          <div style="font-size:12px;margin-bottom:4px;">
+            <strong>検出方式:</strong> 直接検出
+            
+          </div>
+          
+          <div style="font-size:12px;margin-bottom:4px;">
+            <strong>ランタイム状態:</strong> 該当なし (クライアント技術)
+            
+          </div>
+          
+        </div>
+        
+        <div></div>
+        
+        
+        
+        
+
+        
+
+        
+          <div style="margin-top:8px;font-size:12px;">
+            <strong>脆弱性照合状況:</strong> この技術の脆弱性は収録していません
+          </div>
+        
+
+        
+
+        
+
+        
+
+        <div style="font-weight:700;margin-top:8px;">判定根拠 (Evidence):</div>
+        <ul style="padding-left:18px;">
+          
+            <li>
+              <strong>[script-url] script[src]:</strong>
+              <code>https://ssl.google-analytics.com/ga.js</code>
+              
+            </li>
+          
+        </ul>
+        
+      </div>
+    </div>
+  
+<!-- data-sources -->
+
+    <div class="data-sources-container">
+      
+    <div class="card" style="margin-bottom: 16px; border-left: 4px solid var(--info-color);">
+      <div class="card-header" style="padding: 12px 16px;">
+        <h3 class="card-title" style="font-size: 13px;">NVD API 利用規定に基づく表示</h3>
+      </div>
+      <div class="card-body" style="padding: 12px 16px;">
+        <p style="margin-bottom: 8px; font-weight: 500;">This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+        <div>
+          <a href="https://nvd.nist.gov/developers/terms-of-use" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); font-size: 12px;">NVD API Terms of Use (利用規約) ↗</a>
+        </div>
+      </div>
+    </div>
+  
+      <div class="data-sources-list">
+        
+      <div class="card" style="margin-bottom: 12px;" data-source-id="nvd">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">NIST National Vulnerability Database (NVD) ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><a href="https://nvd.nist.gov/developers/terms-of-use" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">公有（米国政府の著作物）。NVD API の利用規約に従います ↗</a></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>CVE の CVSS スコア・ベクトル・参照 URL</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>必要な項目だけを抜き出して加工しています。加工した内容は NVD が提供したものではなく、NVD による承認・認定も受けていません</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="card" style="margin-bottom: 12px;" data-source-id="ghsa">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://github.com/github/advisory-database" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">GitHub Advisory Database (OSV.dev 経由: npm / Packagist) ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">CC BY 4.0 ↗</a></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>GHSA の ID・影響範囲・タイトル</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>OSV.dev 経由で取得し、影響範囲・重大度・タイトルを抜き出して加工しています</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="card" style="margin-bottom: 12px;" data-source-id="ubuntu">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://github.com/canonical/ubuntu-security-notices" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">OSV.dev (Ubuntu Security Notices) ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">CC BY-SA 4.0（Ubuntu の部分） ↗</a></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>CVE ごとの状態・修正版・USN の ID</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>OSV.dev 経由で取得し、状態・修正版を抜き出して加工しています。加工した Ubuntu の部分も CC BY-SA 4.0 です</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="card" style="margin-bottom: 12px;" data-source-id="debian">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://osv.dev/list?ecosystem=Debian" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">OSV.dev (Debian Security Tracker) ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><span>ライセンスの明記なし（出典のみ表示）</span></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>CVE ごとの状態・修正版</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>OSV.dev 経由で取得し、状態・修正版を抜き出して加工しています</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="card" style="margin-bottom: 12px;" data-source-id="endoflife">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://endoflife.date/" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">endoflife.date ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><a href="https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">MIT License ↗</a></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>製品のサポート期間（サイクルごとのサポート終了日）</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>サポート期間だけを抜き出して加工しています（製品の説明文は使っていません）</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="card" style="margin-bottom: 12px;" data-source-id="kev">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://github.com/cisagov/kev-data" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">CISA Known Exploited Vulnerabilities Catalog ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">CC0 1.0 ↗</a></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>悪用が確認された CVE の一覧</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>CVE の ID だけを使い、該当する脆弱性に印を付けています</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="card" style="margin-bottom: 12px;" data-source-id="psl">
+        <div class="card-header flex-between" style="padding: 12px 16px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">
+              <a href="https://publicsuffix.org/" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); text-decoration: none;">Public Suffix List ↗</a>
+            </h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover);"><a href="https://mozilla.org/MPL/2.0/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">MPL 2.0 ↗</a></span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>ドメインの区切りの規則（src/security/psl-rules.generated.ts）</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>規則を TypeScript の形に変換しています（生成ファイルの先頭に MPL 2.0 の表示を残しています）</span>
+          </div>
+        </div>
+      </div>
+    
+      </div>
+      <div style="margin-top: 16px; font-size: 12px; color: var(--text-muted);">
+        ※ 各データのライセンス本文および詳細な権利義務関係については、リポジトリ同梱の <code>THIRD_PARTY_NOTICES.md</code> を参照してください。
+      </div>
+    </div>
+  

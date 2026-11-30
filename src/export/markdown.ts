@@ -7,11 +7,10 @@
  */
 
 import {
-  ADVISORY_DB_VERSION,
   formatAdvisoryRecommendation,
   getEffectiveFixStatus,
   resolveTechAdvisoryDisplayInfo,
-} from '../detection/advisory';
+} from '../shared/advisory-display';
 import {
   formatDistroReleaseDisplay,
   formatDistroConfidenceJp,
@@ -27,7 +26,7 @@ import {
   InspectionReport,
   SecurityCheckResult,
 } from '../shared/types';
-import { isGenericClassEvidence } from '../detection/engine';
+import { isGenericClassEvidence } from '../shared/evidence-display';
 import {
   formatMarkdownStatusBadge,
   isRequiresAttention,
@@ -151,7 +150,7 @@ export function formatMarkdownCodeSpan(
  * 脆弱性DBバージョン文字列を概要・注記共通の書式（YYYY-MM-DD）に整形する (v1.7.1 T02 / 指摘6)
  */
 function formatAdvisoryDbVersion(rawVersion?: string): string {
-  const ver = rawVersion || ADVISORY_DB_VERSION || '2026-10-31';
+  const ver = rawVersion || '不明';
   if (/^\d{8}$/.test(ver)) {
     return `${ver.slice(0, 4)}-${ver.slice(4, 6)}-${ver.slice(6, 8)}`;
   }
@@ -257,7 +256,7 @@ export function generateMarkdownReport(
   const sanitizedUrl = sanitizeUrlForReport(report.url);
   const hostname = report.hostname;
   const inspectedDate = new Date(report.inspectedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-  const extVer = report.extensionVersion || '1.8.2';
+  const extVer = report.extensionVersion || '1.8.3';
   const advDbVer = formatAdvisoryDbVersion(report.advisoryDatabaseVersion);
 
   // 差分分析の計算

@@ -46,12 +46,25 @@ function writeBytes(abs: string, size: number): void {
   fs.writeFileSync(abs, Buffer.alloc(size, 0x61));
 }
 
+/**
+ * 空白なしの JSON（{"filler":"aaa…"}）でちょうど size バイトの DB を書く。
+ * v1.8.3 T05 から DB は JSON として読んで空白なしの大きさで数えるので、JSON でないバイト列は使わない。
+ * 空白なしで書くので、ファイルの大きさと空白なしの大きさは同じ。
+ */
+function writeJsonBytes(abs: string, size: number): void {
+  const overhead = Buffer.byteLength(JSON.stringify({ filler: '' }));
+  const text = JSON.stringify({ filler: 'a'.repeat(size - overhead) });
+  expect(Buffer.byteLength(text)).toBe(size);
+  fs.mkdirSync(path.dirname(abs), { recursive: true });
+  fs.writeFileSync(abs, text);
+}
+
 /** 合成の DB（db.json）と dist を作る。dist は入れ子のディレクトリに分けて置く */
 function makeTree(dbBytes: number | null, distFiles: number[] | null): { dbPath: string; distDir: string } {
   const root = makeTemp();
   const dbPath = path.join(root, 'db.json');
   const distDir = path.join(root, 'dist');
-  if (dbBytes !== null) writeBytes(dbPath, dbBytes);
+  if (dbBytes !== null) writeJsonBytes(dbPath, dbBytes);
   if (distFiles !== null) {
     fs.mkdirSync(distDir, { recursive: true });
     distFiles.forEach((size, i) => writeBytes(path.join(distDir, i % 2 === 0 ? 'assets' : 'background', `f${i}.js`), size));

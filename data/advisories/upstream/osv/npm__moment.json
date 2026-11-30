@@ -3,7 +3,7 @@
     "ecosystem": "npm",
     "name": "moment"
   },
-  "fetchedAt": "2026-11-23T00:56:37.374Z",
+  "fetchedAt": "2026-11-30T19:06:20.622Z",
   "vulns": [
     {
       "id": "GHSA-446m-mv8f-q348",

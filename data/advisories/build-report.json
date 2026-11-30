@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-23",
+  "asOf": "2026-11-30",
   "products": {
     "jquery": {
       "curated": 4,
@@ -297,14 +297,14 @@
     "releases": 22,
     "mapEntries": 74,
     "advisories": 30,
-    "advisoryEntries": 2131,
+    "advisoryEntries": 2138,
     "skipped": {
-      "no-cve": 74
+      "no-cve": 41
     },
     "warnings": []
   },
   "distroMapDrift": {
-    "checkedAt": "2026-11-23T00:57:31.757Z",
+    "checkedAt": "2026-11-30T19:17:46.324Z",
     "status": "drift",
     "counts": {
       "drift": 1,
@@ -475,7 +475,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "2.4.52-1ubuntu4.27",
+          "2.4.52-1ubuntu4.28",
           "2.4.52-1ubuntu4"
         ],
         "unlistedUpstreamVersions": [],
@@ -543,7 +543,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "2.4.58-1ubuntu8.19",
+          "2.4.58-1ubuntu8.20",
           "2.4.58-1ubuntu8"
         ],
         "unlistedUpstreamVersions": [],
@@ -611,7 +611,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "2.4.66-2ubuntu2.8",
+          "2.4.66-2ubuntu2.9",
           "2.4.66-2ubuntu2"
         ],
         "unlistedUpstreamVersions": [],
@@ -1072,5 +1072,19 @@
         "sourceUrl": "https://sources.debian.org/api/src/openssl/"
       }
     ]
+  },
+  "permissionsPolicyFeaturesDrift": {
+    "checkedAt": "2026-11-30T19:18:25.835Z",
+    "status": "none",
+    "sourceUrl": "https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md",
+    "localCheckedAt": "2026-11-24",
+    "counts": {
+      "added": 0,
+      "removed": 0,
+      "moved": 0
+    },
+    "added": [],
+    "removed": [],
+    "moved": []
   }
 }

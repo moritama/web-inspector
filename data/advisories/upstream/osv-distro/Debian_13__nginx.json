@@ -3,7 +3,7 @@
     "ecosystem": "Debian:13",
     "name": "nginx"
   },
-  "fetchedAt": "2026-11-23T00:56:37.374Z",
+  "fetchedAt": "2026-11-30T19:06:20.622Z",
   "vulns": [
     {
       "id": "DEBIAN-CVE-2009-2629",
@@ -904,7 +904,7 @@
     {
       "id": "DEBIAN-CVE-2026-120967",
       "withdrawn": null,
-      "modified": "2026-11-21T19:00:05.453993505Z",
+      "modified": "2026-11-24T09:47:24.334657995Z",
       "cves": [
         "CVE-2026-120967"
       ],
@@ -916,22 +916,6 @@
           "fixed": [
             "1.26.3-3+deb13u11"
           ]
-        }
-      ]
-    },
-    {
-      "id": "DEBIAN-CVE-2026-120993",
-      "withdrawn": null,
-      "modified": "2026-11-19T06:00:07.274706249Z",
-      "cves": [
-        "CVE-2026-120993"
-      ],
-      "cveLevel": true,
-      "affected": [
-        {
-          "ecosystem": "Debian:13",
-          "introduced": true,
-          "fixed": []
         }
       ]
     },
@@ -1040,6 +1024,22 @@
           "fixed": [
             "1.26.3-3+deb13u11"
           ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-132779",
+      "withdrawn": null,
+      "modified": "2026-11-25T17:00:41.137857141Z",
+      "cves": [
+        "CVE-2026-132779"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": []
         }
       ]
     },

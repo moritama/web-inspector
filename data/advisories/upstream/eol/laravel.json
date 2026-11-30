@@ -1,41 +1,41 @@
 {
   "slug": "laravel",
-  "fetchedAt": "2026-11-23T00:56:37.374Z",
+  "fetchedAt": "2026-11-30T19:06:20.622Z",
   "cycles": [
     {
       "cycle": "13",
       "releaseDate": "2026-03-17",
       "eol": "2028-03-17",
       "support": "2027-09-30",
-      "latest": "13.43.0"
+      "latest": "13.44.1"
     },
     {
       "cycle": "12",
       "releaseDate": "2025-02-24",
       "eol": "2027-02-24",
       "support": "2026-08-13",
-      "latest": "12.73.0"
+      "latest": "12.74.0"
     },
     {
       "cycle": "11",
       "releaseDate": "2024-03-12",
       "eol": "2026-03-12",
       "support": "2025-09-03",
-      "latest": "11.57.1"
+      "latest": "11.57.2"
     },
     {
       "cycle": "10",
       "releaseDate": "2023-02-14",
       "eol": "2025-02-04",
       "support": "2024-08-06",
-      "latest": "10.50.4"
+      "latest": "10.50.5"
     },
     {
       "cycle": "9",
       "releaseDate": "2022-02-08",
       "eol": "2024-02-06",
       "support": "2023-08-08",
-      "latest": "9.52.23"
+      "latest": "9.52.24"
     },
     {
       "cycle": "8",

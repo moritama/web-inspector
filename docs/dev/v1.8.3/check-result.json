@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-11-25T07:06:24.070Z",
+  "checkedAt": "2026-11-30T18:06:34.553Z",
   "targetVersion": "1.8.3",
   "baseRef": "b0dd879",
-  "mode": "full",
-  "passed": 34,
+  "mode": "full+e2e",
+  "passed": 36,
   "failed": 0,
-  "warned": 1,
+  "warned": 0,
   "results": [
     {
       "id": "C01",
@@ -17,7 +17,7 @@
       "id": "C02",
       "title": "npm test が全件合格し、skip が 0 件",
       "status": "PASS",
-      "detail": "Tests  4445 passed (4445) (6s)"
+      "detail": "Tests  4445 passed (4445) (7s)"
     },
     {
       "id": "C03a",
@@ -35,13 +35,13 @@
       "id": "C04",
       "title": "DB だけのリリースの予行（scripts/ci/rehearse-db-release.mjs）が合格",
       "status": "PASS",
-      "detail": "Tests  4445 passed (4445) (6s)"
+      "detail": "Tests  4445 passed (4445) (7s)"
     },
     {
       "id": "C05",
       "title": "作業ツリーに未コミットの変更が無い",
-      "status": "WARN",
-      "detail": "2 件（ほかの項目は途中の変更を見ている可能性があります）: docs/dev/v1.8.3/WORKLOG.md, docs/dev/v1.8.3/COMPLETION_REPORT.md"
+      "status": "PASS",
+      "detail": ""
     },
     {
       "id": "C06",
@@ -108,6 +108,12 @@
       "title": "キットのログに、全タスクのモデル・retry 回数・所要時間がある",
       "status": "PASS",
       "detail": "7 タスク分"
+    },
+    {
+      "id": "C16",
+      "title": "npm run test:e2e（test-server を別に起動しておく）",
+      "status": "PASS",
+      "detail": "(56s)"
     },
     {
       "id": "C18",

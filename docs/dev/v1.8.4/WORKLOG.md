@@ -57,3 +57,8 @@
   - v1.7.0 より前でも `advisoryMatchStatus` だけを持ち `productAdvisoryCount` が無い技術（v1.6.x の形）は、§3.3 の規則では古い形式に当たらず、件数 0 とみなされて今までどおり「収録していません」になる。指示書の規則どおりにして、規則は広げなかった
   - 古い形式の技術の JSON エクスポートの `productAdvisoryCount` は今までどおり 0 になる（JSON の形は T02 の範囲外）
   - `getAdvisoryDbMetadata` は DB に generatedAt が無いと今の時刻を返す。T02 で変えてよい範囲の外なので変えない（同梱 DB には generatedAt があり、実際の結果は変わらない）
+
+## T02 停止（夜間スクリプトによる自動記録）  (2026-12-02 00:51)
+- 理由: ロックの後に、設計で変えていない既存のテストが落ちる（L1）: 設計で変えていない既存のテストが落ちている: tests/db-version-display.test.ts tests/db-version-service-worker.test.ts tests/distro-evidence-markdown-dedup.test.ts — tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > src/shared/advisory-display.ts から関数として export されている — AssertionError: expected 'undefined' to be 'function' // Object.is equality tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > 8 桁（YYYYMMDD） → §3.2 の表どおり tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > YYYY-MM-DD → §3.2 の表どおり tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > 空の文字列 → §3.2 の表どおり tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > 未定義 → §3.2 の表どおり 
+- 変更の退避先: git stash の「v1.8.4 T02 stop 20261202-001913」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
+- 人間に判断してほしいこと: 退避した変更（ロックでの修正）を読み、人がテストを直して Phase: design でコミットし、RETRY_STOPPED=1 で再実行

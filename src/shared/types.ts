@@ -939,6 +939,8 @@ export interface InspectionReport {
   historySaveFailed?: boolean;
   /** 履歴保存失敗などのストレージ関連警告メッセージ (v1.7.0 T10 / IMPL-06) */
   storageWarning?: string;
+  /** 履歴に保存しなかった理由（v1.8.4 T01 / H1）。'incognito' はシークレットウィンドウのタブ。保存の失敗（historySaveFailed）とは別 */
+  historySkipped?: 'incognito';
 }
 
 /**

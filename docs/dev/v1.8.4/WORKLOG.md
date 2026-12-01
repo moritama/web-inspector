@@ -28,3 +28,15 @@
 - 外部の事実: webRequest の details に incognito の項目が無い — https://developer.chrome.com/docs/extensions/reference/api/webRequest （2026-12-02）。`Tab.incognito`（boolean）・`tabs.get`・`tabs.onReplaced` — https://developer.chrome.com/docs/extensions/reference/api/tabs （2026-12-02）。storage.session はブラウザを閉じるまで残る — https://developer.chrome.com/docs/extensions/reference/api/storage （2026-12-02）。manifest の incognito の既定は spanning — https://developer.chrome.com/docs/extensions/reference/manifest/incognito （2026-12-02）
 - 期待値を変えた既存テスト: なし
 - 未解決: なし
+
+## T01 実装  (2026-12-02 00:34)
+- 変更ファイル: src/shared/types.ts, src/background/service-worker.ts, src/popup/render.ts, src/popup/popup.ts
+- 判断したこと:
+  - `InspectionReport.historySkipped?: 'incognito'` および `InspectionDependencies.tab.incognito?: boolean` を追加し、`executeInspection` では `deps.tab.incognito === true` のときのみ保存をスキップして `historySkipped = 'incognito'` を設定した（`false` と未定義は従来どおり保存）
+  - `runInspection` から `targetTab.incognito === true` を渡すようにした
+  - `webRequest.onHeadersReceived` は `chrome.tabs.get(details.tabId)` で `tab.incognito` を確認した上で、`tab.incognito === false` のときだけ `chrome.storage.session` に書くようにし、シークレットまたは取得失敗・型不正時は `memoryOnlyHeaderTabIds`（Set）で管理してメモリだけに保持する構成にした
+  - `tabs.onReplaced` で `memoryOnlyHeaderTabIds` に含まれるタブを移行するときは session の読み書きを行わずメモリのみ移行し、`onBeforeRequest`・`tabs.onRemoved`・LRU 追い出し時に Set からも削除するようにした。またテスト用に `getCachedHeaders` を export した
+  - `src/popup/render.ts` に `renderHistorySkippedNoticeHtml` を追加し、`src/popup/popup.ts` の `renderTechnologies` から技術一覧の上部に差し込んだ（`role="status"`、情報色、⚠️ や `storage-warning-banner` は使わず、`overflow-wrap: anywhere` で折り返す）
+  - 型検査（`./node_modules/.bin/tsc --noEmit`）は成功（exit code 0）
+- 外部の事実: 設計メモ T01 の記載を引用（webRequest の details に incognito の項目が無い — https://developer.chrome.com/docs/extensions/reference/api/webRequest （2026-12-02）。`Tab.incognito`（boolean）・`tabs.get`・`tabs.onReplaced` — https://developer.chrome.com/docs/extensions/reference/api/tabs （2026-12-02）。storage.session はブラウザを閉じるまで残る — https://developer.chrome.com/docs/extensions/reference/api/storage （2026-12-02））
+- 未解決: なし（Vitest・ビルド・lint はスクリプト側で実行）

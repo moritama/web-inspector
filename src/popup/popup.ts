@@ -16,6 +16,7 @@ import {
   renderTechRowHtml,
   renderCookieModalHtml,
   renderHeaderUnobservedNoticeHtml,
+  renderHistorySkippedNoticeHtml,
   renderInterstitialNoticeHtml,
   renderSecurityCheckRowHtml,
   renderSecurityModalHtml,
@@ -177,7 +178,8 @@ function renderReport(report: InspectionReport): void {
     report.technologies,
     report.coverage,
     report.storageWarning,
-    report.interstitial
+    report.interstitial,
+    report.historySkipped
   );
 
   // 2. セキュリティ診断一覧
@@ -198,7 +200,8 @@ function renderTechnologies(
   techs: DetectedTechnology[],
   coverage?: any,
   storageWarning?: string,
-  interstitial?: any
+  interstitial?: any,
+  historySkipped?: InspectionReport['historySkipped']
 ): void {
   techsListEl.innerHTML = '';
 
@@ -206,6 +209,13 @@ function renderTechnologies(
   if (interstitialHtml) {
     const banner = document.createElement('div');
     banner.innerHTML = interstitialHtml;
+    techsListEl.appendChild(banner.firstElementChild || banner);
+  }
+
+  const historySkippedHtml = renderHistorySkippedNoticeHtml({ historySkipped });
+  if (historySkippedHtml) {
+    const banner = document.createElement('div');
+    banner.innerHTML = historySkippedHtml;
     techsListEl.appendChild(banner.firstElementChild || banner);
   }
 

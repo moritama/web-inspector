@@ -27,6 +27,7 @@ import {
   SecurityAdvisory,
   InterstitialInfo,
   InspectionCoverage,
+  InspectionReport,
 } from '../shared/types';
 import { HEADER_UNOBSERVED_PRESCAN_REASON } from '../shared/coverage';
 
@@ -726,4 +727,19 @@ export function renderHeaderUnobservedNoticeHtml(
     return '';
   }
   return `<div class="notice-banner header-unobserved-banner" role="status" style="background: rgba(245, 158, 11, 0.15); border: 1px solid var(--warning-color); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 11px; color: var(--warning-color); line-height: 1.4; overflow-wrap: anywhere;">⚠️ <strong>HTTPヘッダー未取得</strong>: ${escapeHtml(HEADER_UNOBSERVED_PRESCAN_REASON)}</div>`;
+}
+
+/**
+ * シークレットウィンドウ等で履歴に保存しなかったときの案内バナーHTMLを生成する (v1.8.4 T01 / H1)
+ *
+ * @param report 調査結果レポート（historySkipped === 'incognito' のときだけ案内を返す）
+ * @returns レンダリング用HTML文字列
+ */
+export function renderHistorySkippedNoticeHtml(
+  report: Pick<InspectionReport, 'historySkipped'> | Partial<InspectionReport> | null | undefined
+): string {
+  if (report?.historySkipped !== 'incognito') {
+    return '';
+  }
+  return `<div class="notice-banner history-skipped-banner" role="status" style="background: rgba(59, 130, 246, 0.12); border: 1px solid var(--info-color, var(--accent-color, #3b82f6)); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 11px; color: var(--info-color, var(--accent-color, #3b82f6)); line-height: 1.4; overflow-wrap: anywhere;">${escapeHtml('シークレットウィンドウのため、履歴に保存していません。')}</div>`;
 }

@@ -109,3 +109,16 @@
   - 検証: `./node_modules/.bin/tsc --noEmit`、`node --check test-server/server.mjs`、`node --check scripts/test-e2e-smoke.mjs` がすべて終了コード 0 で成功
 - 外部の事実: 設計メモ T03 の記載を引用（W3C Reporting §3.2・§3.3（https://w3c.github.io/reporting/ 、Editor's Draft 22 September 2026）、W3C Permissions Policy §5.2・§9.2・§9.3（https://w3c.github.io/webappsec-permissions-policy/ 、Editor's Draft 16 November 2026）、URL Standard「origin」（https://url.spec.whatwg.org/#concept-url-origin 、Last Updated 19 November 2026）。いずれも 2026-12-02 確認）
 - 未解決: なし（Vitest・ビルド・lint・E2E はスクリプト側または人により実行）
+
+## T04 設計  (2026-12-02 02:21)
+- 変更ファイル: docs/dev/v1.8.4/design/T04.md（新規）、tests/pr-plan-permissions-policy-features.test.mjs（新規）、tests/advisory-db-invariants.test.ts（既存。サイズの判定 2 件を空白なしに変更し、境界の describe を追加）
+- 判断したこと:
+  - §5.1 の「記録なし」: build-report.json が渡されたのに `permissionsPolicyFeaturesDrift` が無い（ファイルが無い・壊れている場合も）ときは、節を出して「記録なし」と書く（照合が動かなかったことを PR で見えるようにする。安全側）。`planPullRequest` に引数を渡さない（`undefined`）ときは節を作らず、今までの本文と同じにする（既存の互換テストを変えない）
+  - status が none・drift・unchecked 以外・無いときは「未確認」（「なし」と断定しない）。件数は 0 でない種類だけ `追加 N 件`・`削除 N 件`・`区分の移動 N 件` で出す。名前・区分・理由は記号を除いてから本文に入れる
+  - §5.2: `validateDb` は大きさを自分で `Buffer.byteLength(JSON.stringify(db))` で測り、`sizeBytes` は判定に使わない（呼び出し側の値で 3 か所がずれないように）。CLI は整形済みのファイルの大きさで判定しない。上限 2 MiB は変えない
+  - 同梱 DB のファイル名を使う validate-advisories の CLI のテストは、test-hygiene の許可リストにある `tests/advisory-db-invariants.test.ts` に置いた（同梱 DB そのものは読まず、一時ディレクトリに合成の DB を置く）
+  - 境界: ちょうど上限（2,097,152 バイト。通る）・上限 + 1（失敗）・整形済みだけ超過（どれも失敗しない）。3 バイトの文字を混ぜ、文字数ではなくバイト数で測ることも確かめる
+  - expectRed: 新しい pr-plan のテスト 25 件のうち 21 件、新しいサイズのテスト 7 件のうち 3 件が実装の前に失敗（理由は節が無いことと、validateDb が大きさを測らない・CLI が整形済みで判定すること）
+- 外部の事実: なし（`permissionsPolicyFeaturesDrift` の形はリポジトリ内の `check-permissions-policy-features.mjs` とそのテストで確かめた）
+- 期待値を変えた既存テスト: `tests/advisory-db-invariants.test.ts` の「同梱 DB は validateDb を通ること」（大きさを渡さない形に）と「同梱 DB のファイルサイズが上限…」（空白なしの大きさで判定し、check-size の `compactBytes` との一致を足した）。どちらも期待値（通る・上限以下）は同じ
+- 未解決: なし（目視の PR の本文は push の後に人が advisory-db-update.yml を手動実行して確かめる）

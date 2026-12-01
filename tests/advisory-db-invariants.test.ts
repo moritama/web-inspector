@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect } from 'vitest';
 // @ts-expect-error scripts/validate-advisories.mjs は型定義を持たない .mjs モジュール
-import { isValidRange, validateDb } from '../scripts/validate-advisories.mjs';
+import { isValidRange, validateDb, MAX_FILE_SIZE_BYTES } from '../scripts/validate-advisories.mjs';
 // @ts-expect-error scripts/advisories/build-db.mjs は型定義を持たない .mjs モジュール
 import { MIN_EXTENSION_VERSION, OUTPUT_SCHEMA_VERSION } from '../scripts/advisories/build-db.mjs';
 import advisoryDbJson from '../src/detection/advisory-db.json';
@@ -9,8 +9,10 @@ import manifestJson from '../public/manifest.json';
 import { AdvisoryDatabase, getAdvisoryDbMetadata, matchOfflineAdvisories } from '../src/detection/advisory';
 import { compareVersions } from '../src/security/version-matcher';
 import { isSameRelease, readPackageVersion, REPO_ROOT } from './helpers/release-version';
+import { spawnSync } from 'child_process';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import type { AdvisoryDistroSection, DistroMapFile } from '../src/shared/types';
 import rawFixtureDb from './fixtures/advisory-db.fixture.json';
@@ -281,13 +283,21 @@ describe('v1.8.2 T06: 同梱 advisory-db.json の sources（スキーマ 2.4）'
   });
 
   it('同梱 DB は validateDb を通ること（スキーマ 2.4 の検査を含む）', () => {
-    expect(() => validateDb(advisoryDbJson, { sizeBytes: fs.statSync(DB_FILE).size })).not.toThrow();
+    // v1.8.4 T04（H9）: validateDb は大きさを自分で空白なし（JSON.stringify）で測る。整形済みのファイルの大きさは渡さない
+    expect(() => validateDb(advisoryDbJson)).not.toThrow();
   });
 
-  it('同梱 DB のファイルサイズが上限（check-size の advisoryDb）以下で、distro 節も上限以下であること', async () => {
+  it('同梱 DB の空白なしの大きさ（JSON.stringify）が上限（check-size の advisoryDb）以下で、distro 節も上限以下であること', async () => {
     // @ts-expect-error scripts/ci/check-size.mjs は型定義を持たない .mjs モジュール
-    const mod = (await import('../scripts/ci/check-size.mjs')) as { SIZE_LIMITS: { advisoryDb: number; distro: number } };
-    expect(fs.statSync(DB_FILE).size).toBeLessThanOrEqual(mod.SIZE_LIMITS.advisoryDb);
+    const mod = (await import('../scripts/ci/check-size.mjs')) as {
+      SIZE_LIMITS: { advisoryDb: number; distro: number };
+      measureDbText: (text: string) => { compactBytes: number };
+    };
+    // v1.8.4 T04（H9・§5.2）: scripts/ci/check-size.mjs と同じ「空白なし」で判定する（整形済みのファイルの大きさでは判定しない）
+    const text = fs.readFileSync(DB_FILE, 'utf-8');
+    const compactBytes = Buffer.byteLength(JSON.stringify(JSON.parse(text)));
+    expect(compactBytes).toBe(mod.measureDbText(text).compactBytes);
+    expect(compactBytes).toBeLessThanOrEqual(mod.SIZE_LIMITS.advisoryDb);
     expect(Buffer.byteLength(JSON.stringify(db.distro ?? {}))).toBeLessThanOrEqual(mod.SIZE_LIMITS.distro);
   });
 
@@ -341,5 +351,156 @@ describe('v1.8.2 T07: 同梱 DB の出典と THIRD_PARTY_NOTICES.md・出典の�
       expect(hit, `出典の一覧に無い: ${String(s.name)}`).toBeDefined();
       expect(hit!.name).toBe(s.name);
     }
+  });
+});
+
+/**
+ * v1.8.4 T04（H9・§5.2）: DB の大きさの判定を 3 か所で揃える
+ *
+ * - scripts/validate-advisories.mjs（validateDb と CLI）、このファイルの上のテスト、scripts/ci/check-size.mjs が、
+ *   同じ DB に対して同じ大きさ「空白なし」= Buffer.byteLength(JSON.stringify(db)) で判定する。上限は 2 MiB のまま。
+ * - 境界: 空白なしがちょうど上限（通る）・上限 + 1 バイト（落ちる）・整形済みだけが上限を超え空白なしは上限内（通る。陰性）。
+ * - DB は固定 DB（tests/fixtures/advisory-db.fixture.json）に、判定に関わらないトップレベルの項目 _pad を足して大きさを合わせた合成。
+ *   _pad には 3 バイトの文字（「あ」）を混ぜ、文字数ではなくバイト数で測っていることも確かめる。
+ * - validate-advisories.mjs の CLI は、scripts/ を一時ディレクトリ（os.tmpdir()）に写し、その中の src/detection に合成の DB を置いて実行する
+ *   （CLI は自分の場所から見た ../src/detection の DB を読むため。パスは fs.realpathSync で解決してから渡す）。
+ *   同梱 DB のファイル名を使うので、同梱 DB を読んでよいこのファイル（test-hygiene の許可リスト）に置く。同梱 DB そのものは読まない。
+ */
+describe('v1.8.4 T04: DB の大きさの判定が 3 か所とも空白なし（JSON.stringify のバイト数）で揃っていること', () => {
+  type SizeLevel = 'ok' | 'warn' | 'fail';
+  type CheckSizeModule = {
+    SIZE_LIMITS: { advisoryDb: number; distro: number };
+    measureDbText: (text: string) => { fileBytes: number; compactBytes: number };
+    checkSizes: (o: { advisoryDbPath: string; distDir: string }) => { results: Array<{ target: string; bytes: number | null; level: SizeLevel }> };
+  };
+  const loadCheckSize = async (): Promise<CheckSizeModule> =>
+    // @ts-expect-error scripts/ci/check-size.mjs は型定義を持たない .mjs モジュール
+    (await import('../scripts/ci/check-size.mjs')) as CheckSizeModule;
+
+  const tempDirs: string[] = [];
+  const mkTemp = (prefix: string): string => {
+    const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
+    tempDirs.push(dir);
+    return dir;
+  };
+  afterEach(() => {
+    while (tempDirs.length > 0) fs.rmSync(tempDirs.pop()!, { recursive: true, force: true });
+  });
+
+  const compactBytesOf = (db: unknown): number => Buffer.byteLength(JSON.stringify(db));
+  const MULTI_BYTE_CHARS = 1000; // 「あ」は UTF-8 で 3 バイト → 3,000 バイト・1,000 文字
+
+  /** 空白なしの大きさがちょうど target バイトになる合成の DB */
+  const dbWithCompactBytes = (target: number): Record<string, unknown> => {
+    const base: Record<string, unknown> = { ...(rawFixtureDb as unknown as Record<string, unknown>), _pad: '' };
+    delete base.integrity;
+    const baseBytes = compactBytesOf(base);
+    const multi = 'あ'.repeat(MULTI_BYTE_CHARS);
+    const rest = target - baseBytes - Buffer.byteLength(multi);
+    if (rest < 0) throw new Error('target が小さすぎます');
+    const db = { ...base, _pad: multi + 'x'.repeat(rest) };
+    expect(compactBytesOf(db)).toBe(target);
+    return db;
+  };
+
+  /** 合成の DB をファイルに書き、check-size の判定（advisoryDb）を返す */
+  const checkSizeLevel = async (text: string): Promise<{ bytes: number | null; level: SizeLevel }> => {
+    const mod = await loadCheckSize();
+    const dir = mkTemp('wi-t04-size-');
+    const dbPath = path.join(dir, 'db.json');
+    const distDir = path.join(dir, 'dist');
+    fs.mkdirSync(distDir);
+    fs.writeFileSync(dbPath, text, 'utf-8');
+    const r = mod.checkSizes({ advisoryDbPath: dbPath, distDir }).results.find((x) => x.target === 'advisoryDb');
+    expect(r).toBeDefined();
+    return { bytes: r!.bytes, level: r!.level };
+  };
+
+  /** validate-advisories.mjs の CLI を、合成の DB を置いた一時ディレクトリで実行し、終了コードを返す */
+  const runValidateCli = (text: string): { status: number | null; output: string } => {
+    const dir = mkTemp('wi-t04-validate-');
+    fs.cpSync(path.join(REPO_ROOT, 'scripts'), path.join(dir, 'scripts'), {
+      recursive: true,
+      filter: (src) => path.basename(src) !== 'dev',
+    });
+    fs.mkdirSync(path.join(dir, 'src', 'detection'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'src', 'detection', 'advisory-db.json'), text, 'utf-8');
+    const script = fs.realpathSync(path.join(dir, 'scripts', 'validate-advisories.mjs'));
+    const r = spawnSync(process.execPath, [script], { cwd: dir, encoding: 'utf-8' });
+    return { status: r.status, output: `${r.stdout}\n${r.stderr}` };
+  };
+
+  it('上限は 3 か所とも同じ 2 MiB（2 × 1024 × 1024 = 2,097,152 バイト）のままであること', async () => {
+    const mod = await loadCheckSize();
+    expect(mod.SIZE_LIMITS.advisoryDb).toBe(2 * 1024 * 1024);
+    expect(MAX_FILE_SIZE_BYTES).toBe(mod.SIZE_LIMITS.advisoryDb);
+  });
+
+  it('空白なしがちょうど上限のとき、validateDb は通り、check-size は失敗にせず、同じ大きさを測ること（境界・陰性）', async () => {
+    const mod = await loadCheckSize();
+    const limit = mod.SIZE_LIMITS.advisoryDb;
+    const db = dbWithCompactBytes(limit);
+    expect(() => validateDb(db)).not.toThrow();
+    const r = await checkSizeLevel(JSON.stringify(db));
+    expect(r.bytes).toBe(limit);
+    expect(r.level).not.toBe('fail');
+    expect(compactBytesOf(db)).toBeLessThanOrEqual(limit); // このファイルの上のテストと同じ判定
+  });
+
+  it('空白なしが上限 + 1 バイトのとき、validateDb（大きさを渡さなくても）と check-size の両方が失敗にすること（境界・陽性）', async () => {
+    const mod = await loadCheckSize();
+    const limit = mod.SIZE_LIMITS.advisoryDb;
+    const db = dbWithCompactBytes(limit + 1);
+    expect(() => validateDb(db)).toThrow(/上限/);
+    const r = await checkSizeLevel(JSON.stringify(db));
+    expect(r.bytes).toBe(limit + 1);
+    expect(r.level).toBe('fail');
+    expect(compactBytesOf(db)).toBeGreaterThan(limit);
+  });
+
+  it('大きさは文字数ではなく UTF-8 のバイト数で測ること（3 バイトの文字を含む DB で、上限 + 1 バイトが失敗になる）', async () => {
+    const mod = await loadCheckSize();
+    const limit = mod.SIZE_LIMITS.advisoryDb;
+    const db = dbWithCompactBytes(limit + 1);
+    // 文字数は上限 + 1 より 2,000 以上少ない（「あ」1,000 文字が 3,000 バイト。固定 DB の日本語の分はさらに少ない）ので、
+    // 文字数で測ると通ってしまう
+    const text = JSON.stringify(db);
+    expect(Buffer.byteLength(text) - text.length).toBeGreaterThanOrEqual(MULTI_BYTE_CHARS * 2);
+    expect(text.length).toBeLessThanOrEqual(limit);
+    expect(() => validateDb(db)).toThrow(/上限/);
+  });
+
+  it('整形済みの大きさだけが上限を超え、空白なしは上限内のとき、validateDb・check-size・validate-advisories の CLI のどれも失敗にしないこと（陰性）', async () => {
+    const mod = await loadCheckSize();
+    const limit = mod.SIZE_LIMITS.advisoryDb;
+    const db = dbWithCompactBytes(limit);
+    const pretty = `${JSON.stringify(db, null, 2)}\n`;
+    // 前提: 整形済みは上限を超えている
+    expect(Buffer.byteLength(pretty)).toBeGreaterThan(limit);
+    expect(mod.measureDbText(pretty).compactBytes).toBe(limit);
+
+    expect(() => validateDb(db)).not.toThrow();
+    const r = await checkSizeLevel(pretty);
+    expect(r.bytes).toBe(limit);
+    expect(r.level).not.toBe('fail');
+    const cli = runValidateCli(pretty);
+    expect(cli.status, cli.output).toBe(0);
+  });
+
+  it('validate-advisories の CLI は、空白なしが上限 + 1 バイトの DB を、整形済みでも空白なしでも失敗にすること（陽性）', async () => {
+    const mod = await loadCheckSize();
+    const db = dbWithCompactBytes(mod.SIZE_LIMITS.advisoryDb + 1);
+    for (const text of [JSON.stringify(db), `${JSON.stringify(db, null, 2)}\n`]) {
+      const cli = runValidateCli(text);
+      expect(cli.status, cli.output).not.toBe(0);
+      expect(cli.output).toMatch(/上限/);
+    }
+  });
+
+  it('validate-advisories の CLI は、空白なしがちょうど上限の DB（空白なしで書いたもの）を通すこと（境界・陰性）', async () => {
+    const mod = await loadCheckSize();
+    const db = dbWithCompactBytes(mod.SIZE_LIMITS.advisoryDb);
+    const cli = runValidateCli(JSON.stringify(db));
+    expect(cli.status, cli.output).toBe(0);
   });
 });

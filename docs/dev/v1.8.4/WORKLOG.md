@@ -40,3 +40,20 @@
   - 型検査（`./node_modules/.bin/tsc --noEmit`）は成功（exit code 0）
 - 外部の事実: 設計メモ T01 の記載を引用（webRequest の details に incognito の項目が無い — https://developer.chrome.com/docs/extensions/reference/api/webRequest （2026-12-02）。`Tab.incognito`（boolean）・`tabs.get`・`tabs.onReplaced` — https://developer.chrome.com/docs/extensions/reference/api/tabs （2026-12-02）。storage.session はブラウザを閉じるまで残る — https://developer.chrome.com/docs/extensions/reference/api/storage （2026-12-02））
 - 未解決: なし（Vitest・ビルド・lint はスクリプト側で実行）
+
+## T02 設計  (2026-12-02 00:44)
+- 変更ファイル: docs/dev/v1.8.4/design/T02.md, tests/db-version-display.test.ts, tests/db-version-service-worker.test.ts, tests/legacy-advisory-display.test.ts, tests/distro-evidence-markdown-dedup.test.ts
+- 判断したこと:
+  - H4: 整形の関数 `formatAdvisoryDbVersion` を `src/shared/advisory-display.ts` に 1 つだけ置き、ポップアップ・ダッシュボード・CSV・Markdown で使う。service worker は版が取れない（dataVersion が空か `'unknown'`、generatedAt も空）とき `advisoryDatabaseVersion` を未定義にする。`'unknown'` を「取れない」に含めたのは、`getAdvisoryDbMetadata` の既定値で、表示すると「不明」と別の言い方になるため
+  - H4 の追加の解釈: `popup.html`・`dashboard.html` の初期の文字列にも `2026-10-23` があり、調査の失敗時・履歴が空のときに画面に残る。趣旨に合わせて「不明」にする方針にし、テストで確かめる（実装の工程は K2.1 で両方を変えてよい）
+  - H5: 「照合の情報がどれも無い」は 4 項目すべてが未定義（`advisories: []` は情報ありとみなす）。優先順は 既知脆弱性あり → ディストリ版（Needs Review）→ 古い形式 → 0 件。`AdvisoryDisplayInfo` に `isLegacyFormat` を足し、古い形式では `isZeroCoverage` を false にする。CSV と Markdown の推奨対応の列で、古い形式に「現状維持」「収録対象外」を出さない（K3: 断定しない）
+  - H5 の JSON: 共有の関数の結果を使うので、古い形式の技術の `advisoryStatusLabel` も新しい文面になる。受け入れ条件は JSON を指定していないので、自然な結果として受け入れ、テストでは確かめない
+  - H6: Markdown の根拠の欄だけで、ヘッダー名は小文字・値は完全一致のキーで重複を除く（最初の順を保つ。技術の行ごと）。evidence のデータ・ポップアップ・ダッシュボード・JSON は変えないことを陰性のテストで確かめる
+  - 全体比較: 保存済みのレポート 5 件は、DB の版が `YYYY-MM-DD`、全技術が照合の情報を持ち、`distroInference` が無い。T02 で差が出ない見込み。設計の時点で `display-output-golden`・`report-lint`・`advisory-display-split`・`test-hygiene`・`release-docs` が通ることを確かめた
+  - expectRed: 新しいテスト 79 件のうち 46 件が実装の前に失敗（理由は機能が無いこと）。通る 33 件は今までどおりの動き（陰性）
+- 外部の事実: HTTP のフィールド名は大文字・小文字を区別しない（RFC 9110 §5.1）、値については一般的な規定なし（§5.5）— https://www.rfc-editor.org/rfc/rfc9110.html （2026-12-02。取得した要約で確認）
+- 期待値を変えた既存テスト: なし
+- 未解決:
+  - v1.7.0 より前でも `advisoryMatchStatus` だけを持ち `productAdvisoryCount` が無い技術（v1.6.x の形）は、§3.3 の規則では古い形式に当たらず、件数 0 とみなされて今までどおり「収録していません」になる。指示書の規則どおりにして、規則は広げなかった
+  - 古い形式の技術の JSON エクスポートの `productAdvisoryCount` は今までどおり 0 になる（JSON の形は T02 の範囲外）
+  - `getAdvisoryDbMetadata` は DB に generatedAt が無いと今の時刻を返す。T02 で変えてよい範囲の外なので変えない（同梱 DB には generatedAt があり、実際の結果は変わらない）

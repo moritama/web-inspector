@@ -78,3 +78,18 @@
   - 型検査（`npx tsc --noEmit`）は成功（exit code 0）。`src/`（同梱 DB 除く）・`popup.html`・`dashboard.html` に仮の日付・仮の版が残っていないことを確認済み
 - 外部の事実: 設計メモ T02 の記載を引用（HTTP のフィールド名は大文字・小文字を区別しない（RFC 9110 §5.1）、値については一般的な規定なし（§5.5）— https://www.rfc-editor.org/rfc/rfc9110.html （2026-12-02））
 - 未解決: なし（Vitest・ビルド・lint はスクリプト側で実行）
+
+## T03 設計  (2026-12-02 02:05)
+- 変更ファイル: docs/dev/v1.8.4/design/T03.md（新規）、tests/reporting-endpoints-values.test.ts（新規）、tests/permissions-policy-string-origin.test.ts（新規）、tests/test-server-permissions-policy-quoted-self.test.ts（新規）、tests/permissions-policy-findings.test.ts（既存。陰性の 1 件を外した）
+- 判断したこと:
+  - H7: Reporting-Endpoints は、値が string でない項目と、絶対 URL として解釈できない string の項目をキーに入れない。パラメーターは無視。相対 URL は、`evaluateCspExtraIssues` にページの URL が無く 2 つの指摘が食い違うため、基準を渡さず入れない（指摘が出る側。info のまま）。仕様の potentially trustworthy の判定（http を除く）は H7 に無く、指摘を増やすので入れない
+  - H7 の影響: report-to のグループの値が無効なときだけ、SEC-CSPX-REPORT-01 と問題点の表の指摘が出るようになる。既存のテストの値はすべて絶対 URL の string で、期待値は変わらない
+  - H8: string は `new URL` で解釈でき、origin が `'null'` でなく、file: でないときだけ有効。file: は Node とブラウザで origin の直列化が違うので明示的に無効にした（URL Standard は「迷ったら opaque」）。判定は `src/shared/url-origin.ts` の `parseOrigin` に置く（総合チェック C33 の名前に合わせた）
+  - `"self"` の案内は recommendation に、該当するときだけ 1 回。断定しない（「可能性」）
+  - test-server の確認ページは `/permissions-policy-quoted-self`（ホストは `*.example.test`）。E2E の 450px の対象に足す仕様を設計メモに書いた
+  - expectRed: 新しい 3 ファイル 103 件のうち 62 件が実装の前に失敗（理由は機能が無いこと）。通る 41 件は今までどおりの動き（陰性・前提）
+- 外部の事実: W3C Reporting §3.2・§3.3（https://w3c.github.io/reporting/ 、Editor's Draft 22 September 2026）、W3C Permissions Policy §5.2・§9.2・§9.3（https://w3c.github.io/webappsec-permissions-policy/ 、Editor's Draft 16 November 2026）、URL Standard の origin（https://url.spec.whatwg.org/#concept-url-origin 、Last Updated 19 November 2026）。いずれも 2026-12-02 に確認
+- 期待値を変えた既存テスト: `tests/permissions-policy-findings.test.ts` の SEC-PERM-04 の陰性の一覧から `camera=("*.example.test")` を外した（H8 でスキームの無い string は無視される項目になるため。陽性は新しいテストで確かめる）
+- 未解決:
+  - 現在の W3C Permissions Policy の §9.2（ヘッダー）は、Inner List の string を「valid な permissions-source-expression（CSP の host-source など）」で判定しており、URL の解析と opaque の判定は §9.3（allow 属性）の手順にある。§9.2 を厳密に読むと `"a.example"` などは形の上で valid になりうる。指示書（H8・§4.2 の表）に従い、文面は断定しないので安全側と判断した。人の確認を求める
+  - ブラウザが `"self"` などの string を実際にどう扱うかは未確認（文面は「可能性」）

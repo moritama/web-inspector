@@ -122,3 +122,4 @@
 - 外部の事実: なし（`permissionsPolicyFeaturesDrift` の形はリポジトリ内の `check-permissions-policy-features.mjs` とそのテストで確かめた）
 - 期待値を変えた既存テスト: `tests/advisory-db-invariants.test.ts` の「同梱 DB は validateDb を通ること」（大きさを渡さない形に）と「同梱 DB のファイルサイズが上限…」（空白なしの大きさで判定し、check-size の `compactBytes` との一致を足した）。どちらも期待値（通る・上限以下）は同じ
 - 未解決: なし（目視の PR の本文は push の後に人が advisory-db-update.yml を手動実行して確かめる）
+- テストレビューへの対応: 採用 1 件・却下 0 件（`validateDb` の `sizeBytes` を判定に使わないことを確かめるテストを `tests/advisory-db-invariants.test.ts` に追加。新しいサイズのテストは 8 件のうち 4 件が実装の前に失敗。設計メモ末尾の表）

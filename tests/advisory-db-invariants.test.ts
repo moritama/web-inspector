@@ -487,6 +487,20 @@ describe('v1.8.4 T04: DB の大きさの判定が 3 か所とも空白なし（J
     expect(cli.status, cli.output).toBe(0);
   });
 
+  it('validateDb は 2 番目の引数の sizeBytes を判定に使わず、自分で空白なしの大きさを測ること（陽性・陰性）', async () => {
+    const mod = await loadCheckSize();
+    const limit = mod.SIZE_LIMITS.advisoryDb;
+    // 陰性: 空白なしは上限内。整形済みの大きさ（上限超過）を渡しても通る
+    const within = dbWithCompactBytes(limit);
+    const prettyBytes = Buffer.byteLength(`${JSON.stringify(within, null, 2)}\n`);
+    expect(prettyBytes).toBeGreaterThan(limit);
+    expect(() => validateDb(within, { sizeBytes: prettyBytes })).not.toThrow();
+    // 陽性: 空白なしは上限 + 1 バイト。小さい sizeBytes を渡しても上限超過で失敗する
+    const over = dbWithCompactBytes(limit + 1);
+    expect(() => validateDb(over, { sizeBytes: 1 })).toThrow(/上限/);
+    expect(() => validateDb(over, { sizeBytes: limit })).toThrow(/上限/);
+  });
+
   it('validate-advisories の CLI は、空白なしが上限 + 1 バイトの DB を、整形済みでも空白なしでも失敗にすること（陽性）', async () => {
     const mod = await loadCheckSize();
     const db = dbWithCompactBytes(mod.SIZE_LIMITS.advisoryDb + 1);

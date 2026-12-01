@@ -123,3 +123,14 @@
 - 期待値を変えた既存テスト: `tests/advisory-db-invariants.test.ts` の「同梱 DB は validateDb を通ること」（大きさを渡さない形に）と「同梱 DB のファイルサイズが上限…」（空白なしの大きさで判定し、check-size の `compactBytes` との一致を足した）。どちらも期待値（通る・上限以下）は同じ
 - 未解決: なし（目視の PR の本文は push の後に人が advisory-db-update.yml を手動実行して確かめる）
 - テストレビューへの対応: 採用 1 件・却下 0 件（`validateDb` の `sizeBytes` を判定に使わないことを確かめるテストを `tests/advisory-db-invariants.test.ts` に追加。新しいサイズのテストは 8 件のうち 4 件が実装の前に失敗。設計メモ末尾の表）
+
+## T04 実装  (2026-12-02 02:31)
+- 変更ファイル: scripts/advisories/pr-plan.mjs, scripts/validate-advisories.mjs
+- 判断したこと:
+  - §5.1: `scripts/advisories/pr-plan.mjs` に `renderPermissionsPolicyFeaturesDriftSection` を追加し、`planPullRequest` で `permissionsPolicyFeaturesDrift` が `undefined` のときは節を出さず、`null` またはオブジェクトでない場合は「記録なし」、`status === 'none'` は「なし」、`status === 'drift'` は「ずれ」（重複排除した配列長で 0 件以外の件数・区分・前後の区分を出力）、それ以外は「未確認」（理由の記号・改行・見出し記法を除去して 200 文字まで）を出力する形にした
+  - §5.1: 固定の文言・見出しには「なし」「ずれ」「未確認」を含めないようにし（「記録なし」の節は「記録なし」以外の「なし」を含めない）、元の入力オブジェクトを変更せず、`shouldCreatePr`・`labels`・`removeLabels`・`shouldAutoMerge`・`shouldFailJob` および `classification === 'none'` の戻り値を維持した
+  - §5.1: CLI の `main()` では `--build-report` 指定時のみ `permissionsPolicyFeaturesDrift` の既定を `null` として JSON を読み込み（ファイル欠落・破損・キー欠落・非オブジェクト時は `null`）、未指定時は `undefined` のまま `planPullRequest` に渡すようにした
+  - §5.2: `scripts/validate-advisories.mjs` の `validateDb` で第 2 引数の `sizeBytes` を判定に使わず、`Buffer.byteLength(JSON.stringify(db ?? null))`（空白なしの UTF-8 バイト数）で `MAX_FILE_SIZE_BYTES`（2 MiB）と比較するように変更した。`main()` でも `stat.size` を渡さず空白なしのサイズと参考の整形済みサイズを出力して `validateDb(db)` を呼ぶ形にした
+  - 検証: `./node_modules/.bin/tsc --noEmit`、`node --check scripts/advisories/pr-plan.mjs`、`node --check scripts/validate-advisories.mjs` がすべて終了コード 0 で成功
+- 外部の事実: なし（設計メモ T04 の記載どおり）
+- 未解決: なし（Vitest・build-db・lint はスクリプト側で実行）

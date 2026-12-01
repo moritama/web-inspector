@@ -110,11 +110,13 @@ function validateSourceRecord(s) {
 
 /**
  * DB オブジェクトを検証する (テストから直接呼び出し可能)
+ * サイズ判定は第2引数の sizeBytes ではなく、空白なし (JSON.stringify) の UTF-8 バイト数で行う。
  * @returns {{ productCount: number, advisoryCount: number }}
  */
-export function validateDb(db, { sizeBytes = 0 } = {}) {
-  if (sizeBytes > MAX_FILE_SIZE_BYTES) {
-    throw new Error(`脆弱性DBのファイルサイズが上限(2MB)を超過しています: ${sizeBytes} bytes`);
+export function validateDb(db, _options = {}) {
+  const compactBytes = Buffer.byteLength(JSON.stringify(db ?? null));
+  if (compactBytes > MAX_FILE_SIZE_BYTES) {
+    throw new Error(`脆弱性DBの大きさ（空白なし）が上限(2 MiB)を超過しています: ${compactBytes} bytes`);
   }
   if (!SUPPORTED_SCHEMA_VERSIONS.has(db.schemaVersion)) {
     throw new Error(`schemaVersion が不正です: 対応="${[...SUPPORTED_SCHEMA_VERSIONS].join(', ')}", 実際="${db.schemaVersion}"`);
@@ -273,7 +275,6 @@ function main() {
   console.log('[validate-advisories] オフライン脆弱性DBの整合性を検証中...');
   if (!fs.existsSync(DB_FILE)) throw new Error(`脆弱性DBファイルが存在しません: ${DB_FILE}`);
   const stat = fs.statSync(DB_FILE);
-  console.log(`  - ファイルサイズ: ${(stat.size / 1024).toFixed(2)} KB (上限: 2048 KB)`);
   if (stat.size === 0) throw new Error('脆弱性DBファイルが空です。');
 
   let db;
@@ -283,7 +284,12 @@ function main() {
     throw new Error(`JSONパースに失敗しました: ${err.message}`);
   }
 
-  const { productCount, advisoryCount, warnings } = validateDb(db, { sizeBytes: stat.size });
+  const compactBytes = Buffer.byteLength(JSON.stringify(db));
+  console.log(
+    `  - 大きさ: ${(compactBytes / 1024).toFixed(2)} KB（空白なし。整形済み ${(stat.size / 1024).toFixed(2)} KB）(上限: 2048 KB)`
+  );
+
+  const { productCount, advisoryCount, warnings } = validateDb(db);
   for (const w of warnings) console.warn(`  [warn] ${w}`);
   console.log('[validate-advisories] 検証成功:');
   console.log(`  - schemaVersion: ${db.schemaVersion}`);

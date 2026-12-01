@@ -224,6 +224,112 @@ export function renderDistroMapDriftSection(drift) {
 }
 
 /**
+ * 機能名の一覧の照合セクションを生成する (v1.8.4 T04)
+ *
+ * @param {object | null | undefined} drift - PermissionsPolicyFeaturesDrift オブジェクトまたは null
+ * @returns {string} Markdown 文字列
+ */
+export function renderPermissionsPolicyFeaturesDriftSection(drift) {
+  if (drift === undefined) {
+    return '';
+  }
+
+  const lines = ['### 機能名の一覧の照合 (permissions-policy-features.json)', ''];
+
+  // null またはオブジェクトでない場合は「記録なし」として出力する
+  if (drift === null || typeof drift !== 'object' || Array.isArray(drift)) {
+    lines.push('結果: **記録なし**');
+    lines.push('');
+    lines.push(
+      'build-report.json に照合の結果がありません。照合の手順（check-permissions-policy-features.mjs）が動いたかを Actions の実行ログで確かめてください。'
+    );
+    lines.push('');
+    return lines.join('\n');
+  }
+
+  const sanitize = (s) => String(s || '').replace(/[^0-9A-Za-z.+~:_\-]/g, '');
+  const sanitizeError = (s) =>
+    String(s || '')
+      .replace(/[\r\n<>`|\u0000-\u001f\u007f]/g, ' ')
+      .replace(/#{1,6}\s*/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 200);
+
+  const dedupeByName = (list) => {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const result = [];
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue;
+      const name = sanitize(item.name);
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      result.push({ item, name });
+    }
+    return result;
+  };
+
+  if (drift.status === 'none') {
+    lines.push('結果: **なし**');
+    lines.push('');
+    lines.push('一覧は自動では書き換えません。一次資料（features.md）で確かめてから人が更新してください。');
+    lines.push('');
+    return lines.join('\n');
+  }
+
+  if (drift.status === 'drift') {
+    const added = dedupeByName(drift.added);
+    const removed = dedupeByName(drift.removed);
+    const moved = dedupeByName(drift.moved);
+
+    const countParts = [];
+    if (added.length > 0) countParts.push(`追加 ${added.length} 件`);
+    if (removed.length > 0) countParts.push(`削除 ${removed.length} 件`);
+    if (moved.length > 0) countParts.push(`区分の移動 ${moved.length} 件`);
+    const countSummary = countParts.length > 0 ? `（${countParts.join('・')}）` : '';
+
+    lines.push(`結果: **ずれ**${countSummary}`);
+    lines.push('');
+
+    if (added.length > 0 || removed.length > 0 || moved.length > 0) {
+      for (const { item, name } of added) {
+        const cat = sanitize(item.category);
+        lines.push(cat ? `- 追加: \`${name}\`（${cat}）` : `- 追加: \`${name}\``);
+      }
+      for (const { item, name } of removed) {
+        const cat = sanitize(item.category);
+        lines.push(cat ? `- 削除: \`${name}\`（${cat}）` : `- 削除: \`${name}\``);
+      }
+      for (const { item, name } of moved) {
+        const from = sanitize(item.from);
+        const to = sanitize(item.to);
+        lines.push(`- 区分の移動: \`${name}\`（${from} → ${to}）`);
+      }
+      lines.push('');
+    }
+
+    lines.push('一覧は自動では書き換えません。一次資料（features.md）で確かめてから人が更新してください。');
+    lines.push('');
+    return lines.join('\n');
+  }
+
+  // status が 'unchecked'、不明な値、または未指定の場合は安全側で「未確認」とする
+  lines.push('結果: **未確認**');
+  lines.push('');
+  if (typeof drift.error === 'string' && drift.error.trim()) {
+    const reason = sanitizeError(drift.error);
+    if (reason) {
+      lines.push(`理由: ${reason}`);
+      lines.push('');
+    }
+  }
+  lines.push('一覧は自動では書き換えません。一次資料（features.md）で確かめてから人が更新してください。');
+  lines.push('');
+  return lines.join('\n');
+}
+
+/**
  * 真偽値または文字列フラグを正規化する
  *
  * @param {unknown} value - 入力値
@@ -258,6 +364,7 @@ function parseBooleanFlag(value, defaultValue) {
  * @param {string} [params.appToken] - GitHub App トークン文字列 (指定時は非空で true)
  * @param {string} [params.diffMarkdown=''] - diff-db が生成した Markdown
  * @param {object | null} [params.distroMapDrift=null] - distro-map 突き合わせ結果オブジェクト
+ * @param {object | null | undefined} [params.permissionsPolicyFeaturesDrift] - Permissions-Policy 機能名照合結果オブジェクト
  * @returns {object} PR 計画オブジェクト
  */
 export function planPullRequest(params = {}) {
@@ -276,6 +383,7 @@ export function planPullRequest(params = {}) {
     appToken,
     diffMarkdown = '',
     distroMapDrift = null,
+    permissionsPolicyFeaturesDrift,
   } = params;
 
   // 失敗したテスト名の解決
@@ -361,6 +469,13 @@ export function planPullRequest(params = {}) {
     }
   }
 
+  if (permissionsPolicyFeaturesDrift !== undefined) {
+    const featuresDriftSection = renderPermissionsPolicyFeaturesDriftSection(permissionsPolicyFeaturesDrift);
+    if (featuresDriftSection) {
+      body = `${body.trimEnd()}\n\n${featuresDriftSection}`;
+    }
+  }
+
   return {
     classification,
     version,
@@ -420,14 +535,28 @@ function main() {
       : null;
 
   let distroMapDrift = null;
-  if (buildReportPath && fs.existsSync(buildReportPath)) {
-    try {
-      const rep = JSON.parse(fs.readFileSync(buildReportPath, 'utf-8'));
-      if (rep && typeof rep === 'object' && rep.distroMapDrift && typeof rep.distroMapDrift === 'object') {
-        distroMapDrift = rep.distroMapDrift;
+  let permissionsPolicyFeaturesDrift;
+  if (buildReportPath) {
+    // --build-report 指定時はキー欠落・読込失敗でも「記録なし」を出せるよう null を既定にする
+    permissionsPolicyFeaturesDrift = null;
+    if (typeof buildReportPath === 'string' && fs.existsSync(buildReportPath)) {
+      try {
+        const rep = JSON.parse(fs.readFileSync(buildReportPath, 'utf-8'));
+        if (rep && typeof rep === 'object' && !Array.isArray(rep)) {
+          if (rep.distroMapDrift && typeof rep.distroMapDrift === 'object') {
+            distroMapDrift = rep.distroMapDrift;
+          }
+          if (
+            rep.permissionsPolicyFeaturesDrift &&
+            typeof rep.permissionsPolicyFeaturesDrift === 'object' &&
+            !Array.isArray(rep.permissionsPolicyFeaturesDrift)
+          ) {
+            permissionsPolicyFeaturesDrift = rep.permissionsPolicyFeaturesDrift;
+          }
+        }
+      } catch {
+        // 読み込みまたはパース失敗時は null のまま
       }
-    } catch {
-      // 読み込みまたはパース失敗時は null のまま
     }
   }
 
@@ -441,6 +570,7 @@ function main() {
     testOutput,
     vitestReport,
     distroMapDrift,
+    permissionsPolicyFeaturesDrift,
   });
 
   for (const w of plan.warnings) {

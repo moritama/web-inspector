@@ -62,3 +62,9 @@
 - 理由: ロックの後に、設計で変えていない既存のテストが落ちる（L1）: 設計で変えていない既存のテストが落ちている: tests/db-version-display.test.ts tests/db-version-service-worker.test.ts tests/distro-evidence-markdown-dedup.test.ts — tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > src/shared/advisory-display.ts から関数として export されている — AssertionError: expected 'undefined' to be 'function' // Object.is equality tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > 8 桁（YYYYMMDD） → §3.2 の表どおり tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > YYYY-MM-DD → §3.2 の表どおり tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > 空の文字列 → §3.2 の表どおり tests/db-version-display.test.ts > H4: 共有の整形関数 formatAdvisoryDbVersion（src/shared/advisory-display.ts） > 未定義 → §3.2 の表どおり 
 - 変更の退避先: git stash の「v1.8.4 T02 stop 20261202-001913」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
 - 人間に判断してほしいこと: 退避した変更（ロックでの修正）を読み、人がテストを直して Phase: design でコミットし、RETRY_STOPPED=1 で再実行
+
+## T02 ロック（人が復元）
+- テストレビューへの対応: 採用 2 件・却下 0 件
+  - 採用: ダッシュボードのライブラリの表の「推奨対応」の列で、古い形式の技術に「現状維持」を出さないことのテストを追加し、設計メモの実装の方針に追記した（K3: 断定しない）
+  - 採用: ポップアップの技術の詳細で、古い形式の技術の見出しに「No Match」を出さないことをテストで確かめるようにした
+- ロックの後の確認（L1）が、コミット済みの T02 の受け入れテストを「設計で変えていないテスト」と誤って判定して止まった（キットの不具合。キットを直した）。ロックの変更は退避から人が戻した

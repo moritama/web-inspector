@@ -118,11 +118,13 @@ describe('H5: resolveTechAdvisoryDisplayInfo（共有の関数）', () => {
 // 2. ポップアップ・ダッシュボード
 // ---------------------------------------------------------------------------
 describe('H5: ポップアップの技術の詳細（renderTechModalHtml）', () => {
-  it('照合の情報が無い技術: 新しい文面が出て、「収録していません」「該当なし」は出ない', () => {
+  it('照合の情報が無い技術: 新しい文面が出て、「収録していません」「該当なし」「No Match」は出ない', () => {
     const html = renderTechModalHtml(legacyTech());
     expect(html).toContain(LEGACY_TEXT);
     expect(html).not.toContain(ZERO_TEXT);
     expect(html).not.toContain('該当なし');
+    // 見出しのステータスの初期値（No Match）が残らない（照合していないのに一致なしと言い切らない）
+    expect(html).not.toContain('No Match');
   });
 
   it('陰性: 照合の情報があって 0 件の技術は今までどおり「収録していません」で、新しい文面は出ない', () => {
@@ -149,6 +151,12 @@ describe('H5: ダッシュボード（ライブラリの表・技術の一覧）
       expect(html).not.toContain(ZERO_TEXT);
       expect(html).not.toContain('該当なし');
     }
+  });
+
+  it('照合の情報が無い技術: ライブラリの表の「推奨対応」の列に「現状維持」を出さない', () => {
+    const html = renderLibrarySecurityTableHtml([legacyTech()]);
+    expect(html).toContain(LEGACY_TEXT);
+    expect(html).not.toContain('現状維持');
   });
 
   it('陰性: 照合の情報があって 0 件の技術は、両方で今までどおり「収録していません」', () => {

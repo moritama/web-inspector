@@ -180,6 +180,39 @@ describe('H8: `"self"` の案内は、"self" という string があるときだ
     const c = expectPerm04(runPP(['camera=("self")']));
     expect(`${c.description} ${c.recommendation}`).toContain('可能性');
   });
+});
+
+// ---------------------------------------------------------------------------
+// 断定しない（§4.2・K3）: "self" の案内が付かない値でも、説明（description）が断定しない
+// ---------------------------------------------------------------------------
+
+describe('H8: SEC-PERM-04 の説明は、どの値でも「無視される可能性」と書き、断定しない（§4.2・K3）', () => {
+  it.each([
+    ['camera=("*")', '項目だけ'],
+    ['camera=("a.example.test")', '項目だけ'],
+    ['camera=("data:text/plain,x")', '項目だけ'],
+    ['camera="*"', '指定全体'],
+    ['camera="a.example.test"', '指定全体'],
+    [`camera=${ORIGIN_A}`, '指定全体（引用符の無いオリジンの token。今までどおり出る値）'],
+    ['camera=("self")', '項目だけ（"self"）'],
+    ['camera="self"', '指定全体（"self"）'],
+  ])('陽性: %j（%s）の説明（description）に「可能性」がある', (value) => {
+    const c = expectPerm04(runPP([value]));
+    expect(c.description).toContain('可能性');
+  });
+
+  it.each([
+    ['camera="a.example.test"', '指定全体'],
+    ['camera=("a.example.test")', '項目だけ'],
+    [`camera="a.example.test", microphone=("a.example.test")`, '指定全体と項目だけの混在'],
+  ])('陰性: %j（%s）の説明に、無視すると断定する「無視します」「無視し、」が無い', (value) => {
+    const c = expectPerm04(runPP([value]));
+    expect(c.description).not.toContain('無視します');
+    expect(c.description).not.toContain('無視し、');
+  });
+});
+
+describe('H8: `"self"` の案内は、"self" という string があるときだけ出る（陰性）', () => {
 
   it.each([
     'camera=("*")',

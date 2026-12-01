@@ -13,6 +13,28 @@ import {
   parseVersionParts,
 } from '../security/version-matcher';
 
+/**
+ * 照合情報を持たない古い形式の履歴向けの脆弱性照合ステータス文面 (v1.8.4 H5 / §3.3)
+ */
+export const LEGACY_ADVISORY_STATUS_LABEL =
+  'この履歴には脆弱性の照合結果がありません（古い形式のレポート）';
+
+/**
+ * 脆弱性DBの版を表示用に整形する (v1.8.4 H4 / §3.2)
+ * - 空・未定義・null → '不明'
+ * - 8 桁の数字（YYYYMMDD） → 'YYYY-MM-DD'
+ * - それ以外 → そのまま
+ */
+export function formatAdvisoryDbVersion(rawVersion?: string | null): string {
+  if (rawVersion === undefined || rawVersion === null || rawVersion === '') {
+    return '不明';
+  }
+  if (/^\d{8}$/.test(rawVersion)) {
+    return `${rawVersion.slice(0, 4)}-${rawVersion.slice(4, 6)}-${rawVersion.slice(6, 8)}`;
+  }
+  return rawVersion;
+}
+
 export interface AdvisoryDisplayInfo {
   count: number;
   sources: string[];
@@ -21,6 +43,7 @@ export interface AdvisoryDisplayInfo {
   upstreamAdvisoriesCount?: number;
   isDistro: boolean;
   isZeroCoverage: boolean;
+  isLegacyFormat: boolean;
   statusLabel: string;
 }
 
@@ -50,11 +73,20 @@ export function resolveTechAdvisoryDisplayInfo(
       ? tech.upstreamAdvisoriesCount
       : undefined;
 
+  // 照合情報の4要素がすべて欠落している場合のみ古い形式の履歴とみなす（空配列 advisories: [] は照合済み扱い）
+  const hasMatchInfo =
+    typeof tech.productAdvisoryCount === 'number' ||
+    Boolean(tech.advisoryMatchStatus) ||
+    Boolean(tech.offlineMatchStatus) ||
+    Array.isArray(tech.advisories);
+  const isLegacyFormat = !hasMatchInfo;
+
   const advList = Array.isArray(tech.advisories) ? tech.advisories : [];
   const isZeroCoverage =
-    count === 0 ||
-    tech.advisoryMatchStatus === 'No Data' ||
-    tech.offlineMatchStatus === 'Not Covered';
+    !isLegacyFormat &&
+    (count === 0 ||
+      tech.advisoryMatchStatus === 'No Data' ||
+      tech.offlineMatchStatus === 'Not Covered');
 
   let statusLabel: string;
   if (advList.length > 0) {
@@ -65,6 +97,8 @@ export function resolveTechAdvisoryDisplayInfo(
         ? `（参考: 上流版では ${upstreamAdvisoriesCount} 件該当）`
         : '';
     statusLabel = `Needs Review${upNote}`;
+  } else if (isLegacyFormat) {
+    statusLabel = LEGACY_ADVISORY_STATUS_LABEL;
   } else if (isZeroCoverage) {
     statusLabel = 'この技術の脆弱性は収録していません';
   } else if (
@@ -90,6 +124,7 @@ export function resolveTechAdvisoryDisplayInfo(
     upstreamAdvisoriesCount,
     isDistro,
     isZeroCoverage,
+    isLegacyFormat,
     statusLabel,
   };
 }

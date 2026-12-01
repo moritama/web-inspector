@@ -94,7 +94,7 @@ export interface AdvisoryDatabase {
 }
 
 const advisoryDb = rawAdvisoryDb as unknown as AdvisoryDatabase;
-export const ADVISORY_DB_VERSION = advisoryDb.dataVersion || advisoryDb.version || '2026.10';
+export const ADVISORY_DB_VERSION = advisoryDb.dataVersion || advisoryDb.version || '不明';
 
 export interface OfflineAdvisoryResult {
   technology: string;

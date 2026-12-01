@@ -7,6 +7,7 @@
  */
 
 import {
+  formatAdvisoryDbVersion,
   formatAdvisoryRecommendation,
   getEffectiveFixStatus,
   resolveTechAdvisoryDisplayInfo,
@@ -144,17 +145,6 @@ export function formatMarkdownCodeSpan(
     (content.length > 0 && content.startsWith(' ') && content.endsWith(' '));
 
   return needsPadding ? `${fence} ${content} ${fence}` : `${fence}${content}${fence}`;
-}
-
-/**
- * 脆弱性DBバージョン文字列を概要・注記共通の書式（YYYY-MM-DD）に整形する (v1.7.1 T02 / 指摘6)
- */
-function formatAdvisoryDbVersion(rawVersion?: string): string {
-  const ver = rawVersion || '不明';
-  if (/^\d{8}$/.test(ver)) {
-    return `${ver.slice(0, 4)}-${ver.slice(4, 6)}-${ver.slice(6, 8)}`;
-  }
-  return ver;
 }
 
 /**
@@ -349,7 +339,15 @@ ${
       const confJp = formatDistroConfidenceJp(inf.confidence);
       const releaseDisplay = formatDistroReleaseDisplay(t);
 
-      const evidenceDetails = (inf.evidence || []).map((e) => {
+      // 同一行内の同じ「ヘッダー: 値」（ヘッダー名は大文字・小文字を区別せず、値は完全一致）を最初に出た順で重複排除する
+      const seenEvidenceKeys = new Set<string>();
+      const uniqueEvidence = (inf.evidence || []).filter((e) => {
+        const key = `${e.header.toLowerCase()}\u0000${e.value}`;
+        if (seenEvidenceKeys.has(key)) return false;
+        seenEvidenceKeys.add(key);
+        return true;
+      });
+      const evidenceDetails = uniqueEvidence.map((e) => {
         return `${formatMarkdownCodeSpan(e.header, { inTable: true })}: ${formatMarkdownCodeSpan(e.value, { inTable: true })}`;
       }).join('<br>');
 
@@ -508,6 +506,8 @@ ${expandedTechnologies.length > 0 ? expandedTechnologies.map((t) => {
     ? `${t.distroHint || 'Linux'} ディストリビューションのセキュリティ情報を確認${typeof displayInfo.upstreamAdvisoriesCount === 'number' ? `（参考: 上流版では ${displayInfo.upstreamAdvisoriesCount} 件）` : ''}`
     : isUnknownVersion
     ? '評価不可（バージョン不明）'
+    : displayInfo.isLegacyFormat
+    ? '評価不可（照合結果なし）'
     : displayInfo.isZeroCoverage
     ? '評価不可（収録対象外）'
     : '現状維持';

@@ -1252,11 +1252,16 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
   }
 
   const advMeta = getAdvisoryDbMetadata();
-  let advDbVersion = advMeta.dataVersion || '2026.10';
-  if (/^\d{8}$/.test(advDbVersion)) {
-    advDbVersion = `${advDbVersion.slice(0, 4)}-${advDbVersion.slice(4, 6)}-${advDbVersion.slice(6, 8)}`;
+  // DB の版が取れない場合（空や既定値 unknown かつ generatedAt も空）は仮の値で埋めず未定義にする
+  const rawDataVersion =
+    advMeta.dataVersion && advMeta.dataVersion !== 'unknown' ? advMeta.dataVersion : '';
+  let advDbVersion: string | undefined;
+  if (/^\d{8}$/.test(rawDataVersion)) {
+    advDbVersion = `${rawDataVersion.slice(0, 4)}-${rawDataVersion.slice(4, 6)}-${rawDataVersion.slice(6, 8)}`;
   } else if (advMeta.generatedAt) {
     advDbVersion = advMeta.generatedAt.slice(0, 10);
+  } else {
+    advDbVersion = rawDataVersion || undefined;
   }
 
   const rawReport: InspectionReport = {
@@ -1266,7 +1271,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     inspectedAt: new Date().toISOString(),
     extensionVersion: EXTENSION_VERSION,
     rulesVersion: RULES_VERSION,
-    advisoryDatabaseVersion: advDbVersion,
+    ...(advDbVersion !== undefined ? { advisoryDatabaseVersion: advDbVersion } : {}),
     coverage,
     ...(interstitial ? { interstitial } : {}),
     summary: {

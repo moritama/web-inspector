@@ -68,3 +68,13 @@
   - 採用: ダッシュボードのライブラリの表の「推奨対応」の列で、古い形式の技術に「現状維持」を出さないことのテストを追加し、設計メモの実装の方針に追記した（K3: 断定しない）
   - 採用: ポップアップの技術の詳細で、古い形式の技術の見出しに「No Match」を出さないことをテストで確かめるようにした
 - ロックの後の確認（L1）が、コミット済みの T02 の受け入れテストを「設計で変えていないテスト」と誤って判定して止まった（キットの不具合。キットを直した）。ロックの変更は退避から人が戻した
+
+## T02 実装  (2026-12-02 01:57)
+- 変更ファイル: src/shared/advisory-display.ts, src/detection/advisory.ts, src/background/service-worker.ts, popup.html, dashboard.html, src/popup/popup.ts, src/popup/render.ts, src/dashboard/dashboard.ts, src/dashboard/render.ts, src/export/csv.ts, src/export/markdown.ts
+- 判断したこと:
+  - H4: `src/shared/advisory-display.ts` に `formatAdvisoryDbVersion` を追加（空・未定義・null → `'不明'`、8 桁の数字 → `YYYY-MM-DD`、その他 → そのまま）し、`src/export/markdown.ts` の重複定義を削除して共有関数に一本化した。ポップアップ（`src/popup/popup.ts`）・ダッシュボード（`src/dashboard/dashboard.ts`）・CSV（`src/export/csv.ts`）・Markdown（`src/export/markdown.ts`）でこれを使用し、`popup.html`・`dashboard.html` の初期文言および `src/detection/advisory.ts` の `ADVISORY_DB_VERSION` のフォールバックを `'不明'` に変更した。`executeInspection`（`src/background/service-worker.ts`）では `dataVersion` が空または `'unknown'` かつ `generatedAt` も空のとき `advisoryDatabaseVersion` を設定しないようにした
+  - H5: `src/shared/advisory-display.ts` に `LEGACY_ADVISORY_STATUS_LABEL` と `AdvisoryDisplayInfo.isLegacyFormat` を追加した。4 つの照合情報がすべて欠落している場合のみ古い形式と判定し（`advisories: []` は照合情報ありとみなす）、優先順を「既知脆弱性あり → ディストリ版（Needs Review）→ 古い形式 → 0 件」とし、古い形式のとき `isZeroCoverage` を `false` にした。ポップアップ（`renderTechModalHtml`）・ダッシュボード（`renderLibrarySecurityTableHtml`）・CSV・Markdown でディストリ版の次・0 件の前に古い形式の分岐を入れ、見出しに `'No Match'` や推奨対応に `'現状維持'` / `'評価不可（収録対象外）'` が出ないようにした
+  - H6: `src/export/markdown.ts` の「OS リリースの推定 (distroInference)」表の根拠列でのみ、`e.header.toLowerCase()` と `e.value` の組（`\u0000` 区切り）をキーに `filter` で最初に出た順を保って重複排除した（`inf.evidence` 本体は変更しない）
+  - 型検査（`npx tsc --noEmit`）は成功（exit code 0）。`src/`（同梱 DB 除く）・`popup.html`・`dashboard.html` に仮の日付・仮の版が残っていないことを確認済み
+- 外部の事実: 設計メモ T02 の記載を引用（HTTP のフィールド名は大文字・小文字を区別しない（RFC 9110 §5.1）、値については一般的な規定なし（§5.5）— https://www.rfc-editor.org/rfc/rfc9110.html （2026-12-02））
+- 未解決: なし（Vitest・ビルド・lint はスクリプト側で実行）

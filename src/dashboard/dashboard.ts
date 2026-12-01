@@ -6,6 +6,7 @@
 import { downloadCsvFile } from '../export/csv';
 import { downloadJsonFile } from '../export/json';
 import { downloadMarkdownReport } from '../export/markdown';
+import { formatAdvisoryDbVersion } from '../shared/advisory-display';
 import { compareReportsEnhanced } from '../storage/diff';
 import {
   DetectedTechnology,
@@ -260,7 +261,7 @@ function renderDashboard(report: InspectionReport): void {
       : baseText;
   }
   if (dashAdvisoryDbDateEl) {
-    dashAdvisoryDbDateEl.textContent = `🛡️ 脆弱性DB: ${report.advisoryDatabaseVersion || '2026-10-23'}`;
+    dashAdvisoryDbDateEl.textContent = `🛡️ 脆弱性DB: ${formatAdvisoryDbVersion(report.advisoryDatabaseVersion)}`;
   }
 
   // サマリーカード

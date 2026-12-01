@@ -23,6 +23,7 @@ import {
   renderTechModalHtml,
 } from './render';
 import { DATA_SOURCES_VIEW_ID } from '../shared/data-sources';
+import { formatAdvisoryDbVersion } from '../shared/advisory-display';
 
 let currentReport: InspectionReport | null = null;
 
@@ -191,7 +192,7 @@ function renderReport(report: InspectionReport): void {
   // 4. 脆弱性DB更新日表示
   const advisoryDbBarEl = document.getElementById('advisoryDbBar');
   if (advisoryDbBarEl) {
-    const dbVer = report.advisoryDatabaseVersion || '2026-10-23';
+    const dbVer = formatAdvisoryDbVersion(report.advisoryDatabaseVersion);
     advisoryDbBarEl.textContent = `🛡️ 脆弱性DB更新日: ${dbVer}`;
   }
 }

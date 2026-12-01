@@ -324,6 +324,9 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
           : '';
       headingStatus = `Needs Review (${escapeHtml(statusLabel)})`;
       statusText = `${tech.distroHint || 'Linux'} のディストリビューション版です。セキュリティ修正がバックポートされている可能性があるため、バージョン番号だけでは脆弱性の有無を断定できません。${upstreamRef}（収録 ${displayInfo.count} 件・取得元: ${displayInfo.sourcesText}・dataVersion: ${displayInfo.dataVersion}）`;
+    } else if (displayInfo.isLegacyFormat) {
+      headingStatus = '照合結果なし（古い形式）';
+      statusText = displayInfo.statusLabel;
     } else if (displayInfo.isZeroCoverage) {
       headingStatus = '収録なし (Not Covered)';
       statusText = `この技術の脆弱性は収録していません（dataVersion: ${displayInfo.dataVersion}）。`;

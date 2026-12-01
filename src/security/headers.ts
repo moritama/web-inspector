@@ -4,7 +4,8 @@
  */
 
 import { SecurityCheckResult } from '../shared/types';
-import { parseSfDictionary, type SfItem, type SfMember } from '../shared/structured-fields';
+import { parseSfDictionary, type SfBareItem, type SfItem, type SfMember } from '../shared/structured-fields';
+import { parseOrigin } from '../shared/url-origin';
 import {
   PERMISSIONS_POLICY_FEATURES_CHECKED_AT,
   PERMISSIONS_POLICY_FEATURES_SOURCE_URL,
@@ -632,10 +633,17 @@ export function checkHttpHeaders(
         });
       }
 
-      // SEC-PERM-04: 無視される許可の項目 (v1.8.3 T03 / H3, H4)
+      // SEC-PERM-04: 無視される許可の項目 (v1.8.3 T03 / H3, H4, v1.8.4 T03 / H8)
       const wholeIgnored: { feature: string; display: string }[] = [];
       const itemIgnored: { feature: string; display: string }[] = [];
       const perm04Observed: string[] = [];
+      let hasQuotedSelf = false;
+
+      const isValidPolicyItem = (val: SfBareItem, allowStar: boolean): boolean =>
+        (val.type === 'token' && (val.value === 'self' || (allowStar && val.value === '*'))) ||
+        (val.type === 'string' && parseOrigin(val.value) !== null);
+      const isQuotedSelfString = (val: SfBareItem): boolean =>
+        val.type === 'string' && /^[sS][eE][lL][fF]$/.test(val.value);
 
       // SEC-PERM-05: 廃止された機能名・一覧に無い機能名 (v1.8.3 T03 / H4, §3.3)
       const retiredFeatures: string[] = [];
@@ -649,20 +657,22 @@ export function checkHttpHeaders(
 
         if (allowlist.member.kind === 'item') {
           const val = allowlist.member.value;
-          const isValidItem = (val.type === 'token' && (val.value === '*' || val.value === 'self')) || val.type === 'string';
-          if (!isValidItem) {
+          if (!isValidPolicyItem(val, true)) {
             isWhole = true;
+            if (isQuotedSelfString(val)) {
+              hasQuotedSelf = true;
+            }
           }
         } else if (allowlist.member.kind === 'innerlist') {
           const hasStar = allowlist.member.items.some((i) => i.value.type === 'token' && i.value.value === '*');
           if (!hasStar) {
-            const hasInvalidItem = allowlist.member.items.some((i) => {
-              const val = i.value;
-              const isValid = (val.type === 'token' && val.value === 'self') || val.type === 'string';
-              return !isValid;
-            });
-            if (hasInvalidItem) {
-              isItem = true;
+            for (const i of allowlist.member.items) {
+              if (!isValidPolicyItem(i.value, false)) {
+                isItem = true;
+                if (isQuotedSelfString(i.value)) {
+                  hasQuotedSelf = true;
+                }
+              }
             }
           }
         }
@@ -693,15 +703,21 @@ export function checkHttpHeaders(
         if (wholeIgnored.length > 0) {
           const wholeNames = wholeIgnored.map((x) => x.feature).join(', ');
           descParts.push(
-            `${wholeNames} の値が許可リストの形（*、self、二重引用符で囲んだオリジン、括弧のリスト）ではないため、ブラウザはその機能の指定全体を無視します。意図した制限や許可が効かず、機能は既定の許可のままです。`
+            `${wholeNames} の値が許可リストの形（*、self、二重引用符で囲んだオリジン、括弧のリスト）ではないため、ブラウザはその機能の指定全体を無視する可能性があります。その場合、意図した制限や許可が効かず、機能は既定の許可のままです。`
           );
         }
         if (itemIgnored.length > 0) {
           const itemNames = itemIgnored.map((x) => x.feature).join(', ');
           descParts.push(
-            `${itemNames} の括弧のリストに、許可リストとして扱われない項目（引用符の無いオリジンなど）があります。ブラウザはその項目だけを無視し、残りの項目で許可を決めます。`
+            `${itemNames} の括弧のリストに、許可リストとして扱われない項目（引用符の無いオリジン、URL として解釈できない文字列など）があります。ブラウザはその項目だけを無視する可能性があります（その場合、残りの項目で許可が決まります）。`
           );
         }
+
+        const baseRecommendation =
+          'オリジンは二重引用符で囲み、括弧のリストに入れてください（例: camera=(self "https://a.example")）。機能を無効にするなら camera=() と書きます。';
+        const recommendation = hasQuotedSelf
+          ? `${baseRecommendation} "self" のように self を二重引用符で囲むと、ブラウザはその項目を無視する可能性があります。self は引用符を付けずに書きます。`
+          : baseRecommendation;
 
         results.push({
           checkId: 'SEC-PERM-04',
@@ -711,8 +727,7 @@ export function checkHttpHeaders(
           severity: 'info',
           observed: perm04Observed.join(', '),
           description: descParts.join(' '),
-          recommendation:
-            'オリジンは二重引用符で囲み、括弧のリストに入れてください（例: camera=(self "https://a.example")）。機能を無効にするなら camera=() と書きます。',
+          recommendation,
           referenceUrls: ['https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy'],
           scope: url,
         });

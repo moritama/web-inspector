@@ -97,3 +97,15 @@
   - 採用: E2E の 450px の追加先を検証 8（`popup450Targets`。技術一覧の行を必須とする）から検証 11（`permPolicyTargets`、`hasFinding: true`。セキュリティタブとモーダルを開く）に直した（設計メモの実装の方針 5）
   - 採用: SEC-PERM-04 の description の 2 つの文面を、どの値でも断定しない形（「可能性」。「無視します」「無視し、」を使わない。語句の指定全体・既定の許可・項目だけは残す）にする方針にし、`"self"` の付かない値を含む陽性 8・陰性 3 のテストを足した（§4.2・K3）。既存テストは語句だけを見ており期待値は変わらない
   - expectRed は 114 件のうち 73 件（足した 11 件はすべて実装の前に失敗）
+
+## T03 実装  (2026-12-02 02:15)
+- 変更ファイル: src/shared/url-origin.ts, src/security/headers.ts, src/security/csp-extras.ts, test-server/server.mjs, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - H7: `parseReportingEndpoints`（`src/security/csp-extras.ts`）の本体全体（入力配列の長さ・要素の型チェックを含む）を `try { ... } catch { return new Set(); }` に入れ、メンバーが `kind === 'item'` かつ `value.type === 'string'` で、`new URL(member.value.value)` が例外を投げない項目のみキーに追加した（パラメーターは無視、引数は増やさず絶対 URL のみ許可、`URL.canParse` は使わない）
+  - H8: `src/shared/url-origin.ts` を新規作成し、`parseOrigin` で `new URL` による解釈、`protocol === 'file:'` 除外、`origin === 'null'` 除外を実装した
+  - H8: `checkHttpHeaders`（`src/security/headers.ts`）の SEC-PERM-04 判定で `parseOrigin` を用いて string 項目（値そのもの・Inner List 内）を検証し、無効な string が ASCII 大文字小文字を区別せず `"self"` の場合は全機能共通フラグを立てて `recommendation` に案内の 1 文を足した（`hasStar` の Inner List は従来どおり SEC-PERM-02 扱い）
+  - K3: SEC-PERM-04 の `description`（指定全体／項目だけの 2 通り）を「無視される可能性があります」の断定しない表現に改めた（既存の語句「指定全体」「既定の許可」「項目だけ」は維持）
+  - 確認ページ: `test-server/server.mjs` に `/permissions-policy-quoted-self`（`TEST_PAGES` およびハンドラー）を追加し、`scripts/test-e2e-smoke.mjs` の検証 11（`permPolicyTargets`）に `hasFinding: true` で追加した（既存の `/permissions-policy-ok` は未変更）
+  - 検証: `./node_modules/.bin/tsc --noEmit`、`node --check test-server/server.mjs`、`node --check scripts/test-e2e-smoke.mjs` がすべて終了コード 0 で成功
+- 外部の事実: 設計メモ T03 の記載を引用（W3C Reporting §3.2・§3.3（https://w3c.github.io/reporting/ 、Editor's Draft 22 September 2026）、W3C Permissions Policy §5.2・§9.2・§9.3（https://w3c.github.io/webappsec-permissions-policy/ 、Editor's Draft 16 November 2026）、URL Standard「origin」（https://url.spec.whatwg.org/#concept-url-origin 、Last Updated 19 November 2026）。いずれも 2026-12-02 確認）
+- 未解決: なし（Vitest・ビルド・lint・E2E はスクリプト側または人により実行）

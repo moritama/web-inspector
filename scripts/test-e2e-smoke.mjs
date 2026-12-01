@@ -1123,6 +1123,7 @@ export async function runSmokeTest() {
       { url: 'http://localhost:3000/permissions-policy-unquoted-origin', label: 'permissions-policy-unquoted-origin', hasFinding: true },
       { url: 'http://localhost:3000/permissions-policy-retired', label: 'permissions-policy-retired', hasFinding: true },
       { url: 'http://localhost:3000/permissions-policy-csp-style', label: 'permissions-policy-csp-style', hasFinding: true },
+      { url: 'http://localhost:3000/permissions-policy-quoted-self', label: 'permissions-policy-quoted-self', hasFinding: true },
     ];
 
     let okAttentionCount = null;

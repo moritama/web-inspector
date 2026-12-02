@@ -1,6 +1,6 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
-**対象バージョン：** v1.8.3  
+**対象バージョン：** v1.8.4  
 **最終更新日：** 2026年11月25日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
@@ -498,7 +498,7 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
   - `SEC-CSPX-TT-01` (`info` / `info`): 強制の CSP が存在し、どの強制ポリシーにも `require-trusted-types-for 'script'` が指定されていない場合に出力します。
   - `SEC-CSPX-UIR-01` (`info` / `info`): 混在コンテンツが検出されていて、強制ポリシーに `upgrade-insecure-requests` が指定されていない場合に出力します（CSP が全くない場合も含みます）。
   - `SEC-CSPX-FORM-01` (`warning` / `low`): 強制の CSP が存在し、どの強制ポリシーにも `form-action` が指定されていない場合に出力します（`default-src` にフォールバックしないため）。
-  - `SEC-CSPX-REPORT-01` (`info` / `info`): HTTP レスポンスヘッダーの CSP ポリシーで `report-to` に指定されたエンドポイントグループ名が、`Reporting-Endpoints` ヘッダーに定義されていない場合に出力します（meta タグの CSP は対象外）。
+  - `SEC-CSPX-REPORT-01` (`info` / `info`): HTTP レスポンスヘッダーの CSP ポリシーで `report-to` に指定されたエンドポイントグループ名が、`Reporting-Endpoints` ヘッダーに定義されていない場合に出力します（meta タグの CSP は対象外）。`Reporting-Endpoints` は RFC 9651 の Dictionary として解析し、値が string（文字列）で絶対 URL として解釈できる項目だけをエンドポイントとして数えます（相対 URL・string でない値・URL でない値の項目は読み飛ばし、パラメーターは無視します。http のエンドポイントもキーとして数えます）。
 
 ### 8.3 HTTPセキュリティヘッダー・HTTPS・混在コンテンツ・廃止済みタグ診断 (`src/security/headers.ts`, `https.ts`, `domain-analyzer.ts`)
 - **HSTS (`Strict-Transport-Security` / T11, v1.8.0 T03)**: `max-age` の数値を検証し、未設定・`max-age=0`・不正値・および **1 日（86400 秒）未満**の短期間設定は `warning`（`medium`）、1 日以上 1 年（31536000 秒）未満は `warning`（`low`）とします。`max-age` が 1 年未満で `preload` が指定されている場合は SEC-HSTS-02 の 1 行にまとめ、説明に「preload の登録条件も満たしていない」旨を追記します。`SEC-HSTS-03`（`info`）は、`max-age` が 1 年以上かつ `preload` があり `includeSubDomains` だけが未指定の場合にのみ出力します。
@@ -512,7 +512,7 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
   - `SEC-XXSS-01` (`info` / `info`): `X-XSS-Protection` に旧式の値 `1` または `1; mode=block` が指定されている場合に出力します（モダンブラウザでは非推奨であり、`0` またはヘッダー削除を推奨）。
   - `SEC-PERM-02` (`warning` / `low`): `Permissions-Policy` で強い権限 9 つ（`camera`, `microphone`, `geolocation`, `payment`, `usb`, `hid`, `serial`, `bluetooth`, `display-capture`）のいずれかが `*`（ワイルドカード）で許可されている場合に出力します（複数該当時は 1 件に集約）。
   - `SEC-PERM-03` (`info` / `info`): `Permissions-Policy` の構文が RFC 9651 Dictionary として解析できない場合に出力します。案内は見つかった書き方（単引用符・Feature-Policy の書き方・大文字・余分なカンマ）に合わせて提示します。
-  - `SEC-PERM-04` (`info` / `info`): `Permissions-Policy` の許可の項目で無視される記述がある場合に出力します。値そのものが許可リストの形でない場合はその機能の「指定全体」が無視され既定の許可のままとなり、括弧のリスト内の引用符の無いオリジンなどの構文違反は「項目だけ」が無視されます（要確認件数は増やしません）。
+  - `SEC-PERM-04` (`info` / `info`): `Permissions-Policy` の許可の項目で、ブラウザが無視する可能性のある記述がある場合に出力します。値そのものが許可リストの形でない場合はその機能の「指定全体」が無視され既定の許可のままとなる可能性があり、括弧のリスト内の引用符の無いオリジンや、URL として解釈できない・origin が opaque な string（`"self"`・`"*"`・`"a.example"`・`"data:text/plain,x"` など）は「項目だけ」が無視される可能性があります。string は URL として解釈でき origin が opaque でないとき（パス付きなら origin で判断）だけ有効とみなします。`"self"` のときは、self を引用符なしで書く案内を足します（要確認件数は増やしません）。
   - `SEC-PERM-05` (`info` / `info`): `Permissions-Policy` に機能名の一覧で廃止（Retired）された名前、または一覧に無い名前が指定されている場合に出力します（Proposed・Experimental の名前は指摘しません。一覧に無い名前は断定を避け「ブラウザが認識しない可能性がある」と通知します。要確認件数は増やしません）。
   - ※機能名の判定には機能名一覧ファイル `src/shared/permissions-policy-features.json`（区分・出典 URL・確認日つき）を使用します。出典 URL は `https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md` であり、週次の照合スクリプト（`scripts/advisories/check-permissions-policy-features.mjs`）で追従を確認します。
 - **HTTPS と証明書の対象外明示・混在コンテンツ URL 表示 (T06, T11)**:

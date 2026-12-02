@@ -148,3 +148,15 @@
 - 外部の事実: 拡張機能の詳細の切り替えの表記「Allow in incognito」（https://support.google.com/chrome_webstore/answer/2664769 ）・「シークレット モードでの実行を許可する」（同 ?hl=ja）、シークレットでの実行は利用者が制御する設定（https://developer.chrome.com/docs/extensions/reference/api/extension#method-isAllowedIncognitoAccess ）、manifest の incognito の既定は spanning（https://developer.chrome.com/docs/extensions/reference/manifest/incognito ）。いずれも 2026-12-02 確認
 - 期待値を変えた既存テスト: なし
 - 未解決: 「既定ではシークレットウィンドウで動かない」は H3 の決定どおりに書かせるが、上の一次資料には既定値（オフ）の明記が見つからなかった（未確認）。人が chrome://extensions で既定の状態を確かめる
+
+## T05 実装  (2026-12-02 09:45)
+- 変更ファイル: package.json, package-lock.json, public/manifest.json, src/detection/rules/index.ts, src/background/service-worker.ts, src/popup/popup.ts, src/dashboard/dashboard.ts, src/export/markdown.ts, src/export/csv.ts, popup.html, dashboard.html, PRIVACY_POLICY.md, THIRD_PARTY_NOTICES.md, README.md, docs/MAINTENANCE_GUIDE.md, docs/DETECTION_SPECIFICATION.md
+- 判断したこと:
+  - 版上げ: package.json・package-lock.json（ルートの version と `packages[""].version` の 2 か所のみ）・public/manifest.json（4 つ目の数字は付けず `1.8.4`、`incognito` は追加せず）・`RULES_VERSION`・service-worker / popup / dashboard / markdown / csv のフォールバック文字列・popup.html / dashboard.html のバッジ・README.md のバッジ / 見出し / 目次・DETECTION_SPECIFICATION.md の対象バージョンを `1.8.4` に更新した（AngularJS の最終版 `1.8.3` は変更せず維持）
+  - PRIVACY_POLICY（H3）: 第 2 章の英語・日本語それぞれに、シークレットウィンドウの動作条件（「Allow in incognito」／「シークレット モードでの実行を許可する」と既定では動作しない旨）、調査履歴に保存しないこと、レスポンスヘッダーをメモリだけに保持しタブを閉じるか拡張機能が停止すると消えることを追記し、第 3 章および第 4 章（`webRequest`）にも整合する説明を足した（既存の通常履歴・Set-Cookie・SRI の記述は維持し、英語行には日本語を混在させない）
+  - THIRD_PARTY_NOTICES（§5.3）: KEV と Public Suffix List の「加工の有無」から末尾の括弧書き「（加工）」等を除き、他の行と同じ「…ています」の文に揃えた（PSL の `MPL 2.0` 表記、Ubuntu の CC BY-SA 4.0 表記、Debian の節は完全維持）
+  - README・MAINTENANCE_GUIDE（§5.3）: 両方に `release.yml` の提出失敗時（ダッシュボードでの手動提出または `gh run rerun <実行ID> --failed`）と、版上げ作業中に開いた週次 DB 更新 PR の扱い（マージせず、`advisory-db-update.yml` を手動実行／Run workflow して作り直す）を追記した。保守ガイドの 2.10 には「機能名の一覧の照合」の読み方（`renderPermissionsPolicyFeaturesDriftSection` の出力に合わせた「なし」「ずれ」「未確認」「記録なし」の 4 通りと「追加」「削除」「区分の移動」・`permissionsPolicyFeaturesDrift`）を追加した
+  - DETECTION_SPECIFICATION（H7・H8）: `SEC-PERM-04` の定義行（1 行のまま、`info` / `info`・「指定全体」「項目だけ」維持）に URL・origin・opaque・`"self"` の条件と断定しない表現（「可能性」）を追記し、`SEC-CSPX-REPORT-01` に `Reporting-Endpoints` の扱い（string かつ絶対 URL の項目のみ計上、パラメーター無視、http も計上）を追記した
+  - 検証: `./node_modules/.bin/tsc --noEmit` が終了コード 0 で成功
+- 外部の事実: 設計メモ T05 の記載を引用（拡張機能の詳細の切り替え表記「Allow in incognito」— https://support.google.com/chrome_webstore/answer/2664769 、「シークレット モードでの実行を許可する」— 同 `?hl=ja`、利用者制御設定 — https://developer.chrome.com/docs/extensions/reference/api/extension#method-isAllowedIncognitoAccess 、manifest の `incognito` 既定は `"spanning"` — https://developer.chrome.com/docs/extensions/reference/manifest/incognito 。いずれも 2026-12-02 確認）
+- 未解決: なし（Vitest・ビルド・lint・link check・目視確認はスクリプト側または人により実行。なお「既定ではシークレットウィンドウで動かない」の一次資料上の既定値明記は設計メモ同様未確認のため、強い断定表現は避けて記載）

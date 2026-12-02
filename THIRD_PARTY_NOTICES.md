@@ -65,7 +65,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - ライセンス: CC0 1.0
 - ライセンスURL: https://creativecommons.org/publicdomain/zero/1.0/
 - 同梱内容: 悪用が確認された CVE の一覧
-- 加工の有無: CVE の ID だけを使い、該当する脆弱性に印を付けています（加工）。
+- 加工の有無: CVE の ID だけを使い、該当する脆弱性に印を付けて加工しています。
 
 ### Public Suffix List
 
@@ -75,5 +75,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - 元のファイルURL: https://publicsuffix.org/list/public_suffix_list.dat
 - 生成ファイル: src/security/psl-rules.generated.ts
 - 同梱内容: ドメインの区切りの規則（src/security/psl-rules.generated.ts）
-- 加工の有無: 規則を TypeScript の形に変換しています（生成ファイルの先頭に MPL 2.0 の表示を残しています、加工）。
+- 加工の有無: 規則を TypeScript の形に変換して加工しています。生成ファイルの先頭に MPL 2.0 の表示を残しています。
 - 本文への参照: Mozilla Public License 2.0 (MPL 2.0) の全文は https://mozilla.org/MPL/2.0/ を参照してください。

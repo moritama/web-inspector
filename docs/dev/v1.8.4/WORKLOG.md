@@ -160,3 +160,15 @@
   - 検証: `./node_modules/.bin/tsc --noEmit` が終了コード 0 で成功
 - 外部の事実: 設計メモ T05 の記載を引用（拡張機能の詳細の切り替え表記「Allow in incognito」— https://support.google.com/chrome_webstore/answer/2664769 、「シークレット モードでの実行を許可する」— 同 `?hl=ja`、利用者制御設定 — https://developer.chrome.com/docs/extensions/reference/api/extension#method-isAllowedIncognitoAccess 、manifest の `incognito` 既定は `"spanning"` — https://developer.chrome.com/docs/extensions/reference/manifest/incognito 。いずれも 2026-12-02 確認）
 - 未解決: なし（Vitest・ビルド・lint・link check・目視確認はスクリプト側または人により実行。なお「既定ではシークレットウィンドウで動かない」の一次資料上の既定値明記は設計メモ同様未確認のため、強い断定表現は避けて記載）
+
+## REPORT 実装  (2026-12-02 09:49)
+- 変更ファイル: docs/dev/v1.8.4/COMPLETION_REPORT.md, docs/dev/v1.8.4/WORKLOG.md
+- 判断したこと:
+  - `docs/dev/v1.8.4/REPORT_TEMPLATE.md` をもとに `docs/dev/v1.8.4/COMPLETION_REPORT.md` を作成し、すべての `TODO(報告書)` を埋めて解消した。
+  - テスト件数・ビルドサイズ・DB 件数等は `REPORT_DATA.json`（および `scripts/ci/check-size.mjs`、`dist/` のチャンク実測値）から正確に転記した（`passed 4727 / skipped 0 / failed 0`、skip 中のテスト 0 件）。
+  - §3 のモデル・試行回数・retry・所要時間は `.agy-out/kit-summary.json` から転記し、モデル名は `.agy-out/env.txt` と同じ一般名表記（`既定（未指定）`、`Gemini 4 Hydrogen (High)`、`Gemini 4 Neon (High)`）を用いた。
+  - T01 のテストレビュー指摘 0 件時の `consideredPoints` 詳細は本作業環境内に記録ファイルが存在しないため、推測で補わず未収録である旨を正直に記した。
+  - 総合チェックの C14（報告書作成前 FAIL）と C24（報告書作成前 WARN）について、本報告書作成および §8 への確認対象 URL・期待表示の記載で解消する旨を明記した。
+  - §10 の夜間に止まったタスクとして T02 の L1 誤判定停止（`e9b6e13`）と人による復元・再実行（`cdf734e`）の経緯を記載し、一般公開の残り・機能名一覧および OS 対応表の保守・改善点を指示書の要点に沿って記載した。
+- 外部の事実: なし（T01〜T05 設計メモ・WORKLOG 記載の一次資料 URL・確認日を §8 へ集約転記）
+- 未解決: E2E（`npm run test:e2e`）および §8 の目視確認・実機確認項目（夜間モードのため人が実施）

@@ -134,3 +134,17 @@
   - 検証: `./node_modules/.bin/tsc --noEmit`、`node --check scripts/advisories/pr-plan.mjs`、`node --check scripts/validate-advisories.mjs` がすべて終了コード 0 で成功
 - 外部の事実: なし（設計メモ T04 の記載どおり）
 - 未解決: なし（Vitest・build-db・lint はスクリプト側で実行）
+
+## T05 設計  (2026-12-02 09:42)
+- 変更ファイル: docs/dev/v1.8.4/design/T05.md（新規）、tests/release-docs-privacy-notices.test.ts（新規）
+- 判断したこと:
+  - 版上げの一致は既存のテスト（spec-integrity・release-docs・release-version・release-docs-permissions-policy・advisory-db-invariants）が package.json の版で確かめるので変えない。「衛生チェックが 1.8.4 で通る」は、package.json の版と次のパッチ版の両方での検査に言い直した（版 1.8.3 の T06 と同じ）。印の無い直書きの検出（陰性）は一時ディレクトリ（os.tmpdir()）で確かめる
+  - PRIVACY_POLICY（H3）は第 2 章・第 3 章の本文で、日本語の行・英語の行それぞれに要点の語がそろうことを見る（一字一句は見ない）。manifest に incognito を足さないことも陰性で確かめる
+  - THIRD_PARTY_NOTICES は「加工）」がどこにも無いこと、各「加工の有無」の行が「…ています」の文であること、Ubuntu の加工と CC BY-SA 4.0 が分かること。Debian の節は git の履歴を読まず（CI の浅い clone）、起点の節をテストの定数に持って全体で比べる
+  - 保守ガイドの「機能名の一覧の照合」の読み方は、結果の表記を実装（renderPermissionsPolicyFeaturesDriftSection）から取って比べる（文書と実装のずれを防ぐ）
+  - DETECTION_SPECIFICATION の SEC-PERM-04 の行に URL・origin・opaque・`"self"`・「可能性」、SEC-CSPX-REPORT-01 の節に Reporting-Endpoints の絶対 URL・string・パラメーターの扱い
+  - check-links.mjs は docs/ と README しか見ないので、PRIVACY_POLICY・THIRD_PARTY_NOTICES の相対リンクの実在もテストで確かめる
+  - 新しいファイル 31 件のうち 17 件が文書がまだ無いことで落ち、14 件が通る（expectRed は false）
+- 外部の事実: 拡張機能の詳細の切り替えの表記「Allow in incognito」（https://support.google.com/chrome_webstore/answer/2664769 ）・「シークレット モードでの実行を許可する」（同 ?hl=ja）、シークレットでの実行は利用者が制御する設定（https://developer.chrome.com/docs/extensions/reference/api/extension#method-isAllowedIncognitoAccess ）、manifest の incognito の既定は spanning（https://developer.chrome.com/docs/extensions/reference/manifest/incognito ）。いずれも 2026-12-02 確認
+- 期待値を変えた既存テスト: なし
+- 未解決: 「既定ではシークレットウィンドウで動かない」は H3 の決定どおりに書かせるが、上の一次資料には既定値（オフ）の明記が見つからなかった（未確認）。人が chrome://extensions で既定の状態を確かめる

@@ -162,8 +162,8 @@ describe('v1.8.3 T03: SEC-PERM-04 — 陰性（ブラウザが受け付ける書
     'camera=(self);report-to=main',
     `camera=(self;foo=1 "${ORIGIN_A}";bar)`,
     'geolocation=(), camera=(), microphone=()',
-    // 設計の決定: string の中身（オリジンとして正しいか）は判定しない（設計メモ「仕様の解釈」）
-    'camera=("*.example.test")',
+    // v1.8.3 の設計では string の中身を判定しなかった。H8 から string は URL・origin として確かめる
+    // （スキームの無い "*.example.test" は陽性に移した。tests/permissions-policy-string-origin.test.ts）
     'geolocation=(self "https://*.example.test")',
   ])('陰性: %j では SEC-PERM-04 が出ない', (value) => {
     expect(byId(runPP([value]), 'SEC-PERM-04')).toEqual([]);

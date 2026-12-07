@@ -180,7 +180,7 @@
     "algorithm": "sha256",
     "target": "libraries",
     "digest": "8d6835ef4bbce7ba28396b3bd5568c282e260e98822d38f52b9cc0f19aa918c8",
-    "distroDigest": "eabb9e73abc13babaf8ed555a2f6ad87bb2d121a9819bc2a47f923a8cd4b2b0f"
+    "distroDigest": "352c1ba71216f298ca3c8634b3dbc1a12e710fd285f8175c400b9c89903f0af3"
   },
   "libraries": {
     "jquery": {
@@ -10023,11 +10023,12 @@
           "3.5.4",
           "3.5.5",
           "3.5.6",
-          "3.5.7"
+          "3.5.7",
+          "3.5.9"
         ],
         "sourcePackage": "openssl",
-        "verifiedAt": "2026-11-14",
-        "evidenceUrl": "https://tracker.debian.org/media/packages/o/openssl/changelog-3.5.7-1deb13u3"
+        "verifiedAt": "2026-12-01",
+        "evidenceUrl": "https://tracker.debian.org/media/packages/o/openssl/changelog-3.5.9-1deb13u1"
       },
       {
         "family": "rhel",

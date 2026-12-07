@@ -10,6 +10,7 @@ import {
   formatDistroCveStatusLabel,
 } from '../shared/distro-display';
 import {
+  formatAdvisoryDbVersion,
   formatAdvisoryRecommendation,
   getEffectiveFixStatus,
   resolveTechAdvisoryDisplayInfo,
@@ -77,13 +78,13 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
   const BOM = '\uFEFF';
 
   // 1. レポートヘッダーサマリー
-  rows.push([`Web Technology & Security Inspector 調査レポート (v${report.extensionVersion || '1.8.3'})`].map(escapeCsv).join(','));
+  rows.push([`Web Technology & Security Inspector 調査レポート (v${report.extensionVersion || '1.8.4'})`].map(escapeCsv).join(','));
   rows.push(['調査日時', report.inspectedAt].map(escapeCsv).join(','));
   rows.push(['調査対象URL', report.url].map(escapeCsv).join(','));
   rows.push(['ホスト名', report.hostname].map(escapeCsv).join(','));
-  rows.push(['ツールバージョン', report.extensionVersion || '1.8.3'].map(escapeCsv).join(','));
+  rows.push(['ツールバージョン', report.extensionVersion || '1.8.4'].map(escapeCsv).join(','));
   rows.push(['ルールバージョン', report.rulesVersion].map(escapeCsv).join(','));
-  rows.push(['脆弱性DBバージョン', report.advisoryDatabaseVersion || '2026.10'].map(escapeCsv).join(','));
+  rows.push(['脆弱性DBバージョン', formatAdvisoryDbVersion(report.advisoryDatabaseVersion)].map(escapeCsv).join(','));
   rows.push(['HTTPS利用', report.summary.isHttps ? 'はい' : 'いいえ (HTTP)'].map(escapeCsv).join(','));
   rows.push(['要確認項目数', report.summary.requiresAttentionCount].map(escapeCsv).join(','));
   rows.push(['EOL該当数', report.summary.librarySecurity?.eolCount ?? 0].map(escapeCsv).join(','));
@@ -133,10 +134,12 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
 
       const advisoryIds = tech.advisories && tech.advisories.length > 0
         ? tech.advisories.map((a) => a.id).join('; ')
-        : displayInfo.isZeroCoverage
-        ? 'この技術の脆弱性は収録していません'
         : displayInfo.isDistro
         ? displayInfo.statusLabel
+        : displayInfo.isLegacyFormat
+        ? displayInfo.statusLabel
+        : displayInfo.isZeroCoverage
+        ? 'この技術の脆弱性は収録していません'
         : '収録 DB 上は該当なし';
 
       const fixStatusText = tech.advisories && tech.advisories.length > 0
@@ -171,6 +174,8 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
         ? 'EOLのため移行・更新推奨'
         : displayInfo.isDistro
         ? `${tech.distroHint || 'Linux'} ディストリビューションのセキュリティ情報を確認${typeof displayInfo.upstreamAdvisoriesCount === 'number' ? `（参考: 上流版では ${displayInfo.upstreamAdvisoriesCount} 件）` : ''}`
+        : displayInfo.isLegacyFormat
+        ? '照合結果がないため、再調査で確認してください'
         : '現状維持';
 
       const detectionMethodText = tech.isCandidateGroup || tech.detectionMethod === 'associated'

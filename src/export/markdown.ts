@@ -7,6 +7,7 @@
  */
 
 import {
+  formatAdvisoryDbVersion,
   formatAdvisoryRecommendation,
   getEffectiveFixStatus,
   resolveTechAdvisoryDisplayInfo,
@@ -147,17 +148,6 @@ export function formatMarkdownCodeSpan(
 }
 
 /**
- * 脆弱性DBバージョン文字列を概要・注記共通の書式（YYYY-MM-DD）に整形する (v1.7.1 T02 / 指摘6)
- */
-function formatAdvisoryDbVersion(rawVersion?: string): string {
-  const ver = rawVersion || '不明';
-  if (/^\d{8}$/.test(ver)) {
-    return `${ver.slice(0, 4)}-${ver.slice(4, 6)}-${ver.slice(6, 8)}`;
-  }
-  return ver;
-}
-
-/**
  * 公式にLTS（Long Term Support）リリース系列を持つ技術かどうかを判定する (v1.7.1 T02 / 指摘6)
  */
 function hasLtsRelease(technology: string): boolean {
@@ -256,7 +246,7 @@ export function generateMarkdownReport(
   const sanitizedUrl = sanitizeUrlForReport(report.url);
   const hostname = report.hostname;
   const inspectedDate = new Date(report.inspectedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-  const extVer = report.extensionVersion || '1.8.3';
+  const extVer = report.extensionVersion || '1.8.4';
   const advDbVer = formatAdvisoryDbVersion(report.advisoryDatabaseVersion);
 
   // 差分分析の計算
@@ -349,7 +339,15 @@ ${
       const confJp = formatDistroConfidenceJp(inf.confidence);
       const releaseDisplay = formatDistroReleaseDisplay(t);
 
-      const evidenceDetails = (inf.evidence || []).map((e) => {
+      // 同一行内の同じ「ヘッダー: 値」（ヘッダー名は大文字・小文字を区別せず、値は完全一致）を最初に出た順で重複排除する
+      const seenEvidenceKeys = new Set<string>();
+      const uniqueEvidence = (inf.evidence || []).filter((e) => {
+        const key = `${e.header.toLowerCase()}\u0000${e.value}`;
+        if (seenEvidenceKeys.has(key)) return false;
+        seenEvidenceKeys.add(key);
+        return true;
+      });
+      const evidenceDetails = uniqueEvidence.map((e) => {
         return `${formatMarkdownCodeSpan(e.header, { inTable: true })}: ${formatMarkdownCodeSpan(e.value, { inTable: true })}`;
       }).join('<br>');
 
@@ -508,6 +506,8 @@ ${expandedTechnologies.length > 0 ? expandedTechnologies.map((t) => {
     ? `${t.distroHint || 'Linux'} ディストリビューションのセキュリティ情報を確認${typeof displayInfo.upstreamAdvisoriesCount === 'number' ? `（参考: 上流版では ${displayInfo.upstreamAdvisoriesCount} 件）` : ''}`
     : isUnknownVersion
     ? '評価不可（バージョン不明）'
+    : displayInfo.isLegacyFormat
+    ? '評価不可（照合結果なし）'
     : displayInfo.isZeroCoverage
     ? '評価不可（収録対象外）'
     : '現状維持';

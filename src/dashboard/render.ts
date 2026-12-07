@@ -309,6 +309,8 @@ export function renderLibrarySecurityTableHtml(techs: DetectedTechnology[]): str
             ? `<div style="font-size:11px;color:var(--text-sub);margin-top:2px;">参考: 上流版では ${displayInfo.upstreamAdvisoriesCount} 件該当（収録 ${displayInfo.count} 件・取得元: ${escapeHtml(displayInfo.sourcesText)}・dataVersion: ${escapeHtml(displayInfo.dataVersion)}）</div>`
             : '';
         cveBadge = `<span class="badge badge-medium" title="${escapeHtml(t.distroHint || 'Linux package')}">Needs Review: ディストリ版（バックポートの可能性）</span>${upstreamRefHtml}`;
+      } else if (displayInfo.isLegacyFormat) {
+        cveBadge = `<span style="color:var(--text-muted);font-size:11px;">${escapeHtml(displayInfo.statusLabel)}</span>`;
       } else if (displayInfo.isZeroCoverage) {
         cveBadge = '<span style="color:var(--text-muted);font-size:11px;">この技術の脆弱性は収録していません</span>';
       } else if (t.offlineMatchStatus === 'Unknown Version' || t.advisoryMatchStatus === 'Needs Review' || !t.version) {
@@ -347,6 +349,8 @@ export function renderLibrarySecurityTableHtml(techs: DetectedTechnology[]): str
             ? `（参考: 上流版では ${displayInfo.upstreamAdvisoriesCount} 件）`
             : '';
         recommendation = `${t.distroHint || 'Linux'} ディストリビューションのセキュリティ情報を確認${upSuffix}`;
+      } else if (displayInfo.isLegacyFormat) {
+        recommendation = '照合結果がないため、再調査で確認してください';
       } else if (t.offlineMatchStatus === 'Unknown Version' && t.version) {
         recommendation = 'パッケージ固有版のため個別セキュリティ情報の確認を推奨';
       }

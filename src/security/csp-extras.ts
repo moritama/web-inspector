@@ -56,28 +56,38 @@ function getDirectiveValues(directives: Record<string, string[]>, name: string):
 }
 
 /**
- * RFC 9651 Dictionary に基づく Reporting-Endpoints ヘッダーの解析 (v1.8.0 T07 / NEW-03b, v1.8.3 T01)
- * 定義されたエンドポイントグループのキー（小文字）を Set として返す。
- * 構文エラーがある場合は定義なし（空の Set）を返す。
+ * RFC 9651 Dictionary に基づく Reporting-Endpoints ヘッダーの解析 (v1.8.0 T07 / NEW-03b, v1.8.3 T01, v1.8.4 T03 / H7)
+ * 値が string かつ絶対 URL として解釈できる項目のみを有効とし、キー（小文字）を Set として返す。
+ * 構文エラーや入力読み取り時の例外がある場合は定義なし（空の Set）を返す。
  */
 export function parseReportingEndpoints(lines?: string[]): Set<string> {
-  const keys = new Set<string>();
-  if (!lines || lines.length === 0) return keys;
-
-  for (const line of lines) {
-    if (typeof line !== 'string') return keys;
-  }
-
   try {
+    const keys = new Set<string>();
+    if (!lines || lines.length === 0) return keys;
+
+    for (const line of lines) {
+      if (typeof line !== 'string') return keys;
+    }
+
     const combined = lines.join(', ');
     const dict = parseSfDictionary(combined);
     if (!dict) return keys;
-    for (const key of dict.keys()) {
+
+    for (const [key, member] of dict.entries()) {
+      // W3C Reporting §3.3 step 5.1–5.2: 値が string で絶対 URL として解釈できる項目のみ有効とし、パラメーターは無視する
+      if (member.kind !== 'item' || member.value.type !== 'string') {
+        continue;
+      }
+      try {
+        new URL(member.value.value);
+      } catch {
+        continue;
+      }
       keys.add(key);
     }
     return keys;
   } catch {
-    return keys;
+    return new Set();
   }
 }
 

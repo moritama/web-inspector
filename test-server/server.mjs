@@ -96,6 +96,7 @@ export const TEST_PAGES = [
   { path: '/permissions-policy-unquoted-origin', label: 'Permissions-Policy 引用符なしオリジン (SEC-PERM-04)' },
   { path: '/permissions-policy-retired', label: 'Permissions-Policy 廃止・一覧外機能名 (SEC-PERM-05)' },
   { path: '/permissions-policy-csp-style', label: 'Permissions-Policy CSP スタイル単引用符 (SEC-PERM-03)' },
+  { path: '/permissions-policy-quoted-self', label: 'Permissions-Policy 二重引用符の self・Reporting-Endpoints の値 (SEC-PERM-04)' },
   { path: '/permissions-policy-ok', label: 'Permissions-Policy 正常設定' },
 ];
 
@@ -363,6 +364,18 @@ export function createRequestHandler(options) {
         <p>Permissions-Policy に CSP 風の単引用符 (camera=('self')) を指定し、SEC-PERM-03 の案内を検証するページです。</p>
       `;
       return res.end(createLayout('Permissions-Policy CSP スタイル', content));
+    }
+
+    if (pathname === '/permissions-policy-quoted-self') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Permissions-Policy', 'camera=("self"), microphone=(self "https://a.example.test")');
+      res.setHeader('Reporting-Endpoints', 'default="https://r.example.test/rep", bad=1');
+      res.writeHead(200);
+      const content = `
+        <h1>Permissions-Policy 二重引用符の self (/permissions-policy-quoted-self)</h1>
+        <p>Permissions-Policy に二重引用符で囲んだ "self" (camera=("self")) と有効なオリジン (microphone=(self "https://a.example.test"))、および Reporting-Endpoints (default="https://r.example.test/rep", bad=1) を指定し、SEC-PERM-04 と Reporting-Endpoints の値の解析を検証するページです。</p>
+      `;
+      return res.end(createLayout('Permissions-Policy 二重引用符の self', content));
     }
 
     if (pathname === '/permissions-policy-ok') {

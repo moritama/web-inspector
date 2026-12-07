@@ -355,6 +355,13 @@ OS ディストリビューション（Debian / Ubuntu）のパッケージ版�
 2. **機能名一覧の編集**: `src/shared/permissions-policy-features.json` を修正し、確認日 `checkedAt`（YYYY-MM-DD）を更新します（人が一次資料で確かめた事実のみを反映します）。
 3. **テストの実行**: `npm test` を実行して整合性とテストの合格を確認します。
 
+#### ③ DB 更新の PR の本文の「機能名の一覧の照合」の節の読み方
+週次の DB 更新 PR の本文に出力される「機能名の一覧の照合 (permissions-policy-features.json)」の節では、`data/advisories/build-report.json` の `permissionsPolicyFeaturesDrift` の値に応じて次の 4 通りの結果が表示されます：
+- 結果: **なし**: 一次資料とのずれはありません。対応は不要です。
+- 結果: **ずれ**: 「追加」「削除」「区分の移動」の件数と機能名が表示されます。上記の「② 人による機能名一覧の更新手順」に従い、一次資料で確かめてから人が `src/shared/permissions-policy-features.json` を更新してください。
+- 結果: **未確認**: 一次資料の取得に失敗した場合などに出力されます（失敗の理由が表示されます）。PR 自体は作成されるため、次の週の自動実行または手動実行で再確認してください。
+- 結果: **記録なし**: `build-report.json` に `permissionsPolicyFeaturesDrift` が記録されていません。照合の手順（`check-permissions-policy-features.mjs`）が動いたかを GitHub Actions の実行ログで確かめてください。
+
 ---
 
 
@@ -487,6 +494,16 @@ sequenceDiagram
    - Google Cloud の Workload Identity Pool Provider において、`repo:<owner>/<repo>:environment:chrome-web-store-auto` からの OIDC トークンを許可し、なりすまし防止のため `repository_id` および `repository_owner_id` の数値クレーム条件（immutable ID）を付与します。
 4. **段階的な有効化（2 週間の試行期間）**:
    - 最初の 2 週間は `ADVISORY_AUTO_MERGE=false`・`CWS_AUTO_PUBLISH=false` のまま週次ジョブを動かし、生成される PR の差分とテスト結果を確認します。問題がなければ `ADVISORY_AUTO_MERGE=true` $\rightarrow$ `CWS_AUTO_PUBLISH=true` の順に有効化します。
+
+---
+
+### 3.6 提出（submit）が失敗したとき
+
+`release.yml` の Chrome Web Store への提出（submit）が失敗したとき（例: HTTP 400）は、Chrome Web Store のデベロッパー ダッシュボードで申請内容やエラーを確かめて直し、ダッシュボードから手動で提出します。または原因を直してから `gh run rerun <実行ID> --failed` を実行し、失敗したジョブだけを再実行します。
+
+### 3.7 版上げの作業中に週次の DB 更新の PR が開いたとき
+
+版上げの作業中に週次の脆弱性 DB 更新の PR（`advisory-db-update.yml`）が開いたときは、その PR はマージしません。版上げの PR をマージして提出した後で、GitHub Actions の画面から `advisory-db-update.yml` を手動実行（Run workflow）すると、新しい `main` から同じ PR が作り直されます。
 
 ---
 

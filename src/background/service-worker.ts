@@ -55,7 +55,7 @@ import {
 } from '../shared/types';
 import { formatAdvisoryRecommendation } from '../detection/advisory';
 
-const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.3';
+const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.4';
 
 /**
  * キャッシュに保持するヘッダーエントリ構造
@@ -180,6 +180,8 @@ export function sanitizeRestoredHeaderEntry(entry: any): HeaderCacheEntry {
 // 容量上限対策: 最大保持タブ数
 const MAX_HEADER_CACHE_TABS = 100;
 const headersCache = new Map<number, HeaderCacheEntry>();
+// シークレットウィンドウまたは種別未確定のため chrome.storage.session へ保存しないタブID集合 (v1.8.4 T01 / H2)
+const memoryOnlyHeaderTabIds = new Set<number>();
 
 // Service Worker起動時のセッションストレージ復元Promise（初期化競合防止）
 let restoreHeadersPromise: Promise<void> | null = null;
@@ -238,9 +240,29 @@ if (typeof chrome !== 'undefined') {
   ensureHeadersRestored().catch(() => {});
 }
 
+/**
+ * タブのヘッダーキャッシュをメモリのみに保持すべきか判定する (v1.8.4 T01 / H2)
+ * シークレットウィンドウまたは種別を確認できない場合は、安全側で session ストレージへ書かない。
+ */
+async function isMemoryOnlyHeaderTab(tabId: number): Promise<boolean> {
+  try {
+    if (!chrome.tabs?.get) {
+      return true;
+    }
+    const tab = await chrome.tabs.get(tabId);
+    if (!tab || typeof tab.incognito !== 'boolean') {
+      return true;
+    }
+    return tab.incognito !== false;
+  } catch {
+    return true;
+  }
+}
+
 async function saveHeadersCache(
   tabId: number,
-  data: { url: string; headers: Record<string, string[]>; observed?: boolean }
+  data: { url: string; headers: Record<string, string[]>; observed?: boolean },
+  options?: { memoryOnly?: boolean }
 ): Promise<void> {
   const entry: HeaderCacheEntry = {
     url: sanitizeUrlForCache(data.url),
@@ -248,6 +270,13 @@ async function saveHeadersCache(
     updatedAt: Date.now(),
     observed: data.observed ?? true,
   };
+
+  const memoryOnly = options?.memoryOnly === true;
+  if (memoryOnly) {
+    memoryOnlyHeaderTabIds.add(tabId);
+  } else {
+    memoryOnlyHeaderTabIds.delete(tabId);
+  }
 
   // 既に存在する場合は再登録（Map末尾に移動してLRU順序を維持）
   headersCache.delete(tabId);
@@ -258,10 +287,16 @@ async function saveHeadersCache(
     const oldestTabId = headersCache.keys().next().value;
     if (oldestTabId !== undefined) {
       headersCache.delete(oldestTabId);
+      memoryOnlyHeaderTabIds.delete(oldestTabId);
       if (chrome.storage?.session) {
         chrome.storage.session.remove(`tab_headers_${oldestTabId}`).catch(() => {});
       }
     }
+  }
+
+  // シークレットまたは種別未確定タブはメモリだけに保持し、session ストレージへ書かない
+  if (memoryOnly) {
+    return;
   }
 
   try {
@@ -273,7 +308,7 @@ async function saveHeadersCache(
   }
 }
 
-async function getCachedHeaders(tabId: number): Promise<HeaderCacheEntry | undefined> {
+export async function getCachedHeaders(tabId: number): Promise<HeaderCacheEntry | undefined> {
   // 初期化復元を待機
   await ensureHeadersRestored();
 
@@ -305,6 +340,7 @@ try {
         (details) => {
           if (details.tabId > 0 && details.type === 'main_frame') {
             headersCache.delete(details.tabId);
+            memoryOnlyHeaderTabIds.delete(details.tabId);
             if (chrome.storage?.session) {
               chrome.storage.session.remove(`tab_headers_${details.tabId}`).catch(() => {});
             }
@@ -320,11 +356,19 @@ try {
         (details) => {
           if (details.tabId > 0 && details.type === 'main_frame') {
             const headerMap = filterAndSanitizeHeaders(details.responseHeaders || []);
-            saveHeadersCache(details.tabId, {
-              url: details.url,
-              headers: headerMap,
-              observed: true,
-            });
+            // details には incognito が無いので tabs.get を待ってから保存先を決める
+            void (async () => {
+              const memoryOnly = await isMemoryOnlyHeaderTab(details.tabId);
+              await saveHeadersCache(
+                details.tabId,
+                {
+                  url: details.url,
+                  headers: headerMap,
+                  observed: true,
+                },
+                { memoryOnly }
+              );
+            })().catch(() => {});
           }
         },
         { urls: ['<all_urls>'] },
@@ -339,6 +383,7 @@ try {
 if (typeof chrome !== 'undefined' && chrome.tabs?.onRemoved) {
   chrome.tabs.onRemoved.addListener((tabId) => {
     headersCache.delete(tabId);
+    memoryOnlyHeaderTabIds.delete(tabId);
     try {
       if (chrome.storage?.session) {
         chrome.storage.session.remove(`tab_headers_${tabId}`).catch(() => {});
@@ -354,10 +399,17 @@ if (typeof chrome !== 'undefined' && chrome.tabs?.onReplaced) {
   chrome.tabs.onReplaced.addListener(async (addedTabId, removedTabId) => {
     try {
       await ensureHeadersRestored();
+      const isMemoryOnly = memoryOnlyHeaderTabIds.has(removedTabId);
       const entry = headersCache.get(removedTabId);
       if (entry) {
         headersCache.delete(removedTabId);
         headersCache.set(addedTabId, entry);
+      }
+      if (isMemoryOnly) {
+        // メモリだけで持つタブは移した先も session へ書かない
+        memoryOnlyHeaderTabIds.delete(removedTabId);
+        memoryOnlyHeaderTabIds.add(addedTabId);
+        return;
       }
       if (chrome.storage?.session) {
         const removedKey = `tab_headers_${removedTabId}`;
@@ -699,7 +751,7 @@ async function fetchRuntimeVersions(tabId: number): Promise<{
  * 調査処理の依存関係インターフェース (テスト容易性とモック注入用)
  */
 export interface InspectionDependencies {
-  tab: { id: number; url: string };
+  tab: { id: number; url: string; incognito?: boolean };
   fetchDomSignals: (tabId: number, url: string) => Promise<DomSignals>;
   fetchRuntimeVersions: (tabId: number) => Promise<{ versions: Record<string, string | null>; frameworkMarkers: string[] }>;
   getCachedHeaders: (tabId: number) => Promise<{ url: string; headers: Record<string, string[]>; observed?: boolean } | undefined>;
@@ -1200,11 +1252,16 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
   }
 
   const advMeta = getAdvisoryDbMetadata();
-  let advDbVersion = advMeta.dataVersion || '2026.10';
-  if (/^\d{8}$/.test(advDbVersion)) {
-    advDbVersion = `${advDbVersion.slice(0, 4)}-${advDbVersion.slice(4, 6)}-${advDbVersion.slice(6, 8)}`;
+  // DB の版が取れない場合（空や既定値 unknown かつ generatedAt も空）は仮の値で埋めず未定義にする
+  const rawDataVersion =
+    advMeta.dataVersion && advMeta.dataVersion !== 'unknown' ? advMeta.dataVersion : '';
+  let advDbVersion: string | undefined;
+  if (/^\d{8}$/.test(rawDataVersion)) {
+    advDbVersion = `${rawDataVersion.slice(0, 4)}-${rawDataVersion.slice(4, 6)}-${rawDataVersion.slice(6, 8)}`;
   } else if (advMeta.generatedAt) {
     advDbVersion = advMeta.generatedAt.slice(0, 10);
+  } else {
+    advDbVersion = rawDataVersion || undefined;
   }
 
   const rawReport: InspectionReport = {
@@ -1214,7 +1271,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     inspectedAt: new Date().toISOString(),
     extensionVersion: EXTENSION_VERSION,
     rulesVersion: RULES_VERSION,
-    advisoryDatabaseVersion: advDbVersion,
+    ...(advDbVersion !== undefined ? { advisoryDatabaseVersion: advDbVersion } : {}),
     coverage,
     ...(interstitial ? { interstitial } : {}),
     summary: {
@@ -1241,8 +1298,10 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
   // URLマスク（クエリ・フラグメント除去）および単一レポートサイズ・evidence上限の適用 (IMPL-06, IMPL-07)
   const report = enforceReportStorageLimits(sanitizeReportUrls(rawReport));
 
-  // 8. 履歴保存（失敗しても調査自体は失敗させず、画面への通知情報を付与する: IMPL-06）
-  if (deps.saveReport) {
+  // 8. 履歴保存（シークレットタブは保存しない。通常タブは失敗しても調査自体は失敗させず、画面への通知情報を付与する: H1, IMPL-06）
+  if (deps.tab.incognito === true) {
+    report.historySkipped = 'incognito';
+  } else if (deps.saveReport) {
     try {
       await deps.saveReport(report);
     } catch (err) {
@@ -1282,7 +1341,7 @@ async function runInspection(tabId?: number): Promise<InspectionReport> {
   }
 
   return executeInspection({
-    tab: { id: targetTab.id, url: targetTab.url },
+    tab: { id: targetTab.id, url: targetTab.url, incognito: targetTab.incognito === true },
     fetchDomSignals,
     fetchRuntimeVersions,
     getCachedHeaders,

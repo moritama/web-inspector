@@ -16,12 +16,14 @@ import {
   renderTechRowHtml,
   renderCookieModalHtml,
   renderHeaderUnobservedNoticeHtml,
+  renderHistorySkippedNoticeHtml,
   renderInterstitialNoticeHtml,
   renderSecurityCheckRowHtml,
   renderSecurityModalHtml,
   renderTechModalHtml,
 } from './render';
 import { DATA_SOURCES_VIEW_ID } from '../shared/data-sources';
+import { formatAdvisoryDbVersion } from '../shared/advisory-display';
 
 let currentReport: InspectionReport | null = null;
 
@@ -61,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupVersionBadge(): void {
   const versionEl = document.getElementById('brandVersion');
   if (versionEl) {
-    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.3';
+    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.4';
     versionEl.textContent = `v${ver}`;
   }
 }
@@ -177,7 +179,8 @@ function renderReport(report: InspectionReport): void {
     report.technologies,
     report.coverage,
     report.storageWarning,
-    report.interstitial
+    report.interstitial,
+    report.historySkipped
   );
 
   // 2. セキュリティ診断一覧
@@ -189,7 +192,7 @@ function renderReport(report: InspectionReport): void {
   // 4. 脆弱性DB更新日表示
   const advisoryDbBarEl = document.getElementById('advisoryDbBar');
   if (advisoryDbBarEl) {
-    const dbVer = report.advisoryDatabaseVersion || '2026-10-23';
+    const dbVer = formatAdvisoryDbVersion(report.advisoryDatabaseVersion);
     advisoryDbBarEl.textContent = `🛡️ 脆弱性DB更新日: ${dbVer}`;
   }
 }
@@ -198,7 +201,8 @@ function renderTechnologies(
   techs: DetectedTechnology[],
   coverage?: any,
   storageWarning?: string,
-  interstitial?: any
+  interstitial?: any,
+  historySkipped?: InspectionReport['historySkipped']
 ): void {
   techsListEl.innerHTML = '';
 
@@ -206,6 +210,13 @@ function renderTechnologies(
   if (interstitialHtml) {
     const banner = document.createElement('div');
     banner.innerHTML = interstitialHtml;
+    techsListEl.appendChild(banner.firstElementChild || banner);
+  }
+
+  const historySkippedHtml = renderHistorySkippedNoticeHtml({ historySkipped });
+  if (historySkippedHtml) {
+    const banner = document.createElement('div');
+    banner.innerHTML = historySkippedHtml;
     techsListEl.appendChild(banner.firstElementChild || banner);
   }
 

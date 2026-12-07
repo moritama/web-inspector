@@ -1,6 +1,6 @@
 # Web Technology & Security Inspector
 
-[![Version](https://img.shields.io/badge/version-1.8.3-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.8.4-blue.svg)](package.json)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-success.svg)](public/manifest.json)
 [![Browser](https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-brightgreen.svg)](#インストール方法-chrome--edge)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](tsconfig.json)
@@ -16,7 +16,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 - [Web Technology \& Security Inspector](#web-technology--security-inspector)
   - [目次](#目次)
   - [主な特徴・原則](#主な特徴原則)
-  - [機能一覧 (v1.8.3)](#機能一覧-v183)
+  - [機能一覧 (v1.8.4)](#機能一覧-v184)
   - [対応技術スタック \& 診断カバレッジ (Coverage)](#対応技術スタック--診断カバレッジ-coverage)
   - [システムアーキテクチャ](#システムアーキテクチャ)
     - [診断・通信シーケンス](#診断通信シーケンス)
@@ -40,7 +40,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 
 ---
 
-## 機能一覧 (v1.8.3)
+## 機能一覧 (v1.8.4)
 
 | 機能ID | 項目 | 概要 |
 |---|---|---|
@@ -323,6 +323,14 @@ npm run advisories:sync
 # Chrome Web Store配布用ZIPパッケージ作成 (検証 → ビルド → ZIP生成)
 npm run package
 ```
+
+### リリースの提出（submit）が失敗したとき
+
+`release.yml` の Chrome Web Store への提出（submit）が失敗したとき（例: HTTP 400）は、Chrome Web Store のデベロッパー ダッシュボードで申請内容やエラーを確かめて直し、ダッシュボードから手動で提出します。または原因を直してから `gh run rerun <実行ID> --failed` を実行し、失敗したジョブだけを再実行します。
+
+### 版上げの作業中に週次の DB 更新の PR が開いたとき
+
+版上げの作業中に週次の脆弱性 DB 更新の PR（`advisory-db-update.yml`）が開いたときは、その PR はマージしません。版上げの PR をマージして提出した後で、GitHub Actions の画面から `advisory-db-update.yml` を手動実行（Run workflow）すると、新しい `main` から同じ PR が作り直されます。
 
 > [!TIP]
 > **ドキュメント・運用ガイド:**  

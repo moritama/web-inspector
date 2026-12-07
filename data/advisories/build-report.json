@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-07",
   "products": {
     "jquery": {
       "curated": 4,
@@ -13,7 +13,7 @@
     },
     "bootstrap": {
       "curated": 2,
-      "auto": 7,
+      "auto": 9,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
       "eolSource": "endoflife.date",
@@ -120,7 +120,7 @@
     },
     "laravel": {
       "curated": 2,
-      "auto": 18,
+      "auto": 40,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
       "eolSource": "endoflife.date",
@@ -297,18 +297,18 @@
     "releases": 22,
     "mapEntries": 74,
     "advisories": 30,
-    "advisoryEntries": 2138,
+    "advisoryEntries": 2143,
     "skipped": {
       "no-cve": 41
     },
     "warnings": []
   },
   "distroMapDrift": {
-    "checkedAt": "2026-11-30T19:17:46.324Z",
-    "status": "drift",
+    "checkedAt": "2026-12-07T06:25:47.651Z",
+    "status": "none",
     "counts": {
-      "drift": 1,
-      "none": 39,
+      "drift": 0,
+      "none": 40,
       "unchecked": 0,
       "outOfScope": 34
     },
@@ -526,7 +526,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "3.0.2-0ubuntu1.30",
+          "3.0.2-0ubuntu1.31",
           "3.0.2-0ubuntu1"
         ],
         "unlistedUpstreamVersions": [],
@@ -594,7 +594,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "3.0.13-0ubuntu3.16",
+          "3.0.13-0ubuntu3.18",
           "3.0.13-0ubuntu3"
         ],
         "unlistedUpstreamVersions": [],
@@ -662,7 +662,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "3.5.5-1ubuntu3.7",
+          "3.5.5-1ubuntu3.8",
           "3.5.5-1ubuntu3"
         ],
         "unlistedUpstreamVersions": [],
@@ -1059,22 +1059,21 @@
           "3.5.4",
           "3.5.5",
           "3.5.6",
-          "3.5.7"
+          "3.5.7",
+          "3.5.9"
         ],
-        "status": "drift",
+        "status": "none",
         "publishedVersions": [
           "3.5.9-1~deb13u1",
           "3.5.7-1~deb13u2"
         ],
-        "unlistedUpstreamVersions": [
-          "3.5.9"
-        ],
+        "unlistedUpstreamVersions": [],
         "sourceUrl": "https://sources.debian.org/api/src/openssl/"
       }
     ]
   },
   "permissionsPolicyFeaturesDrift": {
-    "checkedAt": "2026-11-30T19:18:25.835Z",
+    "checkedAt": "2026-12-07T06:26:01.607Z",
     "status": "none",
     "sourceUrl": "https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md",
     "localCheckedAt": "2026-11-24",

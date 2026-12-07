@@ -1,412 +1,412 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "sources": {
     "distro-eol:almalinux": {
       "status": "ok",
       "count": 3,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "distro-eol:centos": {
       "status": "ok",
       "count": 4,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "distro-eol:debian": {
       "status": "ok",
       "count": 18,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "distro-eol:rhel": {
       "status": "ok",
       "count": 7,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "distro-eol:rocky-linux": {
       "status": "ok",
       "count": 3,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "distro-eol:ubuntu": {
       "status": "ok",
       "count": 45,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:angular": {
       "status": "ok",
       "count": 14,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:apache-http-server": {
       "status": "ok",
       "count": 4,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:bootstrap": {
       "status": "ok",
       "count": 4,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:jquery": {
       "status": "ok",
       "count": 4,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:laravel": {
       "status": "ok",
       "count": 10,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:nginx": {
       "status": "ok",
       "count": 32,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:nodejs": {
       "status": "ok",
       "count": 26,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:php": {
       "status": "ok",
       "count": 24,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:react": {
       "status": "ok",
       "count": 5,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:vue": {
       "status": "ok",
       "count": 15,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "eol:wordpress": {
       "status": "ok",
       "count": 56,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "kev": {
       "status": "ok",
-      "count": 1808,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 1814,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "nvd-scores": {
       "status": "ok",
-      "count": 85,
-      "fetchedAt": "2026-11-30T19:06:20.622Z",
+      "count": 109,
+      "fetchedAt": "2026-12-07T06:21:23.721Z",
       "errors": 0
     },
     "nvd:apache:http_server": {
       "status": "ok",
       "count": 372,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "nvd:f5:nginx": {
       "status": "ok",
       "count": 41,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "nvd:nginx:nginx": {
       "status": "ok",
       "count": 2,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "nvd:nodejs:node.js": {
       "status": "ok",
       "count": 189,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "nvd:php:php": {
       "status": "ok",
       "count": 760,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "nvd:wordpress:wordpress": {
       "status": "ok",
       "count": 585,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:10:apache2": {
       "status": "ok",
       "count": 9,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:10:nginx": {
       "status": "ok",
       "count": 4,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:10:php7.3": {
       "status": "ok",
       "count": 13,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:11:apache2": {
       "status": "ok",
       "count": 11,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:11:nginx": {
       "status": "ok",
       "count": 6,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:11:php7.4": {
       "status": "ok",
       "count": 14,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:12:apache2": {
       "status": "ok",
       "count": 273,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:12:nginx": {
       "status": "ok",
-      "count": 75,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 76,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:12:php8.2": {
       "status": "ok",
       "count": 81,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:13:apache2": {
       "status": "ok",
       "count": 272,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:13:nginx": {
       "status": "ok",
-      "count": 88,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 89,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Debian:13:php8.4": {
       "status": "ok",
       "count": 61,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:18.04:LTS:apache2": {
       "status": "ok",
       "count": 66,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:18.04:LTS:nginx": {
       "status": "ok",
       "count": 19,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:18.04:LTS:php7.2": {
       "status": "ok",
       "count": 88,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:20.04:LTS:apache2": {
       "status": "ok",
       "count": 63,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:20.04:LTS:nginx": {
       "status": "ok",
       "count": 13,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:20.04:LTS:php7.4": {
       "status": "ok",
       "count": 66,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:22.04:LTS:apache2": {
       "status": "ok",
       "count": 108,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:22.04:LTS:nginx": {
       "status": "ok",
       "count": 55,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:22.04:LTS:php8.1": {
       "status": "ok",
       "count": 96,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:24.04:LTS:apache2": {
       "status": "ok",
       "count": 85,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:24.04:LTS:nginx": {
       "status": "ok",
-      "count": 52,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 53,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:24.04:LTS:php8.3": {
       "status": "ok",
       "count": 73,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:26.04:LTS:apache2": {
       "status": "ok",
       "count": 58,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:26.04:LTS:nginx": {
       "status": "ok",
-      "count": 42,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 43,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:26.04:LTS:php8.5": {
       "status": "ok",
       "count": 51,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:26.10:apache2": {
       "status": "ok",
       "count": 21,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:26.10:nginx": {
       "status": "ok",
-      "count": 18,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 19,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:26.10:php8.5": {
       "status": "ok",
       "count": 32,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:18.04:LTS:apache2": {
       "status": "ok",
       "count": 77,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:18.04:LTS:nginx": {
       "status": "ok",
-      "count": 37,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 38,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:18.04:LTS:php7.2": {
       "status": "ok",
       "count": 73,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:20.04:LTS:apache2": {
       "status": "ok",
       "count": 66,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:20.04:LTS:nginx": {
       "status": "ok",
-      "count": 34,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 35,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:20.04:LTS:php7.4": {
       "status": "ok",
       "count": 47,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:22.04:LTS:apache2": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:22.04:LTS:nginx": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:22.04:LTS:php8.1": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:24.04:LTS:apache2": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:24.04:LTS:nginx": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:24.04:LTS:php8.3": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:26.04:LTS:apache2": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:26.04:LTS:nginx": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv-distro:Ubuntu:Pro:26.04:LTS:php8.5": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:@angular/core": {
       "status": "ok",
       "count": 9,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:angular": {
       "status": "ok",
       "count": 15,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:bootstrap": {
       "status": "ok",
-      "count": 9,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 11,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:jquery": {
       "status": "ok",
       "count": 8,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:lodash": {
       "status": "ok",
       "count": 10,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:moment": {
       "status": "ok",
       "count": 5,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:react": {
       "status": "ok",
       "count": 2,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:react-dom": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:npm:vue": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "osv:Packagist:laravel/framework": {
       "status": "ok",
-      "count": 29,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 51,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     },
     "psl:public_suffix_list": {
       "status": "ok",
-      "count": 9059,
-      "fetchedAt": "2026-11-30T19:06:20.622Z"
+      "count": 9103,
+      "fetchedAt": "2026-12-07T06:21:23.721Z"
     }
   }
 }

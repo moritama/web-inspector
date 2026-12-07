@@ -3,7 +3,7 @@
     "ecosystem": "Packagist",
     "name": "laravel/framework"
   },
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "vulns": [
     {
       "id": "GHSA-3p32-j457-pg5x",
@@ -236,6 +236,64 @@
       ]
     },
     {
+      "id": "GHSA-559m-v249-7qw2",
+      "aliases": [
+        "CVE-2026-142635"
+      ],
+      "summary": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+      "published": "2026-12-03T18:17:54Z",
+      "modified": "2026-12-03T18:30:04.033148431Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-559m-v249-7qw2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142635",
+        "https://github.com/laravel/framework/pull/62484",
+        "https://github.com/laravel/framework/commit/57702740fef5b8d3fc6e3cae05e66c832ef049db",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "GHSA-5vg9-5847-vvmq",
       "aliases": [
         "CVE-2026-48019"
@@ -341,6 +399,64 @@
                 },
                 {
                   "fixed": "13.27.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5xc4-gpwg-p8wq",
+      "aliases": [
+        "CVE-2026-142626"
+      ],
+      "summary": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
+      "published": "2026-12-03T18:16:35Z",
+      "modified": "2026-12-03T18:30:04.031983537Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-5xc4-gpwg-p8wq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142626",
+        "https://github.com/laravel/framework/pull/61822",
+        "https://github.com/laravel/framework/commit/6bff072eaf676a672851f27157be9f42617ec4a9",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
                 }
               ]
             }
@@ -515,6 +631,123 @@
       ]
     },
     {
+      "id": "GHSA-6pxv-c29g-cc5h",
+      "aliases": [
+        "CVE-2026-142634"
+      ],
+      "summary": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+      "published": "2026-12-03T18:09:33Z",
+      "modified": "2026-12-03T18:15:03.901188331Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-6pxv-c29g-cc5h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142634",
+        "https://github.com/laravel/framework/pull/62499",
+        "https://github.com/laravel/framework/commit/4b27e94a6b6e3ebf693796f406430f16020d2d79",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6rv8-qj5v-p8ch",
+      "aliases": [
+        "CVE-2026-142647"
+      ],
+      "summary": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+      "published": "2026-12-03T18:00:58Z",
+      "modified": "2026-12-03T18:15:03.904531552Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-6rv8-qj5v-p8ch",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142647",
+        "https://github.com/laravel/framework/pull/62401",
+        "https://github.com/laravel/framework/commit/9c4b57b7d53a5f2f69874654f2b430d3b9238f82",
+        "https://github.com/laravel/framework/commit/aa9deaa76986a3745e0a924db9d09e1ca4e3f70d",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.72.0",
+        "https://github.com/laravel/framework/releases/tag/v13.41.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.72.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.41.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "GHSA-7852-w36x-6mf6",
       "aliases": [],
       "summary": "Laravel Encrypter Component Potential Decryption Failure Leading to Unintended Behavior",
@@ -680,6 +913,184 @@
       ]
     },
     {
+      "id": "GHSA-8h64-cpq2-9h2g",
+      "aliases": [
+        "CVE-2026-142612"
+      ],
+      "summary": "Laravel: Denial of service via crafted JSON request body",
+      "published": "2026-12-03T00:09:18Z",
+      "modified": "2026-12-03T00:15:08.355115293Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-8h64-cpq2-9h2g",
+        "https://github.com/laravel/framework/pull/62582",
+        "https://github.com/laravel/framework/commit/1b8b12d30748af0a1924d61a8061dd4336479459",
+        "https://github.com/laravel/framework/commit/b7f41a9ca787edd345f3841d56a7397702b11ef9",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.74.0",
+        "https://github.com/laravel/framework/releases/tag/v13.38.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.38.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.74.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9966-43cq-4mpr",
+      "aliases": [
+        "CVE-2026-142638"
+      ],
+      "summary": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+      "published": "2026-12-03T18:45:06Z",
+      "modified": "2026-12-03T19:00:04.213571627Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-9966-43cq-4mpr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142638",
+        "https://github.com/laravel/framework/pull/62455",
+        "https://github.com/laravel/framework/pull/62456",
+        "https://github.com/laravel/framework/commit/6ba5a0ba058389f3b72338a3fe2c9cd04240c93c",
+        "https://github.com/laravel/framework/commit/98d49e77d3820f6ad4f9718efba7f236fff972c7",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c25c-x5r7-2v5m",
+      "aliases": [
+        "CVE-2026-142610"
+      ],
+      "summary": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+      "published": "2026-12-04T00:07:19Z",
+      "modified": "2026-12-04T00:15:19.640042532Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-c25c-x5r7-2v5m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142610",
+        "https://github.com/laravel/framework/pull/62589",
+        "https://github.com/laravel/framework/pull/62590",
+        "https://github.com/laravel/framework/commit/bfb21ce13956c4ed4e38c3011d98bc96c509223d",
+        "https://github.com/laravel/framework/commit/d3dfc8cfa8e6966febddfb7c8914fa6d8f39d1f5",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.74.0",
+        "https://github.com/laravel/framework/releases/tag/v13.44.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.74.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.44.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "GHSA-c2v7-j5gq-wcq4",
       "aliases": [
         "CVE-2017-14775"
@@ -714,6 +1125,181 @@
                 },
                 {
                   "fixed": "5.5.10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cgwv-q695-mj8g",
+      "aliases": [
+        "CVE-2026-142623"
+      ],
+      "summary": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+      "published": "2026-12-03T18:53:09Z",
+      "modified": "2026-12-03T19:00:04.230965645Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-cgwv-q695-mj8g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142623",
+        "https://github.com/laravel/framework/pull/62498",
+        "https://github.com/laravel/framework/commit/97ebd4979e72756a7417a311ec7dbc2945eda278",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ch34-gjmh-c4hp",
+      "aliases": [
+        "CVE-2026-142637"
+      ],
+      "summary": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+      "published": "2026-12-03T23:00:40Z",
+      "modified": "2026-12-03T23:15:03.416506883Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-ch34-gjmh-c4hp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142637",
+        "https://github.com/laravel/framework/pull/62425",
+        "https://github.com/laravel/framework/pull/62426",
+        "https://github.com/laravel/framework/commit/029e3a4ceb0c8b7e8394639b161e7d4ef906af54",
+        "https://github.com/laravel/framework/commit/ef1821b33245d58631784ac2093aed0c5bb91242",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cq3g-fj94-c8p3",
+      "aliases": [
+        "CVE-2026-142611"
+      ],
+      "summary": "Laravel: Empty array key validation bypass",
+      "published": "2026-12-03T00:16:13Z",
+      "modified": "2026-12-03T00:30:04.079448470Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-cq3g-fj94-c8p3",
+        "https://github.com/laravel/framework/pull/62409",
+        "https://github.com/laravel/framework/commit/ab7761b092f19127ab7c7ff8f68a08fc6651730a",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
                 }
               ]
             }
@@ -768,6 +1354,123 @@
                 },
                 {
                   "fixed": "12.61.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cvfq-f547-rv2g",
+      "aliases": [
+        "CVE-2026-142625"
+      ],
+      "summary": "Laravel: Denial of service in email validation via oversized Unicode domains",
+      "published": "2026-12-03T18:20:42Z",
+      "modified": "2026-12-03T18:30:04.037979684Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-cvfq-f547-rv2g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142625",
+        "https://github.com/laravel/framework/pull/62347",
+        "https://github.com/laravel/framework/commit/34de79944fa771b02df74023cbc6f7ec4ae6b191",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.72.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.72.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f3ph-5p6j-34xr",
+      "aliases": [
+        "CVE-2026-142624"
+      ],
+      "summary": " Laravel: Nested sometimes validation rules skipped when value is __missing__",
+      "published": "2026-12-03T18:53:55Z",
+      "modified": "2026-12-03T19:00:04.218231785Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-f3ph-5p6j-34xr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142624",
+        "https://github.com/laravel/framework/pull/62402",
+        "https://github.com/laravel/framework/commit/b79483b42b701783decd0b188dafb63697a3b18b",
+        "https://github.com/laravel/framework/commit/ba9e21eb9451bab33741be99239baf8ec4ff94ca",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.72.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.72.0"
                 }
               ]
             }
@@ -981,6 +1684,360 @@
                 },
                 {
                   "fixed": "11.31.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gvpq-g4gw-8p4x",
+      "aliases": [
+        "CVE-2026-142648"
+      ],
+      "summary": "Laravel: Storage Signed URL Mode Confusion",
+      "published": "2026-12-03T18:42:12Z",
+      "modified": "2026-12-03T18:45:13.578796105Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-gvpq-g4gw-8p4x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142648",
+        "https://github.com/laravel/framework/pull/61145",
+        "https://github.com/laravel/framework/commit/2d3d4655f4bba6da039d6a3467c16dc89369c0c2",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.67.0",
+        "https://github.com/laravel/framework/releases/tag/v13.26.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.26.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.67.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h2hg-mfj4-rg7q",
+      "aliases": [
+        "CVE-2026-142649"
+      ],
+      "summary": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
+      "published": "2026-12-03T18:54:45Z",
+      "modified": "2026-12-03T19:15:04.389798101Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-h2hg-mfj4-rg7q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142649",
+        "https://github.com/laravel/framework/pull/61146",
+        "https://github.com/laravel/framework/commit/0db83d4177675d9290bee91f33f90b2b5828e56e",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.67.0",
+        "https://github.com/laravel/framework/releases/tag/v13.26.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.67.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.26.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h84h-g58v-xg2h",
+      "aliases": [
+        "CVE-2026-142644"
+      ],
+      "summary": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+      "published": "2026-12-03T21:08:03Z",
+      "modified": "2026-12-03T21:15:05.199430765Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-h84h-g58v-xg2h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142644",
+        "https://github.com/laravel/framework/pull/62420",
+        "https://github.com/laravel/framework/pull/62421",
+        "https://github.com/laravel/framework/commit/77eafa57acd2e5a9fb70d9d8f9a0619c81acc9e3",
+        "https://github.com/laravel/framework/commit/aeaf7f9bddb349acb0532da1d4b5788080388ba1",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hmj2-jgmw-v4m4",
+      "aliases": [
+        "CVE-2026-142650"
+      ],
+      "summary": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
+      "published": "2026-12-03T18:19:30Z",
+      "modified": "2026-12-03T18:30:04.043593318Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-hmj2-jgmw-v4m4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142650",
+        "https://github.com/laravel/framework/pull/60923",
+        "https://github.com/laravel/framework/pull/61192",
+        "https://github.com/laravel/framework/commit/344fcc35a76eb294aeb67ac4b1b9c5b25d2a38f6",
+        "https://github.com/laravel/framework/commit/d74baa412fc57ccbd19cfb64ecd33f38c42ee352",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.67.0",
+        "https://github.com/laravel/framework/releases/tag/v13.24.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.24.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.67.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hv67-wfqj-w9xv",
+      "aliases": [
+        "CVE-2026-142642"
+      ],
+      "summary": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
+      "published": "2026-12-03T18:52:18Z",
+      "modified": "2026-12-03T19:00:04.214353549Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-hv67-wfqj-w9xv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142642",
+        "https://github.com/laravel/framework/pull/62503",
+        "https://github.com/laravel/framework/commit/d214178be8144c729f3318b194d474d0ed042db7",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hxc4-wvjf-r59p",
+      "aliases": [
+        "CVE-2026-142641"
+      ],
+      "summary": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
+      "published": "2026-12-03T18:50:55Z",
+      "modified": "2026-12-03T19:00:04.236486592Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-hxc4-wvjf-r59p",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142641",
+        "https://github.com/laravel/framework/pull/62504",
+        "https://github.com/laravel/framework/pull/62521",
+        "https://github.com/laravel/framework/commit/24f23f0ed72c31404f4f09cd5e36cb503012c8f2",
+        "https://github.com/laravel/framework/commit/4fbcd3b124f525906391f8a1b8ae51822f6913be",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
                 }
               ]
             }
@@ -1383,6 +2440,107 @@
       ]
     },
     {
+      "id": "GHSA-v5ch-g375-82r6",
+      "aliases": [
+        "CVE-2026-142645"
+      ],
+      "summary": "Laravel: Temporary signed URL expiration bypass",
+      "published": "2026-12-03T18:06:34Z",
+      "modified": "2026-12-03T18:15:03.888352175Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-v5ch-g375-82r6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142645",
+        "https://github.com/laravel/framework/pull/62349",
+        "https://github.com/laravel/framework/commit/b3b868a50ee80e0fe06f1f6804d318f176a59533",
+        "https://github.com/laravel/framework/commit/ba9e21eb9451bab33741be99239baf8ec4ff94ca",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.72.0",
+        "https://github.com/laravel/framework/releases/tag/v13.41.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.72.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.41.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vfxr-r8f8-gfmp",
+      "aliases": [
+        "CVE-2026-142636"
+      ],
+      "summary": "Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
+      "published": "2026-12-03T18:08:58Z",
+      "modified": "2026-12-03T18:15:03.879200243Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-vfxr-r8f8-gfmp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142636",
+        "https://github.com/laravel/framework/pull/62483",
+        "https://github.com/laravel/framework/commit/6ea0fda8128e36e912e7fde755dac345bde9f5f7",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "GHSA-vr95-p7q6-8m9q",
       "aliases": [],
       "summary": "Laravel Cross-site Scripting (XSS) vulnerability in blade templating",
@@ -1571,6 +2729,108 @@
                 },
                 {
                   "fixed": "8.40.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ww2c-pqp9-rvrq",
+      "aliases": [
+        "CVE-2026-142622"
+      ],
+      "summary": "Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
+      "published": "2026-12-03T23:03:14Z",
+      "modified": "2026-12-03T23:15:03.396198844Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-ww2c-pqp9-rvrq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142622",
+        "https://github.com/laravel/framework/pull/58971",
+        "https://github.com/laravel/framework/commit/4a92d0d9fed2a1539291732d18c8578316069bfd",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.53.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.53.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wwq3-m3j5-wv66",
+      "aliases": [
+        "CVE-2026-142643"
+      ],
+      "summary": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+      "published": "2026-12-03T18:54:21Z",
+      "modified": "2026-12-03T19:00:04.236504127Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-wwq3-m3j5-wv66",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142643",
+        "https://github.com/laravel/framework/pull/62447",
+        "https://github.com/laravel/framework/pull/62448",
+        "https://github.com/laravel/framework/commit/2b517db47fca33b9bf48a15287af63702ace3f99",
+        "https://github.com/laravel/framework/commit/a26c3295498fc4de4b878d634fe2a9ae264d9a29",
+        "https://github.com/laravel/framework",
+        "https://github.com/laravel/framework/releases/tag/v12.73.0",
+        "https://github.com/laravel/framework/releases/tag/v13.43.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.43.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "12.73.0"
                 }
               ]
             }

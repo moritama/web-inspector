@@ -3,7 +3,7 @@
     "ecosystem": "npm",
     "name": "lodash"
   },
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "vulns": [
     {
       "id": "GHSA-29mw-wpgm-hmr9",

@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:18.04:LTS",
     "name": "nginx"
   },
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2018-16843",
@@ -188,7 +188,7 @@
     {
       "id": "UBUNTU-CVE-2021-3618",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:10.132157409Z",
+      "modified": "2026-12-02T15:17:02.299077922Z",
       "cves": [
         "CVE-2021-3618"
       ],

@@ -772,6 +772,270 @@
     "cvss": null,
     "vulnStatus": "Received"
   },
+  "CVE-2026-141416": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Received"
+  },
+  "CVE-2026-141468": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Received"
+  },
+  "CVE-2026-142610": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142611": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142612": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142622": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 3.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142623": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142624": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142625": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142626": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 3.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142634": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142635": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142636": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 6.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142637": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 4.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142638": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 4.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142641": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142642": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142643": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142644": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142645": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 4.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142647": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 4.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142648": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 4.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142649": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-142650": {
+    "fetchedAt": "2026-12-07T06:21:23.721Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
   "CVE-2026-17495": {
     "fetchedAt": "2026-11-30T19:06:20.622Z",
     "cvss": {

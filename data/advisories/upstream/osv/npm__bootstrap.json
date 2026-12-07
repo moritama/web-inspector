@@ -3,7 +3,7 @@
     "ecosystem": "npm",
     "name": "bootstrap"
   },
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "vulns": [
     {
       "id": "GHSA-3mgp-fx93-9xv5",
@@ -296,6 +296,48 @@
       ]
     },
     {
+      "id": "GHSA-hhp5-vh47-5858",
+      "aliases": [
+        "CVE-2026-141416"
+      ],
+      "summary": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML",
+      "published": "2026-12-02T00:30:38Z",
+      "modified": "2026-12-02T01:45:50.932091960Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/twbs/bootstrap/security/advisories/GHSA-hhp5-vh47-5858",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-141416",
+        "https://github.com/twbs/bootstrap/commit/0710e4096c854c3be6a4a7a2bba404f93d449993",
+        "https://gist.github.com/superboy-zjc/addeea5eb1e971c01274f72185ba9b1c",
+        "https://github.com/twbs/bootstrap",
+        "https://github.com/twbs/bootstrap/releases/tag/v6.0.0-alpha.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0-alpha.1"
+                },
+                {
+                  "fixed": "6.0.0-alpha.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "GHSA-ph58-4vrj-w6hr",
       "aliases": [
         "CVE-2018-20677"
@@ -334,6 +376,48 @@
                 },
                 {
                   "fixed": "3.4.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pj28-6c95-2682",
+      "aliases": [
+        "CVE-2026-141468"
+      ],
+      "summary": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
+      "published": "2026-12-02T00:48:17Z",
+      "modified": "2026-12-02T01:45:31.480660725Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/twbs/bootstrap/security/advisories/GHSA-pj28-6c95-2682",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-141468",
+        "https://github.com/twbs/bootstrap/commit/9598cdc049926a161de7401d4ac05e091e6ed80d",
+        "https://gist.github.com/superboy-zjc/a5fee7d574d970728defaa7aa21aa19b",
+        "https://github.com/twbs/bootstrap",
+        "https://github.com/twbs/bootstrap/releases/tag/v6.0.0-alpha.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0-alpha.1"
+                },
+                {
+                  "fixed": "6.0.0-alpha.2"
                 }
               ]
             }

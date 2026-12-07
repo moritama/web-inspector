@@ -1,6 +1,6 @@
 {
   "target": "php:php",
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "cves": [
     {
       "id": "CVE-1999-0058",
@@ -67055,8 +67055,8 @@
     {
       "id": "CVE-2024-3566",
       "published": "2024-04-10",
-      "lastModified": "2026-06-17",
-      "vulnStatus": "Analyzed",
+      "lastModified": "2026-12-01",
+      "vulnStatus": "Modified",
       "description": "A command inject vulnerability allows an attacker to perform command injection on Windows applications that indirectly depend on the CreateProcess function when the specific conditions are satisfied.",
       "cvss": {
         "score": 9.8,

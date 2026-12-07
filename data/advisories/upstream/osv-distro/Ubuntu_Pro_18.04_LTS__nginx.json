@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:Pro:18.04:LTS",
     "name": "nginx"
   },
-  "fetchedAt": "2026-11-30T19:06:20.622Z",
+  "fetchedAt": "2026-12-07T06:21:23.721Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2013-0337",
@@ -202,9 +202,25 @@
     {
       "id": "UBUNTU-CVE-2026-132779",
       "withdrawn": null,
-      "modified": "2026-11-25T21:30:53.046649348Z",
+      "modified": "2026-12-02T02:20:27.515851944Z",
       "cves": [
         "CVE-2026-132779"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-142294",
+      "withdrawn": null,
+      "modified": "2026-12-05T10:06:53.565505224Z",
+      "cves": [
+        "CVE-2026-142294"
       ],
       "cveLevel": true,
       "affected": [

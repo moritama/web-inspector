@@ -1,18 +1,18 @@
 {
   "slug": "nginx",
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "cycles": [
     {
       "cycle": "1.31",
       "releaseDate": "2026-05-13",
       "eol": false,
-      "latest": "1.31.10"
+      "latest": "1.31.11"
     },
     {
       "cycle": "1.30",
       "releaseDate": "2026-04-14",
       "eol": false,
-      "latest": "1.30.8"
+      "latest": "1.30.9"
     },
     {
       "cycle": "1.29",

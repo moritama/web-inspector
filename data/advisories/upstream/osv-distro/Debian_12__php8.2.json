@@ -3,7 +3,7 @@
     "ecosystem": "Debian:12",
     "name": "php8.2"
   },
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "vulns": [
     {
       "id": "DEBIAN-CVE-2022-31631",
@@ -620,7 +620,7 @@
     {
       "id": "DEBIAN-CVE-2026-109618",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:34.808098153Z",
+      "modified": "2026-12-10T09:47:37.822676647Z",
       "cves": [
         "CVE-2026-109618"
       ],
@@ -638,7 +638,7 @@
     {
       "id": "DEBIAN-CVE-2026-109619",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:33.346594308Z",
+      "modified": "2026-12-10T09:47:35.227393544Z",
       "cves": [
         "CVE-2026-109619"
       ],

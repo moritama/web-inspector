@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:26.04:LTS",
     "name": "nginx"
   },
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2026-113425",
@@ -184,11 +184,91 @@
       ]
     },
     {
-      "id": "UBUNTU-CVE-2026-142294",
+      "id": "UBUNTU-CVE-2026-137663",
       "withdrawn": null,
-      "modified": "2026-12-05T10:06:53.565505224Z",
+      "modified": "2026-12-11T13:02:23.750823529Z",
       "cves": [
-        "CVE-2026-142294"
+        "CVE-2026-137663"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-141128",
+      "withdrawn": null,
+      "modified": "2026-12-11T13:03:16.060648078Z",
+      "cves": [
+        "CVE-2026-141128"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-141132",
+      "withdrawn": null,
+      "modified": "2026-12-12T04:30:21.148026809Z",
+      "cves": [
+        "CVE-2026-141132"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-141133",
+      "withdrawn": null,
+      "modified": "2026-12-11T13:03:16.054456833Z",
+      "cves": [
+        "CVE-2026-141133"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-141135",
+      "withdrawn": null,
+      "modified": "2026-12-12T04:30:16.658542762Z",
+      "cves": [
+        "CVE-2026-141135"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-141138",
+      "withdrawn": null,
+      "modified": "2026-12-12T04:30:21.447671653Z",
+      "cves": [
+        "CVE-2026-141138"
       ],
       "cveLevel": true,
       "affected": [

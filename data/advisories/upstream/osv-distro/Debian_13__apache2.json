@@ -3,7 +3,7 @@
     "ecosystem": "Debian:13",
     "name": "apache2"
   },
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "vulns": [
     {
       "id": "DEBIAN-CVE-2001-1534",
@@ -1900,7 +1900,7 @@
     {
       "id": "DEBIAN-CVE-2014-0098",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:43.274598003Z",
+      "modified": "2026-12-12T13:47:44.437793898Z",
       "cves": [
         "CVE-2014-0098"
       ],
@@ -1918,7 +1918,7 @@
     {
       "id": "DEBIAN-CVE-2014-0117",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:44.916799936Z",
+      "modified": "2026-12-12T13:47:32.923837035Z",
       "cves": [
         "CVE-2014-0117"
       ],
@@ -1936,7 +1936,7 @@
     {
       "id": "DEBIAN-CVE-2014-0118",
       "withdrawn": null,
-      "modified": "2026-12-05T16:48:04.631160811Z",
+      "modified": "2026-12-12T13:47:44.187766114Z",
       "cves": [
         "CVE-2014-0118"
       ],
@@ -1954,7 +1954,7 @@
     {
       "id": "DEBIAN-CVE-2014-0226",
       "withdrawn": null,
-      "modified": "2026-12-05T16:48:18.251347963Z",
+      "modified": "2026-12-12T13:47:44.642967067Z",
       "cves": [
         "CVE-2014-0226"
       ],
@@ -1972,7 +1972,7 @@
     {
       "id": "DEBIAN-CVE-2014-0231",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:33.150309801Z",
+      "modified": "2026-12-12T13:47:43.186593754Z",
       "cves": [
         "CVE-2014-0231"
       ],
@@ -1990,7 +1990,7 @@
     {
       "id": "DEBIAN-CVE-2014-3581",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:24.702979046Z",
+      "modified": "2026-12-12T13:47:31.861633044Z",
       "cves": [
         "CVE-2014-3581"
       ],
@@ -2008,7 +2008,7 @@
     {
       "id": "DEBIAN-CVE-2014-3583",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:48.976883159Z",
+      "modified": "2026-12-12T13:47:41.284259228Z",
       "cves": [
         "CVE-2014-3583"
       ],
@@ -2026,7 +2026,7 @@
     {
       "id": "DEBIAN-CVE-2014-8109",
       "withdrawn": null,
-      "modified": "2026-12-05T16:47:57.245184724Z",
+      "modified": "2026-12-12T13:47:46.055762394Z",
       "cves": [
         "CVE-2014-8109"
       ],
@@ -4004,6 +4004,24 @@
       ]
     },
     {
+      "id": "DEBIAN-CVE-2026-106165",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:07.390565567Z",
+      "cves": [
+        "CVE-2026-106165"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "DEBIAN-CVE-2026-109163",
       "withdrawn": null,
       "modified": "2026-12-05T16:47:42.265564754Z",
@@ -4035,6 +4053,222 @@
           "introduced": true,
           "fixed": [
             "2.4.71-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-121991",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:05.776899558Z",
+      "cves": [
+        "CVE-2026-121991"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-128881",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:07.415062462Z",
+      "cves": [
+        "CVE-2026-128881"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-130807",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:07.388379642Z",
+      "cves": [
+        "CVE-2026-130807"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-130902",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:05.760220397Z",
+      "cves": [
+        "CVE-2026-130902"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-135118",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:07.532407225Z",
+      "cves": [
+        "CVE-2026-135118"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-136280",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:13.755656667Z",
+      "cves": [
+        "CVE-2026-136280"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-137827",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:05.772777839Z",
+      "cves": [
+        "CVE-2026-137827"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-137884",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:13.994257554Z",
+      "cves": [
+        "CVE-2026-137884"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-138782",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:14.873623845Z",
+      "cves": [
+        "CVE-2026-138782"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-138785",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:07.533352491Z",
+      "cves": [
+        "CVE-2026-138785"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-140065",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:15.471684807Z",
+      "cves": [
+        "CVE-2026-140065"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEBIAN-CVE-2026-141404",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:15.824847261Z",
+      "cves": [
+        "CVE-2026-141404"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
           ]
         }
       ]
@@ -4652,6 +4886,24 @@
       ]
     },
     {
+      "id": "DEBIAN-CVE-2026-58577",
+      "withdrawn": null,
+      "modified": "2026-12-11T04:00:21.859402725Z",
+      "cves": [
+        "CVE-2026-58577"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "DEBIAN-CVE-2026-59797",
       "withdrawn": null,
       "modified": "2026-12-05T16:47:23.236067563Z",
@@ -4910,6 +5162,37 @@
           "introduced": true,
           "fixed": [
             "2.4.71-1~deb13u1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DSA-6699-1",
+      "withdrawn": null,
+      "modified": "2026-12-10T08:28:03.777498679Z",
+      "cves": [
+        "CVE-2026-106165",
+        "CVE-2026-121991",
+        "CVE-2026-128881",
+        "CVE-2026-130807",
+        "CVE-2026-130902",
+        "CVE-2026-135118",
+        "CVE-2026-136280",
+        "CVE-2026-137827",
+        "CVE-2026-137884",
+        "CVE-2026-138782",
+        "CVE-2026-138785",
+        "CVE-2026-140065",
+        "CVE-2026-141404",
+        "CVE-2026-58577"
+      ],
+      "cveLevel": false,
+      "affected": [
+        {
+          "ecosystem": "Debian:13",
+          "introduced": true,
+          "fixed": [
+            "2.4.72-1~deb13u1"
           ]
         }
       ]

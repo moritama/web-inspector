@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:Pro:20.04:LTS",
     "name": "php7.4"
   },
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2017-7189",
@@ -306,7 +306,7 @@
     {
       "id": "UBUNTU-CVE-2026-129291",
       "withdrawn": null,
-      "modified": "2026-11-25T21:30:37.861290175Z",
+      "modified": "2026-12-09T19:12:39.326572164Z",
       "cves": [
         "CVE-2026-129291"
       ],
@@ -464,7 +464,7 @@
     {
       "id": "UBUNTU-CVE-2026-17545",
       "withdrawn": null,
-      "modified": "2026-11-24T14:55:31.456256768Z",
+      "modified": "2026-12-09T19:04:10.485161838Z",
       "cves": [
         "CVE-2026-17545"
       ],

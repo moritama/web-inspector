@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:26.10",
     "name": "php8.5"
   },
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2025-1218",
@@ -206,7 +206,7 @@
     {
       "id": "UBUNTU-CVE-2026-129291",
       "withdrawn": null,
-      "modified": "2026-11-25T21:30:37.861290175Z",
+      "modified": "2026-12-09T19:12:39.326572164Z",
       "cves": [
         "CVE-2026-129291"
       ],
@@ -604,6 +604,24 @@
           "introduced": true,
           "fixed": [
             "8.5.9-0ubuntu2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USN-9185-2",
+      "withdrawn": null,
+      "modified": "2026-12-09T19:13:51.503090056Z",
+      "cves": [
+        "CVE-2026-129291"
+      ],
+      "cveLevel": false,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:26.10",
+          "introduced": true,
+          "fixed": [
+            "8.5.9-0ubuntu2.4"
           ]
         }
       ]

@@ -1,13 +1,13 @@
 {
   "slug": "angular",
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "cycles": [
     {
       "cycle": "22",
       "releaseDate": "2026-06-03",
       "eol": "2028-06-30",
       "support": "2027-06-30",
-      "latest": "22.3.2"
+      "latest": "22.3.3"
     },
     {
       "cycle": "21",

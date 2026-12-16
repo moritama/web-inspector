@@ -1,6 +1,6 @@
 {
   "slug": "ubuntu",
-  "fetchedAt": "2026-12-07T06:21:23.721Z",
+  "fetchedAt": "2026-12-14T08:59:52.058Z",
   "cycles": [
     {
       "cycle": "26.10",
@@ -26,8 +26,8 @@
       "cycle": "25.10",
       "codename": "Questing Quokka",
       "releaseDate": "2025-10-09",
-      "eol": "2026-07-01",
-      "support": "2026-07-01",
+      "eol": "2026-07-09",
+      "support": "2026-07-09",
       "extendedSupport": false,
       "lts": false,
       "latest": "25.10"
@@ -36,8 +36,8 @@
       "cycle": "25.04",
       "codename": "Plucky Puffin",
       "releaseDate": "2025-04-17",
-      "eol": "2026-01-17",
-      "support": "2026-01-17",
+      "eol": "2026-01-15",
+      "support": "2026-01-15",
       "extendedSupport": false,
       "lts": false,
       "latest": "25.04"

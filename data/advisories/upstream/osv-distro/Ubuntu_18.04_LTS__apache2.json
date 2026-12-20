@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:18.04:LTS",
     "name": "apache2"
   },
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2006-20001",

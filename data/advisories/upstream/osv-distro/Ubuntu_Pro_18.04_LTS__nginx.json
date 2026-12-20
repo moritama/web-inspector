@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:Pro:18.04:LTS",
     "name": "nginx"
   },
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2013-0337",
@@ -200,25 +200,9 @@
       ]
     },
     {
-      "id": "UBUNTU-CVE-2026-132779",
-      "withdrawn": null,
-      "modified": "2026-12-02T02:20:27.515851944Z",
-      "cves": [
-        "CVE-2026-132779"
-      ],
-      "cveLevel": true,
-      "affected": [
-        {
-          "ecosystem": "Ubuntu:Pro:18.04:LTS",
-          "introduced": true,
-          "fixed": []
-        }
-      ]
-    },
-    {
       "id": "UBUNTU-CVE-2026-137663",
       "withdrawn": null,
-      "modified": "2026-12-11T13:02:23.750823529Z",
+      "modified": "2026-12-15T04:00:06.481340608Z",
       "cves": [
         "CVE-2026-137663"
       ],
@@ -234,7 +218,7 @@
     {
       "id": "UBUNTU-CVE-2026-141128",
       "withdrawn": null,
-      "modified": "2026-12-11T13:03:16.060648078Z",
+      "modified": "2026-12-15T04:00:21.170302290Z",
       "cves": [
         "CVE-2026-141128"
       ],
@@ -250,7 +234,7 @@
     {
       "id": "UBUNTU-CVE-2026-141132",
       "withdrawn": null,
-      "modified": "2026-12-12T04:30:21.148026809Z",
+      "modified": "2026-12-15T04:00:21.608396409Z",
       "cves": [
         "CVE-2026-141132"
       ],
@@ -266,7 +250,7 @@
     {
       "id": "UBUNTU-CVE-2026-141133",
       "withdrawn": null,
-      "modified": "2026-12-11T13:03:16.054456833Z",
+      "modified": "2026-12-14T20:47:27.244514936Z",
       "cves": [
         "CVE-2026-141133"
       ],
@@ -282,7 +266,7 @@
     {
       "id": "UBUNTU-CVE-2026-141135",
       "withdrawn": null,
-      "modified": "2026-12-12T04:30:16.658542762Z",
+      "modified": "2026-12-17T11:40:07Z",
       "cves": [
         "CVE-2026-141135"
       ],
@@ -298,7 +282,7 @@
     {
       "id": "UBUNTU-CVE-2026-141138",
       "withdrawn": null,
-      "modified": "2026-12-12T04:30:21.447671653Z",
+      "modified": "2026-12-14T20:47:28.039300826Z",
       "cves": [
         "CVE-2026-141138"
       ],

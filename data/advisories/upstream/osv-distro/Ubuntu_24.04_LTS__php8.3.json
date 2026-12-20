@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:24.04:LTS",
     "name": "php8.3"
   },
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2024-11233",
@@ -182,6 +182,22 @@
           "fixed": [
             "8.3.6-0ubuntu0.24.04.2"
           ]
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2024-8928",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:30:25.715857541Z",
+      "cves": [
+        "CVE-2024-8928"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
         }
       ]
     },
@@ -618,6 +634,22 @@
       ]
     },
     {
+      "id": "UBUNTU-CVE-2026-128988",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:30:50.025286544Z",
+      "cves": [
+        "CVE-2026-128988"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
       "id": "UBUNTU-CVE-2026-129289",
       "withdrawn": null,
       "modified": "2026-11-25T21:30:37.777571246Z",
@@ -758,6 +790,214 @@
           "fixed": [
             "8.3.6-0ubuntu0.24.04.10"
           ]
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150185",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:29.247341974Z",
+      "cves": [
+        "CVE-2026-150185"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150387",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:29.702451146Z",
+      "cves": [
+        "CVE-2026-150387"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150630",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:36.924749466Z",
+      "cves": [
+        "CVE-2026-150630"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150690",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:30.510702268Z",
+      "cves": [
+        "CVE-2026-150690"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150691",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:33.854200452Z",
+      "cves": [
+        "CVE-2026-150691"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150728",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:34.360702122Z",
+      "cves": [
+        "CVE-2026-150728"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-150739",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:37.277627595Z",
+      "cves": [
+        "CVE-2026-150739"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-151055",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:33.097802907Z",
+      "cves": [
+        "CVE-2026-151055"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-151056",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:36.369309710Z",
+      "cves": [
+        "CVE-2026-151056"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-151070",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:33.859362839Z",
+      "cves": [
+        "CVE-2026-151070"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-151083",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:33.854621079Z",
+      "cves": [
+        "CVE-2026-151083"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-151112",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:33.699827154Z",
+      "cves": [
+        "CVE-2026-151112"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
+        }
+      ]
+    },
+    {
+      "id": "UBUNTU-CVE-2026-151113",
+      "withdrawn": null,
+      "modified": "2026-12-18T22:31:36.380443879Z",
+      "cves": [
+        "CVE-2026-151113"
+      ],
+      "cveLevel": true,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "introduced": true,
+          "fixed": []
         }
       ]
     },

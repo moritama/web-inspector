@@ -1,13 +1,13 @@
 {
   "slug": "laravel",
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "cycles": [
     {
       "cycle": "13",
       "releaseDate": "2026-03-17",
       "eol": "2028-03-17",
       "support": "2027-09-30",
-      "latest": "13.46.0"
+      "latest": "13.48.0"
     },
     {
       "cycle": "12",

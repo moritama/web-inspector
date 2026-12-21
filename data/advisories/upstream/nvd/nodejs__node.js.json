@@ -1,6 +1,6 @@
 {
   "target": "nodejs:node.js",
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "cves": [
     {
       "id": "CVE-2013-2882",
@@ -1233,7 +1233,7 @@
     {
       "id": "CVE-2016-2183",
       "published": "2016-09-01",
-      "lastModified": "2026-06-17",
+      "lastModified": "2026-12-15",
       "vulnStatus": "Modified",
       "description": "The DES and Triple DES ciphers, as used in the TLS, SSH, and IPSec protocols and other protocols and products, have a birthday bound of approximately four billion blocks, which makes it easier for remote attackers to obtain cleartext data via a birthday attack against a long-duration encrypted session, as demonstrated by an HTTPS session using Triple DES in CBC mode, aka a \"Sweet32\" attack.",
       "cvss": {

@@ -1,13 +1,13 @@
 {
   "slug": "nodejs",
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "cycles": [
     {
       "cycle": "26",
       "releaseDate": "2026-05-05",
       "eol": "2029-04-30",
       "support": "2027-10-27",
-      "latest": "26.15.0"
+      "latest": "26.15.1"
     },
     {
       "cycle": "25",

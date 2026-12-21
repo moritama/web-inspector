@@ -1,13 +1,13 @@
 {
   "slug": "vue",
-  "fetchedAt": "2026-12-14T08:59:52.058Z",
+  "fetchedAt": "2026-12-20T23:40:05.217Z",
   "cycles": [
     {
       "cycle": "3.5",
       "releaseDate": "2024-09-03",
       "eol": false,
       "support": true,
-      "latest": "3.5.47"
+      "latest": "3.5.48"
     },
     {
       "cycle": "3.4",

@@ -77,7 +77,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 
 ## 対応技術スタック & 診断カバレッジ (Coverage)
 
-本拡張機能が検出・診断に対応している全 75 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
+本拡張機能が検出・診断に対応している全 79 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
 ※「バージョン特定」はシグナル定義に `versionRegex` を持つ技術、またはページ実行時（MAIN world）からバージョンを取得できる技術のみ `✅` としています。  
 ※「EOL判定」「既知脆弱性 (CVE)」が `✅` の技術は、外部送信を行わず拡張機能内蔵のオフライン脆弱性データベース（`advisory-db.json`）と完全ローカルで照合されます。
 
@@ -113,6 +113,10 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 | **CMS** | **WordPress** (`wordpress`) | ✅ | ✅ | ✅ | meta (generator), script (src), link (href), header (link) |
 |  | Drupal (`drupal`) | ✅ | - | - | meta (generator), header (x-generator), header (x-drupal-cache), header (x-drupal-dynamic-cache), dom ([data-drupal-selector], [data-drupal-messages], [data-drupal-link-system-path], script[data-drupal-selector='drupal-settings-json']), script (src), link (href) |
 |  | Joomla (`joomla`) | ✅ | - | - | meta (generator), script (src) |
+|  | EC-CUBE (`ec-cube`) | - | - | - | dom (meta[name='eccube-csrf-token']), cookie (eccube), script (src), link (href), dom (.ec-headerNav) |
+|  | Movable Type (`movable-type`) | ✅ | - | - | dom (form[action*='mt-search.cgi']), meta (generator), script (src), link (href) |
+|  | baserCMS (`basercms`) | - | - | - | meta (generator), cookie (BASERCMS) |
+|  | a-blog cms (`a-blog-cms`) | - | - | - | meta (generator), link (href), script (src) |
 |  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href) |
 |  | Wix (`wix`) | - | - | - | meta (generator), header (x-wix-request-id), script (src) |
 | **フロントエンドFW / UI** | **React** (`react`) | ✅ | ✅ | ✅ | dom ([data-reactroot], [data-reactid], __reactContainer$), script (src) |

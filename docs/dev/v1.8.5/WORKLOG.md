@@ -65,3 +65,21 @@
   - 公式サイト（website）: https://www.sixapart.jp/movabletype/ 、https://basercms.net/ 、https://www.a-blogcms.jp/ （2026-12-22 確認）。EC-CUBE の公式サイトは自動取得を拒否したため https://github.com/EC-CUBE/ec-cube を使う
   - 未確認: MT の generator の書式、baserCMS の generator・Cookie `BASERCMS`、a-blog cms の generator・`/themes/system/`・`acms.js`。指示書 §4.1（人の実サイトの確認、2026-12-20）に従う
 - 未解決: 上の「未確認」の手がかりは公式の一次資料で裏付けられなかった（指示書 §4.1 の実サイトの確認に依る）。人が朝の確認で見てほしい
+
+## T02 実装  (2026-12-22 06:59)
+- 変更ファイル: src/detection/rules/cms.json, docs/DETECTION_SPECIFICATION.md, test-server/server.mjs, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - 設計メモに従い、`src/detection/rules/cms.json` の Joomla の後・Shopify の前に `ec-cube`・`movable-type`・`basercms`・`a-blog-cms` の 4 ルールを追加した。EC-CUBE の `eccube-csrf-token` は `meta` 型ではなく `dom` 型（`pattern` は `^meta\[name='eccube-csrf-token'\]$`）で存在のみを検出し、トークン値を根拠に残さないようにした。また Cookie の `pattern`（`^eccube$`・`^BASERCMS$`）と、見出しテキストへの誤一致を防ぐための `dom` 完全一致パターン（`^...$`）を設計メモどおりに設定し、補助シグナルの重みはすべて 30 とした
+  - `docs/DETECTION_SPECIFICATION.md` §4 の Mermaid 図と連動推論マトリクス表に、`ec-cube`・`basercms`・`a-blog-cms` から `php`（`runtime-dependency`, `unknown`, `0.95`）への 3 行ずつを手動で追加した（§3 のカタログ・README の表・`src/content/dom-selectors.generated.ts` はスクリプト側の `npm run spec:generate` で生成されるため未編集）
+  - `test-server/server.mjs` の `TEST_PAGES` とリクエストハンドラーに `/cms-eccube`・`/cms-movabletype`・`/cms-basercms`・`/cms-ablogcms`・`/cms-hints-only` の 5 ページと、各ページが参照する静的パス用のローカルスタブ（外部ホスト参照なし）を追加した。`/cms-eccube` と `/cms-basercms` の Cookie は `Domain` 属性なし（host-only）・`Path` を各ページに限定した。`/cms-eccube` の CSRF トークン文字列は `<meta>` の `content` 1 か所のみに配置し、`/cms-hints-only` には強い手がかりとなる文字列や Cookie を含めないようにした
+  - `scripts/test-e2e-smoke.mjs` に検証 12 を追加し、4 製品の確認ページでの検出・Movable Type の版 `8.0.2` 表示・`/cms-eccube` でポップアップに CSRF トークンが表示されないこと・`/cms-hints-only` で 4 製品が未検出であること・450px 幅で横にはみ出さないことを検証する手順を追加した（`/cms-hints-only` は検出 0 件時に `.empty-state` が描画されるため `.item-row, .empty-state` を待機する形にした）
+  - ローカルでは `./node_modules/.bin/tsc --noEmit`・`node --check`・`cms.json` の JSON パース検査まで確認済み（`spec:generate`・Vitest 全体実行・build・`reports:lint` はスクリプト側で実行）
+- 外部の事実:
+  - EC-CUBE 4.3 標準テンプレートの `eccube-csrf-token` meta 要素 — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/src/Eccube/Resource/template/default/default_frame.twig （設計メモより引用、2026-12-22 確認）
+  - EC-CUBE 4.3 標準テンプレートの `.ec-headerNav` — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/src/Eccube/Resource/template/default/Block/login.twig （設計メモより引用、2026-12-22 確認）
+  - EC-CUBE 4.3 テンプレートの公開パス `/html/template/` — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/app/config/eccube/packages/framework.yaml （設計メモより引用、2026-12-22 確認）
+  - EC-CUBE 4.3 の Cookie 名例 `#ECCUBE_COOKIE_NAME=eccube` — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/.env.dist （設計メモより引用、2026-12-22 確認。既定値は未確認）
+  - Movable Type の `mt-search.cgi` — https://github.com/movabletype/movabletype （設計メモより引用、2026-12-22 確認）
+  - 公式サイト（website）: https://github.com/EC-CUBE/ec-cube 、https://www.sixapart.jp/movabletype/ 、https://basercms.net/ 、https://www.a-blogcms.jp/ （設計メモより引用、2026-12-22 確認）
+  - 未確認の手がかり（Movable Type の generator 書式、baserCMS の generator と Cookie `BASERCMS`、a-blog cms の generator・`/themes/system/`・`acms.js`）は設計メモ（指示書 §4.1 の実サイト確認、2026-12-20）に従った
+- 未解決: なし（`spec:generate` による §3・README・`dom-selectors.generated.ts` の同期と Vitest 全体実行は後続スクリプトにて実施）

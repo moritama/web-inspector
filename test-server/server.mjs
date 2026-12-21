@@ -99,6 +99,11 @@ export const TEST_PAGES = [
   { path: '/permissions-policy-quoted-self', label: 'Permissions-Policy 二重引用符の self・Reporting-Endpoints の値 (SEC-PERM-04)' },
   { path: '/permissions-policy-quoted-star', label: 'Permissions-Policy 二重引用符の * と https: (SEC-PERM-02・04)' },
   { path: '/permissions-policy-ok', label: 'Permissions-Policy 正常設定' },
+  { path: '/cms-eccube', label: '国内CMS EC-CUBE（CSRFトークンを根拠に残さない）' },
+  { path: '/cms-movabletype', label: '国内CMS Movable Type（generator の版・検索フォーム）' },
+  { path: '/cms-basercms', label: '国内CMS baserCMS' },
+  { path: '/cms-ablogcms', label: '国内CMS a-blog cms' },
+  { path: '/cms-hints-only', label: '国内CMS 補助の手がかりだけ（陰性）' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -399,6 +404,146 @@ export function createRequestHandler(options) {
         <p>Permissions-Policy に正しい書式のみを指定し、指摘が 0 件であることを検証するページです。</p>
       `;
       return res.end(createLayout('Permissions-Policy 正常設定', content));
+    }
+
+    // --- 国内 CMS 確認ページ (v1.8.5 T02) ---
+    if (
+      pathname.startsWith('/html/template/') ||
+      pathname.startsWith('/html/user_data/') ||
+      pathname.startsWith('/mt-static/') ||
+      pathname.startsWith('/themes/system/') ||
+      pathname === '/acms.js'
+    ) {
+      const isCss = pathname.endsWith('.css');
+      res.setHeader('Content-Type', isCss ? 'text/css; charset=UTF-8' : 'application/javascript; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(isCss ? '/* domestic cms stub css */' : '/* domestic cms stub js */');
+    }
+
+    if (pathname === '/cms-eccube') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'eccube=mock_eccube_session_01; Path=/cms-eccube; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS EC-CUBE 検証 (/cms-eccube)</title>
+  <meta name="eccube-csrf-token" content="T02-test-server-csrf-token-0123456789">
+  <link rel="stylesheet" href="/html/template/default/assets/css/style.css">
+</head>
+<body>
+  <div class="ec-layoutRole__header">
+    <div class="ec-headerNaviRole">
+      <div class="ec-headerNav">
+        <div class="ec-headerNav__item">ログイン</div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <h1>国内CMS EC-CUBE 検証 (/cms-eccube)</h1>
+    <p>EC-CUBE の CSRF 対策 meta 要素とセッション Cookie（Path=/cms-eccube、host-only）および補助パスを配置した確認ページです。</p>
+  </main>
+  <script src="/html/template/default/assets/js/function.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-movabletype') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS Movable Type 検証 (/cms-movabletype)</title>
+  <meta name="generator" content="Movable Type Pro 8.0.2">
+  <link rel="stylesheet" href="/mt-static/support/theme_static/rainier/css/screen.css">
+</head>
+<body>
+  <main>
+    <h1>国内CMS Movable Type 検証 (/cms-movabletype)</h1>
+    <p>Movable Type の generator meta（版 8.0.2）と検索フォームを配置した確認ページです。</p>
+    <form method="get" action="/cgi-bin/mt/mt-search.cgi">
+      <input type="text" name="search" value="">
+      <button type="submit">検索</button>
+    </form>
+  </main>
+  <script src="/mt-static/mt.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-basercms') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'BASERCMS=mock_basercms_session_01; Path=/cms-basercms; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS baserCMS 検証 (/cms-basercms)</title>
+  <meta name="generator" content="basercms">
+</head>
+<body>
+  <main>
+    <h1>国内CMS baserCMS 検証 (/cms-basercms)</h1>
+    <p>baserCMS の generator meta とセッション Cookie（Path=/cms-basercms、host-only）を配置した確認ページです。</p>
+  </main>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-ablogcms') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS a-blog cms 検証 (/cms-ablogcms)</title>
+  <meta name="generator" content="a-blog cms">
+  <link rel="stylesheet" href="/themes/system/css/acms.min.css">
+</head>
+<body>
+  <main>
+    <h1>国内CMS a-blog cms 検証 (/cms-ablogcms)</h1>
+    <p>a-blog cms の generator meta とシステムテーマの補助パスを配置した確認ページです。</p>
+  </main>
+  <script src="/themes/system/js/modules.js"></script>
+  <script src="/acms.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-hints-only') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS 補助の手がかりだけ（陰性） (/cms-hints-only)</title>
+  <link rel="stylesheet" href="/html/template/default/assets/css/style.css">
+  <link rel="stylesheet" href="/html/user_data/assets/css/customize.css">
+  <link rel="stylesheet" href="/mt-static/support/theme_static/rainier/css/screen.css">
+  <link rel="stylesheet" href="/themes/system/css/acms.min.css">
+</head>
+<body>
+  <div class="ec-headerNav">
+    <div class="ec-headerNav__item">メニュー</div>
+  </div>
+  <main>
+    <h1>国内CMS 補助の手がかりだけ（陰性） (/cms-hints-only)</h1>
+    <p>補助的なパスと要素のみを配置し、強い手がかりを持たない陰性確認ページです。</p>
+  </main>
+  <script src="/html/template/default/assets/js/function.js"></script>
+  <script src="/html/user_data/assets/js/customize.js"></script>
+  <script src="/mt-static/mt.js"></script>
+  <script src="/themes/system/js/modules.js"></script>
+  <script src="/acms.js"></script>
+</body>
+</html>`);
     }
 
     // --- 新規確認ページ (v1.8.1 T07) ---

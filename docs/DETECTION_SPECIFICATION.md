@@ -102,7 +102,7 @@ v1.6.0で導入され、v1.7.1で確信度連動が強化されたImplication En
 
 ---
 
-## 3. 全調査対象技術 判定基準カタログ (計75技術)
+## 3. 全調査対象技術 判定基準カタログ (計79技術)
 
 > [!NOTE]
 > **カタログの自動整合保証:**  
@@ -172,6 +172,10 @@ Webサーバーは主にHTTPレスポンスの `Server` ヘッダーを主たる
 | `wordpress` | **WordPress** | `meta`: `generator`<br>`script`: `src`<br>`link`: `href`<br>`script`: `src`<br>`link`: `href`<br>`header`: `link` | WordPress(?:\s+([0-9.]+))?<br>/wp-includes/(?!js/(?:jquery/\|underscore\|backbone\|lodash\|moment\|tinymce/\|mediaelement/\|twemoji\|clipboard\|hoverIntent\|imagesloaded\|masonry\|plupload/\|swfupload/\|thickbox/\|jcrop/\|imgareaselect/\|codemirror/\|colorpicker/\|farbtastic\|iris\|json2\|sack\|schedule\|suggest\|wp-ajax-response\|dist/))[a-z0-9_./-]+\.js(?:[?&]ver=([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-zA-Z0-9.-]+)?))?<br>/wp-includes/[a-z0-9_./-]+\.css(?:[?&]ver=([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-zA-Z0-9.-]+)?))?<br>/wp-includes/\|/wp-content/<br>/wp-content/\|/wp-includes/\|/wp-json/<br><https?://[^>]+/wp-json/>; rel="https://api\.w\.org/" | 95<br>90<br>90<br>85<br>80<br>85 | $\rightarrow$ **PHP** (`unknown`) |
 | `drupal` | **Drupal** | `meta`: `generator`<br>`header`: `x-generator`<br>`header`: `x-drupal-cache`<br>`header`: `x-drupal-dynamic-cache`<br>`dom`: `[data-drupal-selector], [data-drupal-messages], [data-drupal-link-system-path], script[data-drupal-selector='drupal-settings-json']`<br>`script`: `src`<br>`link`: `href` | Drupal(?:\s+([0-9.]+))?<br>Drupal(?:\s+([0-9.]+))?<br>.*<br>.*<br>data-drupal-<br>/sites/(?:default\|all)/(?:files\|themes\|modules)/\|/misc/drupal\.js\|/core/misc/drupal(?:\.init)?\.js\|/core/assets/vendor/\|/core/modules/<br>/sites/(?:default\|all)/(?:files\|themes\|modules)/\|/core/(?:themes\|modules\|assets)/ | 95<br>95<br>85<br>85<br>85<br>80<br>80 | $\rightarrow$ **PHP** (`unknown`) |
 | `joomla` | **Joomla** | `meta`: `generator`<br>`script`: `src` | Joomla!(?:\s+([0-9.]+))?<br>/media/system/js/\|/media/jui/js/ | 95<br>80 | $\rightarrow$ **PHP** (`unknown`) |
+| `ec-cube` | **EC-CUBE** | `dom`: `meta[name='eccube-csrf-token']`<br>`cookie`: `eccube`<br>`script`: `src`<br>`link`: `href`<br>`dom`: `.ec-headerNav` | ^meta\[name='eccube-csrf-token'\]$<br>^eccube$<br>/html/(?:template\|user_data)/<br>/html/(?:template\|user_data)/<br>^\.ec-headerNav$ | 85<br>75<br>30<br>30<br>30 | $\rightarrow$ **PHP** (`unknown`) |
+| `movable-type` | **Movable Type** | `dom`: `form[action*='mt-search.cgi']`<br>`meta`: `generator`<br>`script`: `src`<br>`link`: `href` | ^form\[action\*='mt-search\.cgi'\]$<br>^Movable Type(?:\s\|$)<br>/mt-static/<br>/mt-static/ | 80<br>95<br>30<br>30 | - |
+| `basercms` | **baserCMS** | `meta`: `generator`<br>`cookie`: `BASERCMS` | ^basercms(?:\s\|$)<br>^BASERCMS$ | 95<br>75 | $\rightarrow$ **PHP** (`unknown`) |
+| `a-blog-cms` | **a-blog cms** | `meta`: `generator`<br>`link`: `href`<br>`script`: `src` | ^a-blog cms(?:\s\|$)<br>/themes/system/<br>/themes/system/\|/acms\.js(?:[?#]\|$) | 95<br>30<br>30 | $\rightarrow$ **PHP** (`unknown`) |
 | `shopify` | **Shopify** | `header`: `server`<br>`script`: `src`<br>`link`: `href` | cloudflare.*shopify\|Shopify<br>cdn\.shopify\.com<br>cdn\.shopify\.com | 90<br>90<br>85 | - |
 | `wix` | **Wix** | `meta`: `generator`<br>`header`: `x-wix-request-id`<br>`script`: `src` | Wix\.com<br>.*<br>static\.wixstatic\.com | 95<br>95<br>90 | - |
 
@@ -264,6 +268,9 @@ graph LR
     WP["WordPress"] -->|"runtime-dependency (unknown, 0.95)"| PHP["PHP"]
     Drupal["Drupal"] -->|"runtime-dependency (unknown, 0.95)"| PHP["PHP"]
     Joomla["Joomla"] -->|"runtime-dependency (unknown, 0.95)"| PHP["PHP"]
+    ECCUBE["EC-CUBE"] -->|"runtime-dependency (unknown, 0.95)"| PHP["PHP"]
+    BaserCMS["baserCMS"] -->|"runtime-dependency (unknown, 0.95)"| PHP["PHP"]
+    ABlog["a-blog cms"] -->|"runtime-dependency (unknown, 0.95)"| PHP["PHP"]
     
     Tomcat["Tomcat"] -->|"runtime-dependency (unknown, 0.95)"| Java["Java"]
     Spring["Spring Boot"] -->|"runtime-dependency (unknown, 0.95)"| Java["Java"]
@@ -295,6 +302,9 @@ graph LR
 | **WordPress** (`wordpress`) | **PHP** (`php`) | `runtime-dependency` | `unknown` | `0.95` |
 | **Drupal** (`drupal`) | **PHP** (`php`) | `runtime-dependency` | `unknown` | `0.95` |
 | **Joomla** (`joomla`) | **PHP** (`php`) | `runtime-dependency` | `unknown` | `0.95` |
+| **EC-CUBE** (`ec-cube`) | **PHP** (`php`) | `runtime-dependency` | `unknown` | `0.95` |
+| **baserCMS** (`basercms`) | **PHP** (`php`) | `runtime-dependency` | `unknown` | `0.95` |
+| **a-blog cms** (`a-blog-cms`) | **PHP** (`php`) | `runtime-dependency` | `unknown` | `0.95` |
 | **Tomcat** (`tomcat`) | **Java** (`java`) | `runtime-dependency` | `unknown` | `0.95` |
 | **Spring Boot** (`spring-boot`) | **Java** (`java`) | `runtime-dependency` | `unknown` | `0.95` |
 | **Spring Security** (`spring-security`) | **Java** (`java`) | `runtime-dependency` | `unknown` | `0.9` |

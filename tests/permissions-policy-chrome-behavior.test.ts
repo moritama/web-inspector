@@ -418,6 +418,9 @@ describe('H4: SEC-PERM-04 — 候補が複数', () => {
     );
     for (const f of ['camera', 'microphone', 'geolocation']) expect(c.observed, f).toContain(f);
     expect(c.observed).not.toContain('payment');
+    // 各分類の文面は機能名で始まる。microphone はすべて無効の文面にしか出ないので、連結し忘れを見分けられる
+    for (const f of ['camera', 'microphone', 'geolocation']) expect(c.description, f).toContain(f);
+    expect(c.description).not.toContain('payment');
     for (const p of ['W3C', 'Chrome', '指定全体', '既定の許可']) expect(c.description, p).toContain(p);
     for (const p of SOME_ITEMS_PHRASES) expect(c.description, p).toContain(p);
     expect(c.description).toContain('自サイト');

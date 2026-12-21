@@ -258,9 +258,12 @@ describe('H8: SEC-PERM-04 — 候補が複数', () => {
   });
 
   it('指定全体の無視（値そのものが string）と項目だけの無視（Inner List）が混ざると、1 件の説明に両方の文面がある', () => {
-    const c = expectPerm04(runPP(['camera="self", microphone=("a.example.test")']));
+    // microphone はリストの一部だけが無効（self は有効）。すべて無効の ("a.example.test") だと「項目だけ」の文面にならない（H4）
+    const c = expectPerm04(runPP(['camera="self", microphone=(self "a.example.test")']));
     for (const phrase of WHOLE_IGNORED) expect(c.description).toContain(phrase);
     expect(c.description).toContain(ITEM_IGNORED);
+    expect(c.description).toContain('camera');
+    expect(c.description).toContain('microphone');
   });
 
   it('同じリストに無視される string が 2 つあっても 1 件', () => {

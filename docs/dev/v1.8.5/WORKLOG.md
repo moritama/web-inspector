@@ -30,3 +30,18 @@
 - 外部の事実: Permissions-Policy の §5.2（他の形の Member Value は Member 全体を無視）と §9.2（値そのものが string・他の token なら許可リストが空＝無効）は一致していない。§4.7 で permissions-source-expression は CSP の scheme-source / host-source、§2 の例にサブドメインとポートのワイルドカード — https://w3c.github.io/webappsec-permissions-policy/ （Editor's Draft, 16 November 2026。2026-12-22 確認）。Chrome の挙動は指示書 §7.1 の測定（Chrome 158、2026-12-18）をそのまま使った（やり直していない）
 - 未解決: H4 の文面は「W3C の仕様では…既定の許可のまま」と書くが、仕様の中で §5.2 と §9.2 が食い違っている（§9.2 の手順は Chrome と同じく無効になる）。文面は §5.2 に沿い「どちらの場合も意図どおりに効いていない可能性」で断定を避けた。人が一次資料を確かめるときに見てほしい（K5）
 - テストレビューへの対応: 採用 2 件・却下 0 件（混在のテストの入力がすべて無効のリストになっていた誤りを一部だけ無効に直した。複数分類の混在で説明に機能名があることを足した。詳細は設計メモ「テストレビューへの対応」）
+
+## T01 実装  (2026-12-22 02:35)
+- 変更ファイル: src/shared/permissions-policy-allowlist.ts（新規）, src/security/headers.ts, test-server/server.mjs, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - 設計メモに従い、`src/shared/permissions-policy-allowlist.ts` に `classifyPermissionsPolicyItem` と `assessPermissionsPolicyMember` を新設し、`src/security/headers.ts` の SEC-PERM-02 / SEC-PERM-04 判定を置き換えた。`parseOrigin`（`src/shared/url-origin.ts`）と `parsePermissionsPolicy` の `all` の意味は変えていない
+  - ポートの `:*` 除去は設計メモの正規表現に従い、`<scheme>://<host>:*` の後ろが末尾または `/` `?` `#` のときのみ除去して `parseOrigin` に渡すようにした
+  - SEC-PERM-02 は `POWERFUL_FEATURES` の順で `all` と `https-all` の機能群に分け、両方が該当する場合は `*` の機能群 → 「すべてのオリジン（*）」 → `https-all` の機能群 → 「https のすべてのオリジン」の順で 1 件にまとめた
+  - SEC-PERM-04 は `whole` / `all-items` / `some-items` の 3 分類をそれぞれ機能名で始め、空白区切りで連結した。`whole` の文面には設計メモどおり `指定全体`・`既定の許可` と Chrome 確認情報（`Chrome 158、2026-12 確認`）を含め、「どちらの場合も意図どおりに効いていない可能性」で断定を避けた
+  - `test-server/server.mjs` に `/permissions-policy-quoted-star` を追加し、`scripts/test-e2e-smoke.mjs` の検証 11 に `attentionDelta: 1` を導入して期待件数を比較するようにした
+  - ローカルでは `./node_modules/.bin/tsc --noEmit` と `node --check` による型検査・構文検査まで確認済み（Vitest 全体実行・build・reports:lint はスクリプト側で実行）
+- 外部の事実:
+  - Permissions-Policy の構文・解釈（§4.7, §5.2, §6.1, §9.2）— https://w3c.github.io/webappsec-permissions-policy/ （Editor's Draft, 16 November 2026。設計メモより引用、2026-12-22 確認）
+  - Chrome 158 の測定挙動（`"*"`、`("https:")`、`("http:" "https:")`、`:*`、`none`、`"self"` 等）— 設計メモ（指示書 §7.1、2026-12-18 測定）より引用
+  - WHATWG URL の origin 解釈 — https://url.spec.whatwg.org/ （設計メモより引用、2026-12-22 確認）
+- 未解決: なし（設計メモの未解決事項にある W3C §5.2 と §9.2 の食い違いは、設計メモどおり両方を併記して断定を避けた）

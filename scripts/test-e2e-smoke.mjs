@@ -1124,6 +1124,7 @@ export async function runSmokeTest() {
       { url: 'http://localhost:3000/permissions-policy-retired', label: 'permissions-policy-retired', hasFinding: true },
       { url: 'http://localhost:3000/permissions-policy-csp-style', label: 'permissions-policy-csp-style', hasFinding: true },
       { url: 'http://localhost:3000/permissions-policy-quoted-self', label: 'permissions-policy-quoted-self', hasFinding: true },
+      { url: 'http://localhost:3000/permissions-policy-quoted-star', label: 'permissions-policy-quoted-star', hasFinding: true, attentionDelta: 1 },
     ];
 
     let okAttentionCount = null;
@@ -1214,13 +1215,14 @@ export async function runSmokeTest() {
       if (target.label === 'permissions-policy-ok') {
         okAttentionCount = evalResult.attentionCount;
       } else {
-        if (evalResult.attentionCount !== okAttentionCount) {
+        const expectedAttentionCount = okAttentionCount + (target.attentionDelta ?? 0);
+        if (evalResult.attentionCount !== expectedAttentionCount) {
           const shotPath = path.join(ROOT_DIR, '.tmp', `popup-450-${target.label}.png`);
           try {
             await popupPage.screenshot({ path: shotPath });
           } catch {}
           await popupPage.close();
-          throw new Error(`[要確認件数不一致] ${target.label}: attentionCount が ok と異なります (ok: ${okAttentionCount}, 実際: ${evalResult.attentionCount})`);
+          throw new Error(`[要確認件数不一致] ${target.label}: attentionCount が期待と異なります (期待: ${expectedAttentionCount}, 実際: ${evalResult.attentionCount})`);
         }
       }
 

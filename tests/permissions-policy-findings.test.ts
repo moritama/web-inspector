@@ -126,8 +126,10 @@ describe('v1.8.3 T03: SEC-PERM-04 — 指定全体が無視される値', () => 
 });
 
 describe('v1.8.3 T03: SEC-PERM-04 — その項目だけが無視される値', () => {
+  // v1.8.5 T01（H4）: 項目がすべて無効なリスト（camera=(https://…) だけ）は「すべて無効」の文面に分けたので、
+  // 有効な項目と並べた値に替えた（tests/permissions-policy-chrome-behavior.test.ts）
   it.each([
-    [`camera=(${ORIGIN_A})`, '括弧の中の引用符の無いオリジン'],
+    [`camera=("${ORIGIN_A}" ${ORIGIN_A})`, '括弧の中の引用符の無いオリジン（正しいオリジンと並ぶ）'],
     [`camera=(self ${ORIGIN_A})`, 'self と引用符の無いオリジン'],
     ['camera=(self none)', '括弧の中の none'],
     ['camera=(self 1)', '括弧の中の integer'],
@@ -144,7 +146,7 @@ describe('v1.8.3 T03: SEC-PERM-04 — その項目だけが無視される値', 
   it('前 2 つ（指定全体）と 3 つ目（項目だけ）で説明の文面が違う（受け入れ条件）', () => {
     const whole1 = expectInfoFinding(runPP([`camera=${ORIGIN_A}`]), 'SEC-PERM-04');
     const whole2 = expectInfoFinding(runPP(['camera=none']), 'SEC-PERM-04');
-    const item = expectInfoFinding(runPP([`camera=(${ORIGIN_A})`]), 'SEC-PERM-04');
+    const item = expectInfoFinding(runPP([`camera=(self ${ORIGIN_A})`]), 'SEC-PERM-04');
     expect(item.description).not.toBe(whole1.description);
     expect(item.description).not.toBe(whole2.description);
   });
@@ -190,7 +192,8 @@ describe('v1.8.3 T03: SEC-PERM-04 — 候補が複数', () => {
   });
 
   it('指定全体の無視と項目だけの無視が混ざると、1 件の説明に両方の文面がある', () => {
-    const c = expectInfoFinding(runPP([`camera=none, geolocation=(${ORIGIN_A})`]), 'SEC-PERM-04');
+    // v1.8.5 T01（H4）: geolocation=(https://…) だけでは「すべて無効」になるので、self と並べた値に替えた
+    const c = expectInfoFinding(runPP([`camera=none, geolocation=(self ${ORIGIN_A})`]), 'SEC-PERM-04');
     for (const phrase of WHOLE_IGNORED) expect(c.description).toContain(phrase);
     expect(c.description).toContain(ITEM_IGNORED);
   });

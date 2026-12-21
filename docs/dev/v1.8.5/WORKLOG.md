@@ -45,3 +45,23 @@
   - Chrome 158 の測定挙動（`"*"`、`("https:")`、`("http:" "https:")`、`:*`、`none`、`"self"` 等）— 設計メモ（指示書 §7.1、2026-12-18 測定）より引用
   - WHATWG URL の origin 解釈 — https://url.spec.whatwg.org/ （設計メモより引用、2026-12-22 確認）
 - 未解決: なし（設計メモの未解決事項にある W3C §5.2 と §9.2 の食い違いは、設計メモどおり両方を併記して断定を避けた）
+
+## T02 設計  (2026-12-22 06:50)
+- 変更ファイル: docs/dev/v1.8.5/design/T02.md（新規）, tests/domestic-cms-detection.test.ts（新規）, tests/eccube-csrf-token-leak.test.ts（新規）, tests/test-server-domestic-cms.test.ts（新規）, tests/fixtures/dom-signal-fixtures.ts（フィクスチャの追加）, tests/rule-reachability.test.ts（弱いシグナルの許可リストをシグナル単位に）, tests/spec-integrity.test.ts（技術数の直書きをやめた）
+- 判断したこと:
+  - 4 製品のルールを cms.json にそのまま写せる JSON で設計メモに書いた。強い手がかりは 75〜95、補助は 30。EC-CUBE の補助だけのページは根拠の種類が最大 4 つ（script-url・css-url・link・html）になるので、`30 + 6 + 6 + 6 = 48 < 50`。補助を 35 にすると 56 で H6 に反するため、補助は 30 以下とした
+  - エンジンは dom のシグナルの pattern を h1・h2 のテキストとも照合するため、部分一致だと「eccube-csrf-token の解説」のような見出しで EC-CUBE を強く出してしまう。§4.1 の陰性（本文の文字だけでは出さない）の趣旨から、dom の pattern はセレクタの文字列全体に `^…$` で合わせる方針にし、見出しの陰性テストを足した
+  - Cookie のシグナルは pattern が無いと target がそのまま正規表現になる（`eccube` が `eccube_test` に当たる）ため、`^eccube$`・`^BASERCMS$` を必須とした
+  - generator の版は Movable Type だけ取る（指示書が決めているのは MT だけ）。baserCMS・a-blog cms の generator に版が付く形は一次資料で確かめられず、versionRegex を付けない
+  - EC-CUBE のトークンの経路: content-script は meta の content を metaTags に入れるが、executeInspection は DomSignals をレポートに保存せず、metaTags を読むのはエンジンの meta 型と coverage（件数）だけ。meta 型で取らなければ履歴・出力に入らない。今の版で metaTags の content が履歴・エクスポートに入る経路は無かった（申し送りなし）
+  - DETECTION_SPECIFICATION §4（連動推論の図と表）は spec:generate の範囲外で、spec-integrity が implies と比べるため、実装の担当が 3 行ずつ手で足す仕様にした
+  - test-server の `eccube`・`BASERCMS` の Cookie は Path をそのページに限る（localhost のほかのページで出ないように）
+  - 既存テストの変更 2 件（spec-integrity の 75 の直書き、rule-reachability の許可リスト）とフィクスチャの追加は、設計メモ「期待値を変えた既存テスト」に理由とともに書いた
+- 外部の事実:
+  - EC-CUBE 4.3 の標準テンプレートの `eccube-csrf-token` の meta — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/src/Eccube/Resource/template/default/default_frame.twig （2026-12-22 確認）
+  - EC-CUBE 4.3 の `.ec-headerNav` — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/src/Eccube/Resource/template/default/Block/login.twig （2026-12-22 確認）
+  - EC-CUBE の Cookie の名前は環境変数で、`.env.dist` の例は `#ECCUBE_COOKIE_NAME=eccube` — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/.env.dist （2026-12-22 確認。既定値は未確認）
+  - Movable Type の `mt-search.cgi` — https://github.com/movabletype/movabletype （2026-12-22 確認）
+  - 公式サイト（website）: https://www.sixapart.jp/movabletype/ 、https://basercms.net/ 、https://www.a-blogcms.jp/ （2026-12-22 確認）。EC-CUBE の公式サイトは自動取得を拒否したため https://github.com/EC-CUBE/ec-cube を使う
+  - 未確認: MT の generator の書式、baserCMS の generator・Cookie `BASERCMS`、a-blog cms の generator・`/themes/system/`・`acms.js`。指示書 §4.1（人の実サイトの確認、2026-12-20）に従う
+- 未解決: 上の「未確認」の手がかりは公式の一次資料で裏付けられなかった（指示書 §4.1 の実サイトの確認に依る）。人が朝の確認で見てほしい

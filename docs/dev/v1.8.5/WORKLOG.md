@@ -188,3 +188,13 @@
   - `shasum -a 256` は設計メモ（指示書 §5.2）記載のコマンドをそのまま使用（一次資料未確認）
   - SEC-PERM-02・04 の W3C Permissions-Policy 仕様および Chrome 158 測定挙動 — https://w3c.github.io/webappsec-permissions-policy/ （T01 設計メモより引用、2026-12-22 確認）
 - 未解決: なし（`GITHUB_TOKEN` で作成した PR の CI 挙動が「起動しない」か「承認待ち」かの実環境確認は設計メモの申し送りどおり人による確認対象）
+
+## REPORT 完了報告書  (2026-12-23 08:55)
+- 変更ファイル: docs/dev/v1.8.5/COMPLETION_REPORT.md（新規）
+- 判断したこと:
+  - `docs/dev/v1.8.5/REPORT_TEMPLATE.md` をもとに `docs/dev/v1.8.5/COMPLETION_REPORT.md` を作成し、`TODO(報告書)` をすべて解消した
+  - 数値・件数・サイズ・DB 情報・モデルは `REPORT_DATA.json`・`check-result.json`・`.agy-out/kit-summary.json`・`.agy-out/env.txt`・`.agy-out/diffstat.txt`・`scripts/ci/check-size.mjs` 出力から正確に転記した（モデル名は `env.txt` の一般名表記に統一し製品名を使用せず）
+  - §8 の画面確認項目すべてに確認用 URL と期待表示を設計メモ・指示書 §6 から転記し、外部の事実の URL・確認日一覧も §8 に転記した
+  - §10 の夜間停止タスクは WORKLOG・kit-summary.json より「なし」と記録し、各申し送り項目はテンプレートの要点に沿って記載した
+- 外部の事実: なし（既存の設計メモ・WORKLOG・計測結果からの転記のみ）
+- 未解決: なし（E2E 実行および §8 の目視・設計上の未解決確認事項は人間が確認）

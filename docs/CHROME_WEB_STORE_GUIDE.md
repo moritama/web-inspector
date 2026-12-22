@@ -77,7 +77,7 @@ Webサイトの使用技術の特定と、外部から確認できるセキュ�
 1. 使用技術の特定
    - Webサーバー（Apache, Nginx, IIS, LiteSpeed, Caddy 等）
    - サーバーサイド言語・フレームワーク（PHP, ASP.NET, Java, Python/Django, Ruby on Rails, Laravel 等）
-   - CMS（WordPress, Drupal, Joomla, Shopify, Wix 等）
+   - CMS（WordPress, Drupal, Joomla, Shopify, Wix, EC-CUBE, Movable Type, baserCMS, a-blog cms 等）
    - フロントエンド（React, Next.js, Vue.js, Nuxt, Angular, Svelte, Tailwind CSS, Bootstrap, jQuery 等）
    - CDN / WAF（Cloudflare, AWS CloudFront, Fastly, Akamai 等）
 2. セキュリティ診断

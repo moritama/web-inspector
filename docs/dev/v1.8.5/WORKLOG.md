@@ -170,3 +170,21 @@
   - `shasum -a 256` は指示書の値（一次資料は未確認）
 - 未解決:
   - GitHub の今の文書では、`GITHUB_TOKEN` で作った PR の CI は「起動しない」のではなく「承認待ち」で作られる場合がある。文書の手順は「起動しない（承認待ちのまま動かないときを含む）」のように広めに書いてよいとした。どちらの挙動かは人が確かめる
+
+## T05 実装  (2026-12-23 08:49)
+- 変更ファイル: package.json, package-lock.json, public/manifest.json, src/detection/rules/index.ts, src/background/service-worker.ts, src/popup/popup.ts, src/dashboard/dashboard.ts, src/export/markdown.ts, src/export/csv.ts, popup.html, dashboard.html, README.md, docs/MAINTENANCE_GUIDE.md, docs/DETECTION_SPECIFICATION.md, docs/CHROME_WEB_STORE_GUIDE.md
+- 判断したこと:
+  - 設計メモに従い、`package.json`・`package-lock.json`（自パッケージの 2 か所のみ）・`public/manifest.json`（4 つ目の数字を付けず `1.8.5`）・`RULES_VERSION`・各フォールバック文字列・HTML バッジ・`README.md` のバッジ／見出し／目次・`docs/DETECTION_SPECIFICATION.md` の対象バージョンを `1.8.5` に更新した。AngularJS の最終版 `1.8.3`、既存コメントの版表記、`advisory-db.json` の `minExtensionVersion` は未変更
+  - `README.md` 冒頭と「主な特徴・原則」から他製品名「Wappalyzer」と「完全オフライン」の表現を除き、調べた内容を外部へ送信しない旨の表現に置き換えた。また「### リリースの提出（submit）が失敗したとき」の節内に `####` で承認待ち取り消し・全体再実行時の手順（`gh release download v<版> --pattern '*.zip'` と `shasum -a 256` での照合、またはタグとドラフト削除後の再実行）を追加し、新しく「### DB 更新の PR で CI が起動しないとき」の節（`gh pr close <番号> && gh pr reopen <番号>`）を追加した
+  - `docs/MAINTENANCE_GUIDE.md` の 3.6 節内および新設の 3.8 節に `README.md` と同じ 2 つの手順を追加し、既存の `gh run rerun` や「作り直」の記述は保持した
+  - `docs/DETECTION_SPECIFICATION.md` の `SEC-PERM-02`（1 行のまま `"*"`・`"https:"`・https のすべてのオリジンを追記）と `SEC-PERM-04`（1 行のまま `"*"` を除外し、ポート・サブドメイン・パス付きの有効条件、W3C と Chrome の差異、括弧内項目すべて無効時の挙動を追記。Firefox・Safari は未記載）を更新した。さらに §3 の外である §6 末尾に `6.6 国内の CMS・ホステッド EC の検出（v1.8.5）` を新設し、9 製品が検出のみで脆弱性・EOL を照合しないこと、`eccube-csrf-token` は要素の有無のみを見てトークンを残さないこと、安全と断定しないことを記載した
+  - `docs/CHROME_WEB_STORE_GUIDE.md` の CMS の例の行に、既存の WordPress・Shopify 等を残したまま国内 CMS 4 製品（EC-CUBE, Movable Type, baserCMS, a-blog cms）を追記した
+  - `PRIVACY_POLICY.md`・`THIRD_PARTY_NOTICES.md` は設計メモに従い未変更とした
+  - ローカルでは `./node_modules/.bin/tsc --noEmit` による型検査のパスまで確認済み（`spec:generate`・Vitest 全体実行・`test:links`・`reports:lint`・build は後続スクリプト側で実行）
+- 外部の事実:
+  - `GITHUB_TOKEN` による PR イベントの挙動 — https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow （設計メモより引用、2026-12-23 確認）
+  - `pull_request` の既定 activity type（`opened`・`synchronize`・`reopened`）— https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows （設計メモより引用、2026-12-23 確認）
+  - `gh release download`・`gh pr close`・`gh pr reopen` のコマンド仕様およびドラフト取得仕様 — https://cli.github.com/manual/gh_release_download 、https://cli.github.com/manual/gh_pr_close 、https://cli.github.com/manual/gh_pr_reopen 、https://github.com/cli/cli/blob/trunk/pkg/cmd/release/shared/fetch.go （設計メモより引用、2026-12-23 確認）
+  - `shasum -a 256` は設計メモ（指示書 §5.2）記載のコマンドをそのまま使用（一次資料未確認）
+  - SEC-PERM-02・04 の W3C Permissions-Policy 仕様および Chrome 158 測定挙動 — https://w3c.github.io/webappsec-permissions-policy/ （T01 設計メモより引用、2026-12-22 確認）
+- 未解決: なし（`GITHUB_TOKEN` で作成した PR の CI 挙動が「起動しない」か「承認待ち」かの実環境確認は設計メモの申し送りどおり人による確認対象）

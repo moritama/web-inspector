@@ -1,6 +1,6 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
-**対象バージョン：** v1.8.4  
+**対象バージョン：** v1.8.5  
 **最終更新日：** 2026年11月25日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
@@ -456,6 +456,12 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 - **ディストリ限定 CVE の扱い**: ディストリのデータにのみ存在する CVE は、判定結果が `not-fixed` のもののみ並べて要確認に数え、`fixed` のものは件数（`otherFixedCount`）のみ集計して一覧には並べません（`open` や `not-affected` は対象外）。
 - **診断項目 `SEC-DISTRO-CVE-<技術>`**: 数える区分の CVE が 1 件以上ある技術ごとに、新しいセキュリティ診断項目 `SEC-DISTRO-CVE-<技術名の大文字>`（重大度 LOW、ステータス warning）を 1 件生成します（CVE ごとに警告を乱立させないため技術単位で集約）。ヘッダー依存のチェックとして `HEADER_DEPENDENT_CHECK_PREFIXES` に登録されます。
 
+### 6.6 国内の CMS・ホステッド EC の検出（v1.8.5）
+- **対象と脆弱性・EOL の非照合**: 国内 CMS 4 製品（EC-CUBE・Movable Type・baserCMS・a-blog cms）および国内ホステッド EC 5 サービス（カラーミーショップ・MakeShop・futureshop・BASE・STORES）は技術検出のみを行い、脆弱性・EOL の照合は行いません（`data/advisories/catalog.json` に収録しておらず、UI・レポートでは「この技術の脆弱性は収録していません」と表示します。脆弱性の有無や安全性を断定するものではありません）。
+- **重み付けと誤検知防止**: 製品固有の手がかりは単独で採用閾値（50）以上とし、他製品でも観測されうるパスや補助的な Cookie・DOM 要素は補助シグナル（単独で 50 未満）に留めています。
+- **CSRF トークン値の非保持**: EC-CUBE の `meta[name='eccube-csrf-token']` は `dom` シグナルとして要素の有無のみを確認し、`content` 属性に含まれる CSRF トークンの値は検出根拠・調査履歴・エクスポートに一切残しません。
+- **ホステッド EC の検出表現**: カラーミーショップ・MakeShop・futureshop・BASE・STORES の説明は「このページで〇〇の利用を検出」というページ単位の観測表現とし、サイト全体が該当サービスであると断定しません。他サイトからショップへ張られた `<a href>` だけでは検出せず、親ドメインスコープの Cookie のみが根拠となった場合は既存の Cookie スコープ規則（8.4 節）に従い確信度を下げます。
+
 ---
 
 ## 7. オフライン脆弱性・EOL照合およびバージョン比較仕様 (v1.7.1)
@@ -525,9 +531,9 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
   - `SEC-COEP-01` (`info` / `info` または `not-applicable` / `info`): `Cross-Origin-Embedder-Policy` に仕様で定義されていない値（`require-corp`, `credentialless`, `unsafe-none` 以外）が指定されている場合に出力します（COEP 自体の設定は外部リソースを破壊しやすいため未設定時は推奨しません）。なお、安全なコンテキスト（HTTPS・localhost など。`isSecureContextUrl`）でないページで COEP が設定されている場合、ブラウザがこれを無視するため `not-applicable`（対象外）として出力します（未設定時は出力しません。ヘッダー未観測時は `unknown` が優先）。
   - `SEC-CORP-01` (`info` / `info`): `Cross-Origin-Resource-Policy` に仕様で定義されていない値（`same-origin`, `same-site`, `cross-origin` 以外）が指定されている場合に出力します。
   - `SEC-XXSS-01` (`info` / `info`): `X-XSS-Protection` に旧式の値 `1` または `1; mode=block` が指定されている場合に出力します（モダンブラウザでは非推奨であり、`0` またはヘッダー削除を推奨）。
-  - `SEC-PERM-02` (`warning` / `low`): `Permissions-Policy` で強い権限 9 つ（`camera`, `microphone`, `geolocation`, `payment`, `usb`, `hid`, `serial`, `bluetooth`, `display-capture`）のいずれかが `*`（ワイルドカード）で許可されている場合に出力します（複数該当時は 1 件に集約）。
+  - `SEC-PERM-02` (`warning` / `low`): `Permissions-Policy` で強い権限 9 つ（`camera`, `microphone`, `geolocation`, `payment`, `usb`, `hid`, `serial`, `bluetooth`, `display-capture`）のいずれかが、すべてのオリジン（`*`、二重引用符で囲んだ `"*"`、`("*" self)`、`("http:" "https:")`）か、https のすべてのオリジン（`"https:"`・`"https://*"`・`"https://*:*"`。括弧のリストの中でも単独でも）に許可されている場合に出力します（複数該当時は 1 件に集約し、説明では `*` と https のすべてのオリジンを機能ごとに分けて書きます）。
   - `SEC-PERM-03` (`info` / `info`): `Permissions-Policy` の構文が RFC 9651 Dictionary として解析できない場合に出力します。案内は見つかった書き方（単引用符・Feature-Policy の書き方・大文字・余分なカンマ）に合わせて提示します。
-  - `SEC-PERM-04` (`info` / `info`): `Permissions-Policy` の許可の項目で、ブラウザが無視する可能性のある記述がある場合に出力します。値そのものが許可リストの形でない場合はその機能の「指定全体」が無視され既定の許可のままとなる可能性があり、括弧のリスト内の引用符の無いオリジンや、URL として解釈できない・origin が opaque な string（`"self"`・`"*"`・`"a.example"`・`"data:text/plain,x"` など）は「項目だけ」が無視される可能性があります。string は URL として解釈でき origin が opaque でないとき（パス付きなら origin で判断）だけ有効とみなします。`"self"` のときは、self を引用符なしで書く案内を足します（要確認件数は増やしません）。
+  - `SEC-PERM-04` (`info` / `info`): `Permissions-Policy` の許可の項目で、ブラウザが無視する可能性のある記述がある場合に出力します。値そのものが許可リストの形でない場合（`camera=none`・`camera="self"` など）、W3C の仕様ではその機能の「指定全体」が無視され既定の許可のままとなり、Chrome では自サイトを含めてその機能が無効になります（Chrome 158 で確認）。どちらの場合も意図どおりに効いていない可能性があります。括弧のリスト内の引用符の無いオリジンや、URL として解釈できない・origin が opaque な string（`"self"`・`"a.example"`・`"data:text/plain,x"` など）は「項目だけ」が無視される可能性があり、括弧のリストの項目がすべて無効なときは許可が残らず、自サイトを含めて無効になる可能性があります。string は URL として解釈でき origin が opaque でないとき（ポートのワイルドカード・サブドメインのワイルドカード・パス付きを含む。パス付きなら origin で判断）だけ有効とみなします。`"self"` のときは、self を引用符なしで書く案内を足します（要確認件数は増やしません）。
   - `SEC-PERM-05` (`info` / `info`): `Permissions-Policy` に機能名の一覧で廃止（Retired）された名前、または一覧に無い名前が指定されている場合に出力します（Proposed・Experimental の名前は指摘しません。一覧に無い名前は断定を避け「ブラウザが認識しない可能性がある」と通知します。要確認件数は増やしません）。
   - ※機能名の判定には機能名一覧ファイル `src/shared/permissions-policy-features.json`（区分・出典 URL・確認日つき）を使用します。出典 URL は `https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md` であり、週次の照合スクリプト（`scripts/advisories/check-permissions-policy-features.mjs`）で追従を確認します。
 - **HTTPS と証明書の対象外明示・混在コンテンツ URL 表示 (T06, T11)**:

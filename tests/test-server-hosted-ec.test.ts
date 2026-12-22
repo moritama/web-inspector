@@ -271,8 +271,13 @@ describe('T03: 確認ページは外部へ通信させない（§6 T03 の変更
     for (const [sel, attr] of fetched) {
       for (const el of Array.from(doc.querySelectorAll(sel))) {
         const raw = el.getAttribute(attr) || '';
-        const first = attr === 'srcset' ? raw.split(',')[0]?.trim().split(/\s+/)[0] ?? '' : raw;
-        expect(isExternal(first), `${p} の ${sel} ${raw} は外部ホストを指しています`).toBe(false);
+        // srcset はカンマ区切りの候補をすべて見る（各候補の先頭のトークンが URL）
+        const urls = attr === 'srcset'
+          ? raw.split(',').map((c) => c.trim().split(/\s+/)[0] ?? '').filter((u) => u !== '')
+          : [raw];
+        for (const u of urls) {
+          expect(isExternal(u), `${p} の ${sel} ${raw} は外部ホストを指しています`).toBe(false);
+        }
       }
     }
   });

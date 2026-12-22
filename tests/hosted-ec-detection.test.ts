@@ -181,6 +181,7 @@ describe('T03: script / link のホストだけで検出（50% 以上）', () =>
   const cases: Array<{ label: string; name: string; head?: string; body?: string }> = [
     { label: 'カラーミーショップ: script（shop-pro.jp）', name: 'カラーミーショップ', body: script('https://shop-pro.jp/js/cart.js') },
     { label: 'カラーミーショップ: script（shop-pro.jp のサブドメイン）', name: 'カラーミーショップ', body: script('https://example-test.shop-pro.jp/js/cart.js') },
+    { label: 'カラーミーショップ: link（shop-pro.jp）', name: 'カラーミーショップ', head: stylesheet('https://shop-pro.jp/css/shop.css') },
     { label: 'カラーミーショップ: link（shop-pro.jp のサブドメイン）', name: 'カラーミーショップ', head: stylesheet('https://example-test.shop-pro.jp/css/shop.css') },
     { label: 'MakeShop: script（makeshop.jp のサブドメイン）', name: 'MakeShop', body: script('https://example-test.makeshop.jp/js/common.js') },
     { label: 'MakeShop: link（makeshop.jp のサブドメイン）', name: 'MakeShop', head: stylesheet('https://example-test.makeshop.jp/css/common.css') },
@@ -188,6 +189,7 @@ describe('T03: script / link のホストだけで検出（50% 以上）', () =>
     { label: 'futureshop: script（future-shop.net のサブドメイン）', name: 'futureshop', body: script('https://example-test.future-shop.net/js/fs.js') },
     { label: 'BASE: script（thebase.in）', name: 'BASE', body: script('https://thebase.in/js/shop.js') },
     { label: 'BASE: script（thebase.in のサブドメイン）', name: 'BASE', body: script('https://example-test.thebase.in/js/shop.js') },
+    { label: 'BASE: link（thebase.in）', name: 'BASE', head: stylesheet('https://thebase.in/css/shop.css') },
     { label: 'BASE: link（thebase.in のサブドメイン）', name: 'BASE', head: stylesheet('https://example-test.thebase.in/css/shop.css') },
     { label: 'STORES: script（st-cdn.net）', name: 'STORES', body: script('https://st-cdn.net/js/shop.js') },
     { label: 'STORES: link（st-cdn.net）', name: 'STORES', head: stylesheet('https://st-cdn.net/css/shop.css') },

@@ -122,3 +122,16 @@
   - `<a href>` はクリック等が無い限り取得されない — https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks （設計メモより引用、2026-12-22 確認）
   - 各サービスのドメイン・Cookie 名の手がかりは設計メモ（指示書 §4.2、人の実サイト確認 2026-12-20）に従った
 - 未解決: なし（`spec:generate` と Vitest 全体実行は後続スクリプトにて実施）
+
+## T04 設計  (2026-12-22 09:21)
+- 変更ファイル: docs/dev/v1.8.5/design/T04.md（新規）、tests/legacy-advisory-match-status.test.ts（新規）、tests/legacy-advisory-display.test.ts（期待値 1 件を変更）
+- 判断したこと:
+  - 古い形式の判定を「件数（`productAdvisoryCount`）が無く、`No Data`・`Not Covered` のどちらも無く、既知脆弱性が 0 件で、ディストリ版でない」にする（H8）。判定は `resolveTechAdvisoryDisplayInfo` の 1 か所。表示側（ポップアップ・ダッシュボード・CSV・Markdown）は今の分岐のまま追従する。JSON は `isLegacyFormat` のときだけ `productAdvisoryCount: null`（H9）
+  - `advisories: []` だけの技術は古い形式とした（§5.1 が設計で決めるとした点）。v1.6.x の engine（タグ v1.6.1・v1.6.6.2）は件数を付けず `advisories`（空の配列を含む）と照合の状態を付けていた（件数はコミット c403662、v1.7.0 で追加）。今の版で件数の無い技術は XSRF-TOKEN の候補だけで、`advisories` を持たず `No Data`・`Not Covered` を持つ
+  - §5.1 の 1・2 行目（既知脆弱性あり・ディストリ版）の JSON の件数は表のとおり「今まで」（件数なしなら 0）とし、`null` は 4・5 行目だけにした
+  - 期待値を変えた既存テスト: `tests/legacy-advisory-display.test.ts` の「陰性: advisories が空の配列でも「照合の情報がある」とみなし、古い形式の文面にしない」→「advisories が空の配列だけ（件数も照合の状態も無い）の技術は古い形式の文面にする」（理由は上の判断）
+  - 設計の判定を `vi.mock` で仮に入れて（`src/` は変えずに）新しいテストと、表示・出力・`executeInspection` を使う既存テスト 40 余りのファイルを流した。新しいテストは JSON の `null` 以外すべて通り、既存テストは上の 1 件以外は通った（まとめて流したことによる既存のモックの衝突は、モックなしでも同じく落ちることを確かめて除外）。一時ファイルは消した
+  - 実装の前は、新しいテストが 63 件「古い形式の文面にならない」「JSON の件数が 0」で失敗し、陰性の 72 件は通る
+- 外部の事実: なし（拡張機能の中のデータの形だけに基づく）
+- 未解決:
+  - JSON エクスポートの `offlineMatchStatus` は、v1.6.x の `No Match` を「収録 DB 上は該当なし (No Match)」に変換したまま（H9 の範囲外のため変えない）。古い形式の技術にこの文言を出してよいかは人が判断する

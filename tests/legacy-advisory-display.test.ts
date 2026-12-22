@@ -90,10 +90,12 @@ describe('H5: resolveTechAdvisoryDisplayInfo（共有の関数）', () => {
     expect((info as { isLegacyFormat?: boolean }).isLegacyFormat).toBe(false);
   });
 
-  it('陰性: advisories が空の配列でも「照合の情報がある」とみなし、古い形式の文面にしない', () => {
+  // v1.8.5 T04（H8・§5.1）で期待値を変えた: v1.6.x の engine は件数を付けずに advisories（空の配列を含む）を付けていたため、
+  // 空の配列は「今の形式で照合した」ことの手がかりにならない。件数も状態も無く advisories: [] だけの技術は古い形式とする
+  it('advisories が空の配列だけ（件数も照合の状態も無い）の技術は古い形式の文面にする', () => {
     const info = resolveTechAdvisoryDisplayInfo(legacyTech({ advisories: [] }));
-    expect(info.statusLabel).not.toBe(LEGACY_TEXT);
-    expect((info as { isLegacyFormat?: boolean }).isLegacyFormat).toBe(false);
+    expect(info.statusLabel).toBe(LEGACY_TEXT);
+    expect((info as { isLegacyFormat?: boolean }).isLegacyFormat).toBe(true);
   });
 
   it('陰性: advisories が 1 件以上なら今までどおり「既知脆弱性あり (N件)」', () => {

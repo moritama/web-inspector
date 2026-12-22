@@ -1354,6 +1354,123 @@ export async function runSmokeTest() {
     await hintsPopupPage.close();
     console.log('  ✓ 国内 CMS 陰性確認ページ (/cms-hints-only) 検証合格: 4 製品のいずれも未検出');
 
+    // -------------------------------------------------------------
+    // 検証 13: ホステッド EC の確認ページ (v1.8.5 T03)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [13] ホステッド EC の確認ページ (v1.8.5 T03) を検証中...');
+    const hostedEcPositiveTargets = [
+      { url: 'http://localhost:3000/ec-colorme', label: 'ec-colorme', name: 'カラーミーショップ' },
+      { url: 'http://localhost:3000/ec-makeshop', label: 'ec-makeshop', name: 'MakeShop' },
+      { url: 'http://localhost:3000/ec-futureshop', label: 'ec-futureshop', name: 'futureshop' },
+      { url: 'http://localhost:3000/ec-base', label: 'ec-base', name: 'BASE' },
+      { url: 'http://localhost:3000/ec-stores', label: 'ec-stores', name: 'STORES' },
+    ];
+    const hostedEcNames = hostedEcPositiveTargets.map((t) => t.name);
+
+    for (const target of hostedEcPositiveTargets) {
+      await page.goto(target.url, { waitUntil: 'networkidle' });
+      const targetTabId = await serviceWorker.evaluate(async () => {
+        const tabs = await chrome.tabs.query({ url: '*://localhost/*' });
+        return tabs.length > 0 ? tabs[0].id : null;
+      });
+
+      const popupPage = await context.newPage();
+      await popupPage.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'networkidle' });
+
+      await popupPage.evaluate((tId) => {
+        const origSendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
+        chrome.runtime.sendMessage = function (message, ...args) {
+          if (message && message.type === 'INSPECT_CURRENT_TAB' && message.tabId === undefined) {
+            message.tabId = tId;
+          }
+          return origSendMessage(message, ...args);
+        };
+      }, targetTabId);
+
+      await popupPage.click('#rescanBtn');
+      await popupPage.waitForSelector('#techsList .item-row', { timeout: 10000 });
+
+      const evalResult = await popupPage.evaluate((expectedName) => {
+        const bodyWidth = document.body.getBoundingClientRect().width;
+        if (Math.abs(bodyWidth - 450) > 1) {
+          return { ok: false, error: `body幅が450pxではありません (実測: ${bodyWidth})` };
+        }
+        if (document.documentElement.scrollWidth > 450) {
+          return { ok: false, error: `documentElement が 450px を超えて横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth})` };
+        }
+
+        const rows = Array.from(document.querySelectorAll('#techsList .item-row'));
+        const matchedRow = rows.find((row) => {
+          const nameEl = row.querySelector('.item-name');
+          return nameEl && (nameEl.textContent || '').trim() === expectedName;
+        });
+        if (!matchedRow) {
+          return { ok: false, error: `技術一覧に「${expectedName}」の行が見つかりません` };
+        }
+
+        return { ok: true };
+      }, target.name);
+
+      if (!evalResult.ok) {
+        const shotPath = path.join(ROOT_DIR, '.tmp', `popup-450-${target.label}.png`);
+        try {
+          await popupPage.screenshot({ path: shotPath });
+        } catch {}
+        await popupPage.close();
+        throw new Error(`[ホステッド EC 検証エラー] ${target.label}: ${evalResult.error}`);
+      }
+
+      await popupPage.close();
+      console.log(`  ✓ ホステッド EC 確認ページ検証合格: ${target.label} (${target.name} 検出・幅 450px 正常)`);
+    }
+
+    const hostedEcNegativeTargets = [
+      { url: 'http://localhost:3000/ec-links-only', label: 'ec-links-only' },
+      { url: 'http://localhost:3000/ec-lookalike', label: 'ec-lookalike' },
+    ];
+
+    for (const negTarget of hostedEcNegativeTargets) {
+      await page.goto(negTarget.url, { waitUntil: 'networkidle' });
+      const negTabId = await serviceWorker.evaluate(async () => {
+        const tabs = await chrome.tabs.query({ url: '*://localhost/*' });
+        return tabs.length > 0 ? tabs[0].id : null;
+      });
+
+      const negPopupPage = await context.newPage();
+      await negPopupPage.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'networkidle' });
+      await negPopupPage.evaluate((tId) => {
+        const origSendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
+        chrome.runtime.sendMessage = function (message, ...args) {
+          if (message && message.type === 'INSPECT_CURRENT_TAB' && message.tabId === undefined) {
+            message.tabId = tId;
+          }
+          return origSendMessage(message, ...args);
+        };
+      }, negTabId);
+
+      await negPopupPage.click('#rescanBtn');
+      await negPopupPage.waitForSelector('#techsList .item-row, #techsList .empty-state', { timeout: 10000 });
+
+      const negEvalResult = await negPopupPage.evaluate((names) => {
+        const rowNames = Array.from(document.querySelectorAll('#techsList .item-row .item-name')).map((el) =>
+          (el.textContent || '').trim()
+        );
+        const unexpected = names.filter((n) => rowNames.includes(n));
+        if (unexpected.length > 0) {
+          return { ok: false, error: `${unexpected.join(', ')} が誤検出されました` };
+        }
+        return { ok: true };
+      }, hostedEcNames);
+
+      if (!negEvalResult.ok) {
+        await negPopupPage.close();
+        throw new Error(`[ホステッド EC 陰性検証エラー] ${negTarget.label}: ${negEvalResult.error}`);
+      }
+
+      await negPopupPage.close();
+      console.log(`  ✓ ホステッド EC 陰性確認ページ (${negTarget.label}) 検証合格: 5 サービスのいずれも未検出`);
+    }
+
     console.log('[e2e-smoke] ✅ 包括的スモークE2Eテスト完全合格！全検証（肯定/否定/エッジケース/CVE文言assert/エクスポート保存/Canary保護）が実機で確認されました。');
   } finally {
     if (context) {

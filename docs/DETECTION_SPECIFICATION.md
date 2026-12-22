@@ -102,7 +102,7 @@ v1.6.0で導入され、v1.7.1で確信度連動が強化されたImplication En
 
 ---
 
-## 3. 全調査対象技術 判定基準カタログ (計79技術)
+## 3. 全調査対象技術 判定基準カタログ (計84技術)
 
 > [!NOTE]
 > **カタログの自動整合保証:**  
@@ -177,6 +177,11 @@ Webサーバーは主にHTTPレスポンスの `Server` ヘッダーを主たる
 | `basercms` | **baserCMS** | `meta`: `generator`<br>`cookie`: `BASERCMS` | ^basercms(?:\s\|$)<br>^BASERCMS$ | 95<br>75 | $\rightarrow$ **PHP** (`unknown`) |
 | `a-blog-cms` | **a-blog cms** | `meta`: `generator`<br>`link`: `href`<br>`script`: `src` | ^a-blog cms(?:\s\|$)<br>/themes/system/<br>/themes/system/\|/acms\.js(?:[?#]\|$) | 95<br>30<br>30 | $\rightarrow$ **PHP** (`unknown`) |
 | `shopify` | **Shopify** | `header`: `server`<br>`script`: `src`<br>`link`: `href` | cloudflare.*shopify\|Shopify<br>cdn\.shopify\.com<br>cdn\.shopify\.com | 90<br>90<br>85 | - |
+| `colorme-shop` | **カラーミーショップ** | `script`: `src`<br>`link`: `href`<br>`cookie`: `colorme_` | ^https?://(?:[^/?#]+\.)?shop-pro\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>^https?://(?:[^/?#]+\.)?shop-pro\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>^colorme_ | 85<br>80<br>75 | - |
+| `makeshop` | **MakeShop** | `script`: `src`<br>`link`: `href`<br>`cookie`: `_mssvti`<br>`cookie`: `tempid`<br>`script`: `src`<br>`link`: `href` | ^https?://[^/?#]+\.makeshop\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>^https?://[^/?#]+\.makeshop\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>_mssvti$<br>^(?:tempid\|slvd)$<br>/makeshop_bxslider/<br>/makeshop_bxslider/ | 85<br>80<br>75<br>30<br>30<br>30 | - |
+| `futureshop` | **futureshop** | `script`: `src`<br>`cookie`: `__fs_u_t`<br>`cookie`: `cma-shopkey` | ^https?://[^/?#]+\.future-shop\.(?:jp\|net)(?::[0-9]+)?(?:[/?#]\|$)<br>^__fs_(?:u_t\|c_s)$<br>^cma-shopkey$ | 85<br>75<br>30 | - |
+| `base-ec` | **BASE** | `script`: `src`<br>`link`: `href`<br>`cookie`: `THEBASE_V1` | ^https?://(?:[^/?#]+\.)?thebase\.in(?::[0-9]+)?(?:[/?#]\|$)<br>^https?://(?:[^/?#]+\.)?thebase\.in(?::[0-9]+)?(?:[/?#]\|$)<br>^THEBASE_V1$ | 85<br>80<br>75 | - |
+| `stores` | **STORES** | `script`: `src`<br>`link`: `href`<br>`cookie`: `shop_sid` | ^https?://st-cdn\.net(?::[0-9]+)?(?:[/?#]\|$)<br>^https?://st-cdn\.net(?::[0-9]+)?(?:[/?#]\|$)<br>^shop_sid$ | 85<br>80<br>30 | - |
 | `wix` | **Wix** | `meta`: `generator`<br>`header`: `x-wix-request-id`<br>`script`: `src` | Wix\.com<br>.*<br>static\.wixstatic\.com | 95<br>95<br>90 | - |
 
 ---

@@ -104,6 +104,13 @@ export const TEST_PAGES = [
   { path: '/cms-basercms', label: '国内CMS baserCMS' },
   { path: '/cms-ablogcms', label: '国内CMS a-blog cms' },
   { path: '/cms-hints-only', label: '国内CMS 補助の手がかりだけ（陰性）' },
+  { path: '/ec-colorme', label: 'ホステッドEC カラーミーショップ' },
+  { path: '/ec-makeshop', label: 'ホステッドEC MakeShop' },
+  { path: '/ec-futureshop', label: 'ホステッドEC futureshop' },
+  { path: '/ec-base', label: 'ホステッドEC BASE' },
+  { path: '/ec-stores', label: 'ホステッドEC STORES（Rails の csrf-param あり）' },
+  { path: '/ec-links-only', label: 'ホステッドEC 店へのリンクだけ（陰性）' },
+  { path: '/ec-lookalike', label: 'ホステッドEC 似たドメインだけ（陰性）' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -512,6 +519,156 @@ export function createRequestHandler(options) {
   </main>
   <script src="/themes/system/js/modules.js"></script>
   <script src="/acms.js"></script>
+</body>
+</html>`);
+    }
+
+    // --- ホステッド EC 確認ページ (v1.8.5 T03) ---
+    // 外部ホストへの通信を防ぐため、script は type="text/plain" で配置し、外部の link/img/iframe 等は置かない
+    if (pathname === '/ec-colorme') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'colorme_session=mock_colorme_session_01; Path=/ec-colorme; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC カラーミーショップ 検証 (/ec-colorme)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC カラーミーショップ 検証 (/ec-colorme)</h1>
+    <p>カラーミーショップの script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.shop-pro.jp/js/cart.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-makeshop') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'exampletest_mssvti=mock_makeshop_session_01; Path=/ec-makeshop; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC MakeShop 検証 (/ec-makeshop)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC MakeShop 検証 (/ec-makeshop)</h1>
+    <p>MakeShop の script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.makeshop.jp/js/common.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-futureshop') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', '__fs_u_t=mock_futureshop_session_01; Path=/ec-futureshop; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC futureshop 検証 (/ec-futureshop)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC futureshop 検証 (/ec-futureshop)</h1>
+    <p>futureshop の script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.future-shop.jp/js/fs.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-base') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'THEBASE_V1=mock_base_session_01; Path=/ec-base; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC BASE 検証 (/ec-base)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC BASE 検証 (/ec-base)</h1>
+    <p>BASE の script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.thebase.in/js/shop.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-stores') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC STORES 検証 (/ec-stores)</title>
+  <meta name="csrf-param" content="authenticity_token">
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC STORES 検証 (/ec-stores)</h1>
+    <p>STORES の script 手がかり（type="text/plain" で外部通信なし）と Rails の csrf-param meta を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://st-cdn.net/js/shop.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-links-only') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC 店へのリンクだけ（陰性） (/ec-links-only)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC 店へのリンクだけ（陰性） (/ec-links-only)</h1>
+    <p>5 つのホステッド EC サービスへの &lt;a href&gt; リンクのみを配置した陰性確認ページです。</p>
+    <ul>
+      <li><a href="https://shop-pro.jp/">カラーミーショップのリンク</a></li>
+      <li><a href="https://example-test.makeshop.jp/">MakeShopのリンク</a></li>
+      <li><a href="https://example-test.future-shop.jp/">futureshopのリンク</a></li>
+      <li><a href="https://example-test.thebase.in/">BASEのリンク</a></li>
+      <li><a href="https://st-cdn.net/">STORESのリンク</a></li>
+    </ul>
+  </main>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-lookalike') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC 似たドメインだけ（陰性） (/ec-lookalike)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC 似たドメインだけ（陰性） (/ec-lookalike)</h1>
+    <p>5 つのホステッド EC サービスのドメイン文字列を含む別ホストの script のみを配置した陰性確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://notshop-pro.jp/js/cart.js"></script>
+  <script type="text/plain" src="https://xmakeshop.jp/js/common.js"></script>
+  <script type="text/plain" src="https://example-test.future-shop.network/js/fs.js"></script>
+  <script type="text/plain" src="https://thebase.in.example.test/js/shop.js"></script>
+  <script type="text/plain" src="https://st-cdn.net.example.test/js/shop.js"></script>
 </body>
 </html>`);
     }

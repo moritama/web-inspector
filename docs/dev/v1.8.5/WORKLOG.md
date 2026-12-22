@@ -106,3 +106,19 @@
   - 採用: カラーミーショップと BASE の link の apex ドメイン（`shop-pro.jp`・`thebase.in`）の陽性ケースを追加（§4.2 は link にも apex を含む）
   - 採用: test-server の外部通信の検査で、srcset の全候補を判定するようにした（先頭の候補だけでは 2 件目以降の外部 URL を見逃す）
   - 実装の前の失敗は hosted-ec-detection 53 件、test-server-hosted-ec 18 件（追加したケースもルールが無いことで失敗する）
+
+## T03 実装  (2026-12-22 09:13)
+- 変更ファイル: src/detection/rules/cms.json, test-server/server.mjs, scripts/test-e2e-smoke.mjs, README.md（spec:generate 生成）, docs/DETECTION_SPECIFICATION.md（spec:generate 生成）
+- 判断したこと:
+  - 設計メモに従い、`src/detection/rules/cms.json` の Shopify の後・Wix の前に `colorme-shop`・`makeshop`・`futureshop`・`base-ec`・`stores` の 5 ルールを追加した。ホスト判定は `^https?://` と `(?::[0-9]+)?(?:[/?#]|$)` で境界を閉じ、Cookie シグナルには `pattern`（前方一致 `^colorme_`・後方一致 `_mssvti$`・完全一致 `^...$`）を必須で付けた。補助手がかり（MakeShop の `tempid`・`slvd`・`/makeshop_bxslider/`、futureshop の `cma-shopkey`、STORES の `shop_sid`）の重みは 30 とし、`implies` は付与していない（`docs/DETECTION_SPECIFICATION.md` §4・Shopify ルール・エンジン・`catalog.json` 等は未変更）
+  - 説明文（`description`）は全 5 ルールとも「このページで〇〇の利用を検出」を含め、サイト全体の断定や「該当なし」「安全」を避けた
+  - `test-server/server.mjs` の `TEST_PAGES` とリクエストハンドラーに `/ec-colorme`・`/ec-makeshop`・`/ec-futureshop`・`/ec-base`・`/ec-stores`・`/ec-links-only`・`/ec-lookalike` の 7 ページを追加した。外部ホストへの通信を抑止するため、外部ホストの script はすべて `type="text/plain"` とし、外部の link・img・iframe 等は配置していない。4 サービスの Cookie は Domain 属性なし（host-only）かつ `Path` を各ページに限定した。`/ec-stores` には Ruby on Rails 検出用の `csrf-param` meta を配置し、`/ec-links-only` には 5 サービスへの `<a href>` のみ、`/ec-lookalike` には各ドメイン文字列を含む別ホストの `type="text/plain"` script のみを配置した
+  - 差分レビュー指摘対応（2回目）: `test-server/server.mjs` の `createRequestHandler` で、`// --- ホステッド EC 確認ページ (v1.8.5 T03) ---` の 7 ページの処理ブロックが `/cms-hints-only` の前後で 2 回重複していたため、2 回目（`/cms-hints-only` の後・`// --- 新規確認ページ (v1.8.1 T07) ---` の前の約 150 行）を削除して 1 回のみにした
+  - `scripts/test-e2e-smoke.mjs` に検証 13（ホステッド EC の確認ページ）を追加し、5 サービスのページでの検出と 450px 幅のレイアウト検証、および 2 つの陰性ページ（`/ec-links-only`・`/ec-lookalike`）での未検出検証を実装した（`#techsList .item-row, #techsList .empty-state` を待機する方式）
+  - ローカルでは `./node_modules/.bin/tsc --noEmit`、`node --check test-server/server.mjs`、`node --check scripts/test-e2e-smoke.mjs` のパスを確認済み（`spec:generate`、Vitest 全体実行、`reports:lint` は後続スクリプト側で実行）
+- 外部の事実:
+  - 公式サイト（`website`）: https://shop-pro.jp/ 、https://www.makeshop.jp/ 、https://www.future-shop.jp/ 、https://thebase.com/ 、https://stores.jp/ （設計メモより引用、2026-12-22 確認）
+  - `type="text/plain"` の script は HTML 仕様の prepare the script element により src を取得しない — https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element （設計メモより引用、2026-12-22 確認）
+  - `<a href>` はクリック等が無い限り取得されない — https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks （設計メモより引用、2026-12-22 確認）
+  - 各サービスのドメイン・Cookie 名の手がかりは設計メモ（指示書 §4.2、人の実サイト確認 2026-12-20）に従った
+- 未解決: なし（`spec:generate` と Vitest 全体実行は後続スクリプトにて実施）

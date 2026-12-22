@@ -77,7 +77,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 
 ## 対応技術スタック & 診断カバレッジ (Coverage)
 
-本拡張機能が検出・診断に対応している全 79 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
+本拡張機能が検出・診断に対応している全 84 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
 ※「バージョン特定」はシグナル定義に `versionRegex` を持つ技術、またはページ実行時（MAIN world）からバージョンを取得できる技術のみ `✅` としています。  
 ※「EOL判定」「既知脆弱性 (CVE)」が `✅` の技術は、外部送信を行わず拡張機能内蔵のオフライン脆弱性データベース（`advisory-db.json`）と完全ローカルで照合されます。
 
@@ -118,6 +118,11 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 |  | baserCMS (`basercms`) | - | - | - | meta (generator), cookie (BASERCMS) |
 |  | a-blog cms (`a-blog-cms`) | - | - | - | meta (generator), link (href), script (src) |
 |  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href) |
+|  | カラーミーショップ (`colorme-shop`) | - | - | - | script (src), link (href), cookie (colorme_) |
+|  | MakeShop (`makeshop`) | - | - | - | script (src), link (href), cookie (_mssvti), cookie (tempid) |
+|  | futureshop (`futureshop`) | - | - | - | script (src), cookie (__fs_u_t), cookie (cma-shopkey) |
+|  | BASE (`base-ec`) | - | - | - | script (src), link (href), cookie (THEBASE_V1) |
+|  | STORES (`stores`) | - | - | - | script (src), link (href), cookie (shop_sid) |
 |  | Wix (`wix`) | - | - | - | meta (generator), header (x-wix-request-id), script (src) |
 | **フロントエンドFW / UI** | **React** (`react`) | ✅ | ✅ | ✅ | dom ([data-reactroot], [data-reactid], __reactContainer$), script (src) |
 |  | Next.js (`nextjs`) | - | - | - | dom (script#__NEXT_DATA__), script (src), link (href), header (x-powered-by) |

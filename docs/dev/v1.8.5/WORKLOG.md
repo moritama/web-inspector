@@ -150,3 +150,23 @@
   - ローカルでは `./node_modules/.bin/tsc --noEmit` による型検査のパスを確認済み（Vitest 全体実行・build・`reports:lint` は後続スクリプト側で実行）
 - 外部の事実: なし（拡張機能内部のデータ構造に基づく判定のみ）
 - 未解決: なし（`offlineMatchStatus` の `No Match` 変換の扱いは設計メモの申し送りどおり人による判断対象）
+
+## T05 設計  (2026-12-23 08:45)
+- 変更ファイル: docs/dev/v1.8.5/design/T05.md（新規）、tests/release-docs-resubmit-domestic.test.ts（新規）
+- 判断したこと:
+  - 版上げの範囲は版 1.8.4 の T05 と同じ（package.json・lock の 2 か所・manifest を 4 つ目の数字なしで・RULES_VERSION・予備の文字列・バッジ・README のバッジと見出しと目次・仕様書の対象バージョン）。版の一致は既存のテストが package.json の版で確かめるので、新しいテストには版を書かない
+  - 衛生チェックは、印の無い行と印のある行を同じ一時ファイル（`os.tmpdir()`）に置き、package.json の版と次のパッチ版で、印の無い行だけが検出されることを確かめる。理由の無い印は行を外さないこと（陰性）と、リポジトリが次のパッチ版で違反 0 件であることも確かめる
+  - README の提出のやり直しの手順は、指示書のとおり既存の「リリースの提出（submit）が失敗したとき」の節の中に置くこと（`gh run rerun` と同じ節）をテストで求めた。CI が起動しない PR の手順と、保守ガイドの 2 つの手順は、節の場所を決めない
+  - SEC-PERM-04 の行から `"*"` を外すこと（H1 で SEC-PERM-02 に移った）を陰性のテストにした。02 に `"*"`・`"https:"`・https のすべてのオリジン、04 にポート・サブドメイン・パス、W3C・Chrome・無効、項目がすべて無効なときを求めた
+  - 国内 CMS / EC の説明は、spec:generate が上書きする §3 の外に書くこととし、テストは §3・表・コードブロックを除いた本文を見る
+  - CHROME_WEB_STORE_GUIDE の CMS の例は、国内の CMS が 1 つ以上（数は決めつけない）
+  - PRIVACY_POLICY は変えない: 新しい 9 つのルールのシグナルの種類は既存のものだけ、meta は generator だけ（EC-CUBE のトークンの meta は dom で有無だけ）、Cookie は名前の型で照らす。これをテストで確かめた
+  - 既存テストの期待値の変更はなし。関係する既存テスト 5 ファイル（120 件）が通ることを確かめた。新しいテストは 66 件のうち 20 件が文書がまだ無いことで落ち、46 件が通る
+- 外部の事実:
+  - `GITHUB_TOKEN` のイベントは新しい実行を作らない（PR の opened・synchronize・reopened は承認待ちの実行になる）— https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow （2026-12-23 確認）
+  - `pull_request` の既定の activity type は opened・synchronize・reopened — https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows （2026-12-23 確認）
+  - `gh release download [<tag>]` と `--pattern`、`gh pr close` / `gh pr reopen` の引数 — https://cli.github.com/manual/gh_release_download 、https://cli.github.com/manual/gh_pr_close 、https://cli.github.com/manual/gh_pr_reopen （2026-12-23 確認）
+  - gh のリリースの取得はドラフトを予定のタグ名でも探す — https://github.com/cli/cli/blob/trunk/pkg/cmd/release/shared/fetch.go （2026-12-23 確認）
+  - `shasum -a 256` は指示書の値（一次資料は未確認）
+- 未解決:
+  - GitHub の今の文書では、`GITHUB_TOKEN` で作った PR の CI は「起動しない」のではなく「承認待ち」で作られる場合がある。文書の手順は「起動しない（承認待ちのまま動かないときを含む）」のように広めに書いてよいとした。どちらの挙動かは人が確かめる

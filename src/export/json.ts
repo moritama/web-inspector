@@ -31,7 +31,8 @@ export function exportReportToJson(report: InspectionReport): string {
       ...(tech.instances ? { instances: tech.instances } : {}),
       advisoryMatchStatus: exportMatchStatus,
       ...(exportOfflineStatus ? { offlineMatchStatus: exportOfflineStatus } : {}),
-      productAdvisoryCount: displayInfo.count,
+      // 古い形式の履歴では照合件数が未取得のため 0 ではなく null を出力する (v1.8.5 H9)
+      productAdvisoryCount: displayInfo.isLegacyFormat ? null : displayInfo.count,
       productSources: displayInfo.sources,
       advisoryDataVersion: displayInfo.dataVersion,
       ...(typeof displayInfo.upstreamAdvisoriesCount === 'number'

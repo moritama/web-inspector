@@ -140,3 +140,13 @@
   - ダッシュボードの技術の一覧で 1 行目・2 行目の陰性テストを 2 件足した（1 行目は今の表示どおり既知脆弱性の一覧を期待）
   - 今の版の engine のいろいろな技術のテストで、XSRF-TOKEN の候補が本命のシグナルで抑制されていたので `x-powered-by` を外し、候補とディストリ版が含まれることを前提として確かめるようにした
   - 実装の前は、新しいテストが 63 件失敗し、陰性の 74 件が通る（足した 2 件と直した 1 件は今の実装で通る）
+
+## T04 実装  (2026-12-22 09:30)
+- 変更ファイル: src/shared/advisory-display.ts, src/export/json.ts
+- 判断したこと:
+  - 設計メモに従い、`src/shared/advisory-display.ts` の `resolveTechAdvisoryDisplayInfo` で `hasCount`（`typeof tech.productAdvisoryCount === 'number'`）・`hasNotCoveredStatus`（`advisoryMatchStatus === 'No Data' || offlineMatchStatus === 'Not Covered'`）・`lacksCurrentMatchInfo`（`!hasCount && !hasNotCoveredStatus`）を定義し、`isLegacyFormat = lacksCurrentMatchInfo && advList.length === 0 && !isDistro`、`isZeroCoverage = !lacksCurrentMatchInfo && (count === 0 || hasNotCoveredStatus)` とした
+  - 表示側（`src/popup/render.ts`・`src/dashboard/render.ts`・`src/export/csv.ts`・`src/export/markdown.ts`）および `src/detection/`・`src/storage/` は設計メモどおり未変更とし、`AdvisoryDisplayInfo.count` も従来どおり数値（件数なしは 0）を保つようにした
+  - `src/export/json.ts` の `exportReportToJson` では、`productAdvisoryCount` を `displayInfo.isLegacyFormat ? null : displayInfo.count` とし、古い形式（§5.1 の 4・5 行目）のみ `null` を出力し、1・2 行目・3 行目・現行形式は従来どおり数値（0 または件数）を保つようにした。`offlineMatchStatus` の `No Match` 変換等の他項目は H9 の範囲外として未変更
+  - ローカルでは `./node_modules/.bin/tsc --noEmit` による型検査のパスを確認済み（Vitest 全体実行・build・`reports:lint` は後続スクリプト側で実行）
+- 外部の事実: なし（拡張機能内部のデータ構造に基づく判定のみ）
+- 未解決: なし（`offlineMatchStatus` の `No Match` 変換の扱いは設計メモの申し送りどおり人による判断対象）

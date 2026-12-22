@@ -83,3 +83,22 @@
   - 公式サイト（website）: https://github.com/EC-CUBE/ec-cube 、https://www.sixapart.jp/movabletype/ 、https://basercms.net/ 、https://www.a-blogcms.jp/ （設計メモより引用、2026-12-22 確認）
   - 未確認の手がかり（Movable Type の generator 書式、baserCMS の generator と Cookie `BASERCMS`、a-blog cms の generator・`/themes/system/`・`acms.js`）は設計メモ（指示書 §4.1 の実サイト確認、2026-12-20）に従った
 - 未解決: なし（`spec:generate` による §3・README・`dom-selectors.generated.ts` の同期と Vitest 全体実行は後続スクリプトにて実施）
+
+## T03 設計  (2026-12-22 09:03)
+- 変更ファイル: docs/dev/v1.8.5/design/T03.md（新規）、tests/hosted-ec-detection.test.ts（新規）、tests/test-server-hosted-ec.test.ts（新規）
+- 判断したこと:
+  - 5 つのルール（`colorme-shop`・`makeshop`・`futureshop`・`base-ec`・`stores`）を cms.json に足す JSON を設計メモに書いた。ホストの正規表現は `^https?://` で始めてホストの後ろを `(?::[0-9]+)?(?:[/?#]|$)` で閉じ、パスやクエリの中のドメイン・似たドメイン（`notshop-pro.jp`・`shop-pro.jp.example.test`・`xmakeshop.jp`・`thebase.info`・`future-shop.network` など）に当たらないようにした
+  - §4.2 の書き分けどおり、カラーミーショップ・BASE は apex とサブドメイン、MakeShop・futureshop はサブドメインだけ、STORES は `st-cdn.net` そのものだけ。決まっていない部分（MakeShop・futureshop の apex、STORES のサブドメイン）はテストしない
+  - Cookie だけで出すのは 4 つ（§6 T03）。STORES の `shop_sid`、MakeShop の `tempid`・`slvd`・`makeshop_bxslider`、futureshop の `cma-shopkey` は補助（重み 30）。補助だけの最大は MakeShop の `30 + 6 + 6 = 42 < 50`
+  - 親ドメインだけの Cookie は既存の降格（v1.8.2 T03）で `min(75, 35) = 35`、low。新しい仕組みは要らない
+  - 説明文は「このページで〇〇の利用を検出」を含め、「このサイトは」「サイト全体」「該当なし」「安全」を使わない（H7。テストする）。implies は付けない（DETECTION_SPECIFICATION §4 は変わらない）
+  - test-server の確認ページ 7 つ（5 サービス・`<a href>` だけ・似たドメインだけ）。外部ホストの script は `type="text/plain"`（HTML の仕様で取得されない）、外部ホストの link・img などは置かない。今の test-server に Shopify の確認ページは無いので、この方法を新しく決めた
+  - Shopify のルールの定義をテストで固定し、Shopify・WordPress・Rails（STORES の店の csrf-param）とスナップショットの結果が新しいルールの有無で変わらないことを確かめる
+  - 設計メモの JSON をテストの中だけで一時的にルールに足して（`src/` は変えずに）新しいテストを流し、cms.json を直接読むテスト以外がすべて通ることを確かめた。実装の前は新しいテストが「ルールが無い」「確認ページが無い」ことで失敗する（hosted-ec-detection 51 件、test-server-hosted-ec 18 件）
+  - 既存テストの期待値の変更はなし
+- 外部の事実:
+  - 公式サイト（website）: https://shop-pro.jp/ 、https://www.makeshop.jp/ 、https://www.future-shop.jp/ 、https://thebase.com/ 、https://stores.jp/ （stores.fun へ転送）（2026-12-22 確認）
+  - `type="text/plain"` の script は src を取得しない — https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element （2026-12-22 確認）
+  - ドメインと Cookie の名前は指示書 §4.2（人の実サイトの確認、2026-12-20）に従った。一次資料では未確認
+- 未解決:
+  - Shopify の自ドメインの `/cdn/shop/` への対応は次の版の候補（§4.2。報告書の申し送りに書く）

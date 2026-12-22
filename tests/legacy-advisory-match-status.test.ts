@@ -270,6 +270,26 @@ describe('H8: ダッシュボード（ライブラリの表・技術の一覧）
     expect(html).toContain('CVE-0000-0001');
     expect(html).not.toContain(LEGACY_TEXT);
   });
+
+  it('陰性（技術の一覧・2 行目）: 件数が無いディストリ版は Needs Review で、古い形式の文面は出ない', () => {
+    const html = renderFullTechnologiesHtml([
+      v16Tech({ technology: 'Apache', version: '2.4.41 (Ubuntu)', distroHint: 'Ubuntu', advisoryMatchStatus: 'Needs Review', offlineMatchStatus: 'Unknown Version' }),
+    ]);
+    expect(html).toContain('Needs Review');
+    expect(html).not.toContain(LEGACY_TEXT);
+    expect(html).not.toContain(ZERO_TEXT);
+  });
+
+  it('陰性（技術の一覧・1 行目）: 件数が無く advisories が 1 件以上の技術は今までどおり既知脆弱性の一覧（1件）が出て、古い形式の文面は出ない', () => {
+    const html = renderFullTechnologiesHtml([
+      v16Tech({ technology: 'jQuery', category: 'js-css-library', version: '3.4.1', advisories: ONE_ADVISORY, advisoryMatchStatus: 'Potentially Affected', offlineMatchStatus: 'Matched' }),
+    ]);
+    // 技術の一覧は advisories が 1 件以上なら照合ステータスの文面ではなく脆弱性の一覧を出す（今までの表示）
+    expect(html).toContain('該当する既知脆弱性 (CVE / GHSA) (1件)');
+    expect(html).toContain('CVE-0000-0001');
+    expect(html).not.toContain(LEGACY_TEXT);
+    expect(html).not.toContain(ZERO_TEXT);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -384,6 +404,9 @@ describe('H8・H9: 複数の技術が混ざったレポート', () => {
       expect(mdRow(md, name), name).not.toBe('');
       expect(mdRow(md, name), name).not.toContain(LEGACY_TEXT);
     }
+    expect(mdRow(md, 'Apache')).toContain('Needs Review');
+    expect(mdRow(md, 'jQuery')).toContain('既知脆弱性あり (1件)');
+    expect(mdRow(md, 'Bootstrap')).toContain('収録 DB 上は該当なし');
     expect(mdVulnTable(md).split(LEGACY_TEXT).length - 1).toBe(2);
   });
 
@@ -477,12 +500,15 @@ describe('陰性: 今の版の engine が作る技術', () => {
     };
     const network: NetworkSignals = {
       url,
-      responseHeaders: { server: ['Apache/2.4.41 (Ubuntu)'], 'x-powered-by': ['Express'] },
+      // x-powered-by: Express などの本命のシグナルを渡すと、XSRF-TOKEN の候補が抑制されて結果に残らないので渡さない
+      responseHeaders: { server: ['Apache/2.4.41 (Ubuntu)'] },
       cookies: [{ name: 'XSRF-TOKEN', value: 'dummy' }],
     };
     const techs = engine.detect({ url, dom, network });
-    // 前提: 複数の技術が検出されていること
+    // 前提: 複数の技術が検出され、その中に XSRF-TOKEN の候補とディストリ版が含まれていること
     expect(techs.length).toBeGreaterThanOrEqual(3);
+    expect(techs.some((t) => t.isCandidateGroup === true)).toBe(true);
+    expect(techs.some((t) => !!t.distroHint)).toBe(true);
     for (const t of techs) {
       const info = resolveTechAdvisoryDisplayInfo(t);
       expect(info.isLegacyFormat, t.technology).toBe(false);

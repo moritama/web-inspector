@@ -12,7 +12,7 @@
       "license": null,
       "licenseNote": "米国政府（NIST）の公開データ。NVD API の利用規約に従い、NVD の表示文を拡張機能内に載せます（NVD による承認・認定は受けていません）",
       "retrievedAt": "2026-12-23T02:34:13.094Z",
-      "recordCount": 331
+      "recordCount": 330
     },
     {
       "name": "GitHub Advisory Database (OSV.dev 経由: npm / Packagist)",
@@ -179,7 +179,7 @@
   "integrity": {
     "algorithm": "sha256",
     "target": "libraries",
-    "digest": "3910e877f29fd6e637956b59bf7f1e593eb2a53c319d16b81258193e967adc55",
+    "digest": "9873e24ead1151d0d88bc99c723c3f0fd0738dc26cb62dcccac103c4b9f28015",
     "distroDigest": "8d30bc59125d4618004ecd4d2b49d2635b803ca038c5134659b6df7f3332f5ab"
   },
   "libraries": {
@@ -5795,23 +5795,18 @@
           ]
         },
         {
-          "range": "= 2.4.68",
+          "range": ">= 2.4.0, < 2.4.69",
           "cve": "CVE-2026-56449",
           "cvssScore": 7.5,
           "severity": "high",
-          "title": "Out-of-bounds Write vulnerability in Apache HTTP Server’s mod_proxy_html with crafted HTTP response bodies.",
-          "summary": "Out-of-bounds Write vulnerability in Apache HTTP Server’s mod_proxy_html with crafted HTTP response bodies. This issue affects Apache HTTP Server version 2.4.68.",
-          "fixedVersion": null,
-          "fixStatus": "unknown",
+          "title": "Out-of-bounds Write in mod_proxy_html with crafted HTTP response bodies",
+          "summary": "mod_proxy_html の範囲外書き込み。Apache の公式の告知では 2.4.0〜2.4.68 が対象で 2.4.69 で修正（CVE の記録は 2.4.68 だけに変わっているが、公式の告知に合わせる。https://httpd.apache.org/security/vulnerabilities_24.html ）。",
+          "fixedVersion": "2.4.69",
+          "fixStatus": "fixed",
           "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-56449",
           "verifiedAt": "2026-12-23",
           "scoreSource": "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)",
-          "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-          "published": "2026-10-01",
-          "origin": "auto",
-          "sources": [
-            "nvd"
-          ]
+          "origin": "curated"
         },
         {
           "range": ">= 2.4.0, < 2.4.69",

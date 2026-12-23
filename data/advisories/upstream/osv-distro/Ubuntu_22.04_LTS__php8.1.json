@@ -3,12 +3,12 @@
     "ecosystem": "Ubuntu:22.04:LTS",
     "name": "php8.1"
   },
-  "fetchedAt": "2026-12-20T23:40:05.217Z",
+  "fetchedAt": "2026-12-23T02:34:13.094Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2017-7189",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:29.736994107Z",
+      "modified": "2026-12-22T21:31:53.447425028Z",
       "cves": [
         "CVE-2017-7189"
       ],
@@ -24,7 +24,7 @@
     {
       "id": "UBUNTU-CVE-2017-9118",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:18.012885061Z",
+      "modified": "2026-12-22T21:31:51.155252321Z",
       "cves": [
         "CVE-2017-9118"
       ],
@@ -60,7 +60,7 @@
     {
       "id": "UBUNTU-CVE-2022-31625",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:59.893380676Z",
+      "modified": "2026-12-22T21:32:04.829828921Z",
       "cves": [
         "CVE-2022-31625"
       ],
@@ -78,7 +78,7 @@
     {
       "id": "UBUNTU-CVE-2022-31626",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:05.122633772Z",
+      "modified": "2026-12-22T21:31:52.683516985Z",
       "cves": [
         "CVE-2022-31626"
       ],
@@ -114,7 +114,7 @@
     {
       "id": "UBUNTU-CVE-2022-31628",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:59.926697160Z",
+      "modified": "2026-12-22T21:31:52.527007845Z",
       "cves": [
         "CVE-2022-31628"
       ],
@@ -132,7 +132,7 @@
     {
       "id": "UBUNTU-CVE-2022-31629",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:35.902828421Z",
+      "modified": "2026-12-22T21:31:54.585387149Z",
       "cves": [
         "CVE-2022-31629"
       ],
@@ -168,7 +168,7 @@
     {
       "id": "UBUNTU-CVE-2022-31631",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:59.955976713Z",
+      "modified": "2026-12-22T21:31:51.130537981Z",
       "cves": [
         "CVE-2022-31631"
       ],
@@ -222,7 +222,7 @@
     {
       "id": "UBUNTU-CVE-2023-0567",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:38.992445832Z",
+      "modified": "2026-12-22T21:32:04.379127553Z",
       "cves": [
         "CVE-2023-0567"
       ],
@@ -240,7 +240,7 @@
     {
       "id": "UBUNTU-CVE-2023-0568",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:10.304489723Z",
+      "modified": "2026-12-22T21:31:52.961295509Z",
       "cves": [
         "CVE-2023-0568"
       ],
@@ -258,7 +258,7 @@
     {
       "id": "UBUNTU-CVE-2023-0662",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:10.314742301Z",
+      "modified": "2026-12-22T21:31:55.437497529Z",
       "cves": [
         "CVE-2023-0662"
       ],
@@ -276,7 +276,7 @@
     {
       "id": "UBUNTU-CVE-2023-3247",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:14.608858758Z",
+      "modified": "2026-12-22T21:31:55.477501504Z",
       "cves": [
         "CVE-2023-3247"
       ],
@@ -294,7 +294,7 @@
     {
       "id": "UBUNTU-CVE-2023-3823",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:00.385183896Z",
+      "modified": "2026-12-22T21:31:52.722523228Z",
       "cves": [
         "CVE-2023-3823"
       ],
@@ -312,7 +312,7 @@
     {
       "id": "UBUNTU-CVE-2023-3824",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:41.042738420Z",
+      "modified": "2026-12-22T21:31:55.847299009Z",
       "cves": [
         "CVE-2023-3824"
       ],
@@ -330,7 +330,7 @@
     {
       "id": "UBUNTU-CVE-2024-11233",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:35.206657722Z",
+      "modified": "2026-12-22T21:32:05.864669007Z",
       "cves": [
         "CVE-2024-11233"
       ],
@@ -348,7 +348,7 @@
     {
       "id": "UBUNTU-CVE-2024-11234",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:35.246168823Z",
+      "modified": "2026-12-22T21:31:51.115135754Z",
       "cves": [
         "CVE-2024-11234"
       ],
@@ -366,7 +366,7 @@
     {
       "id": "UBUNTU-CVE-2024-11235",
       "withdrawn": null,
-      "modified": "2026-11-24T14:55:39.923459782Z",
+      "modified": "2026-12-22T21:32:04.221139318Z",
       "cves": [
         "CVE-2024-11235"
       ],
@@ -384,7 +384,7 @@
     {
       "id": "UBUNTU-CVE-2024-11236",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:35.111847711Z",
+      "modified": "2026-12-22T21:31:51.156031712Z",
       "cves": [
         "CVE-2024-11236"
       ],
@@ -402,7 +402,7 @@
     {
       "id": "UBUNTU-CVE-2024-2756",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:25.049230031Z",
+      "modified": "2026-12-22T21:31:52.254353011Z",
       "cves": [
         "CVE-2024-2756"
       ],
@@ -420,7 +420,7 @@
     {
       "id": "UBUNTU-CVE-2024-3096",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:21.878414417Z",
+      "modified": "2026-12-22T21:31:52.678565331Z",
       "cves": [
         "CVE-2024-3096"
       ],
@@ -438,7 +438,7 @@
     {
       "id": "UBUNTU-CVE-2024-5458",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:43.070923639Z",
+      "modified": "2026-12-22T21:31:55.075905982Z",
       "cves": [
         "CVE-2024-5458"
       ],
@@ -492,7 +492,7 @@
     {
       "id": "UBUNTU-CVE-2024-8928",
       "withdrawn": null,
-      "modified": "2026-12-18T22:30:25.715857541Z",
+      "modified": "2026-12-22T21:43:27.996394270Z",
       "cves": [
         "CVE-2024-8928"
       ],
@@ -501,14 +501,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2024-8929",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:43.941510596Z",
+      "modified": "2026-12-22T21:31:55.175267757Z",
       "cves": [
         "CVE-2024-8929"
       ],
@@ -526,7 +528,7 @@
     {
       "id": "UBUNTU-CVE-2024-8932",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:43.835926541Z",
+      "modified": "2026-12-22T21:31:54.113656984Z",
       "cves": [
         "CVE-2024-8932"
       ],
@@ -562,7 +564,7 @@
     {
       "id": "UBUNTU-CVE-2025-1217",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:50.444027562Z",
+      "modified": "2026-12-22T21:31:52.946078049Z",
       "cves": [
         "CVE-2025-1217"
       ],
@@ -580,7 +582,7 @@
     {
       "id": "UBUNTU-CVE-2025-1218",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:50.429883399Z",
+      "modified": "2026-12-22T21:31:55.188295923Z",
       "cves": [
         "CVE-2025-1218"
       ],
@@ -598,7 +600,7 @@
     {
       "id": "UBUNTU-CVE-2025-1219",
       "withdrawn": null,
-      "modified": "2026-11-24T14:53:50.407170677Z",
+      "modified": "2026-12-22T21:31:54.150258493Z",
       "cves": [
         "CVE-2025-1219"
       ],
@@ -616,7 +618,7 @@
     {
       "id": "UBUNTU-CVE-2025-1220",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:47.041824910Z",
+      "modified": "2026-12-22T21:31:51.130052192Z",
       "cves": [
         "CVE-2025-1220"
       ],
@@ -652,7 +654,7 @@
     {
       "id": "UBUNTU-CVE-2025-14179",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:29.931601445Z",
+      "modified": "2026-12-22T21:31:52.732067858Z",
       "cves": [
         "CVE-2025-14179"
       ],
@@ -706,7 +708,7 @@
     {
       "id": "UBUNTU-CVE-2025-1734",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:44.700405497Z",
+      "modified": "2026-12-22T21:31:55.171445269Z",
       "cves": [
         "CVE-2025-1734"
       ],
@@ -724,7 +726,7 @@
     {
       "id": "UBUNTU-CVE-2025-1735",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:44.641851977Z",
+      "modified": "2026-12-22T21:31:54.179165839Z",
       "cves": [
         "CVE-2025-1735"
       ],
@@ -742,7 +744,7 @@
     {
       "id": "UBUNTU-CVE-2025-1736",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:46.005349783Z",
+      "modified": "2026-12-22T21:31:54.386123715Z",
       "cves": [
         "CVE-2025-1736"
       ],
@@ -760,7 +762,7 @@
     {
       "id": "UBUNTU-CVE-2025-1861",
       "withdrawn": null,
-      "modified": "2026-11-24T14:54:44.603844642Z",
+      "modified": "2026-12-22T21:32:05.069595403Z",
       "cves": [
         "CVE-2025-1861"
       ],
@@ -778,7 +780,7 @@
     {
       "id": "UBUNTU-CVE-2025-6491",
       "withdrawn": null,
-      "modified": "2026-11-24T14:55:13.610202022Z",
+      "modified": "2026-12-22T21:31:51.147129631Z",
       "cves": [
         "CVE-2025-6491"
       ],
@@ -904,7 +906,7 @@
     {
       "id": "UBUNTU-CVE-2026-128988",
       "withdrawn": null,
-      "modified": "2026-12-18T22:30:50.025286544Z",
+      "modified": "2026-12-22T21:43:31.429636311Z",
       "cves": [
         "CVE-2026-128988"
       ],
@@ -913,14 +915,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-129289",
       "withdrawn": null,
-      "modified": "2026-11-25T21:30:37.777571246Z",
+      "modified": "2026-12-22T21:32:06.231980811Z",
       "cves": [
         "CVE-2026-129289"
       ],
@@ -929,9 +933,7 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": [
-            "8.1.2-1ubuntu2.29"
-          ]
+          "fixed": []
         }
       ]
     },
@@ -1046,7 +1048,7 @@
     {
       "id": "UBUNTU-CVE-2026-14355",
       "withdrawn": null,
-      "modified": "2026-11-24T14:55:17.868988358Z",
+      "modified": "2026-12-22T21:32:07.268898730Z",
       "cves": [
         "CVE-2026-14355"
       ],
@@ -1062,25 +1064,9 @@
       ]
     },
     {
-      "id": "UBUNTU-CVE-2026-150185",
-      "withdrawn": null,
-      "modified": "2026-12-18T22:31:29.247341974Z",
-      "cves": [
-        "CVE-2026-150185"
-      ],
-      "cveLevel": true,
-      "affected": [
-        {
-          "ecosystem": "Ubuntu:22.04:LTS",
-          "introduced": true,
-          "fixed": []
-        }
-      ]
-    },
-    {
       "id": "UBUNTU-CVE-2026-150387",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:29.702451146Z",
+      "modified": "2026-12-22T21:43:24.658178645Z",
       "cves": [
         "CVE-2026-150387"
       ],
@@ -1089,14 +1075,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-150630",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:36.924749466Z",
+      "modified": "2026-12-22T21:42:39.662819632Z",
       "cves": [
         "CVE-2026-150630"
       ],
@@ -1105,14 +1093,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-150690",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:30.510702268Z",
+      "modified": "2026-12-22T21:32:09.016334129Z",
       "cves": [
         "CVE-2026-150690"
       ],
@@ -1121,14 +1111,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-150691",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:33.854200452Z",
+      "modified": "2026-12-22T21:32:08.381926887Z",
       "cves": [
         "CVE-2026-150691"
       ],
@@ -1137,14 +1129,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-150728",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:34.360702122Z",
+      "modified": "2026-12-22T21:42:38.957120066Z",
       "cves": [
         "CVE-2026-150728"
       ],
@@ -1153,14 +1147,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-150739",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:37.277627595Z",
+      "modified": "2026-12-22T21:32:12.298004859Z",
       "cves": [
         "CVE-2026-150739"
       ],
@@ -1169,14 +1165,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-151055",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:33.097802907Z",
+      "modified": "2026-12-22T21:43:42.849349406Z",
       "cves": [
         "CVE-2026-151055"
       ],
@@ -1185,14 +1183,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-151056",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:36.369309710Z",
+      "modified": "2026-12-22T21:42:38.593891036Z",
       "cves": [
         "CVE-2026-151056"
       ],
@@ -1201,14 +1201,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-151070",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:33.859362839Z",
+      "modified": "2026-12-22T21:43:22.890899271Z",
       "cves": [
         "CVE-2026-151070"
       ],
@@ -1217,14 +1219,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-151083",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:33.854621079Z",
+      "modified": "2026-12-22T21:42:39.727052516Z",
       "cves": [
         "CVE-2026-151083"
       ],
@@ -1233,14 +1237,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-151112",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:33.699827154Z",
+      "modified": "2026-12-22T21:43:40.606335824Z",
       "cves": [
         "CVE-2026-151112"
       ],
@@ -1249,14 +1255,16 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
     {
       "id": "UBUNTU-CVE-2026-151113",
       "withdrawn": null,
-      "modified": "2026-12-18T22:31:36.380443879Z",
+      "modified": "2026-12-22T21:42:43.896610175Z",
       "cves": [
         "CVE-2026-151113"
       ],
@@ -1265,7 +1273,9 @@
         {
           "ecosystem": "Ubuntu:22.04:LTS",
           "introduced": true,
-          "fixed": []
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
+          ]
         }
       ]
     },
@@ -1290,7 +1300,7 @@
     {
       "id": "UBUNTU-CVE-2026-17543",
       "withdrawn": null,
-      "modified": "2026-11-24T14:55:31.400398309Z",
+      "modified": "2026-12-22T21:32:12.251250165Z",
       "cves": [
         "CVE-2026-17543"
       ],
@@ -1308,7 +1318,7 @@
     {
       "id": "UBUNTU-CVE-2026-17545",
       "withdrawn": null,
-      "modified": "2026-12-09T19:04:10.485161838Z",
+      "modified": "2026-12-22T21:32:12.784556689Z",
       "cves": [
         "CVE-2026-17545"
       ],
@@ -1342,7 +1352,7 @@
     {
       "id": "UBUNTU-CVE-2026-6722",
       "withdrawn": null,
-      "modified": "2026-11-24T14:56:07.976992323Z",
+      "modified": "2026-12-22T21:32:12.490045365Z",
       "cves": [
         "CVE-2026-6722"
       ],
@@ -1396,7 +1406,7 @@
     {
       "id": "UBUNTU-CVE-2026-7260",
       "withdrawn": null,
-      "modified": "2026-11-24T14:56:19.567175972Z",
+      "modified": "2026-12-22T21:32:13.284953581Z",
       "cves": [
         "CVE-2026-7260"
       ],
@@ -1414,7 +1424,7 @@
     {
       "id": "UBUNTU-CVE-2026-7261",
       "withdrawn": null,
-      "modified": "2026-11-24T14:56:19.335185427Z",
+      "modified": "2026-12-22T21:32:05.949426690Z",
       "cves": [
         "CVE-2026-7261"
       ],
@@ -1432,7 +1442,7 @@
     {
       "id": "UBUNTU-CVE-2026-7262",
       "withdrawn": null,
-      "modified": "2026-11-24T14:56:19.485375888Z",
+      "modified": "2026-12-22T21:32:13.074426930Z",
       "cves": [
         "CVE-2026-7262"
       ],
@@ -1450,7 +1460,7 @@
     {
       "id": "UBUNTU-CVE-2026-7568",
       "withdrawn": null,
-      "modified": "2026-11-24T14:56:21.438527317Z",
+      "modified": "2026-12-22T21:33:07.507876044Z",
       "cves": [
         "CVE-2026-7568"
       ],
@@ -2001,7 +2011,7 @@
     {
       "id": "USN-9185-1",
       "withdrawn": null,
-      "modified": "2026-11-24T22:59:01.334543064Z",
+      "modified": "2026-12-22T21:32:15.153094690Z",
       "cves": [
         "CVE-2026-115560",
         "CVE-2026-126714",
@@ -2029,6 +2039,38 @@
           "introduced": true,
           "fixed": [
             "8.1.2-1ubuntu2.29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USN-9888-1",
+      "withdrawn": null,
+      "modified": "2026-12-22T02:14:04.025188986Z",
+      "cves": [
+        "CVE-2024-8928",
+        "CVE-2026-128988",
+        "CVE-2026-150185",
+        "CVE-2026-150387",
+        "CVE-2026-150630",
+        "CVE-2026-150690",
+        "CVE-2026-150691",
+        "CVE-2026-150728",
+        "CVE-2026-150739",
+        "CVE-2026-151055",
+        "CVE-2026-151056",
+        "CVE-2026-151070",
+        "CVE-2026-151083",
+        "CVE-2026-151112",
+        "CVE-2026-151113"
+      ],
+      "cveLevel": false,
+      "affected": [
+        {
+          "ecosystem": "Ubuntu:22.04:LTS",
+          "introduced": true,
+          "fixed": [
+            "8.1.2-1ubuntu2.30"
           ]
         }
       ]

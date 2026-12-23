@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-23",
   "products": {
     "jquery": {
       "curated": 4,
@@ -297,14 +297,14 @@
     "releases": 22,
     "mapEntries": 74,
     "advisories": 30,
-    "advisoryEntries": 2408,
+    "advisoryEntries": 2406,
     "skipped": {
       "no-cve": 41
     },
     "warnings": []
   },
   "distroMapDrift": {
-    "checkedAt": "2026-12-20T23:50:19.896Z",
+    "checkedAt": "2026-12-23T02:37:40.380Z",
     "status": "none",
     "counts": {
       "drift": 0,
@@ -509,7 +509,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "8.1.2-1ubuntu2.29",
+          "8.1.2-1ubuntu2.30",
           "8.1.2-1ubuntu2"
         ],
         "unlistedUpstreamVersions": [],
@@ -577,7 +577,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "8.3.6-0ubuntu0.24.04.14",
+          "8.3.6-0ubuntu0.24.04.15",
           "8.3.6-0maysync1"
         ],
         "unlistedUpstreamVersions": [],
@@ -645,7 +645,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "8.5.4-0ubuntu1.8",
+          "8.5.4-0ubuntu1.9",
           "8.5.4-0ubuntu1"
         ],
         "unlistedUpstreamVersions": [],
@@ -713,7 +713,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "8.5.9-0ubuntu2.4",
+          "8.5.9-0ubuntu2.5",
           "8.5.9-0ubuntu1"
         ],
         "unlistedUpstreamVersions": [],
@@ -1073,7 +1073,7 @@
     ]
   },
   "permissionsPolicyFeaturesDrift": {
-    "checkedAt": "2026-12-20T23:50:34.297Z",
+    "checkedAt": "2026-12-23T02:37:56.726Z",
     "status": "none",
     "sourceUrl": "https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md",
     "localCheckedAt": "2026-11-24",

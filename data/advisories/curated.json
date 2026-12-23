@@ -268,6 +268,17 @@
           "verifiedAt": "2026-10-25",
           "scoreSource": "nvd@nist.gov (Primary)",
           "notes": "CISA KEV 登録 (2021-11-03)"
+        },
+        {
+          "cve": "CVE-2026-56449",
+          "range": ">= 2.4.0, < 2.4.69",
+          "cvssScore": 7.5,
+          "title": "Out-of-bounds Write in mod_proxy_html with crafted HTTP response bodies",
+          "summary": "mod_proxy_html の範囲外書き込み。Apache の公式の告知では 2.4.0〜2.4.68 が対象で 2.4.69 で修正（CVE の記録は 2.4.68 だけに変わっているが、公式の告知に合わせる。https://httpd.apache.org/security/vulnerabilities_24.html ）。",
+          "fixedVersion": "2.4.69",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-56449",
+          "verifiedAt": "2026-12-23",
+          "scoreSource": "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
         }
       ]
     },

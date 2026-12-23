@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:Pro:20.04:LTS",
     "name": "nginx"
   },
-  "fetchedAt": "2026-12-20T23:40:05.217Z",
+  "fetchedAt": "2026-12-23T02:34:13.094Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2025-53859",

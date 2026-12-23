@@ -1,6 +1,6 @@
 {
   "target": "wordpress:wordpress",
-  "fetchedAt": "2026-12-20T23:40:05.217Z",
+  "fetchedAt": "2026-12-23T02:34:13.094Z",
   "cves": [
     {
       "id": "CVE-2003-1598",

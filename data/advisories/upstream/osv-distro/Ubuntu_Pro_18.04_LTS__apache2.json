@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:Pro:18.04:LTS",
     "name": "apache2"
   },
-  "fetchedAt": "2026-12-20T23:40:05.217Z",
+  "fetchedAt": "2026-12-23T02:34:13.094Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2012-1147",

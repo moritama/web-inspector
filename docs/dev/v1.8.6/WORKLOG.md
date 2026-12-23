@@ -76,3 +76,17 @@
   - `verify-advisories-nvd.mjs` は `verifyCuratedAdvisories` を export し、NVD データ不在時の `KNOWN_DEVIATIONS` について `expectedDbRange` 一致時のみ `KNOWN_DEVIATION`、不一致時は `DIFF_DEVIATION_MISMATCH` として要確認差異に計上するよう修正した
 - 外部の事実: Wordfence Intelligence v3 production フィードの URL・Bearer 認証・`affected_versions`・`patched_versions`・`copyrights`・`recordUrl` 形式（https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/、https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/、2026-12-23〜24 確認、設計メモ T02 から引用）
 - 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・build-db・Vitest 全件実行で確認予定）
+
+## T03 設計  (2026-12-24 02:27)
+- 変更ファイル: docs/dev/v1.8.6/design/T03.md（新規）, tests/wordpress-version-compare.test.ts（新規）, tests/wordpress-plugin-assessment.test.ts（新規）, tests/wordpress-plugin-inspection.test.ts（新規）
+- 判断したこと:
+  - 新しいファイルは 3 つ: `src/detection/wordpress-version.ts`（`compareWordPressVersions`）、`src/detection/wordpress-advisory.ts`（`isWordPressPluginData`・`assessWordPressPlugins`。通信も chrome の API も使わない）、`src/detection/wordpress-data-loader.ts`（`createWordPressPluginDataLoader`。`chrome.runtime.getURL('data/wordpress-plugins.json')` だけを fetch する）。型は `src/shared/types.ts` に省略可で足す（`WpExtensionInfo.assessment`・`DetectedTechnology.wpAdvisoryData`）
+  - 読み込みは `InspectionDependencies.loadWordPressPluginData`（任意）で差し替えられる形にした。渡さない呼び出し元（既存のテスト 30 ファイル）では照合しない。本番の入口 `runInspection` は必ず渡す（静的なテストで確かめる）。既存の全体比較のテストを変えずに済み、テストの環境で chrome や fetch の偽物によって結果が変わることもない
+  - 版の比較は PHP の version_compare（前方一致の特別な語の表、数字と特別な語は数字を `#` として比べる）に合わせ、指示書 §5.1 のとおり末尾の `.0` を同じにする（足りない部分が 0 なら次へ、0 でない数字なら長いほうが新しい、文字列なら `#` と比べる）。かっこの中・先頭の v・空白を除き、小文字にそろえる。数は `Number` にせず桁で比べる
+  - 状態の判定の順は unavailable → not-covered → version-unknown → needs-review／no-match。informational しか無い slug は not-covered（収録件数 0）。版不明で全版対象の該当があっても状態は version-unknown のまま（§5.3 の表が分けているため。T04 が matchedCount で文面を分ける）
+  - 並び順は CVSS の降順、CVE の新しい順（年 → 番号を数として）、CVE なしは後ろ、最後に id。上位 10 件と総数
+  - 読み込みの失敗（拒否・null・形の違い）では、すべて unavailable、wpAdvisoryData なし。照合の項目を除いたレポートは、読み込みの関数を渡さないときと同じ
+- 期待値を変えた既存テスト: なし（調べた範囲は設計メモの同じ節）
+- 外部の事実: PHP の version_compare の規則 — https://www.php.net/manual/en/function.version-compare.php （2026-12-24）。正規化・特別な語の表（前方一致）・余った部分の扱い — https://github.com/php/php-src/blob/master/ext/standard/versioning.c （2026-12-24）。chrome.runtime.getURL — https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getURL （2026-12-24。URL の形はページに無く、テストは形に頼らない）。service worker では動的な import() が使えない — https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/basics （2026-12-24）
+- 確かめたこと: 新しいテスト 3 ファイルは実装の前に失敗する（理由はモジュールが無いこと）。比較と照合の 2 ファイルは、テストの中の一時的な参照実装（確かめた後に消した）で、実装のファイルを読む静的な確認 1 件を除いて通った（テスト自身の誤り 1 件（+0 と -0 の比較）を直した）。調査の統括の前提（固定 DB で本体 5.8.2 に CVE が当たる、同じ DOM の 2 回の調査が id・inspectedAt を除いて同じ、WordPress ではないページとテーマだけのページの扱い）を一時的なテストで確かめた（消した）。test-hygiene は通る。npx tsc --noEmit の新しいテストの誤りは、実装が足す型とモジュールが無いことによるものだけ
+- 未解決: なし

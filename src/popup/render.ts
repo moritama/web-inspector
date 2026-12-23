@@ -31,6 +31,7 @@ import {
   WpExtensionInfo,
 } from '../shared/types';
 import { HEADER_UNOBSERVED_PRESCAN_REASON } from '../shared/coverage';
+import { renderWpPluginAssessmentHtml } from '../shared/wp-plugin-display';
 
 export { escapeHtml, renderSafeExternalLink, safeHref };
 
@@ -431,7 +432,7 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
                 tech.wpPlugins.some((p) => p.versionStatus !== undefined) ? 'overflow-wrap:anywhere;' : ''
               }"><strong>プラグイン:</strong> ${tech.wpPlugins
                 .map((p) => formatWpExtensionHtml(p))
-                .join(', ')}</div>`
+                .join(', ')}</div>${renderWpPluginAssessmentHtml(tech)}`
             : ''
         }
         ${

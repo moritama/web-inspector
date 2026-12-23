@@ -38,6 +38,7 @@ import {
   NVD_NOTICE,
   NVD_TERMS_URL,
 } from '../shared/data-sources';
+import { renderWpPluginAssessmentHtml } from '../shared/wp-plugin-display';
 
 export { escapeHtml, renderSafeExternalLink, safeHref };
 
@@ -656,7 +657,7 @@ export function renderFullTechnologiesHtml(
                     t.wpPlugins.some((p) => p.versionStatus !== undefined) ? 'overflow-wrap:anywhere;' : ''
                   }"><strong>プラグイン:</strong> ${t.wpPlugins
                     .map((p) => formatWpExtensionHtml(p))
-                    .join(', ')}</div>`
+                    .join(', ')}</div>${renderWpPluginAssessmentHtml(t)}`
                 : ''
             }
             ${

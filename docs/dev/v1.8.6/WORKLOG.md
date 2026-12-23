@@ -120,3 +120,16 @@
 - 確かめたこと: 新しいテスト 4 ファイルは実装の前に失敗し、理由はモジュール・文面・リンク・指摘・内訳の縮小が無いこと（テスト自身の誤りではない）。回帰を守るケースは今も通る。test-hygiene・display-output-golden・T01 と T03 のテストは通る。`npx tsc --noEmit` は誤りなし
 - 未解決: CSV の著作権表示を README に書くこと（T06 へ申し送り）
 - テストレビューへの対応: 採用 3 件・却下 0 件（履歴の上限のテストの evidence が重複排除で 1 件にまとまり上限を超えなかったのを直し、前提のテストを追加／利用条件のリンクが http:・data: ならリンクにしないことと、出力の href がすべて https であることのテストを追加／<img onerror> の確認を、正規表現から DOM（既存の開発用の依存 happy-dom）での確認に変更。詳細は設計メモの「テストレビューへの対応」）。直した後も、新しいテストは実装の前に失敗する（理由はモジュール・文面・リンク・内訳の縮小が無いこと）。前提のテストは通る
+
+
+## T04 実装  (2026-12-24 05:56)
+- 変更ファイル: src/shared/wp-plugin-display.ts（新規）, src/popup/render.ts, src/dashboard/render.ts, src/export/markdown.ts, src/export/csv.ts, src/export/json.ts, src/storage/history.ts, src/background/service-worker.ts, test-server/server.mjs, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - 共有モジュール `src/shared/wp-plugin-display.ts` に §5.3 の 6 状態の文面生成（`formatWpPluginAssessmentSummary`）、UUID 検証に基づく記録 URL 生成（`buildWordfenceRecordUrl`）、版の注意定数（`WP_PLUGIN_VERSION_CAUTION`）、内訳フォーマット、ポップアップ・ダッシュボード共通 HTML レンダリング（`renderWpPluginAssessmentHtml`）を集約し、データや DB を一切 import しない構成とした
+  - `renderWpPluginAssessmentHtml`・Markdown・CSV・JSON のすべてで、`assessment` を持たない保存済み履歴・テーマに対しては文面・要素・行・キーを一切追加せず、既存出力とのバイト単位の後方互換を維持した
+  - 著作権表示（Defiant および CVE 表示時の MITRE）と利用条件リンクは内訳を 1 件以上表示したときだけ出力し、リンク先はすべて `safeHref()` で https のみ許可した。CSV の著作権表示は変更許可範囲に README が含まれないため、設計メモどおり T06 の README で扱うものとして見送った
+  - `enforceReportStorageLimits` では `limitWpPluginMatches` により 2 段階目で内訳を上位 3 件、最終段階で 0 件に縮小し、`matchedCount`・`status`・`recordedCount`・`wpAdvisoryData`・プラグイン名は保持し、入力オブジェクトを変更しないようにした
+  - `service-worker.ts` に `SEC-WP-PLUGIN-CVE`（`library-security` / `warning` / `low`）を追加し、`HEADER_DEPENDENT_CHECK_PREFIXES` および `summary.librarySecurity` は変更しないままとした。`findingId` 用の識別キーは該当プラグインの `${name.toLowerCase()}@${version ?? 'unknown'}` を重複排除・ソートして結合した
+  - `test-server/server.mjs` の `/wp-plugins` に `contact-form-7`（推定 5.3.1）と `elementor`（タイムスタンプ除外による版不明）を相対パスで追加し、`scripts/test-e2e-smoke.mjs` に 450px 表示・記録リンク・`scrollWidth > clientWidth + 1` 判定・`SEC-WP-PLUGIN-CVE` 確認の E2E ケースを追加した
+- 外部の事実: Wordfence Intelligence 記録 URL の形式と著作権・許諾表示要件（https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/、https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/、2026-12-23 確認、設計メモ T04 から引用）
+- 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・Vitest 全件実行・レポート lint で確認予定）。CSV の著作権表示の README 追記は T06 へ申し送り

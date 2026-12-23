@@ -1644,6 +1644,8 @@ export function createRequestHandler(options) {
       <li><code>wpi-v-prefix</code>: 推定 <code>v1.2</code></li>
       <li><code>wpi-no-ver</code>: 版不明</li>
       <li>テーマ <code>wpi-theme</code>: 推定 <code>3.2.0</code></li>
+      <li><code>contact-form-7</code>: 推定 <code>5.3.1</code>（要確認）</li>
+      <li><code>elementor</code>: 版不明（版不明のため照合できません）</li>
     </ul>
   </main>
   <script src="/wp-includes/js/wp-embed.min.js?ver=7.1.5"></script>
@@ -1658,6 +1660,8 @@ export function createRequestHandler(options) {
   <script src="/wp-content/plugins/wpi-many-candidates/c.js?ver=4.0.1"></script>
   <script src="/wp-content/plugins/wpi-v-prefix/popup.js?ver=v1.2"></script>
   <script src="/wp-content/plugins/wpi-no-ver/x.js"></script>
+  <script src="/wp-content/plugins/contact-form-7/includes/js/index.js?ver=5.3.1"></script>
+  <script src="/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=1703232000"></script>
 </body>
 </html>`);
   }

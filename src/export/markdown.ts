@@ -39,6 +39,13 @@ import { evaluatePolicyIssuesWithIntersection } from '../security/csp-parser';
 import { compareReportsEnhanced } from '../storage/diff';
 import { resolveLocalConnectionCount, shouldShowLocalConnectionCount } from '../shared/connection-counts';
 import { BUNDLED_DATA_SOURCES, NVD_NOTICE } from '../shared/data-sources';
+import { safeHref } from '../shared/html';
+import {
+  buildWordfenceRecordUrl,
+  formatWpPluginAssessmentSummary,
+  formatWpPluginMatchText,
+  WP_PLUGIN_VERSION_CAUTION,
+} from '../shared/wp-plugin-display';
 
 /**
  * WordPress プラグイン・テーマ 1 件の Markdown 表示を生成する (v1.8.6 T01)
@@ -679,6 +686,53 @@ ${buildRoadmapSectionBody(report.securityChecks)}
     if (t.wpPlugins && t.wpPlugins.length > 0) {
       const pluginList = t.wpPlugins.map((p) => formatWpExtensionMarkdown(p)).join(', ');
       evidenceLines.push(`- **検出されたプラグイン:** ${pluginList}`);
+
+      const assessedPlugins = t.wpPlugins.filter((p) => Boolean(p.assessment));
+      if (assessedPlugins.length > 0) {
+        evidenceLines.push('- **プラグインの照合（要確認）:**');
+        let hasAnyShownMatch = false;
+        let hasAnyCve = false;
+        for (const plugin of assessedPlugins) {
+          const summary = formatWpPluginAssessmentSummary(plugin);
+          if (!summary || !plugin.assessment) continue;
+          evidenceLines.push(`  - ${formatMarkdownCodeSpan(plugin.name)}: ${escapeMarkdown(summary)}`);
+          const matched = Array.isArray(plugin.assessment.matched) ? plugin.assessment.matched : [];
+          const shouldShowMatches =
+            matched.length > 0 &&
+            (plugin.assessment.status === 'needs-review' ||
+              (plugin.assessment.status === 'version-unknown' && plugin.assessment.matchedCount > 0));
+          if (shouldShowMatches) {
+            hasAnyShownMatch = true;
+            for (const m of matched) {
+              if (m.cve) {
+                hasAnyCve = true;
+              }
+              const matchText = escapeMarkdown(formatWpPluginMatchText(m));
+              const url = buildWordfenceRecordUrl(m.id);
+              const safeUrl = url ? safeHref(url) : null;
+              const linkPart = safeUrl ? ` — [Wordfence の記録](${safeUrl})` : '';
+              evidenceLines.push(`    - ${matchText}${linkPart}`);
+            }
+            if (plugin.assessment.matchedCount > matched.length) {
+              evidenceLines.push(`    - ほか ${plugin.assessment.matchedCount - matched.length} 件`);
+            }
+          }
+        }
+        evidenceLines.push(`- ※ ${escapeMarkdown(WP_PLUGIN_VERSION_CAUTION)}`);
+        const notice = t.wpAdvisoryData?.notice;
+        if (hasAnyShownMatch && notice) {
+          const formatNoticeLine = (entry: { notice: string; license: string; licenseUrl: string }): string => {
+            const safeUrl = safeHref(entry.licenseUrl);
+            return `- ※ ${escapeMarkdown(entry.notice)} ${escapeMarkdown(entry.license)}${safeUrl ? ` ([利用条件](${safeUrl}))` : ''}`;
+          };
+          if (notice.defiant) {
+            evidenceLines.push(formatNoticeLine(notice.defiant));
+          }
+          if (hasAnyCve && notice.mitre) {
+            evidenceLines.push(formatNoticeLine(notice.mitre));
+          }
+        }
+      }
     }
 
     if (t.wpThemes && t.wpThemes.length > 0) {

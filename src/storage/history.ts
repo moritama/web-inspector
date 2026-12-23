@@ -197,20 +197,46 @@ export function enforceReportStorageLimits(
     ...(ev.detail ? { detail: ev.detail.slice(0, 160) } : {}),
   });
 
+  // WordPress プラグイン照合結果の内訳件数を縮小する（総数・状態・収録件数・著作権表示は残す）
+  const limitWpPluginMatches = (tech: DetectedTechnology, max: number): DetectedTechnology => {
+    if (!tech.wpPlugins) {
+      return tech;
+    }
+    return {
+      ...tech,
+      wpPlugins: tech.wpPlugins.map((plugin) =>
+        plugin.assessment
+          ? {
+              ...plugin,
+              assessment: {
+                ...plugin.assessment,
+                matched: plugin.assessment.matched.slice(0, max),
+              },
+            }
+          : plugin
+      ),
+    };
+  };
+
   candidate = {
     ...candidate,
-    technologies: candidate.technologies.map((tech) => ({
-      ...tech,
-      evidence: tech.evidence.slice(0, 5).map(compactEvidence),
-      ...(tech.instances
-        ? {
-            instances: tech.instances.map((inst) => ({
-              ...inst,
-              evidence: inst.evidence.slice(0, 5).map(compactEvidence),
-            })),
-          }
-        : {}),
-    })),
+    technologies: candidate.technologies.map((tech) =>
+      limitWpPluginMatches(
+        {
+          ...tech,
+          evidence: tech.evidence.slice(0, 5).map(compactEvidence),
+          ...(tech.instances
+            ? {
+                instances: tech.instances.map((inst) => ({
+                  ...inst,
+                  evidence: inst.evidence.slice(0, 5).map(compactEvidence),
+                })),
+              }
+            : {}),
+        },
+        3
+      )
+    ),
     mixedContent: (candidate.mixedContent || []).slice(0, 50),
     ...(candidate.externalConnections
       ? {
@@ -231,21 +257,26 @@ export function enforceReportStorageLimits(
     return candidate;
   }
 
-  // それでも超える場合は最小限の evidence (1件) に切り詰める
+  // それでも超える場合は最小限の evidence (1件) およびプラグイン内訳 (0件) に切り詰める
   return {
     ...candidate,
-    technologies: candidate.technologies.map((tech) => ({
-      ...tech,
-      evidence: tech.evidence.slice(0, 1).map(compactEvidence),
-      ...(tech.instances
-        ? {
-            instances: tech.instances.map((inst) => ({
-              ...inst,
-              evidence: inst.evidence.slice(0, 1).map(compactEvidence),
-            })),
-          }
-        : {}),
-    })),
+    technologies: candidate.technologies.map((tech) =>
+      limitWpPluginMatches(
+        {
+          ...tech,
+          evidence: tech.evidence.slice(0, 1).map(compactEvidence),
+          ...(tech.instances
+            ? {
+                instances: tech.instances.map((inst) => ({
+                  ...inst,
+                  evidence: inst.evidence.slice(0, 1).map(compactEvidence),
+                })),
+              }
+            : {}),
+        },
+        0
+      )
+    ),
     mixedContent: [],
   };
 }

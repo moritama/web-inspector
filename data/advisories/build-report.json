@@ -107,8 +107,8 @@
       }
     },
     "apache": {
-      "curated": 3,
-      "auto": 101,
+      "curated": 4,
+      "auto": 100,
       "nvdCandidates": 104,
       "nvdAutoIngest": true,
       "eolSource": "endoflife.date",

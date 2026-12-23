@@ -179,7 +179,7 @@
   "integrity": {
     "algorithm": "sha256",
     "target": "libraries",
-    "digest": "9873e24ead1151d0d88bc99c723c3f0fd0738dc26cb62dcccac103c4b9f28015",
+    "digest": "39dbfc75363f49deb7015b86e41c82f37e6b231a25278316347f260a27995b06",
     "distroDigest": "8d30bc59125d4618004ecd4d2b49d2635b803ca038c5134659b6df7f3332f5ab"
   },
   "libraries": {
@@ -5795,12 +5795,12 @@
           ]
         },
         {
-          "range": ">= 2.4.0, < 2.4.69",
+          "range": "= 2.4.68",
           "cve": "CVE-2026-56449",
           "cvssScore": 7.5,
           "severity": "high",
           "title": "Out-of-bounds Write in mod_proxy_html with crafted HTTP response bodies",
-          "summary": "mod_proxy_html の範囲外書き込み。Apache の公式の告知では 2.4.0〜2.4.68 が対象で 2.4.69 で修正（CVE の記録は 2.4.68 だけに変わっているが、公式の告知に合わせる。https://httpd.apache.org/security/vulnerabilities_24.html ）。",
+          "summary": "mod_proxy_html の範囲外書き込み。細工した HTTP 応答の本文で起きる。対象は 2.4.68 だけで、2.4.69 で修正（Apache の公式ページと CVE の記録で確認）。",
           "fixedVersion": "2.4.69",
           "fixStatus": "fixed",
           "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-56449",

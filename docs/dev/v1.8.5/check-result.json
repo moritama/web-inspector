@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-22T23:52:18.010Z",
+  "checkedAt": "2026-12-23T00:07:41.252Z",
   "targetVersion": "1.8.5",
   "baseRef": "c127307",
-  "mode": "full",
-  "passed": 44,
+  "mode": "full+e2e",
+  "passed": 46,
   "failed": 0,
-  "warned": 2,
+  "warned": 1,
   "results": [
     {
       "id": "C01",
@@ -40,8 +40,8 @@
     {
       "id": "C05",
       "title": "作業ツリーに未コミットの変更が無い",
-      "status": "WARN",
-      "detail": "2 件（ほかの項目は途中の変更を見ている可能性があります）: docs/dev/v1.8.5/WORKLOG.md, docs/dev/v1.8.5/COMPLETION_REPORT.md"
+      "status": "PASS",
+      "detail": ""
     },
     {
       "id": "C06",
@@ -108,6 +108,12 @@
       "title": "キットのログに、全タスクのモデル・retry 回数・所要時間がある",
       "status": "PASS",
       "detail": "6 タスク分"
+    },
+    {
+      "id": "C16",
+      "title": "npm run test:e2e（test-server を別に起動しておく）",
+      "status": "PASS",
+      "detail": "(73s)"
     },
     {
       "id": "C18",

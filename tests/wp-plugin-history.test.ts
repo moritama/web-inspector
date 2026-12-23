@@ -17,7 +17,12 @@ import { describe, expect, it } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
 import { REPO_ROOT } from './helpers/release-version';
-import { enforceReportStorageLimits, estimateJsonByteSize, MAX_SINGLE_REPORT_BYTES } from '../src/storage/history';
+import {
+  enforceReportStorageLimits,
+  estimateJsonByteSize,
+  MAX_SINGLE_REPORT_BYTES,
+  sanitizeReportUrls,
+} from '../src/storage/history';
 import { compareReportsEnhanced } from '../src/storage/diff';
 import type {
   DetectedTechnology,
@@ -89,7 +94,8 @@ const bigEvidence = (n: number, size: number): Evidence[] =>
   Array.from({ length: n }, (_, i): Evidence => ({
     type: 'script-url',
     name: `big-${i}`,
-    value: 'v'.repeat(size),
+    // 要素ごとに値を変える（type と value の組が同じ evidence は sanitizeReportUrls の重複排除で 1 件にまとまり、上限を超えなくなるため）
+    value: `${i}:${'v'.repeat(size)}`,
     source: `https://wp-blog.example.test/big-${i}.js`,
   }));
 
@@ -130,6 +136,19 @@ function reportOverLimitFinal(): InspectionReport {
 describe('§5.5: 512 KiB の上限と内訳の段階的な縮小（10 → 3 → 0 件。総数は残す）', () => {
   it('前提: 上限は 512 KiB（512 × 1024 = 524,288 バイト）', () => {
     expect(MAX_SINGLE_REPORT_BYTES).toBe(512 * 1024);
+  });
+
+  it('前提: 段階 1 用のレポートは、重複排除（sanitizeReportUrls）と evidence の件数の上限の後も 512 KiB を超える', () => {
+    // 上限を超える経路を確かに通すための前提（テストレビューへの対応）
+    for (const r of [reportOverLimitStage1(), (() => {
+      const legacy = loadLegacyReport();
+      wpOf(legacy).evidence = bigEvidence(20, 40_000);
+      return legacy;
+    })()]) {
+      const masked = sanitizeReportUrls(r);
+      expect(wpOf(masked).evidence.length).toBe(20);
+      expect(estimateJsonByteSize(masked)).toBeGreaterThan(MAX_SINGLE_REPORT_BYTES);
+    }
   });
 
   it('上限に収まるレポートは、内訳を減らさない（10 件のまま。陰性）', () => {

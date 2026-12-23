@@ -18,6 +18,7 @@
  * プラグインの版はすべて合成の値。
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { Window } from 'happy-dom';
 import * as fs from 'fs';
 import * as path from 'path';
 import { REPO_ROOT } from './helpers/release-version';
@@ -244,6 +245,27 @@ function jsonPluginByName(json: string, name: string): Record<string, unknown> {
 /** HTML の a 要素の href をすべて取り出す（属性の値の実体参照は戻す） */
 function hrefsOf(html: string): string[] {
   return [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*"([^"]*)"/gi)].map((m) => m[1].replace(/&amp;/g, '&'));
+}
+
+/**
+ * HTML を DOM として解釈し、要素と属性を見る（テストレビューへの対応）。
+ * 正規表現でタグの中を見ると、escapeHtml で安全にエスケープした属性の値（title="&lt;img … onerror=…&gt;" など）まで
+ * 誤って拾うため、実際にタグ・属性として解釈されたものだけを見る。
+ */
+function parseHtmlFragment(html: string): { imgCount: number; eventAttrs: string[]; anchorHrefs: string[] } {
+  const win = new Window();
+  const root = win.document.createElement('div');
+  root.innerHTML = html;
+  const eventAttrs: string[] = [];
+  for (const el of Array.from(root.querySelectorAll('*'))) {
+    for (const attr of Array.from(el.attributes)) {
+      if (/^on/i.test(attr.name)) eventAttrs.push(`${el.tagName.toLowerCase()}[${attr.name}]`);
+    }
+  }
+  const anchorHrefs = Array.from(root.querySelectorAll('a[href]')).map((a) => a.getAttribute('href') ?? '');
+  const imgCount = root.querySelectorAll('img').length;
+  win.close();
+  return { imgCount, eventAttrs, anchorHrefs };
 }
 
 const ALL_STATUS_PLUGINS = (): WpExtensionInfo[] => [
@@ -606,8 +628,14 @@ describe('エスケープ: slug・版・候補・内訳の値は escapeHtml、�
   ];
 
   it.each(htmls)('%s: 目印の <img onerror> がタグとして出ない', (_label, html) => {
-    expect(html).not.toMatch(/<img\b/i);
-    expect(html).not.toMatch(/<[^>]*\bonerror\s*=/i);
+    // DOM として解釈して、img 要素も on* 属性も無いことを確かめる（エスケープした属性の値は対象にしない）
+    const dom = parseHtmlFragment(html);
+    expect(dom.imgCount).toBe(0);
+    expect(dom.eventAttrs).toEqual([]);
+  });
+
+  it.each(htmls)('%s: a 要素の href はすべて https://（safeHref を通す）', (_label, html) => {
+    for (const h of parseHtmlFragment(html).anchorHrefs) expect(h, h).toMatch(/^https:\/\//);
   });
 
   it.each(htmls)('%s: javascript: の href が無い', (_label, html) => {
@@ -631,6 +659,44 @@ describe('エスケープ: slug・版・候補・内訳の値は escapeHtml、�
       // 記録へのリンクは固定の https の URL だけ（データの recordUrl の javascript: を使わない）
       for (const h of hrefs.filter((x) => x.includes('/vulnerabilities/'))) expect(h, label).toMatch(/^https:\/\//);
     }
+  });
+
+  describe('利用条件のリンク（licenseUrl）も safeHref を通す（https だけ許可）', () => {
+    const htmlOutputs = (r: InspectionReport): Array<[string, string]> => {
+      const w = wordpressOf(r);
+      return [
+        ['ポップアップの詳細', renderTechModalHtml(w)],
+        ['ダッシュボード', renderFullTechnologiesHtml([w], r.coverage, r.cookies)],
+      ];
+    };
+
+    it('licenseUrl が http: や data: なら、リンクにしない（陰性）。著作権表示の文と記録へのリンクは出す', () => {
+      const insecureNotice: WpAdvisoryNotice = {
+        recordUrl: FIXTURE_NOTICE.recordUrl,
+        defiant: { ...FIXTURE_NOTICE.defiant, licenseUrl: 'http://license.example.test/defiant' },
+        mitre: { ...FIXTURE_NOTICE.mitre, licenseUrl: 'data:text/html,<b>x</b>' },
+      };
+      const r = reportWith([PLUGINS.needsReview()], advisoryData(insecureNotice));
+      for (const [label, html] of htmlOutputs(r)) {
+        const hrefs = parseHtmlFragment(html).anchorHrefs;
+        expect(hrefs.some((h) => /^\s*(?:http|data):/i.test(h)), label).toBe(false);
+        for (const h of hrefs) expect(h, `${label}: ${h}`).toMatch(/^https:\/\//);
+        expect(hrefs, label).toContain(recordUrl(1));
+        expect(countOf(html, FIXTURE_NOTICE.defiant.notice), label).toBe(1);
+        expect(countOf(html, FIXTURE_NOTICE.mitre.notice), label).toBe(1);
+      }
+      const md = generateMarkdownReport(r);
+      expect(md).not.toMatch(/\]\(\s*(?:http|data):/i);
+    });
+
+    it('licenseUrl が https なら、利用条件へのリンクが出る（陽性の対照）', () => {
+      const r = reportWith([PLUGINS.needsReview()]);
+      for (const [label, html] of htmlOutputs(r)) {
+        const hrefs = parseHtmlFragment(html).anchorHrefs;
+        expect(hrefs, label).toContain(FIXTURE_NOTICE.defiant.licenseUrl);
+        expect(hrefs, label).toContain(FIXTURE_NOTICE.mitre.licenseUrl);
+      }
+    });
   });
 
   it('Markdown: javascript: のリンクも、目印を含むリンク先も作らない', () => {

@@ -102,6 +102,12 @@ function assessOne(plugin: WpExtensionInfo, data: AssessData) {
   return a!;
 }
 
+/**
+ * ソースからコメント（/* … *\/ と、行頭か空白の後の // …）を除く。静的な確認でコードの書き方だけを見るため。
+ * 文字列の中の // は、前が空白でなければ残る（'https://…' など）
+ */
+const stripComments = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
+
 const matchedIds = (a: { matched: Array<{ id: string }> }): string[] => a.matched.map((m) => m.id).sort();
 
 /** 1 つの範囲だけを持つ記録 1 件のデータで、版 v が該当するか */
@@ -147,6 +153,8 @@ describe('§5.2 の 5 つの状態（固定データ）', () => {
     expect(matchedIds(a)).toEqual([idOf('alpha-forms', '2026-10001'), idOf('alpha-forms', 0)].sort());
     const noCve = a.matched.find((m) => m.id === idOf('alpha-forms', 0));
     expect(noCve).toEqual({ id: idOf('alpha-forms', 0), cve: null, cvss: null, patchedVersions: [], allVersions: false });
+    // 並び: CVSS のある記録（6.1）が先、CVSS なし（null）が後
+    expect(a.matched.map((m) => m.id)).toEqual([idOf('alpha-forms', '2026-10001'), idOf('alpha-forms', 0)]);
   });
 
   it('no-match: 版が推定でき、該当が無い（alpha-forms 2.3.1）。収録件数は残す', () => {
@@ -291,6 +299,39 @@ describe('範囲の端', () => {
   it('推定した版の v の接頭辞は除いて比べる（T01 は表示のため元の綴りを残す）', () => {
     expect(inRange(['1.0.0', 1, '1.2.9', 1], 'v1.2')).toBe(true);
   });
+
+  // §5.1「範囲の * は、それだけのときに「すべての版」。1.* のような書き方はワイルドカードとして扱わない」
+  it('1.* はワイルドカードではない: 上限 1.* は 1.x の全部を含まない（陰性）', () => {
+    // 1.* を「1 の系列すべて」と読むと 1.5.0 が該当してしまう
+    expect(inRange(['*', 1, '1.*', 1], '1.5.0')).toBe(false);
+    expect(inRange(['*', 1, '1.*', 1], '2.0.0')).toBe(false);
+    // 陽性の対照: 上限より明らかに前の版は該当する
+    expect(inRange(['*', 1, '1.*', 1], '0.9.0')).toBe(true);
+  });
+
+  it('1.* はワイルドカードではない: 下限 1.* の範囲は全版対象にならない（allVersions が false。陰性）', () => {
+    // 1.* を「制限なし」と読むと 0.5.0 が該当してしまう
+    expect(inRange(['1.*', 1, '*', 1], '0.5.0')).toBe(false);
+    const data = makeData({ 'partial-star': [rec({ n: 1, cve: '2099-61', cvss: 5, ranges: [['1.*', 1, '*', 1]] })] });
+    const a = assessOne(estimated('partial-star', '2.0.0'), data);
+    expect(a.status).toBe('needs-review');
+    expect(a.matched[0].allVersions).toBe(false);
+  });
+
+  it('1.* を含む範囲は、版不明のときの該当（全版対象）に入らない（陰性）', () => {
+    const data = makeData({
+      'partial-star': [
+        rec({ n: 1, cve: '2099-62', cvss: 5, ranges: [['1.*', 1, '*', 1]] }),
+        rec({ n: 2, cve: '2099-63', cvss: 5, ranges: [['*', 1, '1.*', 1]] }),
+        rec({ n: 3, cve: '2099-64', cvss: 5, ranges: [['1.*', 1, '2.*', 1]] }),
+      ],
+    });
+    const a = assessOne(unknownVer('partial-star'), data);
+    expect(a.status).toBe('version-unknown');
+    expect(a.recordedCount).toBe(3);
+    expect(a.matchedCount).toBe(0);
+    expect(a.matched).toEqual([]);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -417,6 +458,48 @@ describe('該当が 11 件以上で、10 件と総数になる', () => {
     expect(a.matchedCount).toBe(10);
   });
 
+  // CVSS なし（データの 0 → null）と CVE なしが混ざるとき（設計メモ「仕様の解釈」4）
+  const mixedSpecs: RecSpec[] = [
+    { n: 201, cve: '2099-41', cvss: 9.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 202, cve: '2099-42', cvss: 8.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 203, cve: '2099-43', cvss: 7.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 204, cve: '2099-44', cvss: 6.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 205, cve: 0, cvss: 5.0, ranges: [['*', 1, '9.0.0', 0]] }, // CVE なし
+    { n: 206, cve: '2099-1', cvss: 5.0, ranges: [['*', 1, '9.0.0', 0]] }, // 同じ CVSS で CVE あり（番号は小さい）
+    { n: 207, cve: '2099-46', cvss: 4.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 208, cve: '2099-47', cvss: 3.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 209, cve: '2099-48', cvss: 2.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 210, cve: '2099-49', cvss: 1.0, ranges: [['*', 1, '9.0.0', 0]] },
+    { n: 211, cve: '2100-50', cvss: 0, ranges: [['*', 1, '9.0.0', 0]] }, // CVSS なし（CVE は最も新しい）
+  ];
+
+  it('CVSS なし（null）は CVSS のある記録の後ろ。11 件以上では先に外れる', () => {
+    const a = assessOne(estimated('mixed-plugin', '1.0.0'), makeData({ 'mixed-plugin': mixedSpecs.map(rec) }));
+    expect(a.matchedCount).toBe(11);
+    expect(a.matched).toHaveLength(10);
+    expect(a.matched.map((m) => m.id)).not.toContain(uuidOf(211));
+    for (const m of a.matched) expect(m.cvss).not.toBeNull();
+  });
+
+  it('CVSS なし（null）は、10 件以内なら末尾に並ぶ', () => {
+    const fewer = mixedSpecs.filter((s) => s.n !== 209 && s.n !== 210);
+    const a = assessOne(estimated('mixed-plugin', '1.0.0'), makeData({ 'mixed-plugin': fewer.map(rec) }));
+    expect(a.matchedCount).toBe(9);
+    expect(a.matched.map((m) => m.id)).toEqual(
+      [201, 202, 203, 204, 206, 205, 207, 208, 211].map(uuidOf)
+    );
+    expect(a.matched[a.matched.length - 1].cvss).toBeNull();
+    expect(a.matched[a.matched.length - 1].cve).toBe('CVE-2100-50');
+  });
+
+  it('同じ CVSS なら、CVE なし（null）は CVE ありの後ろ', () => {
+    const a = assessOne(estimated('mixed-plugin', '1.0.0'), makeData({ 'mixed-plugin': mixedSpecs.map(rec) }));
+    const ids = a.matched.map((m) => m.id);
+    expect(ids.indexOf(uuidOf(206))).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf(uuidOf(205))).toBe(ids.indexOf(uuidOf(206)) + 1);
+    expect(a.matched[ids.indexOf(uuidOf(205))].cve).toBeNull();
+  });
+
   it('版不明で全版対象が 11 件以上でも、10 件と総数', () => {
     const all = makeData({
       'all-plugin': specs.map((s) => rec({ ...s, ranges: [['*', 1, '*', 1]] })),
@@ -541,12 +624,14 @@ describe('戻り値の形', () => {
 describe('照合の関数は通信も chrome の API も使わない', () => {
   it('src/detection/wordpress-advisory.ts と wordpress-version.ts に fetch・chrome.・動的 import・URL の文字列が無い', () => {
     for (const rel of ['src/detection/wordpress-advisory.ts', 'src/detection/wordpress-version.ts']) {
-      const src = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf-8');
+      const raw = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf-8');
+      // 説明のコメント（「動的 import() は使えない」など）で落ちないよう、コードの書き方の確認はコメントを除いてから行う
+      const src = stripComments(raw);
       expect(src, rel).not.toMatch(/\bfetch\s*\(/);
       expect(src, rel).not.toMatch(/\bchrome\s*\./);
       expect(src, rel).not.toMatch(/\bimport\s*\(/);
       expect(src, rel).not.toMatch(/XMLHttpRequest|importScripts/);
-      expect(src, rel).not.toMatch(/wordpress-plugins\.json/);
+      expect(raw, rel).not.toMatch(/wordpress-plugins\.json/);
     }
   });
 });

@@ -428,10 +428,18 @@ describe('createWordPressPluginDataLoader: パッケージの中のファイル�
 
 describe('H8: 読み込みの場所と URL（ソースの静的な確認）', () => {
   const read = (rel: string): string => fs.readFileSync(path.join(REPO_ROOT, rel), 'utf-8');
+  /**
+   * ソースからコメント（/* … *\/ と、行頭か空白の後の // …）を除く。コードの書き方の確認だけに使い、
+   * 説明のコメント（「動的 import() は使えない」など）で落ちないようにする（テストレビューの指摘で採用）。
+   * 文字列の中の // は、前が空白でなければ残る（'https://…' など）
+   */
+  const stripComments = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
 
   it('読み込みの関数のファイルに外部の URL が無く、chrome.runtime.getURL とデータのパスがある', () => {
-    const src = read('src/detection/wordpress-data-loader.ts');
-    expect(src).not.toMatch(/https?:\/\//);
+    const raw = read('src/detection/wordpress-data-loader.ts');
+    // 外部の URL はコメントの中にも書かない（設計メモのとおり、コメントを除かずに確かめる）
+    expect(raw).not.toMatch(/https?:\/\//);
+    const src = stripComments(raw);
     // chrome.runtime.getURL（?. の書き方も許す）
     expect(src).toMatch(/chrome\s*\??\.\s*runtime\s*\??\.\s*getURL/);
     expect(src).toContain(DATA_PATH);
@@ -439,14 +447,32 @@ describe('H8: 読み込みの場所と URL（ソースの静的な確認）', ()
   });
 
   it('service worker は runInspection で読み込みの関数を渡し、データを import しない（動的な import() も使わない）', () => {
-    const src = read('src/background/service-worker.ts');
+    const src = stripComments(read('src/background/service-worker.ts'));
     const start = src.indexOf('async function runInspection');
     expect(start).toBeGreaterThanOrEqual(0);
     const body = src.slice(start, src.indexOf('\n}\n', start));
-    expect(body).toMatch(/loadWordPressPluginData\s*:/);
+    // `loadWordPressPluginData: …` と、省略の書き方 `{ …, loadWordPressPluginData }` の両方を許す
+    expect(body).toMatch(/\bloadWordPressPluginData\s*(:|,|\})/);
     expect(src).not.toMatch(/import[^;]*wordpress-plugins\.json/);
     expect(src).not.toMatch(/import[^;]*plugins\.fixture\.json/);
     expect(src).not.toMatch(/\bimport\s*\(/);
+  });
+
+  it('静的な確認は、コメントの中の import() や省略の書き方で結果が変わらない（確認の部品の自己テスト）', () => {
+    const sample = [
+      '// service worker では動的 import() を使えないため fetch で読む',
+      '/* import("x") も使わない */',
+      'const u = getUrl(\'https://example.test/a\');',
+      'executeInspection({ tabId, loadWordPressPluginData });',
+    ].join('\n');
+    const s = stripComments(sample);
+    expect(s).not.toMatch(/\bimport\s*\(/);
+    expect(s).toContain('https://example.test/a');
+    expect(s).toMatch(/\bloadWordPressPluginData\s*(:|,|\})/);
+    // 陰性: コメントの外の import() は残る
+    expect(stripComments('const m = await import(\'./x\');')).toMatch(/\bimport\s*\(/);
+    // 陰性: 名前を渡していないだけ（型の注記など）の行は当たらない
+    expect('loadWordPressPluginData?: () => Promise<unknown>;').not.toMatch(/\bloadWordPressPluginData\s*(:|,|\})/);
   });
 
   it('検出エンジン（detect は同期のまま）は、照合と読み込みのモジュールを import しない', () => {

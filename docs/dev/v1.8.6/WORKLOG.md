@@ -88,5 +88,6 @@
   - 読み込みの失敗（拒否・null・形の違い）では、すべて unavailable、wpAdvisoryData なし。照合の項目を除いたレポートは、読み込みの関数を渡さないときと同じ
 - 期待値を変えた既存テスト: なし（調べた範囲は設計メモの同じ節）
 - 外部の事実: PHP の version_compare の規則 — https://www.php.net/manual/en/function.version-compare.php （2026-12-24）。正規化・特別な語の表（前方一致）・余った部分の扱い — https://github.com/php/php-src/blob/master/ext/standard/versioning.c （2026-12-24）。chrome.runtime.getURL — https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getURL （2026-12-24。URL の形はページに無く、テストは形に頼らない）。service worker では動的な import() が使えない — https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/basics （2026-12-24）
+- テストレビューへの対応: 採用 3 件・却下 0 件（`1.*` をワイルドカードとして扱わない陰性テストを追加／CVSS なし・CVE なしが混ざるときの並びのテストを追加／静的な確認をコメントを除いて行い、runInspection の省略の書き方も許す。詳細は設計メモの「テストレビューへの対応」）。直した後も、3 ファイルは実装の前に失敗する（理由はモジュールが無いこと）。test-hygiene は通る
 - 確かめたこと: 新しいテスト 3 ファイルは実装の前に失敗する（理由はモジュールが無いこと）。比較と照合の 2 ファイルは、テストの中の一時的な参照実装（確かめた後に消した）で、実装のファイルを読む静的な確認 1 件を除いて通った（テスト自身の誤り 1 件（+0 と -0 の比較）を直した）。調査の統括の前提（固定 DB で本体 5.8.2 に CVE が当たる、同じ DOM の 2 回の調査が id・inspectedAt を除いて同じ、WordPress ではないページとテーマだけのページの扱い）を一時的なテストで確かめた（消した）。test-hygiene は通る。npx tsc --noEmit の新しいテストの誤りは、実装が足す型とモジュールが無いことによるものだけ
 - 未解決: なし

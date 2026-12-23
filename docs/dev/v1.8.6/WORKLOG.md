@@ -91,3 +91,14 @@
 - テストレビューへの対応: 採用 3 件・却下 0 件（`1.*` をワイルドカードとして扱わない陰性テストを追加／CVSS なし・CVE なしが混ざるときの並びのテストを追加／静的な確認をコメントを除いて行い、runInspection の省略の書き方も許す。詳細は設計メモの「テストレビューへの対応」）。直した後も、3 ファイルは実装の前に失敗する（理由はモジュールが無いこと）。test-hygiene は通る
 - 確かめたこと: 新しいテスト 3 ファイルは実装の前に失敗する（理由はモジュールが無いこと）。比較と照合の 2 ファイルは、テストの中の一時的な参照実装（確かめた後に消した）で、実装のファイルを読む静的な確認 1 件を除いて通った（テスト自身の誤り 1 件（+0 と -0 の比較）を直した）。調査の統括の前提（固定 DB で本体 5.8.2 に CVE が当たる、同じ DOM の 2 回の調査が id・inspectedAt を除いて同じ、WordPress ではないページとテーマだけのページの扱い）を一時的なテストで確かめた（消した）。test-hygiene は通る。npx tsc --noEmit の新しいテストの誤りは、実装が足す型とモジュールが無いことによるものだけ
 - 未解決: なし
+
+
+## T03 実装  (2026-12-24 02:38)
+- 変更ファイル: src/shared/types.ts, src/detection/wordpress-version.ts（新規）, src/detection/wordpress-advisory.ts（新規）, src/detection/wordpress-data-loader.ts（新規）, src/background/service-worker.ts
+- 判断したこと:
+  - `src/detection/wordpress-version.ts` の `compareWordPressVersions` は PHP の `version_compare` の特別な語の順位（小文字正規化後の前方一致、数字は `#` 扱い）に合わせ、末尾の `.0` の扱いは設計メモ T03 のとおり余り部分が 0 のみの場合に読み飛ばす方式とした。数値部分は先頭 0 を除いた桁数＋文字列比較とし、精度落ちを防いだ
+  - `src/detection/wordpress-advisory.ts` は通信や拡張 API を一切使わず、`atob` により 22 文字の base64url を 36 文字の小文字 UUID へ変換するようにした。状態判定の優先順を `unavailable` → `not-covered` → `version-unknown` → `needs-review` / `no-match` とし、`*` のみの範囲だけを全版対象（`allVersions`）として `1.*` 等は通常文字列として比較する実装とした
+  - `src/detection/wordpress-data-loader.ts` の `createWordPressPluginDataLoader` は生成時点では `chrome` や `fetch` を参照せず、呼び出し時に `chrome.runtime.getURL('data/wordpress-plugins.json')` が返したパッケージ内 URL だけを fetch し、成功値のみキャッシュして失敗時は次回再試行できるよう保持しない設計とした
+  - `src/background/service-worker.ts` では `InspectionDependencies.loadWordPressPluginData` が渡され、かつ `wpPlugins` が 1 件以上ある場合のみ最大 1 回データを読み込み、読み込み失敗時は `unavailable` を付与して調査を継続する。本体の `advisories` や `SEC-CVE-*` には一切混在させない（H10）。`runInspection` には `loadBundledWordPressPluginData` を注入した
+- 外部の事実: PHP の version_compare の規則および正規化・特別な語の表・余り部分の扱い（https://www.php.net/manual/en/function.version-compare.php、https://github.com/php/php-src/blob/master/ext/standard/versioning.c、2026-12-24 確認、設計メモ T03 から引用）、`chrome.runtime.getURL`（https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getURL、2026-12-24 確認、設計メモ T03 から引用）、拡張の service worker での動的 `import()` 不可（https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/basics、2026-12-24 確認、設計メモ T03 から引用）
+- 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・Vitest 全件実行で確認予定）

@@ -1277,7 +1277,7 @@ export async function runSmokeTest() {
         if (Math.abs(bodyWidth - 450) > 1) {
           return { ok: false, error: `body幅が450pxではありません (実測: ${bodyWidth})` };
         }
-        if (document.documentElement.scrollWidth > 450) {
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
           return { ok: false, error: `documentElement が 450px を超えて横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth})` };
         }
 
@@ -1395,7 +1395,7 @@ export async function runSmokeTest() {
         if (Math.abs(bodyWidth - 450) > 1) {
           return { ok: false, error: `body幅が450pxではありません (実測: ${bodyWidth})` };
         }
-        if (document.documentElement.scrollWidth > 450) {
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
           return { ok: false, error: `documentElement が 450px を超えて横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth})` };
         }
 

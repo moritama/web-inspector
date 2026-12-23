@@ -73,20 +73,17 @@ export function resolveTechAdvisoryDisplayInfo(
       ? tech.upstreamAdvisoriesCount
       : undefined;
 
-  // 照合情報の4要素がすべて欠落している場合のみ古い形式の履歴とみなす（空配列 advisories: [] は照合済み扱い）
-  const hasMatchInfo =
-    typeof tech.productAdvisoryCount === 'number' ||
-    Boolean(tech.advisoryMatchStatus) ||
-    Boolean(tech.offlineMatchStatus) ||
-    Array.isArray(tech.advisories);
-  const isLegacyFormat = !hasMatchInfo;
+  const hasCount = typeof tech.productAdvisoryCount === 'number';
+  // 収録なしの状態（現行の XSRF-TOKEN 候補も件数を持たずこの状態を持つ）(v1.8.5 H8)
+  const hasNotCoveredStatus =
+    tech.advisoryMatchStatus === 'No Data' || tech.offlineMatchStatus === 'Not Covered';
+  // 件数も収録なしの状態も無い場合は、現行形式の照合結果を持たない履歴とみなす
+  const lacksCurrentMatchInfo = !hasCount && !hasNotCoveredStatus;
 
   const advList = Array.isArray(tech.advisories) ? tech.advisories : [];
-  const isZeroCoverage =
-    !isLegacyFormat &&
-    (count === 0 ||
-      tech.advisoryMatchStatus === 'No Data' ||
-      tech.offlineMatchStatus === 'Not Covered');
+  // 既知脆弱性あり・ディストリ版は従来どおりの表示（§5.1 の 1・2 行目）とするため古い形式にしない
+  const isLegacyFormat = lacksCurrentMatchInfo && advList.length === 0 && !isDistro;
+  const isZeroCoverage = !lacksCurrentMatchInfo && (count === 0 || hasNotCoveredStatus);
 
   let statusLabel: string;
   if (advList.length > 0) {

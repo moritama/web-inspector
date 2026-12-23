@@ -97,7 +97,20 @@ export const TEST_PAGES = [
   { path: '/permissions-policy-retired', label: 'Permissions-Policy 廃止・一覧外機能名 (SEC-PERM-05)' },
   { path: '/permissions-policy-csp-style', label: 'Permissions-Policy CSP スタイル単引用符 (SEC-PERM-03)' },
   { path: '/permissions-policy-quoted-self', label: 'Permissions-Policy 二重引用符の self・Reporting-Endpoints の値 (SEC-PERM-04)' },
+  { path: '/permissions-policy-quoted-star', label: 'Permissions-Policy 二重引用符の * と https: (SEC-PERM-02・04)' },
   { path: '/permissions-policy-ok', label: 'Permissions-Policy 正常設定' },
+  { path: '/cms-eccube', label: '国内CMS EC-CUBE（CSRFトークンを根拠に残さない）' },
+  { path: '/cms-movabletype', label: '国内CMS Movable Type（generator の版・検索フォーム）' },
+  { path: '/cms-basercms', label: '国内CMS baserCMS' },
+  { path: '/cms-ablogcms', label: '国内CMS a-blog cms' },
+  { path: '/cms-hints-only', label: '国内CMS 補助の手がかりだけ（陰性）' },
+  { path: '/ec-colorme', label: 'ホステッドEC カラーミーショップ' },
+  { path: '/ec-makeshop', label: 'ホステッドEC MakeShop' },
+  { path: '/ec-futureshop', label: 'ホステッドEC futureshop' },
+  { path: '/ec-base', label: 'ホステッドEC BASE' },
+  { path: '/ec-stores', label: 'ホステッドEC STORES（Rails の csrf-param あり）' },
+  { path: '/ec-links-only', label: 'ホステッドEC 店へのリンクだけ（陰性）' },
+  { path: '/ec-lookalike', label: 'ホステッドEC 似たドメインだけ（陰性）' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -378,6 +391,17 @@ export function createRequestHandler(options) {
       return res.end(createLayout('Permissions-Policy 二重引用符の self', content));
     }
 
+    if (pathname === '/permissions-policy-quoted-star') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Permissions-Policy', 'camera=("*"), geolocation=("https:"), microphone=("https://a.example:*"), usb=none');
+      res.writeHead(200);
+      const content = `
+        <h1>Permissions-Policy 二重引用符の * と https: (/permissions-policy-quoted-star)</h1>
+        <p>Permissions-Policy に二重引用符の "*" や "https:"、ポートの * ("https://a.example:*")、値全体の形が違う usb=none を指定し、SEC-PERM-02・04 を検証するページです。</p>
+      `;
+      return res.end(createLayout('Permissions-Policy 二重引用符の * と https:', content));
+    }
+
     if (pathname === '/permissions-policy-ok') {
       res.setHeader('Content-Type', 'text/html; charset=UTF-8');
       res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self "https://a.example"), fullscreen=self');
@@ -387,6 +411,296 @@ export function createRequestHandler(options) {
         <p>Permissions-Policy に正しい書式のみを指定し、指摘が 0 件であることを検証するページです。</p>
       `;
       return res.end(createLayout('Permissions-Policy 正常設定', content));
+    }
+
+    // --- 国内 CMS 確認ページ (v1.8.5 T02) ---
+    if (
+      pathname.startsWith('/html/template/') ||
+      pathname.startsWith('/html/user_data/') ||
+      pathname.startsWith('/mt-static/') ||
+      pathname.startsWith('/themes/system/') ||
+      pathname === '/acms.js'
+    ) {
+      const isCss = pathname.endsWith('.css');
+      res.setHeader('Content-Type', isCss ? 'text/css; charset=UTF-8' : 'application/javascript; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(isCss ? '/* domestic cms stub css */' : '/* domestic cms stub js */');
+    }
+
+    if (pathname === '/cms-eccube') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'eccube=mock_eccube_session_01; Path=/cms-eccube; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS EC-CUBE 検証 (/cms-eccube)</title>
+  <meta name="eccube-csrf-token" content="T02-test-server-csrf-token-0123456789">
+  <link rel="stylesheet" href="/html/template/default/assets/css/style.css">
+</head>
+<body>
+  <div class="ec-layoutRole__header">
+    <div class="ec-headerNaviRole">
+      <div class="ec-headerNav">
+        <div class="ec-headerNav__item">ログイン</div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <h1>国内CMS EC-CUBE 検証 (/cms-eccube)</h1>
+    <p>EC-CUBE の CSRF 対策 meta 要素とセッション Cookie（Path=/cms-eccube、host-only）および補助パスを配置した確認ページです。</p>
+  </main>
+  <script src="/html/template/default/assets/js/function.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-movabletype') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS Movable Type 検証 (/cms-movabletype)</title>
+  <meta name="generator" content="Movable Type Pro 8.0.2">
+  <link rel="stylesheet" href="/mt-static/support/theme_static/rainier/css/screen.css">
+</head>
+<body>
+  <main>
+    <h1>国内CMS Movable Type 検証 (/cms-movabletype)</h1>
+    <p>Movable Type の generator meta（版 8.0.2）と検索フォームを配置した確認ページです。</p>
+    <form method="get" action="/cgi-bin/mt/mt-search.cgi">
+      <input type="text" name="search" value="">
+      <button type="submit">検索</button>
+    </form>
+  </main>
+  <script src="/mt-static/mt.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-basercms') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'BASERCMS=mock_basercms_session_01; Path=/cms-basercms; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS baserCMS 検証 (/cms-basercms)</title>
+  <meta name="generator" content="basercms">
+</head>
+<body>
+  <main>
+    <h1>国内CMS baserCMS 検証 (/cms-basercms)</h1>
+    <p>baserCMS の generator meta とセッション Cookie（Path=/cms-basercms、host-only）を配置した確認ページです。</p>
+  </main>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-ablogcms') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS a-blog cms 検証 (/cms-ablogcms)</title>
+  <meta name="generator" content="a-blog cms">
+  <link rel="stylesheet" href="/themes/system/css/acms.min.css">
+</head>
+<body>
+  <main>
+    <h1>国内CMS a-blog cms 検証 (/cms-ablogcms)</h1>
+    <p>a-blog cms の generator meta とシステムテーマの補助パスを配置した確認ページです。</p>
+  </main>
+  <script src="/themes/system/js/modules.js"></script>
+  <script src="/acms.js"></script>
+</body>
+</html>`);
+    }
+
+    // --- ホステッド EC 確認ページ (v1.8.5 T03) ---
+    // 外部ホストへの通信を防ぐため、script は type="text/plain" で配置し、外部の link/img/iframe 等は置かない
+    if (pathname === '/ec-colorme') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'colorme_session=mock_colorme_session_01; Path=/ec-colorme; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC カラーミーショップ 検証 (/ec-colorme)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC カラーミーショップ 検証 (/ec-colorme)</h1>
+    <p>カラーミーショップの script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.shop-pro.jp/js/cart.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-makeshop') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'exampletest_mssvti=mock_makeshop_session_01; Path=/ec-makeshop; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC MakeShop 検証 (/ec-makeshop)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC MakeShop 検証 (/ec-makeshop)</h1>
+    <p>MakeShop の script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.makeshop.jp/js/common.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-futureshop') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', '__fs_u_t=mock_futureshop_session_01; Path=/ec-futureshop; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC futureshop 検証 (/ec-futureshop)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC futureshop 検証 (/ec-futureshop)</h1>
+    <p>futureshop の script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.future-shop.jp/js/fs.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-base') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Set-Cookie', 'THEBASE_V1=mock_base_session_01; Path=/ec-base; HttpOnly; SameSite=Lax');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC BASE 検証 (/ec-base)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC BASE 検証 (/ec-base)</h1>
+    <p>BASE の script 手がかり（type="text/plain" で外部通信なし）と host-only Cookie を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://example-test.thebase.in/js/shop.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-stores') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC STORES 検証 (/ec-stores)</title>
+  <meta name="csrf-param" content="authenticity_token">
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC STORES 検証 (/ec-stores)</h1>
+    <p>STORES の script 手がかり（type="text/plain" で外部通信なし）と Rails の csrf-param meta を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://st-cdn.net/js/shop.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-links-only') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC 店へのリンクだけ（陰性） (/ec-links-only)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC 店へのリンクだけ（陰性） (/ec-links-only)</h1>
+    <p>5 つのホステッド EC サービスへの &lt;a href&gt; リンクのみを配置した陰性確認ページです。</p>
+    <ul>
+      <li><a href="https://shop-pro.jp/">カラーミーショップのリンク</a></li>
+      <li><a href="https://example-test.makeshop.jp/">MakeShopのリンク</a></li>
+      <li><a href="https://example-test.future-shop.jp/">futureshopのリンク</a></li>
+      <li><a href="https://example-test.thebase.in/">BASEのリンク</a></li>
+      <li><a href="https://st-cdn.net/">STORESのリンク</a></li>
+    </ul>
+  </main>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/ec-lookalike') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ホステッドEC 似たドメインだけ（陰性） (/ec-lookalike)</title>
+</head>
+<body>
+  <main>
+    <h1>ホステッドEC 似たドメインだけ（陰性） (/ec-lookalike)</h1>
+    <p>5 つのホステッド EC サービスのドメイン文字列を含む別ホストの script のみを配置した陰性確認ページです。</p>
+  </main>
+  <script type="text/plain" src="https://notshop-pro.jp/js/cart.js"></script>
+  <script type="text/plain" src="https://xmakeshop.jp/js/common.js"></script>
+  <script type="text/plain" src="https://example-test.future-shop.network/js/fs.js"></script>
+  <script type="text/plain" src="https://thebase.in.example.test/js/shop.js"></script>
+  <script type="text/plain" src="https://st-cdn.net.example.test/js/shop.js"></script>
+</body>
+</html>`);
+    }
+
+    if (pathname === '/cms-hints-only') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>国内CMS 補助の手がかりだけ（陰性） (/cms-hints-only)</title>
+  <link rel="stylesheet" href="/html/template/default/assets/css/style.css">
+  <link rel="stylesheet" href="/html/user_data/assets/css/customize.css">
+  <link rel="stylesheet" href="/mt-static/support/theme_static/rainier/css/screen.css">
+  <link rel="stylesheet" href="/themes/system/css/acms.min.css">
+</head>
+<body>
+  <div class="ec-headerNav">
+    <div class="ec-headerNav__item">メニュー</div>
+  </div>
+  <main>
+    <h1>国内CMS 補助の手がかりだけ（陰性） (/cms-hints-only)</h1>
+    <p>補助的なパスと要素のみを配置し、強い手がかりを持たない陰性確認ページです。</p>
+  </main>
+  <script src="/html/template/default/assets/js/function.js"></script>
+  <script src="/html/user_data/assets/js/customize.js"></script>
+  <script src="/mt-static/mt.js"></script>
+  <script src="/themes/system/js/modules.js"></script>
+  <script src="/acms.js"></script>
+</body>
+</html>`);
     }
 
     // --- 新規確認ページ (v1.8.1 T07) ---

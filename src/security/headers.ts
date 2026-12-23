@@ -4,8 +4,8 @@
  */
 
 import { SecurityCheckResult } from '../shared/types';
-import { parseSfDictionary, type SfBareItem, type SfItem, type SfMember } from '../shared/structured-fields';
-import { parseOrigin } from '../shared/url-origin';
+import { parseSfDictionary, type SfItem, type SfMember } from '../shared/structured-fields';
+import { assessPermissionsPolicyMember } from '../shared/permissions-policy-allowlist';
 import {
   PERMISSIONS_POLICY_FEATURES_CHECKED_AT,
   PERMISSIONS_POLICY_FEATURES_SOURCE_URL,
@@ -616,8 +616,34 @@ export function checkHttpHeaders(
         'bluetooth',
         'display-capture',
       ];
-      const wildcards = POWERFUL_FEATURES.filter((f) => parsedPolicy.get(f)?.all === true);
-      if (wildcards.length > 0) {
+      const allGrants: string[] = [];
+      const httpsAllGrants: string[] = [];
+      for (const f of POWERFUL_FEATURES) {
+        const allowlist = parsedPolicy.get(f);
+        if (!allowlist) continue;
+        const { grant } = assessPermissionsPolicyMember(allowlist.member);
+        if (grant === 'all') {
+          allGrants.push(f);
+        } else if (grant === 'https-all') {
+          httpsAllGrants.push(f);
+        }
+      }
+
+      if (allGrants.length > 0 || httpsAllGrants.length > 0) {
+        let description: string;
+        if (allGrants.length > 0 && httpsAllGrants.length > 0) {
+          description = `Permissions-Policy において、端末や画面に触れる強い権限が、広い範囲に許可されています（${allGrants.join(', ')} がすべてのオリジン（*）に、${httpsAllGrants.join(', ')} が https のすべてのオリジンに）。不要な権限の濫用やクロスオリジン iframe からの不正アクセスのリスクがあります。`;
+        } else if (allGrants.length > 0) {
+          description = `Permissions-Policy において、端末や画面に触れる強い権限（${allGrants.join(', ')}）がすべてのオリジン（*）に対して許可されています。不要な権限の濫用やクロスオリジン iframe からの不正アクセスのリスクがあります。`;
+        } else {
+          description = `Permissions-Policy において、端末や画面に触れる強い権限（${httpsAllGrants.join(', ')}）が https のすべてのオリジンに対して許可されています。不要な権限の濫用やクロスオリジン iframe からの不正アクセスのリスクがあります。`;
+        }
+
+        const recommendation =
+          httpsAllGrants.length > 0
+            ? '端末や画面に触れる強い権限は * や "https:" で無制限に許可せず、自オリジンのみ (self) や必要なオリジンに制限するか、() を指定して無効化することを推奨します。'
+            : '端末や画面に触れる強い権限は * で無制限に許可せず、自オリジンのみ (self) に制限するか、() を指定して無効化することを推奨します。';
+
         results.push({
           checkId: 'SEC-PERM-02',
           category: 'http-headers',
@@ -625,25 +651,19 @@ export function checkHttpHeaders(
           status: 'warning',
           severity: 'low',
           observed: permissionsPolicy,
-          description: `Permissions-Policy において、端末や画面に触れる強い権限（${wildcards.join(', ')}）がすべてのオリジン（*）に対して許可されています。不要な権限の濫用やクロスオリジン iframe からの不正アクセスのリスクがあります。`,
-          recommendation:
-            '端末や画面に触れる強い権限は * で無制限に許可せず、自オリジンのみ (self) に制限するか、() を指定して無効化することを推奨します。',
+          description,
+          recommendation,
           referenceUrls: ['https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy'],
           scope: url,
         });
       }
 
-      // SEC-PERM-04: 無視される許可の項目 (v1.8.3 T03 / H3, H4, v1.8.4 T03 / H8)
+      // SEC-PERM-04: 無視される許可の項目 (v1.8.3 T03 / H3, H4, v1.8.4 T03 / H8, v1.8.5 T01 / H4)
       const wholeIgnored: { feature: string; display: string }[] = [];
+      const allItemsIgnored: { feature: string; display: string }[] = [];
       const itemIgnored: { feature: string; display: string }[] = [];
       const perm04Observed: string[] = [];
       let hasQuotedSelf = false;
-
-      const isValidPolicyItem = (val: SfBareItem, allowStar: boolean): boolean =>
-        (val.type === 'token' && (val.value === 'self' || (allowStar && val.value === '*'))) ||
-        (val.type === 'string' && parseOrigin(val.value) !== null);
-      const isQuotedSelfString = (val: SfBareItem): boolean =>
-        val.type === 'string' && /^[sS][eE][lL][fF]$/.test(val.value);
 
       // SEC-PERM-05: 廃止された機能名・一覧に無い機能名 (v1.8.3 T03 / H4, §3.3)
       const retiredFeatures: string[] = [];
@@ -652,36 +672,20 @@ export function checkHttpHeaders(
 
       for (const [feature, allowlist] of parsedPolicy.entries()) {
         // SEC-PERM-04 の判定
-        let isWhole = false;
-        let isItem = false;
-
-        if (allowlist.member.kind === 'item') {
-          const val = allowlist.member.value;
-          if (!isValidPolicyItem(val, true)) {
-            isWhole = true;
-            if (isQuotedSelfString(val)) {
-              hasQuotedSelf = true;
-            }
-          }
-        } else if (allowlist.member.kind === 'innerlist') {
-          const hasStar = allowlist.member.items.some((i) => i.value.type === 'token' && i.value.value === '*');
-          if (!hasStar) {
-            for (const i of allowlist.member.items) {
-              if (!isValidPolicyItem(i.value, false)) {
-                isItem = true;
-                if (isQuotedSelfString(i.value)) {
-                  hasQuotedSelf = true;
-                }
-              }
-            }
-          }
+        const assessment = assessPermissionsPolicyMember(allowlist.member);
+        if (assessment.hasQuotedSelf) {
+          hasQuotedSelf = true;
         }
 
-        if (isWhole) {
+        if (assessment.ignored === 'whole') {
           const display = `${feature}=${allowlist.items[0] ?? ''}`;
           wholeIgnored.push({ feature, display });
           perm04Observed.push(display);
-        } else if (isItem) {
+        } else if (assessment.ignored === 'all-items') {
+          const display = `${feature}=(${allowlist.items.join(' ')})`;
+          allItemsIgnored.push({ feature, display });
+          perm04Observed.push(display);
+        } else if (assessment.ignored === 'some-items') {
           const display = `${feature}=(${allowlist.items.join(' ')})`;
           itemIgnored.push({ feature, display });
           perm04Observed.push(display);
@@ -698,12 +702,18 @@ export function checkHttpHeaders(
         }
       }
 
-      if (wholeIgnored.length > 0 || itemIgnored.length > 0) {
+      if (wholeIgnored.length > 0 || allItemsIgnored.length > 0 || itemIgnored.length > 0) {
         const descParts: string[] = [];
         if (wholeIgnored.length > 0) {
           const wholeNames = wholeIgnored.map((x) => x.feature).join(', ');
           descParts.push(
-            `${wholeNames} の値が許可リストの形（*、self、二重引用符で囲んだオリジン、括弧のリスト）ではないため、ブラウザはその機能の指定全体を無視する可能性があります。その場合、意図した制限や許可が効かず、機能は既定の許可のままです。`
+            `${wholeNames} の値が許可リストの形（*、self、二重引用符で囲んだオリジン、括弧のリスト）ではありません。W3C の仕様ではこの機能の指定全体が無視され、機能は既定の許可のままになります。Chrome では、自サイトを含めてこの機能が無効になることを確認しています（Chrome 158、2026-12 確認）。どちらの場合も意図どおりに効いていない可能性があります。`
+          );
+        }
+        if (allItemsIgnored.length > 0) {
+          const allItemNames = allItemsIgnored.map((x) => x.feature).join(', ');
+          descParts.push(
+            `${allItemNames} の括弧のリストの項目が、どれも許可リストとして扱われない書き方（引用符の無いオリジン、URL として解釈できない文字列など）です。ブラウザがこれらの項目を無視すると許可が残らず、自サイトを含めてこの機能が無効になる可能性があります。`
           );
         }
         if (itemIgnored.length > 0) {

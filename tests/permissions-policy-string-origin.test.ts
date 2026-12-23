@@ -96,14 +96,14 @@ describe('前提: 実行環境の URL は WHATWG URL Standard の origin を返�
 // §4.2 の表: 出る行
 // ---------------------------------------------------------------------------
 
-describe('H8: SEC-PERM-04 — Inner List の中の string が URL として解釈できない・origin が opaque（項目だけ無視）', () => {
+// v1.8.5 T01（H1・H4）: "*" は SEC-PERM-02 に移した。リストの項目がすべて無効な値（"self" だけなど）は
+// 「すべて無効」の文面になるので下の describe に分けた（tests/permissions-policy-chrome-behavior.test.ts）
+describe('H8: SEC-PERM-04 — Inner List の中の string が URL として解釈できない・origin が opaque（リストの一部だけが無効）', () => {
   it.each([
-    ['camera=("self")', '"self"（URL にならない）'],
-    ['camera=("*")', '"*"（URL にならない。token の * ではない）'],
-    ['camera=("a.example.test")', 'スキームが無く URL にならない'],
-    ['camera=("*.example.test")', 'スキームが無く URL にならない'],
-    ['camera=("data:text/plain,x")', 'opaque な origin'],
     ['camera=(self "self")', 'self（token）は有効、"self" の項目だけ無視'],
+    [`camera=("self" "${ORIGIN_A}")`, '正しいオリジンは有効、"self" の項目だけ無視'],
+    ['camera=(self "a.example.test")', 'self（token）は有効、スキームの無い項目だけ無視'],
+    ['camera=(self "data:text/plain,x")', 'self（token）は有効、opaque な origin の項目だけ無視'],
   ])('陽性: %j（%s）は SEC-PERM-04 が info / info で 1 件、文面は「項目だけ」で「指定全体」とは書かない', (value) => {
     const checks = runPP([value]);
     const c = expectPerm04(checks);
@@ -113,10 +113,24 @@ describe('H8: SEC-PERM-04 — Inner List の中の string が URL として解�
   });
 });
 
+describe('H8・v1.8.5 H4: SEC-PERM-04 — Inner List の string がすべて URL として解釈できない・origin が opaque（すべて無効）', () => {
+  it.each([
+    ['camera=("self")', '"self"（URL にならない）'],
+    ['camera=("a.example.test")', 'スキームが無く URL にならない'],
+    ['camera=("*.example.test")', 'スキームが無く URL にならない'],
+    ['camera=("data:text/plain,x")', 'opaque な origin'],
+  ])('陽性: %j（%s）は SEC-PERM-04 が info / info で 1 件、「指定全体」とは書かず、「残りの項目で許可が決まります」とも書かない', (value) => {
+    const checks = runPP([value]);
+    const c = expectPerm04(checks);
+    expect(evidenceText(c)).toContain('camera');
+    expect(c.description).not.toContain(WHOLE_IGNORED[0]);
+    expect(c.description).not.toContain('残りの項目で許可が決まります');
+  });
+});
+
 describe('H8: SEC-PERM-04 — 値そのものが string で、URL として解釈できない（指定全体が無視）', () => {
   it.each([
     ['camera="self"', '"self"'],
-    ['camera="*"', '"*"'],
     ['camera="a.example.test"', 'スキームが無い'],
     ['camera="data:text/plain,x"', 'opaque な origin'],
   ])('陽性: %j（%s）は SEC-PERM-04 が info / info で 1 件、文面は「指定全体が無視・既定の許可のまま」', (value) => {
@@ -188,10 +202,9 @@ describe('H8: `"self"` の案内は、"self" という string があるときだ
 
 describe('H8: SEC-PERM-04 の説明は、どの値でも「無視される可能性」と書き、断定しない（§4.2・K3）', () => {
   it.each([
-    ['camera=("*")', '項目だけ'],
-    ['camera=("a.example.test")', '項目だけ'],
-    ['camera=("data:text/plain,x")', '項目だけ'],
-    ['camera="*"', '指定全体'],
+    ['camera=("a.example.test")', 'すべて無効'],
+    ['camera=("data:text/plain,x")', 'すべて無効'],
+    ['camera=(self "a.example.test")', '項目だけ'],
     ['camera="a.example.test"', '指定全体'],
     [`camera=${ORIGIN_A}`, '指定全体（引用符の無いオリジンの token。今までどおり出る値）'],
     ['camera=("self")', '項目だけ（"self"）'],
@@ -215,7 +228,6 @@ describe('H8: SEC-PERM-04 の説明は、どの値でも「無視される可能
 describe('H8: `"self"` の案内は、"self" という string があるときだけ出る（陰性）', () => {
 
   it.each([
-    'camera=("*")',
     'camera=("a.example.test")',
     'camera=("data:text/plain,x")',
     `camera=${ORIGIN_A}`,
@@ -237,7 +249,7 @@ describe('H8: `"self"` の案内は、"self" という string があるときだ
 describe('H8: SEC-PERM-04 — 候補が複数', () => {
   it('複数の機能の string が無視されても 1 件にまとまり、根拠にすべての機能名がある。有効な機能は入らない', () => {
     const checks = runPP([
-      `camera=("self"), microphone=("a.example.test"), geolocation="*", usb=("data:text/plain,x"), payment=(self "${ORIGIN_A}")`,
+      `camera=("self"), microphone=("a.example.test"), geolocation="a.example.test", usb=("data:text/plain,x"), payment=(self "${ORIGIN_A}")`,
     ]);
     const c = expectPerm04(checks);
     const text = evidenceText(c);
@@ -246,9 +258,12 @@ describe('H8: SEC-PERM-04 — 候補が複数', () => {
   });
 
   it('指定全体の無視（値そのものが string）と項目だけの無視（Inner List）が混ざると、1 件の説明に両方の文面がある', () => {
-    const c = expectPerm04(runPP(['camera="self", microphone=("a.example.test")']));
+    // microphone はリストの一部だけが無効（self は有効）。すべて無効の ("a.example.test") だと「項目だけ」の文面にならない（H4）
+    const c = expectPerm04(runPP(['camera="self", microphone=(self "a.example.test")']));
     for (const phrase of WHOLE_IGNORED) expect(c.description).toContain(phrase);
     expect(c.description).toContain(ITEM_IGNORED);
+    expect(c.description).toContain('camera');
+    expect(c.description).toContain('microphone');
   });
 
   it('同じリストに無視される string が 2 つあっても 1 件', () => {
@@ -283,7 +298,6 @@ describe('H8: SEC-PERM-01〜03・05 の判定は変わらない', () => {
   it.each([
     'camera=("self")',
     'camera="self"',
-    'camera=("*")',
     'camera=("a.example.test")',
     'camera=("data:text/plain,x")',
     'camera=(self "self")',
@@ -299,11 +313,12 @@ describe('H8: SEC-PERM-01〜03・05 の判定は変わらない', () => {
     expect(permIds(runPP([value]))).toEqual([]);
   });
 
-  it('"*" という string は token の * ではないので SEC-PERM-02 にならない（token は今までどおり）', () => {
-    expect(byId(runPP(['camera=("*")']), 'SEC-PERM-02')).toEqual([]);
-    expect(byId(runPP(['camera="*"']), 'SEC-PERM-02')).toEqual([]);
-    expect(byId(runPP(['camera=*']), 'SEC-PERM-02').length).toBe(1);
-    expect(byId(runPP(['camera=(*)']), 'SEC-PERM-02').length).toBe(1);
+  // v1.8.5 T01（H1）: Chrome では "*" という string も * と同じく、すべてのオリジンに許可になる。SEC-PERM-02 にし、04 は出さない
+  it('"*" という string も token の * と同じく SEC-PERM-02 になり、SEC-PERM-04 は出ない（v1.8.5 H1）', () => {
+    for (const v of ['camera=("*")', 'camera="*"', 'camera=*', 'camera=(*)']) {
+      expect(byId(runPP([v]), 'SEC-PERM-02').length, v).toBe(1);
+      expect(byId(runPP([v]), 'SEC-PERM-04'), v).toEqual([]);
+    }
   });
 
   it('* を含むリストは今までどおり SEC-PERM-02 で、04 にはしない', () => {

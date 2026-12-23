@@ -100,6 +100,16 @@ export const DOM_SIGNAL_FIXTURES: Record<string, DomSignalHtmlFixture> = {
   'hcaptcha': {
     html: '<div class="h-captcha"></div>',
   },
+  // v1.8.5 T02（H5・H6）: 国内 CMS の dom のシグナル。トークンの値は仮の文字列（検出は要素の有無だけを見る）
+  'ec-cube': {
+    html: '<meta name="eccube-csrf-token" content="dummy_csrf_token_value">',
+  },
+  'ec-cube::.ec-headerNav': {
+    html: '<div class="ec-headerNav"><div class="ec-headerNav__item">ログイン</div></div>',
+  },
+  'movable-type': {
+    html: '<form method="get" action="/cgi-bin/mt/mt-search.cgi"><input type="text" name="search"></form>',
+  },
 };
 
 /**

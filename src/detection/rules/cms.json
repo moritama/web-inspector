@@ -150,6 +150,162 @@
     ]
   },
   {
+    "id": "ec-cube",
+    "name": "EC-CUBE",
+    "category": "cms",
+    "website": "https://github.com/EC-CUBE/ec-cube",
+    "description": "国内で広く使われているオープンソースのECサイト構築パッケージ（4系の手がかりで検出。脆弱性は照合しません）",
+    "implies": [
+      {
+        "id": "php",
+        "relation": "runtime-dependency",
+        "runtimeStatus": "unknown",
+        "confidenceFactor": 0.95
+      }
+    ],
+    "signals": [
+      {
+        "type": "dom",
+        "target": "meta[name='eccube-csrf-token']",
+        "pattern": "^meta\\[name='eccube-csrf-token'\\]$",
+        "weight": 85,
+        "detail": "EC-CUBEのCSRF対策のmeta要素（eccube-csrf-token）の存在を検出（値は記録しません）"
+      },
+      {
+        "type": "cookie",
+        "target": "eccube",
+        "pattern": "^eccube$",
+        "weight": 75,
+        "detail": "EC-CUBEのセッションCookie「eccube」の存在を検出"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/html/(?:template|user_data)/",
+        "weight": 30,
+        "detail": "EC-CUBEのテンプレートのパス（/html/template/・/html/user_data/）を検出（補助）"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "/html/(?:template|user_data)/",
+        "weight": 30,
+        "detail": "EC-CUBEのテンプレートのパス（/html/template/・/html/user_data/）を検出（補助）"
+      },
+      {
+        "type": "dom",
+        "target": ".ec-headerNav",
+        "pattern": "^\\.ec-headerNav$",
+        "weight": 30,
+        "detail": "EC-CUBEの標準テンプレートの要素（.ec-headerNav）を検出（補助）"
+      }
+    ]
+  },
+  {
+    "id": "movable-type",
+    "name": "Movable Type",
+    "category": "cms",
+    "website": "https://www.sixapart.jp/movabletype/",
+    "description": "シックス・アパートのCMS（検出だけで、脆弱性は照合しません）",
+    "signals": [
+      {
+        "type": "dom",
+        "target": "form[action*='mt-search.cgi']",
+        "pattern": "^form\\[action\\*='mt-search\\.cgi'\\]$",
+        "weight": 80,
+        "detail": "Movable Typeの検索フォーム（mt-search.cgi）を検出"
+      },
+      {
+        "type": "meta",
+        "target": "generator",
+        "pattern": "^Movable Type(?:\\s|$)",
+        "versionRegex": "^Movable Type(?:\\s+[A-Za-z]+)*\\s+([0-9]+(?:\\.[0-9]+)*)",
+        "weight": 95
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/mt-static/",
+        "weight": 30,
+        "detail": "Movable Typeの静的ファイルのパス（/mt-static/）を検出（補助）"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "/mt-static/",
+        "weight": 30,
+        "detail": "Movable Typeの静的ファイルのパス（/mt-static/）を検出（補助）"
+      }
+    ]
+  },
+  {
+    "id": "basercms",
+    "name": "baserCMS",
+    "category": "cms",
+    "website": "https://basercms.net/",
+    "description": "国産のオープンソースCMS（検出だけで、脆弱性は照合しません）",
+    "implies": [
+      {
+        "id": "php",
+        "relation": "runtime-dependency",
+        "runtimeStatus": "unknown",
+        "confidenceFactor": 0.95
+      }
+    ],
+    "signals": [
+      {
+        "type": "meta",
+        "target": "generator",
+        "pattern": "^basercms(?:\\s|$)",
+        "weight": 95
+      },
+      {
+        "type": "cookie",
+        "target": "BASERCMS",
+        "pattern": "^BASERCMS$",
+        "weight": 75,
+        "detail": "baserCMSのセッションCookie「BASERCMS」の存在を検出"
+      }
+    ]
+  },
+  {
+    "id": "a-blog-cms",
+    "name": "a-blog cms",
+    "category": "cms",
+    "website": "https://www.a-blogcms.jp/",
+    "description": "国産のインストール型CMS（検出だけで、脆弱性は照合しません）",
+    "implies": [
+      {
+        "id": "php",
+        "relation": "runtime-dependency",
+        "runtimeStatus": "unknown",
+        "confidenceFactor": 0.95
+      }
+    ],
+    "signals": [
+      {
+        "type": "meta",
+        "target": "generator",
+        "pattern": "^a-blog cms(?:\\s|$)",
+        "weight": 95
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "/themes/system/",
+        "weight": 30,
+        "detail": "a-blog cmsのシステムテーマのパス（/themes/system/）を検出（補助）"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/themes/system/|/acms\\.js(?:[?#]|$)",
+        "weight": 30,
+        "detail": "a-blog cmsのスクリプト（/themes/system/・acms.js）を検出（補助）"
+      }
+    ]
+  },
+  {
     "id": "shopify",
     "name": "Shopify",
     "category": "cms",
@@ -173,6 +329,177 @@
         "target": "href",
         "pattern": "cdn\\.shopify\\.com",
         "weight": 85
+      }
+    ]
+  },
+  {
+    "id": "colorme-shop",
+    "name": "カラーミーショップ",
+    "category": "cms",
+    "website": "https://shop-pro.jp/",
+    "description": "GMOペパボのネットショップ作成サービス（このページでカラーミーショップの利用を検出。検出だけで、脆弱性は照合しません）",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "^https?://(?:[^/?#]+\\.)?shop-pro\\.jp(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 85,
+        "detail": "カラーミーショップのドメイン（shop-pro.jp）から読み込まれたスクリプトを検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "^https?://(?:[^/?#]+\\.)?shop-pro\\.jp(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 80,
+        "detail": "カラーミーショップのドメイン（shop-pro.jp）のアセットを検出"
+      },
+      {
+        "type": "cookie",
+        "target": "colorme_",
+        "pattern": "^colorme_",
+        "weight": 75,
+        "detail": "カラーミーショップのCookie（colorme_で始まる名前）の存在を検出"
+      }
+    ]
+  },
+  {
+    "id": "makeshop",
+    "name": "MakeShop",
+    "category": "cms",
+    "website": "https://www.makeshop.jp/",
+    "description": "GMOメイクショップのネットショップ構築サービス（このページでMakeShopの利用を検出。検出だけで、脆弱性は照合しません）",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "^https?://[^/?#]+\\.makeshop\\.jp(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 85,
+        "detail": "MakeShopのドメイン（makeshop.jpのサブドメイン）から読み込まれたスクリプトを検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "^https?://[^/?#]+\\.makeshop\\.jp(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 80,
+        "detail": "MakeShopのドメイン（makeshop.jpのサブドメイン）のアセットを検出"
+      },
+      {
+        "type": "cookie",
+        "target": "_mssvti",
+        "pattern": "_mssvti$",
+        "weight": 75,
+        "detail": "MakeShopのCookie（_mssvtiで終わる名前）の存在を検出"
+      },
+      {
+        "type": "cookie",
+        "target": "tempid",
+        "pattern": "^(?:tempid|slvd)$",
+        "weight": 30,
+        "detail": "MakeShopで使われるCookie（tempid・slvd）の存在を検出（補助）"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/makeshop_bxslider/",
+        "weight": 30,
+        "detail": "MakeShopのスライダーのパス（makeshop_bxslider）を検出（補助）"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "/makeshop_bxslider/",
+        "weight": 30,
+        "detail": "MakeShopのスライダーのパス（makeshop_bxslider）を検出（補助）"
+      }
+    ]
+  },
+  {
+    "id": "futureshop",
+    "name": "futureshop",
+    "category": "cms",
+    "website": "https://www.future-shop.jp/",
+    "description": "SaaS型のECサイト構築サービス（このページでfutureshopの利用を検出。検出だけで、脆弱性は照合しません）",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "^https?://[^/?#]+\\.future-shop\\.(?:jp|net)(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 85,
+        "detail": "futureshopのドメイン（future-shop.jp・future-shop.netのサブドメイン）から読み込まれたスクリプトを検出"
+      },
+      {
+        "type": "cookie",
+        "target": "__fs_u_t",
+        "pattern": "^__fs_(?:u_t|c_s)$",
+        "weight": 75,
+        "detail": "futureshopのCookie（__fs_u_t・__fs_c_s）の存在を検出"
+      },
+      {
+        "type": "cookie",
+        "target": "cma-shopkey",
+        "pattern": "^cma-shopkey$",
+        "weight": 30,
+        "detail": "futureshopで使われるCookie（cma-shopkey）の存在を検出（補助）"
+      }
+    ]
+  },
+  {
+    "id": "base-ec",
+    "name": "BASE",
+    "category": "cms",
+    "website": "https://thebase.com/",
+    "description": "ネットショップ作成サービス（このページでBASEの利用を検出。検出だけで、脆弱性は照合しません）",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "^https?://(?:[^/?#]+\\.)?thebase\\.in(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 85,
+        "detail": "BASEのドメイン（thebase.in）から読み込まれたスクリプトを検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "^https?://(?:[^/?#]+\\.)?thebase\\.in(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 80,
+        "detail": "BASEのドメイン（thebase.in）のアセットを検出"
+      },
+      {
+        "type": "cookie",
+        "target": "THEBASE_V1",
+        "pattern": "^THEBASE_V1$",
+        "weight": 75,
+        "detail": "BASEのCookie「THEBASE_V1」の存在を検出"
+      }
+    ]
+  },
+  {
+    "id": "stores",
+    "name": "STORES",
+    "category": "cms",
+    "website": "https://stores.jp/",
+    "description": "ネットショップ作成サービス（このページでSTORESの利用を検出。検出だけで、脆弱性は照合しません）",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "^https?://st-cdn\\.net(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 85,
+        "detail": "STORESのドメイン（st-cdn.net）から読み込まれたスクリプトを検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "^https?://st-cdn\\.net(?::[0-9]+)?(?:[/?#]|$)",
+        "weight": 80,
+        "detail": "STORESのドメイン（st-cdn.net）のアセットを検出"
+      },
+      {
+        "type": "cookie",
+        "target": "shop_sid",
+        "pattern": "^shop_sid$",
+        "weight": 30,
+        "detail": "STORESで使われるCookie（shop_sid）の存在を検出（補助）"
       }
     ]
   },

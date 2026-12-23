@@ -501,9 +501,20 @@ sequenceDiagram
 
 `release.yml` の Chrome Web Store への提出（submit）が失敗したとき（例: HTTP 400）は、Chrome Web Store のデベロッパー ダッシュボードで申請内容やエラーを確かめて直し、ダッシュボードから手動で提出します。または原因を直してから `gh run rerun <実行ID> --failed` を実行し、失敗したジョブだけを再実行します。
 
+#### 提出の承認待ちを取り消した・全体を再実行してしまったとき
+
+提出（submit）の承認待ちを取り消した（Reject した）ときや、`release.yml` の全体を再実行してしまったときは、prepare がタグ `v<版>` は既にあると判断して何もしません（ビルドも提出も行われません）。次のどちらかで提出します。
+
+1. ドラフトのリリースから zip を取り出して手動で提出する: `gh release download v<版> --pattern '*.zip'` で zip を取り、リリースに添付された sha256（`.zip.sha256`）と `shasum -a 256 web-inspector-v<版>.zip` の結果を照らし合わせてから、Chrome Web Store のデベロッパー ダッシュボードから手動で提出します。
+2. タグ `v<版>` とドラフトのリリースを削除してから、`release.yml` を再実行します。
+
 ### 3.7 版上げの作業中に週次の DB 更新の PR が開いたとき
 
 版上げの作業中に週次の脆弱性 DB 更新の PR（`advisory-db-update.yml`）が開いたときは、その PR はマージしません。版上げの PR をマージして提出した後で、GitHub Actions の画面から `advisory-db-update.yml` を手動実行（Run workflow）すると、新しい `main` から同じ PR が作り直されます。
+
+### 3.8 DB 更新の PR で CI が起動しないとき
+
+週次の脆弱性 DB 更新の PR（`advisory-db-update.yml` が作るもの）で CI が起動しないとき（GitHub App のトークンが無く `GITHUB_TOKEN` で PR を作ったときなど、承認待ちのまま動かないときを含みます）は、`gh pr close <番号> && gh pr reopen <番号>` で PR を閉じて開き直すと、CI が起動します。
 
 ---
 

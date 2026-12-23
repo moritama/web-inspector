@@ -1,13 +1,13 @@
 # Web Technology & Security Inspector
 
-[![Version](https://img.shields.io/badge/version-1.8.4-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.8.5-blue.svg)](package.json)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-success.svg)](public/manifest.json)
 [![Browser](https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-brightgreen.svg)](#インストール方法-chrome--edge)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](tsconfig.json)
 
 Google Chrome および Microsoft Edge に対応した、Webサイトの使用技術の特定、外部から確認できるセキュリティ設定の診断、**JavaScript/CSSライブラリのバージョン検出、CSS・JS整合性確認、EOL（サポート終了）照合、既知脆弱性（CVE/GHSA・CISA KEV名指し）照合、CSPディレクティブ構文解析（ヘッダー＋meta複数ポリシーの能力単位積集合評価・最大MEDIUM上限）、Cookie 6用途分類リスク判定、フレームワーク連動推定（Implication Engine 高度化）、ホスティング・外部サービス検出**を行うブラウザ拡張機能（Manifest V3）です。
 
-Wappalyzerのような技術検出機能に加え、保守・セキュリティ管理に不可欠な**「検出根拠（エビデンス）」「直接検出と連動推定の厳密分離」「ランタイム稼働状態」「CSS/JS整合性」「サポート状況（EOL）」「既知脆弱性（CVE・修正状況 fixStatus・KEV悪用実績）」「CSP構文解析・ポリシー別問題点表」「Cookie用途別重み付けと一般Cookie独立検査」「Resource Timing主体の外部通信先分析」「完全オフライン突合」**まで、ブラウザ内で完結して確認できます。
+技術検出機能に加え、保守・セキュリティ管理に不可欠な**「検出根拠（エビデンス）」「直接検出と連動推定の厳密分離」「ランタイム稼働状態」「CSS/JS整合性」「サポート状況（EOL）」「既知脆弱性（CVE・修正状況 fixStatus・KEV悪用実績）」「CSP構文解析・ポリシー別問題点表」「Cookie用途別重み付けと一般Cookie独立検査」「Resource Timing主体の外部通信先分析」「オフライン突合（調べた内容を外部へ送信しません）」**まで、ブラウザ内で完結して確認できます。
 
 ---
 
@@ -16,7 +16,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 - [Web Technology \& Security Inspector](#web-technology--security-inspector)
   - [目次](#目次)
   - [主な特徴・原則](#主な特徴原則)
-  - [機能一覧 (v1.8.4)](#機能一覧-v184)
+  - [機能一覧 (v1.8.5)](#機能一覧-v185)
   - [対応技術スタック \& 診断カバレッジ (Coverage)](#対応技術スタック--診断カバレッジ-coverage)
   - [システムアーキテクチャ](#システムアーキテクチャ)
     - [診断・通信シーケンス](#診断通信シーケンス)
@@ -32,7 +32,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 ## 主な特徴・原則
 
 - **受動的な調査を基本とする**: 閲覧中のページとそのHTTP通信のみを解析し、ログイン試行や脆弱性攻撃（SQLインジェクション、XSS攻撃等）は一切行いません。
-- **完全オフライン・外部送信ゼロ**: 検出されたライブラリや閲覧先URLを外部API（OSV APIやNVD API）へ送信せず、ビルド時に生成された圧縮スナップショットDB（`advisory-db.json`）によりローカルで高速照合します。
+- **調べた内容を外部へ送信しない**: 検出されたライブラリや閲覧先URLを外部API（OSV APIやNVD API）へ送信せず、ビルド時に生成された圧縮スナップショットDB（`advisory-db.json`）によりローカルで高速照合します。
 - **オンデマンドContent Script注入**: 閲覧中のすべてのページに常時スクリプトを配置せず、ユーザーが調査を実行したタブに対してのみ `chrome.scripting.executeScript` でContent Scriptを注入します。
 - **直接検出と連動推定の分離**: 固有シグナルによる直接検出、技術依存関係による連動検知、証拠のない関連候補を明確に区別し、観測できないサーバー内部の実行状態や中・低確信度の検出は「稼働確認済」と断定せず安全に扱います。
 - **ノイズ（誤検知）削減と整合性の徹底**: Cookie 6用途判定（認証、CSRF、解析、広告、同意管理、UI設定/一般）による実効的スコアリングに加え、「要確認件数」と「重大度内訳（CRITICAL〜LOW）」の完全一致、診断項目名のステータス間統一を徹底しています。
@@ -40,7 +40,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 
 ---
 
-## 機能一覧 (v1.8.4)
+## 機能一覧 (v1.8.5)
 
 | 機能ID | 項目 | 概要 |
 |---|---|---|
@@ -77,7 +77,7 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 
 ## 対応技術スタック & 診断カバレッジ (Coverage)
 
-本拡張機能が検出・診断に対応している全 75 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
+本拡張機能が検出・診断に対応している全 84 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
 ※「バージョン特定」はシグナル定義に `versionRegex` を持つ技術、またはページ実行時（MAIN world）からバージョンを取得できる技術のみ `✅` としています。  
 ※「EOL判定」「既知脆弱性 (CVE)」が `✅` の技術は、外部送信を行わず拡張機能内蔵のオフライン脆弱性データベース（`advisory-db.json`）と完全ローカルで照合されます。
 
@@ -113,7 +113,16 @@ Wappalyzerのような技術検出機能に加え、保守・セキュリティ�
 | **CMS** | **WordPress** (`wordpress`) | ✅ | ✅ | ✅ | meta (generator), script (src), link (href), header (link) |
 |  | Drupal (`drupal`) | ✅ | - | - | meta (generator), header (x-generator), header (x-drupal-cache), header (x-drupal-dynamic-cache), dom ([data-drupal-selector], [data-drupal-messages], [data-drupal-link-system-path], script[data-drupal-selector='drupal-settings-json']), script (src), link (href) |
 |  | Joomla (`joomla`) | ✅ | - | - | meta (generator), script (src) |
+|  | EC-CUBE (`ec-cube`) | - | - | - | dom (meta[name='eccube-csrf-token']), cookie (eccube), script (src), link (href), dom (.ec-headerNav) |
+|  | Movable Type (`movable-type`) | ✅ | - | - | dom (form[action*='mt-search.cgi']), meta (generator), script (src), link (href) |
+|  | baserCMS (`basercms`) | - | - | - | meta (generator), cookie (BASERCMS) |
+|  | a-blog cms (`a-blog-cms`) | - | - | - | meta (generator), link (href), script (src) |
 |  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href) |
+|  | カラーミーショップ (`colorme-shop`) | - | - | - | script (src), link (href), cookie (colorme_) |
+|  | MakeShop (`makeshop`) | - | - | - | script (src), link (href), cookie (_mssvti), cookie (tempid) |
+|  | futureshop (`futureshop`) | - | - | - | script (src), cookie (__fs_u_t), cookie (cma-shopkey) |
+|  | BASE (`base-ec`) | - | - | - | script (src), link (href), cookie (THEBASE_V1) |
+|  | STORES (`stores`) | - | - | - | script (src), link (href), cookie (shop_sid) |
 |  | Wix (`wix`) | - | - | - | meta (generator), header (x-wix-request-id), script (src) |
 | **フロントエンドFW / UI** | **React** (`react`) | ✅ | ✅ | ✅ | dom ([data-reactroot], [data-reactid], __reactContainer$), script (src) |
 |  | Next.js (`nextjs`) | - | - | - | dom (script#__NEXT_DATA__), script (src), link (href), header (x-powered-by) |
@@ -328,9 +337,20 @@ npm run package
 
 `release.yml` の Chrome Web Store への提出（submit）が失敗したとき（例: HTTP 400）は、Chrome Web Store のデベロッパー ダッシュボードで申請内容やエラーを確かめて直し、ダッシュボードから手動で提出します。または原因を直してから `gh run rerun <実行ID> --failed` を実行し、失敗したジョブだけを再実行します。
 
+#### 提出の承認待ちを取り消した・全体を再実行してしまったとき
+
+提出（submit）の承認待ちを取り消した（Reject した）ときや、`release.yml` の全体を再実行してしまったときは、prepare がタグ `v<版>` は既にあると判断して何もしません（ビルドも提出も行われません）。次のどちらかで提出します。
+
+1. ドラフトのリリースから zip を取り出して手動で提出する: `gh release download v<版> --pattern '*.zip'` で zip を取り、リリースに添付された sha256（`.zip.sha256`）と `shasum -a 256 web-inspector-v<版>.zip` の結果を照らし合わせてから、Chrome Web Store のデベロッパー ダッシュボードから手動で提出します。
+2. タグ `v<版>` とドラフトのリリースを削除してから、`release.yml` を再実行します。
+
 ### 版上げの作業中に週次の DB 更新の PR が開いたとき
 
 版上げの作業中に週次の脆弱性 DB 更新の PR（`advisory-db-update.yml`）が開いたときは、その PR はマージしません。版上げの PR をマージして提出した後で、GitHub Actions の画面から `advisory-db-update.yml` を手動実行（Run workflow）すると、新しい `main` から同じ PR が作り直されます。
+
+### DB 更新の PR で CI が起動しないとき
+
+週次の脆弱性 DB 更新の PR（`advisory-db-update.yml` が作るもの）で CI が起動しないとき（GitHub App のトークンが無く `GITHUB_TOKEN` で PR を作ったときなど、承認待ちのまま動かないときを含みます）は、`gh pr close <番号> && gh pr reopen <番号>` で PR を閉じて開き直すと、CI が起動します。
 
 > [!TIP]
 > **ドキュメント・運用ガイド:**  

@@ -45,8 +45,14 @@ describe('DOMシグナル到達性テスト (Rule Reachability: DOC-01)', () => 
     ).toEqual([]);
   });
 
-  // 単独では確信度50未満で結果から除外される弱いシグナル (Bootstrap .container: 40) の許可リスト
-  const lowConfidenceAllowedRuleIds = new Set(['bootstrap']);
+  // 単独では確信度50未満で結果から除外される弱いシグナルの許可リスト
+  // キーはルールID（そのルールの dom のシグナルすべて）か "ルールID::target"（そのシグナルだけ）。値は収集されるべき DOM マーカー
+  // - Bootstrap .container: 40
+  // - EC-CUBE .ec-headerNav: 補助の手がかり（v1.8.5 T02 / H6。単独では 50% 未満）
+  const lowConfidenceAllowedMarkers: Record<string, string> = {
+    bootstrap: '.container',
+    'ec-cube::.ec-headerNav': '.ec-headerNav',
+  };
 
   it.each(allDomSignals)(
     'シグナル到達性検証: $rule.name (id: $rule.id, target: $signal.target)',
@@ -94,10 +100,12 @@ describe('DOMシグナル到達性テスト (Rule Reachability: DOC-01)', () => 
         const detected = engine.detect({ url: dom.url, dom });
         const detectedTechNames = detected.map((t) => t.technology);
 
-        if (lowConfidenceAllowedRuleIds.has(rule.id)) {
+        const lowConfidenceMarker =
+          lowConfidenceAllowedMarkers[`${rule.id}::${signal.target}`] ?? lowConfidenceAllowedMarkers[rule.id];
+        if (lowConfidenceMarker) {
           // 確信度50未満の弱いシグナルはエビデンス（domMarkers）として収集されていることを検証
           expect(dom.domMarkers.length).toBeGreaterThan(0);
-          expect(dom.domMarkers).toContain('.container');
+          expect(dom.domMarkers).toContain(lowConfidenceMarker);
         } else {
           expect(
             detectedTechNames,

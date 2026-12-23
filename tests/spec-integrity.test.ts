@@ -39,10 +39,12 @@ describe('仕様書・ルール定義の整合性テスト (Specification Integr
   const ruleIds = allRules.map((r) => r.id);
   const ruleIdSet = new Set(ruleIds);
 
-  it('ルール定義と仕様書カタログの登録技術数が完全に一致すること (全75技術)', () => {
-    expect(allRules.length).toBe(75);
-    expect(specTechIds.length).toBe(75);
-    expect(new Set(specTechIds).size).toBe(75);
+  // 件数を直書きしない（v1.8.5 T02 で技術が増えるため。ルール定義と仕様書の件数が一致し、v1.8.4 の 75 技術から減っていないことを確かめる）
+  it('ルール定義と仕様書カタログの登録技術数が完全に一致すること', () => {
+    expect(allRules.length).toBeGreaterThanOrEqual(75);
+    expect(new Set(ruleIds).size).toBe(allRules.length);
+    expect(specTechIds.length).toBe(allRules.length);
+    expect(new Set(specTechIds).size).toBe(allRules.length);
   });
 
   it('ルール定義(rules/*.json)に存在する全技術IDが仕様書に含まれていること', () => {

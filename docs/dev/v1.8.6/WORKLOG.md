@@ -64,3 +64,15 @@
   - --check: 陰性のテストを 1 slug 1 行の書式のまま項目だけを壊したテキストで確かめるようにした（書式の写しが固定データと同じバイト列であることも確かめる）。書式だけが違うと不合格のテストを足した
   - 差分: 各件数（slug の削除を含む）と、Markdown に件数・大きさ（バイト数）・分類・「不明」が入るテストを足した。設計メモの Markdown の方針に「件数は数字だけ、大きさはバイト数」を足した
   - 変えたテストは実装の前に（スクリプトが無いため）失敗することを確かめた。npx tsc --noEmit で、変えたファイルに型の誤りは無い
+
+## T02 実装  (2026-12-24 01:23)
+- 変更ファイル: scripts/advisories/wordpress-plugins.mjs（新規）, scripts/advisories/diff-wordpress.mjs（新規）, scripts/advisories/diff-db.mjs, scripts/ci/check-size.mjs, scripts/ci/check-db-chunks.mjs, scripts/verify-advisories-nvd.mjs, vite.config.ts, .github/workflows/advisory-db-update.yml, .github/workflows/ci.yml
+- 判断したこと:
+  - `wordpress-plugins.mjs` で `serializeWordPressPluginData` により 1 slug 1 行・インデントなし・固定キー順の決定的出力を実装し、一時ファイル書き込み後に `renameSync` で原子的に置換するようにした（検証失敗時は前回ファイルを保持し一時ファイルを残さない）
+  - `fetchWordfenceFeed` は 429 と 5xx のみ最大 3 回指数バックオフ再試行し、401/404 は即時失敗、タイムアウトは `AbortController` で打ち切り、投げられる `Error` の `message`・`cause` 等に API キーや応答本文・元の例外を含めないようにした
+  - `diff-wordpress.mjs` で `fetchedAt` / `digest` のみの差分を `none`、5% 以下の削除を含む通常変更を `minor`、5% 超の記録減少・1.5 倍超のサイズ増加・schemaVersion/notice 変更・取得失敗を `major` とし、`diff-db.mjs` の CLI でのみ統合分類するようにした（`diffDatabases` / `renderMarkdown` の既存 API は不変）
+  - `check-size.mjs` は `wordpressPlugins` の上限を 8 MiB とし、`<dist>/data/wordpress-plugins.json` の存在時のみ判定して `dist` 合計から同ファイルのみを除外した。`check-db-chunks.mjs` は `digest` と先頭・末尾 slug の先頭 id22 を印として JS チャンク混入を検査するようにした
+  - `vite.config.ts` の `wordpressPluginsDataPlugin` は `apply: 'build'` とし、ビルド時のフック内で `WORDPRESS_PLUGINS_DATA` または既定パスの存在検証とアセット出力を行うようにした
+  - `verify-advisories-nvd.mjs` は `verifyCuratedAdvisories` を export し、NVD データ不在時の `KNOWN_DEVIATIONS` について `expectedDbRange` 一致時のみ `KNOWN_DEVIATION`、不一致時は `DIFF_DEVIATION_MISMATCH` として要確認差異に計上するよう修正した
+- 外部の事実: Wordfence Intelligence v3 production フィードの URL・Bearer 認証・`affected_versions`・`patched_versions`・`copyrights`・`recordUrl` 形式（https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/、https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/、2026-12-23〜24 確認、設計メモ T02 から引用）
+- 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・build-db・Vitest 全件実行で確認予定）

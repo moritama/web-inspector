@@ -13,7 +13,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -256,27 +256,17 @@ function isSemanticRangeMatch(dbRange, nvdRangeStr) {
 }
 
 /**
- * メイン照合検証処理
+ * curated エントリ群を NVD データと照合検証する。
+ * @param {any} db
+ * @param {{ getNvdEntry: (cveId: string) => Promise<any> | any, deviations?: Record<string, any> }} options
+ * @returns {Promise<{ results: Array<any>, diffCount: number, skippedAuto: number }>}
  */
-async function main() {
-  console.log(`[verify-advisories-nvd] NVD 一次情報照合検証を開始します... (${isOnline ? 'オンライン API 取得' : 'コミット済みスナップショット: data/nvd-snapshot.json'})`);
-
-  if (!fs.existsSync(DB_PATH)) {
-    throw new Error(`脆弱性DBが見つかりません: ${DB_PATH}`);
-  }
-
-  let snapshotData = null;
-  if (!isOnline && fs.existsSync(SNAPSHOT_PATH)) {
-    snapshotData = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf-8'));
-    console.log(`[verify-advisories-nvd] スナップショット読み込み完了 (${Object.keys(snapshotData).length} CVEs)`);
-  }
-
-  const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf-8'));
+export async function verifyCuratedAdvisories(db, { getNvdEntry, deviations = KNOWN_DEVIATIONS }) {
   const results = [];
   let diffCount = 0;
-
   let skippedAuto = 0;
-  for (const [key, lib] of Object.entries(db.libraries)) {
+
+  for (const [key, lib] of Object.entries(db?.libraries || {})) {
     for (const adv of lib.versions || []) {
       // 自動取得エントリ (origin: auto) は上流スナップショットから機械生成され、
       // build-db.mjs --check で再現性が検証されるため、本スクリプトは人手管理の curated エントリのみを照合する
@@ -285,23 +275,43 @@ async function main() {
         continue;
       }
       const cveId = adv.cve;
-      const deviation = KNOWN_DEVIATIONS[cveId];
+      const deviation = deviations[cveId];
 
       let nvdEntry = null;
+      let fetchError = null;
       try {
-        nvdEntry = await getNvdData(cveId, snapshotData);
+        nvdEntry = await getNvdEntry(cveId);
       } catch (err) {
+        fetchError = err;
+      }
+
+      if (fetchError !== null || nvdEntry === null || nvdEntry === undefined) {
         if (deviation) {
-          results.push({
-            cve: cveId,
-            software: key,
-            dbRange: adv.range,
-            nvdRange: '(NVD未登録 / GHSA参照)',
-            dbScore: adv.cvssScore,
-            nvdScore: adv.cvssScore,
-            status: 'KNOWN_DEVIATION',
-            note: `${deviation.reason} (出典: ${deviation.sourceUrl})`
-          });
+          const dbMatchesExpected = typeof deviation.expectedDbRange === 'string' && adv.range === deviation.expectedDbRange;
+          if (dbMatchesExpected) {
+            results.push({
+              cve: cveId,
+              software: key,
+              dbRange: adv.range,
+              nvdRange: '(NVD未登録 / GHSA参照)',
+              dbScore: adv.cvssScore,
+              nvdScore: adv.cvssScore,
+              status: 'KNOWN_DEVIATION',
+              note: `NVD のデータなし。DB の範囲は既知の逸脱の期待どおり: ${deviation.reason} (出典: ${deviation.sourceUrl})`,
+            });
+          } else {
+            results.push({
+              cve: cveId,
+              software: key,
+              dbRange: adv.range,
+              nvdRange: '(NVD未登録)',
+              dbScore: adv.cvssScore,
+              nvdScore: 'N/A',
+              status: 'DIFF_DEVIATION_MISMATCH',
+              note: `NVD のデータなし。既知の逸脱の期待値不一致 (DB期待: ${deviation.expectedDbRange}, 実際: ${adv.range})`,
+            });
+            diffCount++;
+          }
           continue;
         }
         results.push({
@@ -312,7 +322,7 @@ async function main() {
           dbScore: adv.cvssScore,
           nvdScore: 'N/A',
           status: 'FETCH_ERROR',
-          note: err.message
+          note: fetchError instanceof Error ? fetchError.message : 'NVDデータが見つかりません',
         });
         diffCount++;
         continue;
@@ -369,10 +379,34 @@ async function main() {
         dbScore: adv.cvssScore,
         nvdScore: primaryScore ?? 'N/A',
         status,
-        note
+        note,
       });
     }
   }
+
+  return { results, diffCount, skippedAuto };
+}
+
+/**
+ * メイン照合検証処理
+ */
+async function main() {
+  console.log(`[verify-advisories-nvd] NVD 一次情報照合検証を開始します... (${isOnline ? 'オンライン API 取得' : 'コミット済みスナップショット: data/nvd-snapshot.json'})`);
+
+  if (!fs.existsSync(DB_PATH)) {
+    throw new Error(`脆弱性DBが見つかりません: ${DB_PATH}`);
+  }
+
+  let snapshotData = null;
+  if (!isOnline && fs.existsSync(SNAPSHOT_PATH)) {
+    snapshotData = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf-8'));
+    console.log(`[verify-advisories-nvd] スナップショット読み込み完了 (${Object.keys(snapshotData).length} CVEs)`);
+  }
+
+  const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf-8'));
+  const { results, diffCount, skippedAuto } = await verifyCuratedAdvisories(db, {
+    getNvdEntry: (cveId) => getNvdData(cveId, snapshotData),
+  });
 
   // Markdown 表形式で出力
   console.log('\n## NVD 一次情報・CPE 照合検証結果表 (機械的出力)\n');
@@ -401,7 +435,20 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('[FATAL]', err);
-  process.exit(1);
-});
+/** CLI として直接実行されたかを判定する */
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    const scriptPath = fs.realpathSync(process.argv[1]);
+    return import.meta.url === pathToFileURL(scriptPath).href;
+  } catch {
+    return import.meta.url === pathToFileURL(process.argv[1]).href;
+  }
+}
+
+if (isMainModule()) {
+  main().catch((err) => {
+    console.error('[FATAL]', err);
+    process.exit(1);
+  });
+}

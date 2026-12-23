@@ -9,6 +9,7 @@ name: Advisory DB Update
 #
 # 必要な設定 (Settings > Secrets and variables > Actions):
 #   secrets.NVD_API_KEY          (任意) NVD API キー。未設定でも動作するが取得が遅くなる
+#   secrets.WORDFENCE_API_KEY    (推奨) Wordfence Intelligence API キー。WordPress プラグイン脆弱性データ取得に使用
 #   vars.BOT_APP_CLIENT_ID       (推奨) GitHub App の Client ID
 #   secrets.BOT_APP_PRIVATE_KEY  (推奨) GitHub App の秘密鍵
 #     ※ GITHUB_TOKEN で作成した PR では CI (pull_request) が起動しないため、
@@ -89,6 +90,25 @@ jobs:
             echo "::warning::一部の上流ソースの取得に失敗しました (前回スナップショットを継続使用)。PR は major 扱いになります"
           fi
 
+      - name: Fetch WordPress plugin vulnerabilities (Wordfence)
+        id: wp-fetch
+        env:
+          WORDFENCE_API_KEY: ${{ secrets.WORDFENCE_API_KEY }}
+        run: |
+          set +e
+          node scripts/advisories/wordpress-plugins.mjs --fetch
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            echo "failed=false" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -eq 2 ]; then
+            echo "::warning::WordPress プラグインの脆弱性データの取得に失敗しました (前回のデータを継続使用)。PR は major 扱いになります"
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::WordPress プラグインの脆弱性データを作れませんでした (前回のデータもありません)"
+            exit 1
+          fi
+
       - name: Build advisory DB from snapshot
         run: node scripts/advisories/build-db.mjs
 
@@ -107,7 +127,11 @@ jobs:
 
       - name: Diff against main
         id: diff
-        run: node scripts/advisories/diff-db.mjs --base-ref origin/main --refresh-days 21 --md "$RUNNER_TEMP/db-diff.md" --json "$RUNNER_TEMP/db-diff.json"
+        env:
+          WP_FETCH_FAILED: ${{ steps.wp-fetch.outputs.failed }}
+        run: |
+          git show origin/main:data/advisories/wordpress/plugins.json > "$RUNNER_TEMP/base-wp-plugins.json" 2>/dev/null || rm -f "$RUNNER_TEMP/base-wp-plugins.json"
+          node scripts/advisories/diff-db.mjs --base-ref origin/main --refresh-days 21 --md "$RUNNER_TEMP/db-diff.md" --json "$RUNNER_TEMP/db-diff.json" --wp-base "$RUNNER_TEMP/base-wp-plugins.json" --wp-head data/advisories/wordpress/plugins.json --wp-fetch-failed "$WP_FETCH_FAILED"
 
       - name: Bump DB revision (manifest.version 第4要素)
         id: bump

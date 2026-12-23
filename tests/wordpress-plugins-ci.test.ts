@@ -108,11 +108,20 @@ describe('T02 H6: check-size.mjs — WordPress 用のファイルは 8 MiB（80%
     expect(report.ok).toBe(level !== 'fail');
   });
 
-  it('dist の 3 MiB の判定から WordPress 用のファイルを除くこと（ほか 1 MiB ＋ WordPress 用 7 MiB → dist は 1 MiB で ok）', () => {
+  // WordPress 用 6 MiB（6,291,456 バイト）は 8 MiB の 80%（6,710,886.4 バイト）以下なので ok。dist の上限 3 MiB は超えるので、除かなければ dist が fail になる
+  it('dist の 3 MiB の判定から WordPress 用のファイルを除くこと（ほか 1 MiB ＋ WordPress 用 6 MiB → dist は 1 MiB で ok、WordPress 用も ok）', () => {
+    const { distDir } = makeDist([MiB], 6 * MiB);
+    const report = checkSizes({ advisoryDbPath: FIXTURE_DB, distDir }) as SizeReport;
+    expect(resultOf(report, 'dist')).toMatchObject({ bytes: MiB, level: 'ok' });
+    expect(wpResult(report)).toMatchObject({ bytes: 6 * MiB, level: 'ok' });
+    expect(report.ok).toBe(true);
+  });
+
+  it('dist の 3 MiB の判定から WordPress 用のファイルを除くこと（WordPress 用 7 MiB は 80% を超えるので warn。dist は 1 MiB で ok）', () => {
     const { distDir } = makeDist([MiB], 7 * MiB);
     const report = checkSizes({ advisoryDbPath: FIXTURE_DB, distDir }) as SizeReport;
     expect(resultOf(report, 'dist')).toMatchObject({ bytes: MiB, level: 'ok' });
-    expect(wpResult(report).level).toBe('ok');
+    expect(wpResult(report)).toMatchObject({ bytes: 7 * MiB, level: 'warn' });
     expect(report.ok).toBe(true);
   });
 

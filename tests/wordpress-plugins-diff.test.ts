@@ -203,6 +203,76 @@ describe('T02 §4.4: diffWordPressData の分類（major）', () => {
   });
 });
 
+describe('T02 §4.4: 差の件数と、PR の本文（Markdown）に入る項目', () => {
+  /**
+   * 件数がすべて違う差を作る（どの数がどの項目かを取り違えないように）:
+   *   slug の追加 11・削除 7、記録の追加 13・削除 9・変更 5、修正版が変わった 3、大きさ 123457 → 134568 バイト。
+   * 記録は 202 → 206 件（減りは無く、大きさも 1.5 倍以下なので minor）。
+   */
+  function mixedPair() {
+    const base: Record<string, Rec[]> = nRecords(200);
+    base['plugin-010'] = [rec(10), rec(1000)];
+    base['plugin-011'] = [rec(11), rec(1001)];
+    const head: Record<string, Rec[]> = { ...base };
+    for (let i = 0; i < 7; i++) delete head[`plugin-${String(i).padStart(3, '0')}`]; // slug の削除 7（記録の削除 7）
+    head['plugin-010'] = [rec(10)]; // 記録の削除 +1
+    head['plugin-011'] = [rec(11)]; // 記録の削除 +1 → 9
+    for (let i = 0; i < 11; i++) head[`new-${String(i).padStart(3, '0')}`] = [rec(2000 + i)]; // slug の追加 11（記録の追加 11）
+    head['plugin-020'] = [rec(20), rec(3000)]; // 記録の追加 +1
+    head['plugin-021'] = [rec(21), rec(3001)]; // 記録の追加 +1 → 13
+    head['plugin-030'] = [rec(30, ['1.0.1'], 9)]; // 変更（CVSS）
+    head['plugin-031'] = [rec(31, ['1.0.1'], 9)]; // 変更（CVSS）
+    head['plugin-032'] = [rec(32, ['2.0.0'])]; // 変更（修正版）
+    head['plugin-033'] = [rec(33, ['2.0.0'])]; // 変更（修正版）
+    head['plugin-034'] = [rec(34, ['2.0.0'])]; // 変更（修正版） → 変更 5、修正版 3
+    return { base: mkData(base), head: mkData(head) };
+  }
+
+  it('slug・記録の追加・削除・変更、修正版が変わった件数、大きさの前後を数えること（slug の削除を含む）', async () => {
+    const { diffWordPressData } = await loadModule();
+    const { base, head } = mixedPair();
+    const d = diffWordPressData(base, head, { baseBytes: 123457, headBytes: 134568 });
+    expect(d.classification).toBe('minor');
+    expect(d.reasonsMajor).toEqual([]);
+    expect(d.slugs).toEqual({ added: 11, removed: 7 });
+    expect(d.records).toEqual({ added: 13, removed: 9, changed: 5 });
+    expect(d.patchedChanged).toBe(3);
+    expect(d.size).toEqual({ before: 123457, after: 134568 });
+  });
+
+  it('slug の削除だけなら minor で、slug と記録の削除を数えること', async () => {
+    const { diffWordPressData } = await loadModule();
+    const base = mkData(nRecords(40));
+    const head = mkData(Object.fromEntries(Object.entries(nRecords(40)).slice(1)));
+    const d = diffWordPressData(base, head, { baseBytes: 1000, headBytes: 980 });
+    expect(d.classification).toBe('minor');
+    expect(d.slugs).toEqual({ added: 0, removed: 1 });
+    expect(d.records).toMatchObject({ added: 0, removed: 1 });
+  });
+
+  it('Markdown に見出し・分類・各件数・大きさの前後（バイト数）が入ること', async () => {
+    const { diffWordPressData, renderWordPressDiffMarkdown } = await loadModule();
+    const { base, head } = mixedPair();
+    const md = renderWordPressDiffMarkdown(diffWordPressData(base, head, { baseBytes: 123457, headBytes: 134568 }));
+    expect(md).toContain('### WordPress プラグインの脆弱性データ（Wordfence）');
+    expect(md).toMatch(/minor/);
+    // 件数はほかの数字の一部ではなく、それだけで出ること
+    for (const n of [11, 7, 13, 9, 5, 3]) {
+      expect(md, `件数 ${n} が Markdown にありません`).toMatch(new RegExp(`(^|[^0-9.,])${n}([^0-9.,]|$)`, 'm'));
+    }
+    // 大きさはバイト数で出す（区切りのカンマは有っても無くてもよい）
+    expect(md).toMatch(/123,?457/);
+    expect(md).toMatch(/134,?568/);
+  });
+
+  it('大きさが分からないときは Markdown に「不明」と出すこと', async () => {
+    const { diffWordPressData, renderWordPressDiffMarkdown } = await loadModule();
+    const d = diffWordPressData(mkData({ a: [rec(1)] }), mkData({ a: [rec(1), rec(2)] }));
+    expect(d.size).toEqual({ before: null, after: null });
+    expect(renderWordPressDiffMarkdown(d)).toContain('不明');
+  });
+});
+
 describe('T02 §4.4: mergeClassification', () => {
   it.each([
     ['none', 'none', 'none'],

@@ -63,6 +63,30 @@ interface WpModule {
   WORDFENCE_PRODUCTION_URL: string;
 }
 
+type FetchFeed = (options: { apiKey: string; fetchImpl: typeof fetch; timeoutMs?: number; sleep?: (ms: number) => Promise<void>; maxRetries?: number }) => Promise<unknown>;
+
+/**
+ * 設計メモの serialize の書式（1 slug 1 行）でテキストを作る。--check の陰性のテストで、
+ * 書式は正しいまま調べたい項目だけを壊したテキストを作るために使う（書式の違いだけで不合格になる偽陽性を防ぐ）。
+ * 固定データと同じバイト列になることを、下の「書式の写し」のテストで確かめる。
+ */
+function canonicalText(d: WpData): string {
+  const slugs = Object.keys(d.plugins);
+  return [
+    '{',
+    `"schemaVersion": ${JSON.stringify(d.schemaVersion)},`,
+    `"fetchedAt": ${JSON.stringify(d.fetchedAt)},`,
+    `"pluginCount": ${JSON.stringify(d.pluginCount)},`,
+    `"recordCount": ${JSON.stringify(d.recordCount)},`,
+    `"digest": ${JSON.stringify(d.digest)},`,
+    `"notice": ${JSON.stringify(d.notice)},`,
+    '"plugins": {',
+    ...slugs.map((s, i) => `${JSON.stringify(s)}: ${JSON.stringify(d.plugins[s])}${i < slugs.length - 1 ? ',' : ''}`),
+    '}',
+    '}',
+  ].join('\n') + '\n';
+}
+
 async function loadModule(): Promise<WpModule> {
   expect(fs.existsSync(SCRIPT), 'scripts/advisories/wordpress-plugins.mjs がありません').toBe(true);
   const mod = (await import(/* @vite-ignore */ SCRIPT)) as Partial<WpModule>;
@@ -469,35 +493,54 @@ describe('T02 §4.2: --check（コミット済みのファイルを確かめる�
     expect(mod.checkWordPressPluginDataText(text.replace(`"recordCount": ${data.recordCount}`, `"recordCount": ${data.recordCount + 1}`).replace(`"recordCount":${data.recordCount}`, `"recordCount":${data.recordCount + 1}`)).ok).toBe(false);
   });
 
-  it('slug の並び順が違うと不合格（digest を合わせ直しても）', async () => {
+  it('書式の写し（canonicalText）は、作ったテキストと固定データの両方と同じバイト列であること（下の陰性のテストの前提）', async () => {
+    const { mod, text, data } = await built();
+    expect(canonicalText(data)).toBe(text);
+    const fixtureText = fs.readFileSync(PLUGINS_FIXTURE_PATH, 'utf-8');
+    expect(canonicalText(JSON.parse(fixtureText))).toBe(fixtureText);
+    expect(mod.checkWordPressPluginDataText(canonicalText(data)).ok).toBe(true);
+  });
+
+  it('slug の並び順が違うと不合格（digest を合わせ直し、書式は 1 slug 1 行のまま）', async () => {
     const { mod, data } = await built();
     const slugs = Object.keys(data.plugins).reverse();
     const plugins = Object.fromEntries(slugs.map((s) => [s, data.plugins[s]]));
     const tampered = { ...data, plugins, digest: sha256(JSON.stringify(plugins)) };
-    expect(mod.checkWordPressPluginDataText(`${JSON.stringify(tampered)}\n`).ok).toBe(false);
+    const r = mod.checkWordPressPluginDataText(canonicalText(tampered));
+    expect(r.ok).toBe(false);
+    expect(r.errors.length).toBeGreaterThan(0);
   });
 
-  it('記録の並び順が違うと不合格（digest を合わせ直しても）', async () => {
+  it('記録の並び順が違うと不合格（digest を合わせ直し、書式は 1 slug 1 行のまま）', async () => {
     const { mod, data } = await built();
     const plugins = { ...data.plugins, 'alpha-forms': [...data.plugins['alpha-forms']].reverse() };
     const tampered = { ...data, plugins, digest: sha256(JSON.stringify(plugins)) };
-    expect(mod.checkWordPressPluginDataText(`${JSON.stringify(tampered)}\n`).ok).toBe(false);
+    const r = mod.checkWordPressPluginDataText(canonicalText(tampered));
+    expect(r.ok).toBe(false);
+    expect(r.errors.length).toBeGreaterThan(0);
   });
 
-  it('notice の文が空・recordUrl が違うと不合格', async () => {
+  it('notice の文が空・recordUrl が違うと不合格（書式は 1 slug 1 行のまま）', async () => {
     const { mod, data } = await built();
     const empty = { ...data, notice: { ...data.notice, defiant: { ...data.notice.defiant, license: '' } } };
-    expect(mod.checkWordPressPluginDataText(`${JSON.stringify(empty)}\n`).ok).toBe(false);
+    expect(mod.checkWordPressPluginDataText(canonicalText(empty)).ok).toBe(false);
     const noMitre = { ...data, notice: { ...data.notice, mitre: { ...data.notice.mitre, notice: '' } } };
-    expect(mod.checkWordPressPluginDataText(`${JSON.stringify(noMitre)}\n`).ok).toBe(false);
+    expect(mod.checkWordPressPluginDataText(canonicalText(noMitre)).ok).toBe(false);
+    const noLicenseUrl = { ...data, notice: { ...data.notice, mitre: { ...data.notice.mitre, licenseUrl: '' } } };
+    expect(mod.checkWordPressPluginDataText(canonicalText(noLicenseUrl)).ok).toBe(false);
     const url = { ...data, notice: { ...data.notice, recordUrl: 'https://wordfence.example.test/{id}' } };
-    expect(mod.checkWordPressPluginDataText(`${JSON.stringify(url)}\n`).ok).toBe(false);
+    expect(mod.checkWordPressPluginDataText(canonicalText(url)).ok).toBe(false);
   });
 
-  it('JSON として読めない・schemaVersion が違うと不合格', async () => {
+  it('JSON として読めない・schemaVersion が違うと不合格（schemaVersion は書式は 1 slug 1 行のまま）', async () => {
     const { mod, data } = await built();
     expect(mod.checkWordPressPluginDataText('{').ok).toBe(false);
-    expect(mod.checkWordPressPluginDataText(`${JSON.stringify({ ...data, schemaVersion: 2 })}\n`).ok).toBe(false);
+    expect(mod.checkWordPressPluginDataText(canonicalText({ ...data, schemaVersion: 2 })).ok).toBe(false);
+  });
+
+  it('書式だけが違う（中身は正しいが 1 行の JSON）と不合格（H4: 1 slug 1 行の書式を確かめる）', async () => {
+    const { mod, data } = await built();
+    expect(mod.checkWordPressPluginDataText(`${JSON.stringify(data)}\n`).ok).toBe(false);
   });
 
   it('CLI: 合格なら終了コード 0、改ざんしたファイル・無いファイルは 1', async () => {
@@ -590,7 +633,7 @@ describe('T02 §4.2・H7: --fetch（偽の fetch で確かめる）', () => {
     const statuses = [429, 503];
     const fetchImpl = vi.fn(async () => {
       const s = statuses.shift();
-      return s ? new Response('busy', { status: s }) : ok();
+      return s ? new Response(`busy (key ${KEY_MARKER})`, { status: s }) : ok();
     });
     const sleep = vi.fn(async (_ms: number) => {});
     const cap = captureOutput();
@@ -604,6 +647,46 @@ describe('T02 §4.2・H7: --fetch（偽の fetch で確かめる）', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(3);
     expect(sleep.mock.calls.length).toBeGreaterThanOrEqual(2);
     expect(sleep.mock.calls.every(([ms]) => typeof ms === 'number' && ms > 0)).toBe(true);
+    // キーの漏れ（陰性）: 再試行（途中の応答の本文にキーがあっても、再試行のログ・出力・ファイルに出さない）
+    expect(cap.text()).not.toContain(KEY_MARKER);
+    expect(fs.readFileSync(out, 'utf-8')).not.toContain(KEY_MARKER);
+  });
+
+  it('fetchWordfenceFeed が投げるエラー文（message・stack・cause）にキーが入らないこと（HTTP エラー・再試行の使い切り・例外・JSON でない本文）', async () => {
+    const mod = (await loadModule()) as WpModule & { fetchWordfenceFeed?: FetchFeed };
+    expect(typeof mod.fetchWordfenceFeed, 'fetchWordfenceFeed が export されていません').toBe('function');
+    const fetchFeed = mod.fetchWordfenceFeed as FetchFeed;
+    const cases: Array<[string, () => Promise<Response>]> = [
+      ['401', async () => new Response(`invalid key ${KEY_MARKER}`, { status: 401 })],
+      ['404', async () => new Response(`not found ${KEY_MARKER}`, { status: 404 })],
+      ['503 が続く', async () => new Response(`upstream error for ${KEY_MARKER}`, { status: 503 })],
+      [
+        '例外',
+        async () => {
+          throw new Error(`connect failed (Authorization: Bearer ${KEY_MARKER})`);
+        },
+      ],
+      ['200 で JSON でない', async () => new Response(`${KEY_MARKER} is not json`, { status: 200 })],
+    ];
+    for (const [label, impl] of cases) {
+      const cap = captureOutput();
+      let thrown: unknown = null;
+      try {
+        await fetchFeed({ apiKey: KEY_MARKER, fetchImpl: vi.fn(impl) as unknown as typeof fetch, sleep: noSleep, timeoutMs: 1000 });
+      } catch (e) {
+        thrown = e;
+      } finally {
+        cap.restore();
+      }
+      expect(thrown, `${label}: 失敗を例外で知らせること`).toBeInstanceOf(Error);
+      const err = thrown as Error & { cause?: unknown };
+      const causeText = err.cause instanceof Error ? `${err.cause.message}\n${err.cause.stack ?? ''}` : String(err.cause ?? '');
+      expect(err.message, label).not.toContain(KEY_MARKER);
+      expect(String(err.stack ?? ''), label).not.toContain(KEY_MARKER);
+      expect(causeText, label).not.toContain(KEY_MARKER);
+      expect(JSON.stringify(err, Object.getOwnPropertyNames(err)) ?? '', label).not.toContain(KEY_MARKER);
+      expect(cap.text(), label).not.toContain(KEY_MARKER);
+    }
   });
 
   it('5xx が続くときは最大 3 回の再試行で諦め、前回のファイルを変えずに終了コード 2', async () => {

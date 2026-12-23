@@ -58,3 +58,9 @@
 - 外部の事実: production のフィードの URL と Bearer の認証、affected_versions の項目、patched・patched_versions — https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/ （2026-12-24。本文は空の応答で開けず、検索結果の抜粋で確認）。copyrights はオブジェクトか null — https://www.wordfence.com/help/wordfence-intelligence/accessing-and-consuming-the-vulnerability-data-feed/ （2026-12-24、同じく抜粋）。copyrights の中の項目名とフィードの全体の形は指示書 §4.1・§4.3・§7.1（2026-12-23 の人とチャット側の確認）に頼った（このセッションでは未確認）
 - 確かめたこと: 新しいテストは実装の前に失敗する（理由はスクリプト・export・手順が無いこと）。変えた既存の 2 ファイルは実装の前でも合格する。test-hygiene は通る。npx tsc --noEmit は通る。今の verify-nvd は終了コード 0・要確認差異 0 件
 - 未解決: Wordfence の文書の本文をこのセッションでは開けなかったため、copyrights の中の項目名（defiant・mitre の notice・license・license_url）は指示書の記述に頼っている。実データと違えば `[T02][data]` の生成が検証の失敗（終了コード 2・1）で止まるので、そのときは人が確かめる
+- テストレビューへの対応: 採用 4 件・却下 0 件（詳細は設計メモ T02.md の「テストレビューへの対応」）
+  - 大きさ: WordPress 用 7 MiB に ok を期待していた矛盾を直した（6 MiB で ok、7 MiB で warn の 2 ケースに分けた。どちらも dist の判定から除かれる）
+  - キーの漏れ: 再試行の途中の応答の本文にキーを入れて出力・ファイルを確かめ、fetchWordfenceFeed が投げる Error の message・stack・cause にキーが無いことを直接確かめるテストを足した
+  - --check: 陰性のテストを 1 slug 1 行の書式のまま項目だけを壊したテキストで確かめるようにした（書式の写しが固定データと同じバイト列であることも確かめる）。書式だけが違うと不合格のテストを足した
+  - 差分: 各件数（slug の削除を含む）と、Markdown に件数・大きさ（バイト数）・分類・「不明」が入るテストを足した。設計メモの Markdown の方針に「件数は数字だけ、大きさはバイト数」を足した
+  - 変えたテストは実装の前に（スクリプトが無いため）失敗することを確かめた。npx tsc --noEmit で、変えたファイルに型の誤りは無い

@@ -30,6 +30,7 @@ import {
   InspectionReport,
   SecurityAdvisory,
   SecurityCheckResult,
+  WpExtensionInfo,
 } from '../shared/types';
 import { resolveLocalConnectionCount, shouldShowLocalConnectionCount } from '../shared/connection-counts';
 import {
@@ -39,6 +40,29 @@ import {
 } from '../shared/data-sources';
 
 export { escapeHtml, renderSafeExternalLink, safeHref };
+
+/**
+ * WordPress プラグイン・テーマ 1 件の HTML 表示を生成する (v1.8.6 T01)
+ * versionStatus を持たない保存済み履歴は従来の表記を維持する
+ */
+function formatWpExtensionHtml(ext: WpExtensionInfo): string {
+  const nameHtml = `<code>${escapeHtml(ext.name)}</code>`;
+  if (ext.versionStatus === 'estimated') {
+    if (ext.version) {
+      return `${nameHtml} (推定 <code>${escapeHtml(ext.version)}</code>)`;
+    }
+    return `${nameHtml} (版不明)`;
+  }
+  if (ext.versionStatus === 'unknown') {
+    const candidates = Array.isArray(ext.versionCandidates) ? ext.versionCandidates.filter(Boolean) : [];
+    if (candidates.length > 0) {
+      const candHtml = candidates.map((c) => `<code>${escapeHtml(c)}</code>`).join('・');
+      return `${nameHtml} (版不明・候補 ${candHtml})`;
+    }
+    return `${nameHtml} (版不明)`;
+  }
+  return ext.version ? `${nameHtml} (ver: <code>${escapeHtml(ext.version)}</code>)` : nameHtml;
+}
 
 export function formatCategory(cat: string): string {
   const map: Record<string, string> = {
@@ -628,23 +652,19 @@ export function renderFullTechnologiesHtml(
             <strong>WordPress プラグイン・テーマ:</strong>
             ${
               t.wpPlugins && t.wpPlugins.length > 0
-                ? `<div style="font-size:12px;margin-top:4px;"><strong>プラグイン:</strong> ${t.wpPlugins
-                    .map((p) =>
-                      p.version
-                        ? `<code>${escapeHtml(p.name)}</code> (ver: <code>${escapeHtml(p.version)}</code>)`
-                        : `<code>${escapeHtml(p.name)}</code>`
-                    )
+                ? `<div style="font-size:12px;margin-top:4px;${
+                    t.wpPlugins.some((p) => p.versionStatus !== undefined) ? 'overflow-wrap:anywhere;' : ''
+                  }"><strong>プラグイン:</strong> ${t.wpPlugins
+                    .map((p) => formatWpExtensionHtml(p))
                     .join(', ')}</div>`
                 : ''
             }
             ${
               t.wpThemes && t.wpThemes.length > 0
-                ? `<div style="font-size:12px;margin-top:4px;"><strong>テーマ:</strong> ${t.wpThemes
-                    .map((th) =>
-                      th.version
-                        ? `<code>${escapeHtml(th.name)}</code> (ver: <code>${escapeHtml(th.version)}</code>)`
-                        : `<code>${escapeHtml(th.name)}</code>`
-                    )
+                ? `<div style="font-size:12px;margin-top:4px;${
+                    t.wpThemes.some((th) => th.versionStatus !== undefined) ? 'overflow-wrap:anywhere;' : ''
+                  }"><strong>テーマ:</strong> ${t.wpThemes
+                    .map((th) => formatWpExtensionHtml(th))
                     .join(', ')}</div>`
                 : ''
             }

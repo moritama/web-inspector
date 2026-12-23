@@ -300,13 +300,17 @@ export interface TechnologyInstance {
 }
 
 /**
- * WordPress プラグイン・テーマの検出情報 (v1.7.1 T09 / K)
+ * WordPress プラグイン・テーマの検出情報 (v1.7.1 T09 / K, v1.8.6 T01)
  */
 export interface WpExtensionInfo {
   /** プラグインまたはテーマのスラッグ名 */
   name: string;
-  /** アセットURLの ver クエリパラメータ（観測された場合） */
+  /** 推定した版（versionStatus が 'estimated' のときだけ持つ）。保存済みの履歴では ?ver= の値 */
   version?: string | null;
+  /** 版の推定の結果（v1.8.6 T01）。保存済みの履歴は持たない */
+  versionStatus?: 'estimated' | 'unknown';
+  /** 版不明で 2 種類以上残ったときの候補（見つかった順に最大 5） */
+  versionCandidates?: string[];
 }
 
 /**

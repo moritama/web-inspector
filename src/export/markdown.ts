@@ -26,6 +26,7 @@ import {
   InspectedCookieInfo,
   InspectionReport,
   SecurityCheckResult,
+  WpExtensionInfo,
 } from '../shared/types';
 import { isGenericClassEvidence } from '../shared/evidence-display';
 import {
@@ -38,6 +39,29 @@ import { evaluatePolicyIssuesWithIntersection } from '../security/csp-parser';
 import { compareReportsEnhanced } from '../storage/diff';
 import { resolveLocalConnectionCount, shouldShowLocalConnectionCount } from '../shared/connection-counts';
 import { BUNDLED_DATA_SOURCES, NVD_NOTICE } from '../shared/data-sources';
+
+/**
+ * WordPress プラグイン・テーマ 1 件の Markdown 表示を生成する (v1.8.6 T01)
+ * versionStatus を持たない保存済み履歴は従来の表記を維持する
+ */
+function formatWpExtensionMarkdown(ext: WpExtensionInfo): string {
+  const nameMd = formatMarkdownCodeSpan(ext.name);
+  if (ext.versionStatus === 'estimated') {
+    if (ext.version) {
+      return `${nameMd} (推定 ${formatMarkdownCodeSpan(ext.version)})`;
+    }
+    return `${nameMd} (版不明)`;
+  }
+  if (ext.versionStatus === 'unknown') {
+    const candidates = Array.isArray(ext.versionCandidates) ? ext.versionCandidates.filter(Boolean) : [];
+    if (candidates.length > 0) {
+      const candMd = candidates.map((c) => formatMarkdownCodeSpan(c)).join('・');
+      return `${nameMd} (版不明・候補 ${candMd})`;
+    }
+    return `${nameMd} (版不明)`;
+  }
+  return ext.version ? `${nameMd} (ver: ${formatMarkdownCodeSpan(ext.version)})` : nameMd;
+}
 
 /**
  * 複数バージョンインスタンスを持つ技術をインスタンス単位の配列に展開する (v1.7.0 T08 / SPEC-10)
@@ -653,24 +677,12 @@ ${buildRoadmapSectionBody(report.securityChecks)}
     }
 
     if (t.wpPlugins && t.wpPlugins.length > 0) {
-      const pluginList = t.wpPlugins
-        .map((p) =>
-          p.version
-            ? `${formatMarkdownCodeSpan(p.name)} (ver: ${formatMarkdownCodeSpan(p.version)})`
-            : formatMarkdownCodeSpan(p.name)
-        )
-        .join(', ');
+      const pluginList = t.wpPlugins.map((p) => formatWpExtensionMarkdown(p)).join(', ');
       evidenceLines.push(`- **検出されたプラグイン:** ${pluginList}`);
     }
 
     if (t.wpThemes && t.wpThemes.length > 0) {
-      const themeList = t.wpThemes
-        .map((th) =>
-          th.version
-            ? `${formatMarkdownCodeSpan(th.name)} (ver: ${formatMarkdownCodeSpan(th.version)})`
-            : formatMarkdownCodeSpan(th.name)
-        )
-        .join(', ');
+      const themeList = t.wpThemes.map((th) => formatWpExtensionMarkdown(th)).join(', ');
       evidenceLines.push(`- **検出されたテーマ:** ${themeList}`);
     }
 

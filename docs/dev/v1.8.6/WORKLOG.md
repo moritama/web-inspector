@@ -102,3 +102,20 @@
   - `src/background/service-worker.ts` では `InspectionDependencies.loadWordPressPluginData` が渡され、かつ `wpPlugins` が 1 件以上ある場合のみ最大 1 回データを読み込み、読み込み失敗時は `unavailable` を付与して調査を継続する。本体の `advisories` や `SEC-CVE-*` には一切混在させない（H10）。`runInspection` には `loadBundledWordPressPluginData` を注入した
 - 外部の事実: PHP の version_compare の規則および正規化・特別な語の表・余り部分の扱い（https://www.php.net/manual/en/function.version-compare.php、https://github.com/php/php-src/blob/master/ext/standard/versioning.c、2026-12-24 確認、設計メモ T03 から引用）、`chrome.runtime.getURL`（https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getURL、2026-12-24 確認、設計メモ T03 から引用）、拡張の service worker での動的 `import()` 不可（https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/basics、2026-12-24 確認、設計メモ T03 から引用）
 - 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・Vitest 全件実行で確認予定）
+
+
+## T04 設計  (2026-12-24 05:40)
+- 変更ファイル: docs/dev/v1.8.6/design/T04.md（新規）, tests/wp-plugin-display.test.ts（新規）, tests/wp-plugin-finding.test.ts（新規）, tests/wp-plugin-history.test.ts（新規）, tests/test-server-wp-plugins-assessment.test.ts（新規）
+- 判断したこと:
+  - 6 つの状態の文は、新しい共有のモジュール `src/shared/wp-plugin-display.ts` の `formatWpPluginAssessmentSummary` が 1 か所で作り、ポップアップ・ダッシュボード・Markdown・CSV・JSON（`statusLabel`）が同じ文を使う。文は §5.3 の表の趣旨をそのまま文にした（設計メモの「仕様の解釈」1）。版不明で全版対象の該当があるかは `matchedCount` で分ける
+  - 記録へのリンクは `buildWordfenceRecordUrl`（UUID の形のときだけ、固定の https の URL）で作り、データの `notice.recordUrl` は使わない。HTML のリンクの文字列は「Wordfence の記録」にして、URL をそのまま出さない（450px ではみ出さないため）
+  - 著作権表示は内訳を出す所に技術ごとに 1 か所（Defiant。出した内訳に CVE があれば MITRE も）。文はデータの値だけを使う。版の注意は照合の結果があるときだけ 1 回で、指摘の説明にはそのまま入れない
+  - CSV は 1 プラグイン 1 行の節を、照合の結果があるときだけ足す。CSV の著作権表示は README に書くことにした（T04 の変更してよい場所に README と popup.html・dashboard.html が無いため）。T06 の README の「データの出典」で扱うよう申し送る
+  - 指摘 SEC-WP-PLUGIN-CVE はヘッダーに依存しない（アセットの URL からの推定）ので `HEADER_DEPENDENT_CHECK_PREFIXES` に足さない。findingId は該当のあるプラグインの「slug（小文字）@版」を並べ替えてつないだ値から作る
+  - 512 KiB の上限は、既存の 3 段階に合わせて内訳を 10 → 3 → 0 件にする。差分（diff.ts）は今 `wpPlugins` を見ていないので変えない（回帰を守るテストだけ）
+  - test-server の `/wp-plugins` に contact-form-7（推定できる版）と elementor（版不明）を足す。架空の slug は T01 の `wpi-*` が収録なしになる。テストは合成のデータで確かめ、同梱のデータに頼らない
+  - 前回の途中の実行で残っていたテスト 3 ファイルを見直して使った。未定義の識別子の参照（版の注意の定数）、既存の文面と重なる語（「収録していません」）、Evidence の型、CVSS の区切りの全角のコロンを直し、リンクの文字列・指摘の説明・test-server のテストを足した
+- 期待値を変えた既存テスト: なし（全体比較のテスト・T01 と T03 のテストを調べた。設計メモの同じ節）
+- 外部の事実: Wordfence Intelligence の許諾の条件（記録へのリンク・Defiant と MITRE の著作権表示と許諾文）と記録の URL の形は、指示書 §4.3（2026-12-23 に人が原文で確認）のものを使った。新しく Web で確かめた事実は無い
+- 確かめたこと: 新しいテスト 4 ファイルは実装の前に失敗し、理由はモジュール・文面・リンク・指摘・内訳の縮小が無いこと（テスト自身の誤りではない）。回帰を守るケースは今も通る。test-hygiene・display-output-golden・T01 と T03 のテストは通る。`npx tsc --noEmit` は誤りなし
+- 未解決: CSV の著作権表示を README に書くこと（T06 へ申し送り）

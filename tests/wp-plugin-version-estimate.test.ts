@@ -257,9 +257,22 @@ describe('T01 §3.1 規則 4: WordPress 本体の版と同じ値を除く', () =
   });
 
   it('/wp-includes/ の URL の ?ver= も本体の版として扱う（coreVersion が null）', () => {
-    const r = run([INC('css/dist/block-library/style.min.css?ver=6.8.1'), P('aa', 'x.css?ver=6.8.1'), P('bb', 'y.js?ver=6.8.1'), P('bb', 'z.js?ver=2.0.0')], null);
-    expectUnknown(find(r.wpPlugins, 'aa'));
-    expectEstimated(find(r.wpPlugins, 'bb'), '2.0.0');
+    // 6.8.1 を持つ slug は aa の 1 つだけ。「2 つ以上の slug が同じ値」の規則では除かれないので、
+    // /wp-includes/ の ?ver= を本体の版として読まないと aa は版不明（候補 2 つ）になる。
+    // また本体の版が /wp-includes/ から分かったので、bb と cc が共通で持つ 3.0.0 は除かない（設計メモ 規則 6）。
+    const r = run(
+      [
+        INC('css/dist/block-library/style.min.css?ver=6.8.1'),
+        P('aa', 'x.css?ver=6.8.1'),
+        P('aa', 'y.js?ver=2.0.0'),
+        P('bb', 'z.js?ver=3.0.0'),
+        P('cc', 'w.js?ver=3.0.0'),
+      ],
+      null
+    );
+    expectEstimated(find(r.wpPlugins, 'aa'), '2.0.0');
+    expectEstimated(find(r.wpPlugins, 'bb'), '3.0.0');
+    expectEstimated(find(r.wpPlugins, 'cc'), '3.0.0');
   });
 
   it('/wp-includes/ の URL の ?ver= も本体の版として扱う（coreVersion を省略）', () => {
@@ -585,6 +598,33 @@ describe('T01 表示: 版不明は「版不明」（候補があれば候補も�
     expect(lines).toContain('版不明');
     for (const c of ['1.0.0', '1.3.9', '4.0.1']) expect(lines).toContain(c);
     expect(markdownLines(t, 'wpi-beta')).toContain('版不明');
+  });
+
+  // テーマの表示はプラグインと別の処理で書かれているため、テーマの版不明（候補なし・候補あり）も確かめる（H3）
+  it.each(SCREENS)('%s: テーマの版不明（候補なし・候補 2 つ、H3）', (_label, render) => {
+    const html = render(
+      wpWith(undefined, [
+        { name: 'wpi-theme-nocand', versionStatus: 'unknown' },
+        { name: 'wpi-theme-cand', versionStatus: 'unknown', versionCandidates: ['2.4.0', '2.5.1'] },
+      ])
+    );
+    expect(html).toContain('wpi-theme-nocand');
+    expect(html).toContain('wpi-theme-cand');
+    expect((html.match(/版不明/g) || []).length).toBeGreaterThanOrEqual(2);
+    for (const c of ['2.4.0', '2.5.1']) expect(html).toContain(c);
+    expect(html).not.toContain('推定');
+  });
+
+  it('Markdown: テーマの版不明（候補なし・候補あり、H3）', () => {
+    const t = wpWith(undefined, [
+      { name: 'wpi-theme-nocand', versionStatus: 'unknown' },
+      { name: 'wpi-theme-cand', versionStatus: 'unknown', versionCandidates: ['2.4.0', '2.5.1'] },
+    ]);
+    expect(markdownLines(t, 'wpi-theme-nocand')).toContain('版不明');
+    const lines = markdownLines(t, 'wpi-theme-cand');
+    expect(lines).toContain('版不明');
+    for (const c of ['2.4.0', '2.5.1']) expect(lines).toContain(c);
+    expect(lines).not.toContain('推定');
   });
 
   it.each(SCREENS)('%s: 推定と版不明が混ざった一覧（候補が複数のプラグインが 2 つ）', (_label, render) => {

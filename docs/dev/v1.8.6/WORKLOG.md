@@ -31,3 +31,4 @@
 - 外部の事実: wp_enqueue_script・wp_enqueue_style の `$ver` が false のとき本体の版が付く — https://developer.wordpress.org/reference/functions/wp_enqueue_script/ ・ https://developer.wordpress.org/reference/functions/wp_enqueue_style/ （2026-12-24）
 - 確かめたこと: 新しいテストは実装の前に失敗する（理由は versionStatus が無い・2 つ目の引数が無い・/wp-plugins が無い）。test-hygiene は通る。型検査の失敗は新しい項目と引数に関するものだけ
 - 未解決: なし
+- テストレビューへの対応: 採用 2 件・却下 0 件（テーマの版不明の表示のテストを追加。/wp-includes/ の ?ver=（coreVersion が null）のテストを、2 slug 共通値の規則と区別できる形に変更。詳細は設計メモ T01 の「テストレビューへの対応」）

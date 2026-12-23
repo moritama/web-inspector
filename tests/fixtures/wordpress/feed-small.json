@@ -1,0 +1,364 @@
+{
+  "0b3c1e2a-4d5f-4a6b-8c7d-9e0f1a2b3c4d": {
+    "id": "0b3c1e2a-4d5f-4a6b-8c7d-9e0f1a2b3c4d",
+    "title": "FIXTURE-TITLE-TEXT alpha-forms <= 2.3.0",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Alpha Forms",
+        "slug": "alpha-forms",
+        "affected_versions": {
+          "* - 2.3.0": { "from_version": "*", "from_inclusive": true, "to_version": "2.3.0", "to_inclusive": true }
+        },
+        "patched": true,
+        "patched_versions": ["2.3.1"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": ["https://www.wordfence.com/threat-intel/vulnerabilities/id/0b3c1e2a-4d5f-4a6b-8c7d-9e0f1a2b3c4d?source=api-prod"],
+    "cwe": { "id": 79, "name": "Cross-site Scripting", "description": "FIXTURE-CWE-TEXT" },
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N", "score": 6.1, "rating": "Medium" },
+    "cve": "CVE-2026-10001",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2026-10001",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  },
+  "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d": {
+    "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+    "title": "FIXTURE-TITLE-TEXT alpha-forms no CVE",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Alpha Forms",
+        "slug": "alpha-forms",
+        "affected_versions": {
+          "1.0.0 - 1.4.2": { "from_version": "1.0.0", "from_inclusive": true, "to_version": "1.4.2", "to_inclusive": true }
+        },
+        "patched": false,
+        "patched_versions": [],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": ["https://www.wordfence.com/threat-intel/vulnerabilities/id/1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d?source=api-prod"],
+    "cwe": null,
+    "cvss": null,
+    "cve": null,
+    "cve_link": null,
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      }
+    }
+  },
+  "2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901": {
+    "id": "2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901",
+    "title": "FIXTURE-TITLE-TEXT Beta-Gallery two ranges",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Beta Gallery",
+        "slug": "Beta-Gallery",
+        "affected_versions": {
+          "1.0.0 - 1.2.9": { "from_version": "1.0.0", "from_inclusive": true, "to_version": "1.2.9", "to_inclusive": true },
+          "2.0.0 - 2.0.5": { "from_version": "2.0.0", "from_inclusive": true, "to_version": "2.0.5", "to_inclusive": false }
+        },
+        "patched": true,
+        "patched_versions": ["1.3.0", "2.0.5"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": ["https://www.wordfence.com/threat-intel/vulnerabilities/id/2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901?source=api-prod"],
+    "cwe": null,
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N", "score": 8.8, "rating": "High" },
+    "cve": "CVE-2025-20002",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2025-20002",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  },
+  "3c4d5e6f-7081-4293-a4b5-c6d7e8f90a1b": {
+    "id": "3c4d5e6f-7081-4293-a4b5-c6d7e8f90a1b",
+    "title": "FIXTURE-TITLE-TEXT gamma-seo all versions",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Gamma SEO",
+        "slug": "gamma-seo",
+        "affected_versions": {
+          "* - *": { "from_version": "*", "from_inclusive": true, "to_version": "*", "to_inclusive": true }
+        },
+        "patched": false,
+        "patched_versions": [],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": ["https://www.wordfence.com/threat-intel/vulnerabilities/id/3c4d5e6f-7081-4293-a4b5-c6d7e8f90a1b?source=api-prod"],
+    "cwe": null,
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N", "score": 5.3, "rating": "Medium" },
+    "cve": "CVE-2024-30003",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2024-30003",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  },
+  "4d5e6f70-8192-43a4-b5c6-d7e8f90a1b2c": {
+    "id": "4d5e6f70-8192-43a4-b5c6-d7e8f90a1b2c",
+    "title": "FIXTURE-TITLE-TEXT gamma-seo informational",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Gamma SEO",
+        "slug": "gamma-seo",
+        "affected_versions": {
+          "* - 3.0.0": { "from_version": "*", "from_inclusive": true, "to_version": "3.0.0", "to_inclusive": true }
+        },
+        "patched": true,
+        "patched_versions": ["3.0.1"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": true,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": ["https://www.wordfence.com/threat-intel/vulnerabilities/id/4d5e6f70-8192-43a4-b5c6-d7e8f90a1b2c?source=api-prod"],
+    "cwe": null,
+    "cvss": null,
+    "cve": null,
+    "cve_link": null,
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      }
+    }
+  },
+  "5e6f7081-92a3-44b5-86d7-e8f90a1b2c3d": {
+    "id": "5e6f7081-92a3-44b5-86d7-e8f90a1b2c3d",
+    "title": "FIXTURE-TITLE-TEXT theme",
+    "software": [
+      {
+        "type": "theme",
+        "name": "Delta Theme",
+        "slug": "delta-theme",
+        "affected_versions": {
+          "* - 1.0.0": { "from_version": "*", "from_inclusive": true, "to_version": "1.0.0", "to_inclusive": true }
+        },
+        "patched": true,
+        "patched_versions": ["1.0.1"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": [],
+    "cwe": null,
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N", "score": 6.1, "rating": "Medium" },
+    "cve": "CVE-2026-10006",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2026-10006",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  },
+  "6f708192-a3b4-45c6-97e8-f90a1b2c3d4e": {
+    "id": "6f708192-a3b4-45c6-97e8-f90a1b2c3d4e",
+    "title": "FIXTURE-TITLE-TEXT core",
+    "software": [
+      {
+        "type": "core",
+        "name": "WordPress",
+        "slug": "wordpress",
+        "affected_versions": {
+          "* - 6.0.0": { "from_version": "*", "from_inclusive": true, "to_version": "6.0.0", "to_inclusive": true }
+        },
+        "patched": true,
+        "patched_versions": ["6.0.1"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": [],
+    "cwe": null,
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N", "score": 5.3, "rating": "Medium" },
+    "cve": "CVE-2026-10007",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2026-10007",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  },
+  "708192a3-b4c5-46d7-a8f9-0a1b2c3d4e5f": {
+    "id": "708192a3-b4c5-46d7-a8f9-0a1b2c3d4e5f",
+    "title": "FIXTURE-TITLE-TEXT url slug",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Epsilon",
+        "slug": "https://plugins.example.test/epsilon",
+        "affected_versions": {
+          "* - 1.0.0": { "from_version": "*", "from_inclusive": true, "to_version": "1.0.0", "to_inclusive": true }
+        },
+        "patched": false,
+        "patched_versions": [],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": [],
+    "cwe": null,
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N", "score": 6.1, "rating": "Medium" },
+    "cve": "CVE-2026-10008",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2026-10008",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  },
+  "8192a3b4-c5d6-47e8-b90a-1b2c3d4e5f60": {
+    "id": "8192a3b4-c5d6-47e8-b90a-1b2c3d4e5f60",
+    "title": "FIXTURE-TITLE-TEXT shared library in two plugins",
+    "software": [
+      {
+        "type": "plugin",
+        "name": "Beta Gallery",
+        "slug": "beta-gallery",
+        "affected_versions": {
+          "* - 2.1.0": { "from_version": "*", "from_inclusive": true, "to_version": "2.1.0", "to_inclusive": false }
+        },
+        "patched": true,
+        "patched_versions": ["2.1.0"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      },
+      {
+        "type": "plugin",
+        "name": "Zeta Cache",
+        "slug": "zeta-cache",
+        "affected_versions": {
+          "0.9.0 - 0.9.4": { "from_version": "0.9.0", "from_inclusive": false, "to_version": "0.9.4", "to_inclusive": true }
+        },
+        "patched": true,
+        "patched_versions": ["0.9.5"],
+        "remediation": "FIXTURE-REMEDIATION-TEXT"
+      }
+    ],
+    "informational": false,
+    "description": "FIXTURE-DESCRIPTION-TEXT",
+    "references": ["https://www.wordfence.com/threat-intel/vulnerabilities/id/8192a3b4-c5d6-47e8-b90a-1b2c3d4e5f60?source=api-prod"],
+    "cwe": null,
+    "cvss": { "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N", "score": 4.3, "rating": "Medium" },
+    "cve": "CVE-2026-10009",
+    "cve_link": "https://www.cve.org/CVERecord?id=CVE-2026-10009",
+    "researchers": ["FIXTURE-RESEARCHER-NAME"],
+    "published": "2000-01-02 03:04:05",
+    "updated": "2000-01-02 03:04:05",
+    "copyrights": {
+      "message": "FIXTURE copyright message",
+      "defiant": {
+        "notice": "Copyright 2012-2099 Defiant Inc. (fixture)",
+        "license": "FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.",
+        "license_url": "https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"
+      },
+      "mitre": {
+        "notice": "Copyright 1999-2099 The MITRE Corporation (fixture)",
+        "license": "FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.",
+        "license_url": "https://www.cve.org/Legal/TermsOfUse"
+      }
+    }
+  }
+}

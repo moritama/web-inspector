@@ -29,6 +29,9 @@ import { checkSizes } from '../scripts/ci/check-size.mjs';
 const CONTENT_SCRIPT_SRC = fs.realpathSync(path.join(REPO_ROOT, 'src', 'content', 'content-script.ts'));
 const GUARD_KEY = '__WEB_INSPECTOR_CONTENT_SCRIPT_INJECTED__';
 const FIXTURE_DB = path.join(REPO_ROOT, 'tests', 'fixtures', 'advisory-db.fixture.json');
+/** v1.8.6 T02: WordPress 用のデータの固定データ（ビルドは環境変数 WORDPRESS_PLUGINS_DATA でこれを使う） */
+const WP_FIXTURE = path.join(REPO_ROOT, 'tests', 'fixtures', 'wordpress', 'plugins.fixture.json');
+const savedWpEnv = process.env.WORDPRESS_PLUGINS_DATA;
 
 const tempDirs: string[] = [];
 function makeTemp(prefix: string): string {
@@ -37,6 +40,8 @@ function makeTemp(prefix: string): string {
   return dir;
 }
 afterAll(() => {
+  if (savedWpEnv === undefined) delete process.env.WORDPRESS_PLUGINS_DATA;
+  else process.env.WORDPRESS_PLUGINS_DATA = savedWpEnv;
   while (tempDirs.length > 0) {
     const dir = tempDirs.pop();
     if (dir) fs.rmSync(dir, { recursive: true, force: true });
@@ -242,6 +247,8 @@ describe('T02 §5.1: リポジトリの vite.config.ts での build（npm run bu
   function buildOnce(): Promise<void> {
     if (!built) {
       outDir = makeTemp('cs-iife-full-');
+      // v1.8.6 T02: ビルドは WordPress 用のデータが要る。テストは固定データを使う（data/advisories/wordpress/plugins.json に頼らない）
+      process.env.WORDPRESS_PLUGINS_DATA = WP_FIXTURE;
       built = build({
         configFile: path.join(REPO_ROOT, 'vite.config.ts'),
         root: REPO_ROOT,

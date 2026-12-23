@@ -42,3 +42,19 @@
   - `test-server/server.mjs` に `/wp-plugins`（相対パスのみ）と `TEST_PAGES` 登録、および既存の個別ルートと競合しない `/wp-content/`・`/wp-includes/` の空スタブ応答を追加した
 - 外部の事実: wp_enqueue_script・wp_enqueue_style の `$ver` が false のとき本体の版が付く — https://developer.wordpress.org/reference/functions/wp_enqueue_script/ ・ https://developer.wordpress.org/reference/functions/wp_enqueue_style/ （2026-12-24、設計メモ T01 から引用）
 - 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・Vitest 全件実行で確認予定）
+
+## T02 設計  (2026-12-24 01:12)
+- 変更ファイル: docs/dev/v1.8.6/design/T02.md（新規）, tests/wordpress-plugins-data.test.ts（新規）, tests/wordpress-plugins-diff.test.ts（新規）, tests/wordpress-plugins-ci.test.ts（新規）, tests/verify-nvd-known-deviations.test.ts（新規）, tests/fixtures/wordpress/feed-small.json（新規。合成のフィード）, tests/fixtures/wordpress/plugins.fixture.json（新規。その出力）, tests/ci-db-chunks.test.ts（前提を変更）, tests/content-script-iife-build.test.ts（前提を変更）
+- 判断したこと:
+  - 生成スクリプト `scripts/advisories/wordpress-plugins.mjs` の公開 API（生成・serialize・--check・取得・runWordPressPlugins）と、ファイルの書式（インデントなし、1 slug 1 行）を設計メモで固定した。digest は `sha256(JSON.stringify(plugins))`、記録は 22 文字の id の文字コード順
+  - 「全件で同じ文」は copyrights の defiant・mitre を持つ記録の間で比べ、どの記録にも無ければ notice が空として失敗にした。id と CVSS の検証はプラグインの記録だけ
+  - 再試行は「最大 3 回の再試行（最初を含めて最大 4 回）」とし、テストは 2〜4 回を許す
+  - 差分の分類は、major の条件の列挙以外の変化（5% 以下の削除を含む）を minor とした。取得日時と digest だけの違いは none。取得の失敗は中身が同じでも major（既存の syncStatus=partial と同じ扱い）。diff-db の CLI に `--wp-base`・`--wp-head`・`--wp-fetch-failed` を足して分類を合わせる（diffDatabases の形は変えない）
+  - check-size は WordPress 用のファイル（既定は dist の中）を 8 MiB で判定し、無いときは判定しない（既存のテストの合成の dist を壊さない）。dist の 3 MiB から除く。有無は check-db-chunks とビルドが確かめる
+  - check-db-chunks は digest と記録の id を印にして、popup・dashboard・service worker のどの JS にも無いことを確かめる
+  - ビルドは環境変数 WORDPRESS_PLUGINS_DATA でテスト用のデータを指定できる。vite のプラグインは apply: 'build' にし、vitest に影響させない
+  - verify-nvd は verifyCuratedAdvisories を export し、NVD のデータが無いとき DB の範囲が expectedDbRange と同じ場合だけ合格にする。import しただけでは実行しない
+- 期待値を変えた既存テスト: 期待値は変えていない。tests/ci-db-chunks.test.ts の合成の dist に data/wordpress-plugins.json を足し、実際のビルドの前に環境変数で固定データを指定した。tests/content-script-iife-build.test.ts の実際のビルドの前に同じ環境変数を指定した（ビルドが WordPress 用のデータを要るようになるため）。どちらも実装の前で合格することを確かめた
+- 外部の事実: production のフィードの URL と Bearer の認証、affected_versions の項目、patched・patched_versions — https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/ （2026-12-24。本文は空の応答で開けず、検索結果の抜粋で確認）。copyrights はオブジェクトか null — https://www.wordfence.com/help/wordfence-intelligence/accessing-and-consuming-the-vulnerability-data-feed/ （2026-12-24、同じく抜粋）。copyrights の中の項目名とフィードの全体の形は指示書 §4.1・§4.3・§7.1（2026-12-23 の人とチャット側の確認）に頼った（このセッションでは未確認）
+- 確かめたこと: 新しいテストは実装の前に失敗する（理由はスクリプト・export・手順が無いこと）。変えた既存の 2 ファイルは実装の前でも合格する。test-hygiene は通る。npx tsc --noEmit は通る。今の verify-nvd は終了コード 0・要確認差異 0 件
+- 未解決: Wordfence の文書の本文をこのセッションでは開けなかったため、copyrights の中の項目名（defiant・mitre の notice・license・license_url）は指示書の記述に頼っている。実データと違えば `[T02][data]` の生成が検証の失敗（終了コード 2・1）で止まるので、そのときは人が確かめる

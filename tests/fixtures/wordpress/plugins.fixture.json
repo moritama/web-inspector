@@ -1,0 +1,14 @@
+{
+"schemaVersion": 1,
+"fetchedAt": "2000-01-02T03:04:05.000Z",
+"pluginCount": 4,
+"recordCount": 7,
+"digest": "fd87021d3eb0ce7e8dba47b4daf5d9cdf09f04d7d96997f85726a84daf15f0e0",
+"notice": {"recordUrl":"https://www.wordfence.com/threat-intel/vulnerabilities/id/{id}","defiant":{"notice":"Copyright 2012-2099 Defiant Inc. (fixture)","license":"FIXTURE DEFIANT LICENSE TEXT: test-only grant text copied verbatim by the generator.","licenseUrl":"https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/"},"mitre":{"notice":"Copyright 1999-2099 The MITRE Corporation (fixture)","license":"FIXTURE MITRE LICENSE TEXT: test-only CVE terms copied verbatim by the generator.","licenseUrl":"https://www.cve.org/Legal/TermsOfUse"}},
+"plugins": {
+"alpha-forms": [["CzweKk1fSmuMfZ4PGis8TQ","2026-10001",6.1,[["*",1,"2.3.0",1]],["2.3.1"],0],["Gis8TV5vSnuMnQ4fKjtMXQ",0,0,[["1.0.0",1,"1.4.2",1]],[],0]],
+"beta-gallery": [["KzxNXm9wQYKTpLXG1-j5AQ","2025-20002",8.8,[["1.0.0",1,"1.2.9",1],["2.0.0",1,"2.0.5",0]],["1.3.0","2.0.5"],0],["gZKjtMXWR-i5ChssPU5fYA","2026-10009",4.3,[["*",1,"2.1.0",0]],["2.1.0"],0]],
+"gamma-seo": [["PE1eb3CBQpOktcbX6PkKGw","2024-30003",5.3,[["*",1,"*",1]],[],0],["TV5vcIGSQ6S1xtfo-QobLA",0,0,[["*",1,"3.0.0",1]],["3.0.1"],1]],
+"zeta-cache": [["gZKjtMXWR-i5ChssPU5fYA","2026-10009",4.3,[["0.9.0",0,"0.9.4",1]],["0.9.5"],0]]
+}
+}

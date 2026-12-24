@@ -170,3 +170,17 @@
   - `THEBASE_V1` は一次資料でセッション Cookie と確認できず `general` 維持（2026-12-24 確認、設計メモ T05 から引用）
 - 確かめたこと: `node ./node_modules/typescript/bin/tsc --noEmit`（終了コード 0）、`node scripts/ci/check-data-sources.mjs`（合格）、`node scripts/check-links.mjs`（合格）、`src/shared/wordpress-data-notice.json` と `plugins.json` の `notice` の完全一致。Vitest 全件実行と E2E は未実行（後続スクリプトで確認予定）
 - 未解決: なし
+
+## T06 設計  (2026-12-24 11:33)
+- 変更ファイル: docs/dev/v1.8.6/design/T06.md（新規）, tests/release-docs-wordpress.test.ts（新規、65 件）
+- 判断したこと:
+  - 版上げは版 1.8.5 の T05 と同じ範囲（package.json・lock の 2 か所・manifest（4 つ目の数字なし）・RULES_VERSION・予備の文字列（service-worker・popup・dashboard・markdown・csv）・バッジ・README のバッジと見出しと目次・仕様書の対象バージョン）。版の一致は既存のテストが package.json の版で見る。manifest に 4 つ目の数字が無いことはテストに書けない（DB だけのリリースの後に付くため）ので、総合チェック C12 に任せる
+  - 衛生チェックは「package.json の版」と「次のパッチ版」の両方で、リポジトリの違反 0 件（陽性）と、一時ディレクトリの印の無い 2 行だけの検出（陰性）を確かめる。版上げの前後のどちらでも今回の版を検査できる
+  - 「仕様書のカタログに新しいチェック ID がある」は、DETECTION_SPECIFICATION の生成部分（§3）の外に `SEC-WP-PLUGIN-CVE` が `warning`・`low` と同じ行で書かれていること、と読んだ（§3 は spec:generate が技術のルールから作り直すため）
+  - README に、T04 から申し送られた CSV の著作権表示の扱い（CSV にはリンクだけを入れ、著作権表示と許諾文は THIRD_PARTY_NOTICES.md のものを添える）を書かせる。著作権表示の文（年を含む）を README に写すかは実装の担当に任せた（年がフィードの値で変わるため、案内だけのほうが安全）
+  - 断定する語の検査は、文書に「安全設計」「安全側」などの語があるので、プラグインの照合について書いた行だけを対象にし、「安全です」「安全と判定」「該当なし」「脆弱性があります」「脆弱性はありません」に絞った。「…」と `…` の中は言及として除く
+  - MAINTENANCE_GUIDE の github-actions[bot] の案内は、同じ行に「GitHub App」「未設定」と今ある節（3.5・3.8）への案内を書かせる。3.5・3.8 の見出しの番号は変えさせない
+  - ポップアップの文字列は版のバッジだけで文字数も変わらないので、450px の新しい条件と E2E の追加は無い
+- 外部の事実: `GITHUB_TOKEN` で起きたイベントは新しい実行を作らない（https://docs.github.com/en/actions/concepts/security/github_token 、2026-12-24 確認）。`GITHUB_TOKEN` で作った PR の作成者が github-actions[bot] と表示されること（https://docs.github.com/en/enterprise-server@3.23/admin/release-notes 、2026-12-24 確認）。GitHub App のトークンで作った PR の作成者の表示名は未確認のため、文書には書かせない
+- 確かめたこと: 新しいテスト 65 件のうち 50 件が、文書がまだ無いことで落ち、15 件（陰性・衛生・既存の節が残ること）が通る。`tests/test-hygiene.test.ts` は通る。関係する既存テスト 7 ファイル（spec-integrity・release-docs・release-version・release-docs-privacy-notices・release-docs-resubmit-domestic・report-lint・display-output-golden）は 223 件すべて通る。`npx tsc --noEmit` は誤りなし
+- 未解決: なし

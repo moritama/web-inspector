@@ -1,6 +1,6 @@
 # Web Technology & Security Inspector
 
-[![Version](https://img.shields.io/badge/version-1.8.5-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.8.6-blue.svg)](package.json)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-success.svg)](public/manifest.json)
 [![Browser](https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-brightgreen.svg)](#インストール方法-chrome--edge)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](tsconfig.json)
@@ -16,7 +16,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 - [Web Technology \& Security Inspector](#web-technology--security-inspector)
   - [目次](#目次)
   - [主な特徴・原則](#主な特徴原則)
-  - [機能一覧 (v1.8.5)](#機能一覧-v185)
+  - [機能一覧 (v1.8.6)](#機能一覧-v186)
   - [対応技術スタック \& 診断カバレッジ (Coverage)](#対応技術スタック--診断カバレッジ-coverage)
   - [システムアーキテクチャ](#システムアーキテクチャ)
     - [診断・通信シーケンス](#診断通信シーケンス)
@@ -40,7 +40,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 
 ---
 
-## 機能一覧 (v1.8.5)
+## 機能一覧 (v1.8.6)
 
 | 機能ID | 項目 | 概要 |
 |---|---|---|
@@ -52,7 +52,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 | **IMP-19** | **CVE/EOL・レポート連携** | 未確定・連動推定技術の確定CVE誤報防止。包括的Markdown（第4節拡張）、Excel対応CSV、整形JSONへの検出方式・連動元・ランタイム状態反映 |
 | **F01** | Webサーバー検出 | Apache, Tomcat, Nginx, Microsoft-IIS, LiteSpeed, Caddy 等の検出とバージョン特定（`Server` / `X-Powered-By` からの OS パッケージ版 `distroHint` 判定対応） |
 | **F02** | サーバーサイド言語検出 | PHP, Java, Python, Ruby, Node.js, .NET 等の検出。`XSRF-TOKEN` 等の汎用Cookieは候補グループとして1行集約 |
-| **F03** | CMS検出 | WordPress（コア `ver` 抽出・プラグインおよびテーマ一覧表示）, Drupal, Joomla, Shopify, Wix 等の検出とバージョン特定 |
+| **F03** | CMS検出 | WordPress（コア `ver` 抽出・プラグインの推定版と Wordfence データのローカル照合（要確認）・テーマ一覧表示）, Drupal, Joomla, Shopify, Wix 等の検出とバージョン特定 |
 | **F04** | JavaScriptフレームワーク検出 | React, Next.js, Vue.js, Nuxt, Angular, AngularJS, Svelte, Astro, SvelteKit 等の検出 |
 | **F05** | JS / CSSライブラリ検出 | jQuery, Bootstrap, Tailwind CSS, Lodash, Moment.js, Alpine.js, htmx, DataTables, Chart.js, Axios 等の検出（同一技術の複数バージョン混在検出に対応） |
 | **IMP-03/06** | オフライン既知脆弱性・EOL照合 | ビルド時静的DB（`advisory-db.json`）による完全ローカルCVE/GHSA/EOL突合（NVD自動取り込み対応・外部送信ゼロ）。`fixStatus`（解消可能件数と未修正件数の内訳推奨文）、CISA KEV 該当 CVE ID の名指し表示、重大度4段階（Critical/High/Medium/Low）を表示 |
@@ -373,6 +373,14 @@ npm run package
 - **外部送信ゼロ**: 収集した通信情報、DOM情報、および Performance Resource Timing API から受動的に読み取ったサブリソース取得元情報はブラウザ内（Service Workerおよび`chrome.storage.local`）でのみ処理され、外部の解析サーバーへ送信されることはありません。
 - **受動的・安全**: 対象Webサイトに対して悪意あるペイロードや過度なリクエストを送信せず、通常のページ閲覧に伴う通信のみを分析します。
 - **履歴管理**: 調査結果はローカルに保存され、ユーザー自身の操作により1件ずつの削除、または全履歴の完全クリアが可能です。
+
+### WordPress のプラグインの照合（Wordfence Intelligence のデータ）
+
+- WordPress のプラグインは、ページが読み込んだアセットの URL（`?ver=`）から版を推定します。ハッシュ・時刻・同梱ライブラリの版などは除き、推定できないときは「版不明」と表示します。管理画面の版と一致することは確かめていません。
+- 推定した版を、拡張機能に同梱した Wordfence Intelligence（Defiant Inc.）のプラグインの脆弱性データと照らし合わせ、当てはまる記録があれば要確認（Needs Review）として示します。照合は同梱したデータでブラウザの中だけで行い、調べた内容を外部へ送信しません（また、推定にもとづく判定のため「安全」「該当なし」「脆弱性があります」といった断定的な表現は使いません）。
+- テーマは名前と推定した版を表示するだけで、照合しません。WordPress 本体は今までどおり NVD などのデータで照合します。
+- 内訳の各件に Wordfence の記録へのリンクを表示し、Defiant の著作権表示（CVE があれば MITRE の著作権表示も）を表示します。出典・著作権表示・許諾文の全文は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
+- CSV の書き出しには記録へのリンクの列だけを入れ、著作権表示と許諾文は入れません。CSV を共有するときは、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にある Defiant と MITRE の著作権表示と許諾文を添えてください。
 
 ---
 

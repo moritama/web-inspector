@@ -364,6 +364,17 @@ OS ディストリビューション（Debian / Ubuntu）のパッケージ版�
 
 ---
 
+### 2.11 WordPress のプラグインの脆弱性データ（`plugins.json`）の更新 (v1.8.6)
+
+WordPress プラグインの照合に使用する同梱データ `data/advisories/wordpress/plugins.json` は、`advisory-db.json` とは別ファイルとして管理・生成します。
+
+- **取得と生成**: 週次の `advisory-db-update.yml` が `node scripts/advisories/wordpress-plugins.mjs --fetch` を実行して Wordfence Intelligence のフィードからデータを取得し、`data/advisories/wordpress/plugins.json` を作り直します。手元のフィード JSON から生成するときは `--input <ファイル> --fetched-at <ISO 8601>`、コミット済みファイルの書式・digest・件数検証は `--check`（CI の `ci.yml` でも実行）を使用します。
+- **API キーの登録と取り扱い**: 取得には GitHub リポジトリの Secret `WORDFENCE_API_KEY` に API キーを登録します。キーの値はソースコード・ログ・PR 本文には一切出力せず、設定上は環境変数名（Secret の参照）だけを使用します。
+- **取得に失敗したとき**: API キー未設定・HTTP エラー・応答の検証失敗などで取得できなかった場合、`wordpress-plugins.mjs --fetch` は前回のデータファイルを変更せずに残したまま終了コード `2` で終了します。`advisory-db-update.yml` はこれを警告扱いで続行し、PR の本文に取得失敗を記録したうえで差分分類を `major`（自動マージせず人が確認）にします。前回のファイル自体も存在しない場合は終了コード `1` となります。
+- **`notice` の変更とその他の `major` 条件**: フィードに含まれる `notice`（Defiant・MITRE の著作権表示や許諾文）が変わったときは利用規約の変更の知らせになるため PR は `major` となり、担当者が Wordfence Intelligence の規約を読み直してから `THIRD_PARTY_NOTICES.md` と `src/shared/wordpress-data-notice.json`・`src/shared/data-sources.ts` を合わせて更新します。そのほか、記録数の 5% 超の減少、ファイルサイズの前回比 1.5 倍超の増加、`schemaVersion` の変更があった場合も `major` となります。
+
+---
+
 
 ## 3. Chrome Web Store 申請・リリースフロー
 
@@ -516,6 +527,8 @@ sequenceDiagram
 
 週次の脆弱性 DB 更新の PR（`advisory-db-update.yml` が作るもの）で CI が起動しないとき（GitHub App のトークンが無く `GITHUB_TOKEN` で PR を作ったときなど、承認待ちのまま動かないときを含みます）は、`gh pr close <番号> && gh pr reopen <番号>` で PR を閉じて開き直すと、CI が起動します。
 
+DB 更新の PR の作成者が `github-actions[bot]` のときは、GitHub App（`BOT_APP_CLIENT_ID` / `BOT_APP_PRIVATE_KEY`）が未設定です。3.5 の「自動化を有効にするための初期設定」の手順で設定してください。その PR の CI は 3.8 の手順（閉じて開き直す）で起動します。
+
 ---
 
 ## 4. 診断レポートの一括取得と整合性チェッカーの運用
@@ -651,7 +664,9 @@ node scripts/ci/check-size.mjs
 
 - **内蔵脆弱性データベース (`src/detection/advisory-db.json`)**: 上限 **2 MB**（2 MiB）
   - サイズの判定は整形前の `JSON.stringify` の出力（空白なし）のバイト数で行います。整形済みのファイルサイズは記録のみ行われます。
-- **ビルド成果物合計 (`dist/` ディレクトリ全体)**: 上限 **3 MB**（3 MiB）
+- **WordPress プラグイン脆弱性データ (`data/advisories/wordpress/plugins.json` / `dist/data/wordpress-plugins.json`)**: 上限 **8 MiB**
+  - 各上限の 80% を超過した場合に警告（WARN）を出力します。`dist/` ディレクトリの 3 MB 上限の合計サイズ判定からは、この WordPress 用データ（`dist/data/wordpress-plugins.json`）を除きます。
+- **ビルド成果物合計 (`dist/` ディレクトリ全体)**: 上限 **3 MB**（3 MiB、WordPress 用データを除く）
 - **早期警告**: 各上限の 80% を超過した場合、警告（WARN）が出力されます。
 - **前回との比較**: `--base-db`（前回の DB）と `--md`（Markdown 形式の差分出力）オプションを使用することで、DB 更新の PR 本文に前回とのサイズ差分を出力できます（前回の DB が指定されない、または取得できない場合は「不明」として出力）。
 

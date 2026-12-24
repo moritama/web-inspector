@@ -57,7 +57,7 @@ import { formatAdvisoryRecommendation } from '../detection/advisory';
 import { assessWordPressPlugins, isWordPressPluginData } from '../detection/wordpress-advisory';
 import { createWordPressPluginDataLoader } from '../detection/wordpress-data-loader';
 
-const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.5';
+const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.6';
 
 /** 同梱の WordPress プラグイン脆弱性データローダー（生成時にはグローバルへ触れない） */
 const loadBundledWordPressPluginData = createWordPressPluginDataLoader();

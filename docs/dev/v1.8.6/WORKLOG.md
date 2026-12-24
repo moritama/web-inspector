@@ -184,3 +184,19 @@
 - 外部の事実: `GITHUB_TOKEN` で起きたイベントは新しい実行を作らない（https://docs.github.com/en/actions/concepts/security/github_token 、2026-12-24 確認）。`GITHUB_TOKEN` で作った PR の作成者が github-actions[bot] と表示されること（https://docs.github.com/en/enterprise-server@3.23/admin/release-notes 、2026-12-24 確認）。GitHub App のトークンで作った PR の作成者の表示名は未確認のため、文書には書かせない
 - 確かめたこと: 新しいテスト 65 件のうち 50 件が、文書がまだ無いことで落ち、15 件（陰性・衛生・既存の節が残ること）が通る。`tests/test-hygiene.test.ts` は通る。関係する既存テスト 7 ファイル（spec-integrity・release-docs・release-version・release-docs-privacy-notices・release-docs-resubmit-domestic・report-lint・display-output-golden）は 223 件すべて通る。`npx tsc --noEmit` は誤りなし
 - 未解決: なし
+
+## T06 実装  (2026-12-24 11:45)
+- 変更ファイル: package.json, package-lock.json, public/manifest.json, src/detection/rules/index.ts, src/background/service-worker.ts, src/popup/popup.ts, src/dashboard/dashboard.ts, src/export/markdown.ts, src/export/csv.ts, popup.html, dashboard.html, README.md, docs/DETECTION_SPECIFICATION.md, docs/MAINTENANCE_GUIDE.md, docs/CHROME_WEB_STORE_GUIDE.md
+- 判断したこと:
+  - `package.json`・`package-lock.json`（ルートと `packages[""]` の 2 か所のみ）・`public/manifest.json`（4 つ目の数字なし）・`RULES_VERSION`・各所の予備の文字列・HTML バッジ・`README.md` のバッジ/目次/見出し・`docs/DETECTION_SPECIFICATION.md` の対象バージョンを `1.8.6` へ統一した。技術の版（AngularJS の `1.8.3` 等）およびコメント内の `v1.8.5` 参照は変更していない
+  - `README.md` の生成部分（カバレッジ表）の外かつ `## セキュリティ・プライバシー設計` の末尾に「WordPress のプラグインの照合（Wordfence Intelligence のデータ）」の節を設け、アセット URL（`?ver=`）からの版推定、要確認（Needs Review）表示、テーマ非照合、同梱データによるローカル照合、出典（Wordfence Intelligence・Defiant・MITRE・`THIRD_PARTY_NOTICES.md`）、および CSV 書き出しにおける著作権表示の扱い（リンク列のみ出力し共有時は `THIRD_PARTY_NOTICES.md` の表示を添える旨）を記載した。F03 行も合わせて更新した
+  - `docs/DETECTION_SPECIFICATION.md` の生成部分（§3）の外について、§6.1 の WordPress 行から「脆弱性DB照合は対象外」を除去して §6.7 参照とテーマ非照合に書き直し、新しく `### 6.7 WordPress のプラグインの版の推定と照合（v1.8.6）` を追加して、版の推定規則 1〜6（9 つの同梱ライブラリ置き場、`?ver=`、多数決・最大値不使用等）、`compareWordPressVersions`（`version_compare` 順序と末尾 `.0` 同値扱い）、Service Worker での `chrome.runtime.getURL('data/wordpress-plugins.json')` 読み込み、5 状態・`informational` 除外・上位 10 件・全版対象・本体への非加算、および `SEC-WP-PLUGIN-CVE`（`warning` / `low`・`library-security`・`findingId` 順不同）を記載した
+  - `docs/MAINTENANCE_GUIDE.md` に `### 2.11 WordPress のプラグインの脆弱性データ（plugins.json）の更新 (v1.8.6)`（`wordpress-plugins.mjs` の `--fetch` / `--input` / `--check`、Secret `WORDFENCE_API_KEY`、失敗時の前回保持と終了コード 2・`major` 分類、`notice` 変更時の規約読み直し等）を追加し、3.8 に `github-actions[bot]` 時の GitHub App 未設定と 3.5・3.8 への案内を追記し、5.3 に `8 MiB`（80% 警告）および `dist/` の 3 MB 上限からの WordPress 用データ除外を追記した（既存見出し 3.5・3.8 や 2 MB・3 MB の記載は維持）
+  - `docs/CHROME_WEB_STORE_GUIDE.md` の詳細な説明直下に、推定した版による要確認表示を断定せず説明する 1 文の追記案を追加した（既存の CMS の例は維持）
+  - `PRIVACY_POLICY.md` および `THIRD_PARTY_NOTICES.md` は T05 で確認・更新済みのため変更しなかった
+- 外部の事実:
+  - `GITHUB_TOKEN` による PR の作成者表示（`github-actions[bot]`）と後続ワークフローの扱い — https://docs.github.com/en/actions/concepts/security/github_token 、https://docs.github.com/en/enterprise-server@3.23/admin/release-notes （2026-12-24、設計メモ T06 から引用）
+  - `wordpress-plugins.mjs` の終了コード・`major` 条件・8 MiB 上限と Wordfence Intelligence / MITRE の利用条件 — https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/ （2026-12-23〜24、設計メモ T06 から引用）
+  - PHP `version_compare` の順序規則 — https://www.php.net/manual/ja/function.version-compare.php （設計メモ T03・T06 から引用）
+- 確かめたこと: `node ./node_modules/typescript/bin/tsc --noEmit`（終了コード 0）、`node scripts/check-links.mjs`（合格）。Vitest 全件実行・ビルド・`spec:generate`・`reports:lint` は未実行（後続スクリプトで確認予定）
+- 未解決: なし

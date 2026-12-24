@@ -271,10 +271,10 @@
         },
         {
           "cve": "CVE-2026-56449",
-          "range": ">= 2.4.0, < 2.4.69",
+          "range": "= 2.4.68",
           "cvssScore": 7.5,
           "title": "Out-of-bounds Write in mod_proxy_html with crafted HTTP response bodies",
-          "summary": "mod_proxy_html の範囲外書き込み。Apache の公式の告知では 2.4.0〜2.4.68 が対象で 2.4.69 で修正（CVE の記録は 2.4.68 だけに変わっているが、公式の告知に合わせる。https://httpd.apache.org/security/vulnerabilities_24.html ）。",
+          "summary": "mod_proxy_html の範囲外書き込み。細工した HTTP 応答の本文で起きる。対象は 2.4.68 だけで、2.4.69 で修正（Apache の公式ページと CVE の記録で確認）。",
           "fixedVersion": "2.4.69",
           "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-56449",
           "verifiedAt": "2026-12-23",

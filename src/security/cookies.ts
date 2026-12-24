@@ -62,6 +62,8 @@ const KNOWN_COOKIES: Record<string, CookieCategory> = {
   session_id: 'authentication',
   token: 'authentication',
   jwt: 'authentication',
+  eccube: 'authentication',
+  basercms: 'authentication',
   // CSRF対策
   'xsrf-token': 'csrf',
   csrf_token: 'csrf',

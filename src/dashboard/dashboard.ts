@@ -27,6 +27,7 @@ import {
   renderOverviewLibrarySecHtml,
   renderOverviewSecurityHtml,
   renderDataSourcesHtml,
+  renderWordPressDataSourcesHtml,
 } from './render';
 
 let currentReport: InspectionReport | null = null;
@@ -112,7 +113,7 @@ export async function initDashboard(): Promise<void> {
   applyInitialHashView();
   setupActions();
   if (dataSourcesContainerEl) {
-    dataSourcesContainerEl.innerHTML = renderDataSourcesHtml();
+    dataSourcesContainerEl.innerHTML = renderDataSourcesHtml() + renderWordPressDataSourcesHtml();
   }
   await loadDashboardData();
 }
@@ -130,7 +131,7 @@ if (typeof document !== 'undefined') {
 function setupVersionBadge(): void {
   const badgeEl = document.getElementById('dashboardVersion');
   if (badgeEl) {
-    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.5';
+    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.6';
     badgeEl.textContent = `v${ver}`;
   }
 }

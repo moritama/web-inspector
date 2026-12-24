@@ -111,6 +111,7 @@ export const TEST_PAGES = [
   { path: '/ec-stores', label: 'ホステッドEC STORES（Rails の csrf-param あり）' },
   { path: '/ec-links-only', label: 'ホステッドEC 店へのリンクだけ（陰性）' },
   { path: '/ec-lookalike', label: 'ホステッドEC 似たドメインだけ（陰性）' },
+  { path: '/wp-plugins', label: 'WordPress プラグインの版の推定（ハッシュ・時刻・同梱ライブラリを版にしない）' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -1611,6 +1612,64 @@ export function createRequestHandler(options) {
   <script src="https://ssl.google-analytics.com/ga.js"></script>
 </body>
 </html>`);
+  }
+
+  // --- /wp-plugins (v1.8.6 T01: WordPress プラグイン・テーマの版の推定) ---
+  if (pathname === '/wp-plugins') {
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.writeHead(200);
+    return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>WordPress プラグインの版の推定 (/wp-plugins)</title>
+  <meta name="generator" content="WordPress 7.1.5">
+  <link rel="stylesheet" href="/wp-content/plugins/wpi-hash-build/build/b.css?ver=24.3.1">
+  <link rel="stylesheet" href="/wp-content/plugins/wpi-many-candidates/colorbox/colorbox.css?ver=7.1.5">
+  <link rel="stylesheet" href="/wp-content/plugins/wpi-many-candidates/a.css?ver=1.0.0">
+  <link rel="stylesheet" href="/wp-content/themes/wpi-theme/style.css?ver=3.2.0">
+</head>
+<body>
+  <main>
+    <h1>WordPress プラグインの版の推定 (/wp-plugins)</h1>
+    <p>WordPress 本体 7.1.5 とプラグイン・テーマの <code>?ver=</code> からの版推定を確認するページです（外部通信なし）。</p>
+    <h2>期待する結果</h2>
+    <ul>
+      <li><code>wpi-hash-build</code>: 推定 <code>24.3.1</code>（ハッシュ <code>6cd6345c25ad7329ab4f</code> は除外）</li>
+      <li><code>wpi-bundled-lib</code>: 推定 <code>2.3.1</code>（<code>lib/</code> 配下の <code>11.0.5</code> は除外）</li>
+      <li><code>wpi-vendor-lib</code>: 推定 <code>1.133.1</code>（<code>vendor/</code> 配下の <code>14.0.6</code> は除外）</li>
+      <li><code>wpi-timestamp</code>: 版不明（UNIX 時刻 <code>1797402700</code> は除外）</li>
+      <li><code>wpi-build-number</code>: 版不明（ビルド番号 <code>894</code> は除外）</li>
+      <li><code>wpi-many-candidates</code>: 版不明・候補 <code>1.0.0</code>・<code>1.3.9</code>・<code>4.0.1</code>（本体の版 <code>7.1.5</code> は除外）</li>
+      <li><code>wpi-v-prefix</code>: 推定 <code>v1.2</code></li>
+      <li><code>wpi-no-ver</code>: 版不明</li>
+      <li>テーマ <code>wpi-theme</code>: 推定 <code>3.2.0</code></li>
+      <li><code>contact-form-7</code>: 推定 <code>5.3.1</code>（要確認）</li>
+      <li><code>elementor</code>: 版不明（版不明のため照合できません）</li>
+    </ul>
+  </main>
+  <script src="/wp-includes/js/wp-embed.min.js?ver=7.1.5"></script>
+  <script src="/wp-content/plugins/wpi-hash-build/build/a.js?ver=6cd6345c25ad7329ab4f"></script>
+  <script src="/wp-content/plugins/wpi-bundled-lib/lib/swiper.min.js?ver=11.0.5"></script>
+  <script src="/wp-content/plugins/wpi-bundled-lib/js/foo.js?ver=2.3.1"></script>
+  <script src="/wp-content/plugins/wpi-vendor-lib/vendor/x/swiper.js?ver=14.0.6"></script>
+  <script src="/wp-content/plugins/wpi-vendor-lib/build/s.js?ver=1.133.1"></script>
+  <script src="/wp-content/plugins/wpi-timestamp/app.js?ver=1797402700"></script>
+  <script src="/wp-content/plugins/wpi-build-number/lazysizes.min.js?ver=894"></script>
+  <script src="/wp-content/plugins/wpi-many-candidates/b.js?ver=1.3.9"></script>
+  <script src="/wp-content/plugins/wpi-many-candidates/c.js?ver=4.0.1"></script>
+  <script src="/wp-content/plugins/wpi-v-prefix/popup.js?ver=v1.2"></script>
+  <script src="/wp-content/plugins/wpi-no-ver/x.js"></script>
+  <script src="/wp-content/plugins/contact-form-7/includes/js/index.js?ver=5.3.1"></script>
+  <script src="/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=1703232000"></script>
+</body>
+</html>`);
+  }
+  if (pathname.startsWith('/wp-content/') || pathname.startsWith('/wp-includes/')) {
+    const isCss = pathname.endsWith('.css');
+    res.setHeader('Content-Type', isCss ? 'text/css; charset=UTF-8' : 'text/javascript; charset=UTF-8');
+    res.writeHead(200);
+    return res.end('');
   }
 
   // --- 20. /snapshots/<site> (v1.7.1 T06: 取得済みスナップショットのローカル配信) ---

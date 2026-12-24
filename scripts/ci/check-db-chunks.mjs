@@ -17,6 +17,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 const HEX64_RE = /^[0-9a-f]{64}$/i;
+const ID22_RE = /^[A-Za-z0-9_-]{22}$/;
 
 /**
  * DB（JSON を読んだ値）から印を返す。
@@ -37,6 +38,41 @@ export function extractDbMarkers(db) {
   }
   if (typeof integrity.distroDigest === 'string' && HEX64_RE.test(integrity.distroDigest)) {
     markers.push(integrity.distroDigest);
+  }
+  return Array.from(new Set(markers));
+}
+
+/**
+ * WordPress プラグイン脆弱性データ（JSON を読んだ値）からチャンク混入検知用の印を返す。
+ * digest（64 桁の 16 進）および先頭・末尾 slug の先頭レコード id（22 文字）を抽出する。
+ * @param {unknown} data
+ * @returns {string[]}
+ */
+export function extractWordPressDataMarkers(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return [];
+  const obj = /** @type {Record<string, unknown>} */ (data);
+  const markers = [];
+  if (typeof obj.digest === 'string' && HEX64_RE.test(obj.digest)) {
+    markers.push(obj.digest);
+  }
+  if (obj.plugins && typeof obj.plugins === 'object' && !Array.isArray(obj.plugins)) {
+    const plugins = /** @type {Record<string, unknown>} */ (obj.plugins);
+    const slugs = Object.keys(plugins);
+    const pickFirstId = (slug) => {
+      const recs = plugins[slug];
+      if (Array.isArray(recs) && recs.length > 0 && Array.isArray(recs[0])) {
+        const id = recs[0][0];
+        if (typeof id === 'string' && ID22_RE.test(id)) {
+          markers.push(id);
+        }
+      }
+    };
+    if (slugs.length > 0) {
+      pickFirstId(slugs[0]);
+      if (slugs.length > 1) {
+        pickFirstId(slugs[slugs.length - 1]);
+      }
+    }
   }
   return Array.from(new Set(markers));
 }
@@ -170,6 +206,7 @@ export function collectReachableChunks(distDir, entry) {
  * @property {boolean} expectDb
  * @property {string[]} chunks
  * @property {string[]} dbChunks
+ * @property {string[]} wpChunks
  * @property {boolean} ok
  * @property {string} reason
  */
@@ -182,8 +219,9 @@ export function collectReachableChunks(distDir, entry) {
  */
 
 /**
- * options.distDir 既定は <repo>/dist、options.dbPath 既定は <repo>/src/detection/advisory-db.json。
- * @param {{ distDir?: string, dbPath?: string }} [options]
+ * options.distDir 既定は <repo>/dist、options.dbPath 既定は <repo>/src/detection/advisory-db.json、
+ * options.wpDataPath 既定は <distDir>/data/wordpress-plugins.json。
+ * @param {{ distDir?: string, dbPath?: string, wpDataPath?: string }} [options]
  * @returns {CheckResult}
  */
 export function checkDbChunks(options = {}) {
@@ -193,6 +231,9 @@ export function checkDbChunks(options = {}) {
   const dbPath = options?.dbPath
     ? path.resolve(options.dbPath)
     : path.join(REPO_ROOT, 'src', 'detection', 'advisory-db.json');
+  const wpDataPath = options?.wpDataPath
+    ? path.resolve(options.wpDataPath)
+    : path.join(distDir, 'data', 'wordpress-plugins.json');
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     return {
@@ -230,6 +271,34 @@ export function checkDbChunks(options = {}) {
     };
   }
 
+  if (!fs.existsSync(wpDataPath) || !fs.statSync(wpDataPath).isFile()) {
+    return {
+      ok: false,
+      reason: `WordPress 用データファイル (wordpress-plugins.json) が存在しません: ${wpDataPath}`,
+      entries: [],
+    };
+  }
+
+  let wpJson;
+  try {
+    wpJson = JSON.parse(fs.readFileSync(wpDataPath, 'utf-8'));
+  } catch (err) {
+    return {
+      ok: false,
+      reason: `WordPress 用データファイル (wordpress-plugins.json) を JSON として解析できませんでした: ${wpDataPath}`,
+      entries: [],
+    };
+  }
+
+  const wpMarkers = extractWordPressDataMarkers(wpJson);
+  if (wpMarkers.length === 0) {
+    return {
+      ok: false,
+      reason: `WordPress 用データファイル (wordpress-plugins.json) から印が取得できませんでした: ${wpDataPath}`,
+      entries: [],
+    };
+  }
+
   const entryConfigs = [
     { entry: 'popup.html', expectDb: false },
     { entry: 'dashboard.html', expectDb: false },
@@ -247,6 +316,7 @@ export function checkDbChunks(options = {}) {
         expectDb: cfg.expectDb,
         chunks: [],
         dbChunks: [],
+        wpChunks: [],
         ok: false,
         reason: `入口ファイルが存在しません: ${cfg.entry}`,
       });
@@ -260,6 +330,7 @@ export function checkDbChunks(options = {}) {
         expectDb: cfg.expectDb,
         chunks,
         dbChunks: [],
+        wpChunks: [],
         ok: false,
         reason: `${cfg.entry} から参照されているチャンクが存在しません: ${missing.join(', ')}`,
       });
@@ -267,6 +338,7 @@ export function checkDbChunks(options = {}) {
     }
 
     const dbChunks = [];
+    const wpChunks = [];
     for (const chunkRel of chunks) {
       const chunkAbs = path.resolve(distDir, ...chunkRel.split('/'));
       try {
@@ -274,34 +346,37 @@ export function checkDbChunks(options = {}) {
         if (markers.some((m) => content.includes(m))) {
           dbChunks.push(chunkRel);
         }
+        if (wpMarkers.some((m) => content.includes(m))) {
+          wpChunks.push(chunkRel);
+        }
       } catch (err) {
         // read error
       }
     }
 
-    let ok = false;
-    let reason = '';
+    const reasons = [];
     if (!cfg.expectDb) {
-      if (dbChunks.length === 0) {
-        ok = true;
-      } else {
-        ok = false;
-        reason = `${cfg.entry} からたどったチャンクに DB があります: ${dbChunks.join(', ')}`;
+      if (dbChunks.length > 0) {
+        reasons.push(`${cfg.entry} からたどったチャンクに DB があります: ${dbChunks.join(', ')}`);
       }
     } else {
-      if (dbChunks.length > 0) {
-        ok = true;
-      } else {
-        ok = false;
-        reason = `${cfg.entry} からたどったチャンクに DB が見つかりません`;
+      if (dbChunks.length === 0) {
+        reasons.push(`${cfg.entry} からたどったチャンクに DB が見つかりません`);
       }
     }
+    if (wpChunks.length > 0) {
+      reasons.push(`${cfg.entry} からたどったチャンクに WordPress 用のデータがあります: ${wpChunks.join(', ')}`);
+    }
+
+    const ok = reasons.length === 0;
+    const reason = reasons.join('; ');
 
     entries.push({
       entry: cfg.entry,
       expectDb: cfg.expectDb,
       chunks,
       dbChunks,
+      wpChunks,
       ok,
       reason,
     });
@@ -330,6 +405,8 @@ function parseArgs(args) {
       options.distDir = path.resolve(args[++i]);
     } else if (args[i] === '--db' && i + 1 < args.length) {
       options.dbPath = path.resolve(args[++i]);
+    } else if (args[i] === '--wp' && i + 1 < args.length) {
+      options.wpDataPath = path.resolve(args[++i]);
     }
   }
   return options;
@@ -355,7 +432,7 @@ function main() {
     const swEntry = res.entries.find((e) => e.entry === 'background/service-worker.js');
     const swChunks = swEntry ? swEntry.dbChunks.join(', ') : 'unknown';
     console.log(
-      `[db-chunks] OK: popup.html と dashboard.html に DB はありません。service worker: ${swChunks}`
+      `[db-chunks] OK: popup.html と dashboard.html に DB はありません。service worker: ${swChunks}。WordPress 用データも JS チャンクに未混入です`
     );
     process.exit(0);
   } else {

@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DetectionEngine } from '../src/detection/engine';
 import { ALL_TECHNOLOGY_RULES } from '../src/detection/rules';
-import { DomSignals, NetworkSignals } from '../src/shared/types';
+import { DomSignals, NetworkSignals, WpExtensionInfo } from '../src/shared/types';
 
 describe('DetectionEngine', () => {
   const engine = new DetectionEngine();
@@ -2312,11 +2312,17 @@ describe('DetectionEngine', () => {
         expect(wp?.instances?.[0].version).toBe('6.4.3');
 
         // プラグインとテーマの一覧が取得されていること
-        expect(wp?.wpPlugins).toEqual([
-          { name: 'contact-form-7', version: '5.8.7' },
-          { name: 'akismet', version: '5.3' },
+        // v1.8.6 T01（H1〜H3）: 版は推定（versionStatus: 'estimated'）になる。候補は 1 種類なので持たない
+        const pick = (list: WpExtensionInfo[] | undefined) =>
+          (list ?? []).map((e) => ({ name: e.name, version: e.version, versionStatus: e.versionStatus }));
+        expect(pick(wp?.wpPlugins)).toEqual([
+          { name: 'contact-form-7', version: '5.8.7', versionStatus: 'estimated' },
+          { name: 'akismet', version: '5.3', versionStatus: 'estimated' },
         ]);
-        expect(wp?.wpThemes).toEqual([{ name: 'twentytwentyfour', version: '1.0' }]);
+        expect(pick(wp?.wpThemes)).toEqual([{ name: 'twentytwentyfour', version: '1.0', versionStatus: 'estimated' }]);
+        for (const e of [...(wp?.wpPlugins ?? []), ...(wp?.wpThemes ?? [])]) {
+          expect((e.versionCandidates ?? []).filter((c) => c !== e.version)).toEqual([]);
+        }
 
         // 同じ根拠が 2 回出ていないこと & クエリ (?ver=...) が除去されていること
         const evKeys = wp!.evidence.map((e) => `${e.type}:${e.value}`);

@@ -49,6 +49,9 @@ jobs:
       - name: Verify curated advisories against NVD snapshot
         run: npm run advisories:verify-nvd
 
+      - name: Check WordPress plugin vulnerability data
+        run: node scripts/advisories/wordpress-plugins.mjs --check
+
       - name: Run Test Suite (Typecheck, Link Check, Vitest)
         run: npm test
 

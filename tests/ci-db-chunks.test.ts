@@ -24,6 +24,9 @@ import { REPO_ROOT } from './helpers/release-version';
 
 const SCRIPT = path.join(REPO_ROOT, 'scripts', 'ci', 'check-db-chunks.mjs');
 const CI_YML_PATH = path.join(REPO_ROOT, '.github', 'workflows', 'ci.yml');
+/** v1.8.6 T02: WordPress 用のデータの固定データ（ビルドは環境変数 WORDPRESS_PLUGINS_DATA でこれを使う） */
+const WP_FIXTURE = path.join(REPO_ROOT, 'tests', 'fixtures', 'wordpress', 'plugins.fixture.json');
+const WP_ENV = 'WORDPRESS_PLUGINS_DATA';
 
 interface EntryResult {
   entry: string;
@@ -136,6 +139,8 @@ function makeDist(files: Record<string, string | ((m: { digest: string; distroDi
     'assets/shared-b.js': 'function s(t){return t}export{s};\n',
     'assets/db-c.js': (m) => dbChunkSource(m.digest, opts.distro === false ? undefined : m.distroDigest),
     'background/service-worker.js': 'import{D as d}from"../assets/db-c.js";import{s as x}from"../assets/shared-b.js";x(d);\n',
+    // v1.8.6 T02: check-db-chunks は dist/data/wordpress-plugins.json があることも確かめる（合格する形に足す）
+    'data/wordpress-plugins.json': fs.readFileSync(WP_FIXTURE, 'utf-8'),
   };
   const all = { ...defaults, ...files };
   for (const [rel, content] of Object.entries(all)) {
@@ -549,7 +554,11 @@ describe('T02 H8 / §4.2: ci.yml', () => {
 
 describe('T02 H8 / §4.2: 実際のビルドの出力で確かめる（受け入れ）', () => {
   let outDir = '';
+  let savedWpEnv: string | undefined;
   beforeAll(async () => {
+    // v1.8.6 T02: ビルドは WordPress 用のデータが要る。テストは固定データを使う（data/advisories/wordpress/plugins.json に頼らない）
+    savedWpEnv = process.env[WP_ENV];
+    process.env[WP_ENV] = WP_FIXTURE;
     outDir = path.join(makeTemp('db-chunks-build-'), 'dist');
     await build({
       configFile: path.join(REPO_ROOT, 'vite.config.ts'),
@@ -558,6 +567,10 @@ describe('T02 H8 / §4.2: 実際のビルドの出力で確かめる（受け入
       build: { outDir, emptyOutDir: true },
     });
   }, 300_000);
+  afterAll(() => {
+    if (savedWpEnv === undefined) delete process.env[WP_ENV];
+    else process.env[WP_ENV] = savedWpEnv;
+  });
 
   it('ビルドの出力に popup.html・dashboard.html・service worker があること（前提）', () => {
     for (const rel of ['popup.html', 'dashboard.html', path.join('background', 'service-worker.js')]) {

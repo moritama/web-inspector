@@ -19,9 +19,10 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 /** G7 サイズ上限定義 (バイト単位: 1 MiB = 1024 * 1024 バイト) */
 export const SIZE_LIMITS = {
-  advisoryDb: 2 * 1024 * 1024, // 2 MiB
-  dist: 3 * 1024 * 1024,       // 3 MiB
-  distro: 800 * 1024,          // 800 KiB (v1.8.1 T05 / H8)
+  advisoryDb: 2 * 1024 * 1024,      // 2 MiB
+  dist: 3 * 1024 * 1024,            // 3 MiB
+  distro: 800 * 1024,               // 800 KiB (v1.8.1 T05 / H8)
+  wordpressPlugins: 8 * 1024 * 1024, // 8 MiB (v1.8.6 T02 / H6)
 };
 
 /** 警告しきい値の比率 (80%) */
@@ -167,11 +168,11 @@ export function measureDirBytes(dir) {
 
 /**
  * DB および dist ディレクトリのサイズを検証する。
- * @param {{ advisoryDbPath?: string, distDir?: string }} [options]
+ * @param {{ advisoryDbPath?: string, distDir?: string, wordpressDataPath?: string }} [options]
  * @returns {{
  *   ok: boolean,
  *   results: Array<{
- *     target: 'advisoryDb' | 'dist' | 'distro',
+ *     target: 'advisoryDb' | 'dist' | 'distro' | 'wordpressPlugins',
  *     path: string,
  *     bytes: number | null,
  *     fileBytes?: number | null,
@@ -187,8 +188,12 @@ export function checkSizes(options = {}) {
   const distDir = options.distDir
     ? path.resolve(options.distDir)
     : path.join(REPO_ROOT, 'dist');
+  const distWpPath = path.join(distDir, 'data', 'wordpress-plugins.json');
+  const wordpressDataPath = options.wordpressDataPath
+    ? path.resolve(options.wordpressDataPath)
+    : distWpPath;
 
-  /** @type {Array<{ target: 'advisoryDb' | 'dist' | 'distro', path: string, bytes: number | null, fileBytes?: number | null, limit: number, level: 'ok' | 'warn' | 'fail' }>} */
+  /** @type {Array<{ target: 'advisoryDb' | 'dist' | 'distro' | 'wordpressPlugins', path: string, bytes: number | null, fileBytes?: number | null, limit: number, level: 'ok' | 'warn' | 'fail' }>} */
   const results = [];
 
   // 1. 同梱 DB のサイズ検査
@@ -240,9 +245,12 @@ export function checkSizes(options = {}) {
     });
   }
 
-  // 2. dist ディレクトリのサイズ検査
+  // 2. dist ディレクトリのサイズ検査（dist 内の data/wordpress-plugins.json は別枠で判定するため除く）
   if (fs.existsSync(distDir) && fs.statSync(distDir).isDirectory()) {
-    const bytes = measureDirBytes(distDir);
+    let bytes = measureDirBytes(distDir);
+    if (fs.existsSync(distWpPath) && fs.statSync(distWpPath).isFile()) {
+      bytes -= fs.statSync(distWpPath).size;
+    }
     const level = classifySize(bytes, SIZE_LIMITS.dist);
     results.push({
       target: 'dist',
@@ -261,6 +269,18 @@ export function checkSizes(options = {}) {
     });
   }
 
+  // 3. WordPress プラグイン脆弱性データのサイズ検査（存在する場合のみ判定）
+  if (fs.existsSync(wordpressDataPath) && fs.statSync(wordpressDataPath).isFile()) {
+    const wpBytes = fs.statSync(wordpressDataPath).size;
+    results.push({
+      target: 'wordpressPlugins',
+      path: wordpressDataPath,
+      bytes: wpBytes,
+      limit: SIZE_LIMITS.wordpressPlugins,
+      level: classifySize(wpBytes, SIZE_LIMITS.wordpressPlugins),
+    });
+  }
+
   const ok = results.every((r) => r.level !== 'fail');
   return { ok, results };
 }
@@ -268,7 +288,7 @@ export function checkSizes(options = {}) {
 /**
  * CLI コマンドライン引数をパースする
  * @param {string[]} args
- * @returns {{ advisoryDbPath?: string, distDir?: string, baseDbPath?: string, mdPath?: string }}
+ * @returns {{ advisoryDbPath?: string, distDir?: string, baseDbPath?: string, mdPath?: string, wordpressDataPath?: string }}
  */
 function parseArgs(args) {
   const options = {};
@@ -281,6 +301,8 @@ function parseArgs(args) {
       options.baseDbPath = path.resolve(args[++i]);
     } else if (args[i] === '--md' && i + 1 < args.length) {
       options.mdPath = path.resolve(args[++i]);
+    } else if (args[i] === '--wp' && i + 1 < args.length) {
+      options.wordpressDataPath = path.resolve(args[++i]);
     }
   }
   return options;
@@ -325,6 +347,10 @@ function main() {
         console.log(`[${res.target}] OK: ${sizeInfo} (上限: ${res.limit} bytes)`);
       }
     }
+  }
+
+  if (!report.results.some((r) => r.target === 'wordpressPlugins')) {
+    console.log('[wordpressPlugins] WordPress 用のデータがありません（大きさの判定はしません）');
   }
 
   if (options.mdPath) {

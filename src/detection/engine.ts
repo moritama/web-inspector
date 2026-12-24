@@ -96,16 +96,68 @@ function isWordPressBundledThirdPartyAsset(url: string): boolean {
   );
 }
 
+/** WordPress プラグイン・テーマ配下の同梱ライブラリ用フォルダ名（規則 5） */
+const WP_BUNDLED_VENDOR_DIRS = new Set([
+  'lib',
+  'libs',
+  'library',
+  'libraries',
+  'vendor',
+  'vendors',
+  'node_modules',
+  'third-party',
+  'bower_components',
+]);
+
 /**
- * DOM シグナル内のアセット URL 群から WordPress のプラグインおよびテーマの名前と ver パラメータを収集する (v1.7.1 T09 / K)
+ * WordPress プラグイン・テーマの ?ver= がバージョン番号らしい形かを判定する（規則 1〜3）
  */
-export function extractWordPressExtensions(dom?: DomSignals): {
+function isWpExtensionVersionShaped(v: string): boolean {
+  // 規則 1: 点で区切った数字（点を 1 つ以上）。v 1 文字の接頭辞と、末尾のプレリリースの印は許す
+  if (!/^v?\d+(?:\.\d+)+(?:[-_.+]?(?:alpha|beta|rc|dev|pre|pl|p|a|b)\.?\d*)?$/i.test(v)) {
+    return false;
+  }
+  // 規則 2: 点を含まない数字だけ
+  if (/^\d+$/.test(v)) {
+    return false;
+  }
+  // 規則 3: 先頭の数字が 8 桁以上
+  if (/^v?\d{8,}/i.test(v)) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * /plugins/<slug>/ または /themes/<slug>/ より後ろのフォルダ名が同梱ライブラリ置き場に当たるかを判定する（規則 5）
+ */
+function isWpBundledVendorDirPath(cleanPath: string, restStartIndex: number): boolean {
+  const rest = cleanPath.slice(restStartIndex);
+  const segments = rest.split('/');
+  if (segments.length <= 1) {
+    return false;
+  }
+  // 最後の要素（ファイル名）を除いたフォルダ名のみを検査する
+  return segments.slice(0, -1).some((seg) => WP_BUNDLED_VENDOR_DIRS.has(seg.toLowerCase()));
+}
+
+interface WpExtensionCollectorEntry {
+  /** 最初に見つかった slug の綴り */
+  name: string;
+  /** 見つかった順の ver 値 → 全出現が規則 5 に当たるなら true */
+  verMap: Map<string, boolean>;
+}
+
+/**
+ * DOM シグナル内のアセット URL 群から WordPress のプラグインおよびテーマの名前を収集し、版を推定する (v1.7.1 T09 / K, v1.8.6 T01)
+ */
+export function extractWordPressExtensions(
+  dom?: DomSignals,
+  coreVersion?: string | null
+): {
   wpPlugins: WpExtensionInfo[];
   wpThemes: WpExtensionInfo[];
 } {
-  const pluginsMap = new Map<string, string | null>();
-  const themesMap = new Map<string, string | null>();
-
   if (!dom) {
     return { wpPlugins: [], wpThemes: [] };
   }
@@ -132,38 +184,126 @@ export function extractWordPressExtensions(dom?: DomSignals): {
     }
   };
 
+  // 本体の版の集合（引数の coreVersion と /wp-includes/ 配下の ?ver=）
+  const coreVersions = new Set<string>();
+  if (typeof coreVersion === 'string' && coreVersion.trim().length > 0) {
+    coreVersions.add(coreVersion.trim());
+  }
   for (const rawUrl of candidateUrls) {
     if (!rawUrl || typeof rawUrl !== 'string') continue;
-
-    const pluginMatch = rawUrl.match(/\/wp-content\/plugins\/([a-zA-Z0-9._-]+)\//i);
-    if (pluginMatch && pluginMatch[1]) {
-      const slug = pluginMatch[1];
+    if (/\/wp-includes\//i.test(rawUrl) && !isWordPressBundledThirdPartyAsset(rawUrl)) {
       const ver = extractVerParam(rawUrl);
-      const existing = pluginsMap.get(slug);
-      if (existing === undefined || (existing === null && ver !== null)) {
-        pluginsMap.set(slug, ver);
+      if (ver) {
+        coreVersions.add(ver);
       }
     }
+  }
+  // プレリリース表記（例: 7.2-beta4-65314）は末尾のビルド番号を落とした版も本体の版に加える
+  for (const v of Array.from(coreVersions)) {
+    const preMatch = v.match(/^(\d+(?:\.\d+)*-(?:alpha|beta|rc)\d*)-\d+$/i);
+    if (preMatch && preMatch[1]) {
+      coreVersions.add(preMatch[1]);
+    }
+  }
 
-    const themeMatch = rawUrl.match(/\/wp-content\/themes\/([a-zA-Z0-9._-]+)\//i);
-    if (themeMatch && themeMatch[1]) {
-      const slug = themeMatch[1];
-      const ver = extractVerParam(rawUrl);
-      const existing = themesMap.get(slug);
-      if (existing === undefined || (existing === null && ver !== null)) {
-        themesMap.set(slug, ver);
+  const pluginsMap = new Map<string, WpExtensionCollectorEntry>();
+  const themesMap = new Map<string, WpExtensionCollectorEntry>();
+
+  const collectExtensionUrl = (
+    rawUrl: string,
+    cleanPath: string,
+    regex: RegExp,
+    targetMap: Map<string, WpExtensionCollectorEntry>
+  ): void => {
+    const match = cleanPath.match(regex);
+    if (!match || !match[1] || match.index === undefined) return;
+    const slug = match[1];
+    const key = slug.toLowerCase();
+    let entry = targetMap.get(key);
+    if (!entry) {
+      entry = { name: slug, verMap: new Map<string, boolean>() };
+      targetMap.set(key, entry);
+    }
+    const ver = extractVerParam(rawUrl);
+    if (ver === null) return;
+    const isRule5 = isWpBundledVendorDirPath(cleanPath, match.index + match[0].length);
+    if (!entry.verMap.has(ver)) {
+      entry.verMap.set(ver, isRule5);
+    } else if (!isRule5) {
+      // 同じ値が規則 5 に当たらない URL でも見つかった場合は除外しない
+      entry.verMap.set(ver, false);
+    }
+  };
+
+  for (const rawUrl of candidateUrls) {
+    if (!rawUrl || typeof rawUrl !== 'string') continue;
+    const cleanPath = rawUrl.split(/[?#]/, 1)[0];
+    collectExtensionUrl(rawUrl, cleanPath, /\/wp-content\/plugins\/([a-zA-Z0-9._-]+)\//i, pluginsMap);
+    collectExtensionUrl(rawUrl, cleanPath, /\/wp-content\/themes\/([a-zA-Z0-9._-]+)\//i, themesMap);
+  }
+
+  // 規則 6: 本体の版が 1 つも分からないときだけ、2 つ以上の slug が共通で持つ値を除く
+  const sharedValuesWhenCoreUnknown = new Set<string>();
+  if (coreVersions.size === 0) {
+    const valueSlugCounts = new Map<string, number>();
+    const countMapSlugs = (map: Map<string, WpExtensionCollectorEntry>): void => {
+      for (const entry of map.values()) {
+        for (const [ver, isRule5] of entry.verMap.entries()) {
+          if (!isRule5 && isWpExtensionVersionShaped(ver)) {
+            valueSlugCounts.set(ver, (valueSlugCounts.get(ver) ?? 0) + 1);
+          }
+        }
+      }
+    };
+    countMapSlugs(pluginsMap);
+    countMapSlugs(themesMap);
+    for (const [ver, count] of valueSlugCounts.entries()) {
+      if (count >= 2) {
+        sharedValuesWhenCoreUnknown.add(ver);
       }
     }
   }
 
-  const wpPlugins: WpExtensionInfo[] = Array.from(pluginsMap.entries()).map(([name, version]) =>
-    version ? { name, version } : { name }
-  );
-  const wpThemes: WpExtensionInfo[] = Array.from(themesMap.entries()).map(([name, version]) =>
-    version ? { name, version } : { name }
-  );
+  const finalizeExtensions = (map: Map<string, WpExtensionCollectorEntry>): WpExtensionInfo[] => {
+    const result: WpExtensionInfo[] = [];
+    for (const entry of map.values()) {
+      const remaining: string[] = [];
+      for (const [ver, isRule5] of entry.verMap.entries()) {
+        if (
+          isWpExtensionVersionShaped(ver) &&
+          !isRule5 &&
+          !coreVersions.has(ver) &&
+          !sharedValuesWhenCoreUnknown.has(ver)
+        ) {
+          remaining.push(ver);
+        }
+      }
+      if (remaining.length === 1) {
+        result.push({
+          name: entry.name,
+          version: remaining[0],
+          versionStatus: 'estimated',
+        });
+      } else if (remaining.length >= 2) {
+        result.push({
+          name: entry.name,
+          versionStatus: 'unknown',
+          versionCandidates: remaining.slice(0, 5),
+        });
+      } else {
+        result.push({
+          name: entry.name,
+          versionStatus: 'unknown',
+        });
+      }
+    }
+    return result;
+  };
 
-  return { wpPlugins, wpThemes };
+  return {
+    wpPlugins: finalizeExtensions(pluginsMap),
+    wpThemes: finalizeExtensions(themesMap),
+  };
 }
 
 /**
@@ -1003,10 +1143,10 @@ export class DetectionEngine {
           ? affectedInstance.advisoryStatusLabel
           : (primaryInstance?.advisoryStatusLabel ?? offlineResult.advisoryStatusLabel);
 
-        // WordPress の場合はプラグインとテーマの一覧を収集して付与 (v1.7.1 T09 / K)
+        // WordPress の場合はプラグインとテーマの一覧を収集して付与 (v1.7.1 T09 / K, v1.8.6 T01)
         const wpExt =
           rule.id === 'wordpress'
-            ? extractWordPressExtensions(input.dom)
+            ? extractWordPressExtensions(input.dom, primaryVersion)
             : { wpPlugins: [], wpThemes: [] };
 
         results.push({

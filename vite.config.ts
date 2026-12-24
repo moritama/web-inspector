@@ -1,4 +1,5 @@
 /// <reference types="vitest" />
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { build, defineConfig, type InlineConfig, type Plugin } from 'vite';
 
@@ -40,8 +41,39 @@ function contentScriptIifePlugin(): Plugin {
   };
 }
 
+/** WordPress プラグイン脆弱性データを dist/data/wordpress-plugins.json にそのまま出力する */
+function wordpressPluginsDataPlugin(): Plugin {
+  let rootDir = __dirname;
+  let sourcePath = '';
+  return {
+    name: 'web-inspector-wordpress-plugins-data',
+    apply: 'build',
+    configResolved(config) {
+      rootDir = config.root;
+    },
+    buildStart() {
+      const override = process.env.WORDPRESS_PLUGINS_DATA;
+      sourcePath = override
+        ? resolve(rootDir, override)
+        : resolve(rootDir, 'data', 'advisories', 'wordpress', 'plugins.json');
+      if (!existsSync(sourcePath)) {
+        this.error(
+          `WordPress プラグイン脆弱性データが見つかりません: ${sourcePath} (環境変数 WORDPRESS_PLUGINS_DATA で代替ファイルを指定できます)`
+        );
+      }
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'data/wordpress-plugins.json',
+        source: readFileSync(sourcePath),
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [contentScriptIifePlugin()],
+  plugins: [contentScriptIifePlugin(), wordpressPluginsDataPlugin()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

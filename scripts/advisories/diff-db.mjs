@@ -26,6 +26,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { diffWordPressData, mergeClassification, renderWordPressDiffMarkdown } from './diff-wordpress.mjs';
 import { PATHS } from './lib/util.mjs';
 
 function indexDb(db) {
@@ -150,6 +151,27 @@ function parseArgs(argv) {
   return a;
 }
 
+/**
+ * WordPress 用データ JSON を任意で読み込む（不在・解析失敗時は null 扱い）。
+ * @param {unknown} filePath
+ * @returns {{ data: any, bytes: number | undefined }}
+ */
+function readOptionalWp(filePath) {
+  if (typeof filePath !== 'string' || filePath.length === 0) {
+    return { data: null, bytes: undefined };
+  }
+  try {
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+      return { data: null, bytes: undefined };
+    }
+    const text = fs.readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(text);
+    return { data, bytes: Buffer.byteLength(text, 'utf-8') };
+  } catch {
+    return { data: null, bytes: undefined };
+  }
+}
+
 function main() {
   const args = parseArgs(process.argv);
   let baseText;
@@ -167,12 +189,35 @@ function main() {
     headSize: headText.length,
     refreshDays: args['refresh-days'] ? Number(args['refresh-days']) : 0,
   });
-  const md = renderMarkdown(d);
+
+  const hasWpArgs =
+    args['wp-base'] !== undefined ||
+    args['wp-head'] !== undefined ||
+    args['wp-fetch-failed'] !== undefined;
+
+  let classification = d.classification;
+  let md = renderMarkdown(d);
+  let jsonOut = d;
+
+  if (hasWpArgs) {
+    const wpBase = readOptionalWp(args['wp-base']);
+    const wpHead = readOptionalWp(args['wp-head']);
+    const fetchFailed = args['wp-fetch-failed'] === 'true';
+    const wpDiff = diffWordPressData(wpBase.data, wpHead.data, {
+      baseBytes: wpBase.bytes,
+      headBytes: wpHead.bytes,
+      fetchFailed,
+    });
+    classification = mergeClassification(d.classification, wpDiff.classification);
+    md = `${renderMarkdown({ ...d, classification })}\n${renderWordPressDiffMarkdown(wpDiff)}`;
+    jsonOut = { ...d, classification, wordpress: wpDiff };
+  }
+
   if (args.md) fs.writeFileSync(args.md, md, 'utf-8');
-  if (args.json) fs.writeFileSync(args.json, `${JSON.stringify(d, null, 2)}\n`, 'utf-8');
+  if (args.json) fs.writeFileSync(args.json, `${JSON.stringify(jsonOut, null, 2)}\n`, 'utf-8');
   if (!args.md) process.stdout.write(md);
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `classification=${d.classification}\n`);
-  console.error(`[diff-db] classification=${d.classification}`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `classification=${classification}\n`);
+  console.error(`[diff-db] classification=${classification}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

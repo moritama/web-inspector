@@ -1,7 +1,9 @@
 /**
  * Web Technology & Security Inspector
- * 同梱データの出典とライセンスの共通定義 (src/shared/data-sources.ts) - v1.8.2 T07 (H9, H11, H12, §5.2, §5.4)
+ * 同梱データの出典とライセンスの共通定義 (src/shared/data-sources.ts) - v1.8.2 T07 (H9, H11, H12, §5.2, §5.4) / v1.8.6 T05 (§4.3)
  */
+
+import wordpressDataNotice from './wordpress-data-notice.json';
 
 export type BundledDataSourceId = 'nvd' | 'ghsa' | 'ubuntu' | 'debian' | 'endoflife' | 'kev' | 'psl';
 
@@ -114,5 +116,85 @@ export const BUNDLED_DATA_SOURCES: readonly BundledDataSource[] = [
     licenseUrl: 'https://mozilla.org/MPL/2.0/',
     contents: 'ドメインの区切りの規則（src/security/psl-rules.generated.ts）',
     modification: '規則を TypeScript の形に変換しています（生成ファイルの先頭に MPL 2.0 の表示を残しています）',
+  },
+] as const;
+
+/**
+ * WordPress プラグイン脆弱性データの著作権表示・許諾文・規約 URL（plugins.json の notice の 1 件分）
+ */
+export interface WordPressNoticeEntry {
+  notice: string;
+  license: string;
+  licenseUrl: string;
+}
+
+/**
+ * WordPress プラグイン脆弱性データの著作権表示一覧（Defiant および MITRE）
+ */
+export interface WordPressDataNotice {
+  defiant: WordPressNoticeEntry;
+  mitre: WordPressNoticeEntry;
+}
+
+/**
+ * src/shared/wordpress-data-notice.json の値（plugins.json の notice の写し。CI が一致を確かめる）
+ */
+export const WORDPRESS_DATA_NOTICE: WordPressDataNotice = wordpressDataNotice;
+
+/**
+ * WordPress プラグイン照合用データソース ID
+ */
+export type WordPressDataSourceId = 'wordfence' | 'mitre';
+
+/**
+ * WordPress プラグイン照合用データソース定義
+ */
+export interface WordPressDataSource {
+  id: WordPressDataSourceId;
+  /** 出典の名前 */
+  name: string;
+  /** 出典の URL（https） */
+  url: string;
+  /** 画面と文書に出すライセンスの表記 */
+  licenseLabel: string;
+  /** 著作権表示（WORDPRESS_DATA_NOTICE の notice） */
+  copyright: string;
+  /** 許諾文の全文（WORDPRESS_DATA_NOTICE の license） */
+  licenseText: string;
+  /** 規約の URL（WORDPRESS_DATA_NOTICE の licenseUrl） */
+  termsUrl: string;
+  /** 同梱しているもの */
+  contents: string;
+  /** 加工の内容 */
+  modification: string;
+}
+
+/**
+ * WordPress プラグインの照合に使うデータの出典一覧（2 種類）
+ */
+export const WORDPRESS_DATA_SOURCES: readonly WordPressDataSource[] = [
+  {
+    id: 'wordfence',
+    name: 'Wordfence Intelligence (Defiant Inc.)',
+    url: 'https://www.wordfence.com/threat-intel/vulnerabilities',
+    licenseLabel: 'Defiant の許諾（記録へのリンク・著作権表示・許諾文を含めることが条件）',
+    copyright: WORDPRESS_DATA_NOTICE.defiant.notice,
+    licenseText: WORDPRESS_DATA_NOTICE.defiant.license,
+    termsUrl: WORDPRESS_DATA_NOTICE.defiant.licenseUrl,
+    contents: 'WordPress のプラグインの脆弱性の記録の ID・CVE・CVSS・影響する版の範囲・修正版（data/wordpress-plugins.json）',
+    modification:
+      'Wordfence Intelligence の脆弱性データフィードから、プラグインの記録だけを選び、記録の ID・CVE・CVSS・影響する版の範囲・修正版を抜き出して加工しています。記録の文章（題名・説明など）は使っていません。加工した内容は Defiant が提供したものではなく、Defiant による承認・推奨を受けたものでもありません',
+  },
+  {
+    id: 'mitre',
+    name: 'CVE (The MITRE Corporation)',
+    url: 'https://www.cve.org/',
+    licenseLabel: 'MITRE の CVE の利用条件（著作権表示と許諾文を含めることが条件）',
+    copyright: WORDPRESS_DATA_NOTICE.mitre.notice,
+    licenseText: WORDPRESS_DATA_NOTICE.mitre.license,
+    termsUrl: WORDPRESS_DATA_NOTICE.mitre.licenseUrl,
+    contents: 'Wordfence Intelligence の記録に含まれる CVE の ID',
+    modification:
+      'Wordfence Intelligence の記録に含まれる CVE の ID だけを使い、「CVE-」を除いた形で持つように加工しています。表示するときに「CVE-」を付け直しています',
   },
 ] as const;

@@ -18,6 +18,11 @@ import {
 import { formatCookieCategory, normalizeCookieCategory } from '../security/cookies';
 import { DetectedTechnology, InspectionReport } from '../shared/types';
 import { sanitizeReportUrls } from '../storage/history';
+import {
+  buildWordfenceRecordUrl,
+  formatWpPluginAssessmentSummary,
+  formatWpPluginMatchText,
+} from '../shared/wp-plugin-display';
 
 /**
  * 複数バージョンインスタンスを持つ技術をインスタンス単位の配列に展開する (v1.7.0 T08 / SPEC-10)
@@ -78,11 +83,11 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
   const BOM = '\uFEFF';
 
   // 1. レポートヘッダーサマリー
-  rows.push([`Web Technology & Security Inspector 調査レポート (v${report.extensionVersion || '1.8.5'})`].map(escapeCsv).join(','));
+  rows.push([`Web Technology & Security Inspector 調査レポート (v${report.extensionVersion || '1.8.6'})`].map(escapeCsv).join(','));
   rows.push(['調査日時', report.inspectedAt].map(escapeCsv).join(','));
   rows.push(['調査対象URL', report.url].map(escapeCsv).join(','));
   rows.push(['ホスト名', report.hostname].map(escapeCsv).join(','));
-  rows.push(['ツールバージョン', report.extensionVersion || '1.8.5'].map(escapeCsv).join(','));
+  rows.push(['ツールバージョン', report.extensionVersion || '1.8.6'].map(escapeCsv).join(','));
   rows.push(['ルールバージョン', report.rulesVersion].map(escapeCsv).join(','));
   rows.push(['脆弱性DBバージョン', formatAdvisoryDbVersion(report.advisoryDatabaseVersion)].map(escapeCsv).join(','));
   rows.push(['HTTPS利用', report.summary.isHttps ? 'はい' : 'いいえ (HTTP)'].map(escapeCsv).join(','));
@@ -255,6 +260,45 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
   }
 
   rows.push('');
+
+  const assessedPlugins = report.technologies.flatMap((t) =>
+    (t.wpPlugins || []).filter((p) => Boolean(p.assessment))
+  );
+  if (assessedPlugins.length > 0) {
+    rows.push(['--- WordPress プラグインの照合（要確認。版はアセットの URL からの推定） ---'].map(escapeCsv).join(','));
+    rows.push(
+      ['プラグイン', '推定した版', '照合の状態', '収録件数', '該当件数', '内訳', '記録へのリンク']
+        .map(escapeCsv)
+        .join(',')
+    );
+    for (const plugin of assessedPlugins) {
+      const assessment = plugin.assessment!;
+      const summary = formatWpPluginAssessmentSummary(plugin) || '';
+      const matched = Array.isArray(assessment.matched) ? assessment.matched : [];
+      const matchParts = matched.map((m) => formatWpPluginMatchText(m));
+      if (assessment.matchedCount > matched.length) {
+        matchParts.push(`ほか ${assessment.matchedCount - matched.length} 件`);
+      }
+      const links = matched
+        .map((m) => buildWordfenceRecordUrl(m.id))
+        .filter((u): u is string => Boolean(u))
+        .join(' | ');
+      rows.push(
+        [
+          plugin.name,
+          plugin.version || '版不明',
+          summary,
+          assessment.recordedCount,
+          assessment.matchedCount,
+          matchParts.join('; '),
+          links,
+        ]
+          .map(escapeCsv)
+          .join(',')
+      );
+    }
+    rows.push('');
+  }
 
   // 3. HTTP・セキュリティ診断結果
   rows.push(['--- セキュリティ設定診断結果 ---'].map(escapeCsv).join(','));

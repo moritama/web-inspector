@@ -54,8 +54,13 @@ import {
   TechnologyInstance,
 } from '../shared/types';
 import { formatAdvisoryRecommendation } from '../detection/advisory';
+import { assessWordPressPlugins, isWordPressPluginData } from '../detection/wordpress-advisory';
+import { createWordPressPluginDataLoader } from '../detection/wordpress-data-loader';
 
-const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.5';
+const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.6';
+
+/** 同梱の WordPress プラグイン脆弱性データローダー（生成時にはグローバルへ触れない） */
+const loadBundledWordPressPluginData = createWordPressPluginDataLoader();
 
 /**
  * キャッシュに保持するヘッダーエントリ構造
@@ -760,6 +765,8 @@ export interface InspectionDependencies {
   saveReport?: (report: InspectionReport) => Promise<void>;
   updateBadge?: (count: number, isWarning: boolean, tabId: number) => void;
   hasWebRequestPermission?: boolean;
+  /** WordPress プラグインの脆弱性データの読み込み（渡さなければ照合しない） */
+  loadWordPressPluginData?: () => Promise<unknown>;
 }
 
 /**
@@ -904,6 +911,28 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     network: networkSignals,
     runtimeVersions: runtimeInfo.versions,
   });
+
+  // 4.1 WordPress のプラグインと同梱データの照合（v1.8.6 T03 / H8・H10・H11。結果は要確認。本体の advisories には足さない）
+  if (deps.loadWordPressPluginData) {
+    const wpTechs = technologies.filter(
+      (t) => Array.isArray(t.wpPlugins) && t.wpPlugins.length > 0
+    );
+    if (wpTechs.length > 0) {
+      let raw: unknown = null;
+      try {
+        raw = await deps.loadWordPressPluginData();
+      } catch {
+        raw = null; // 読み込めなくても調査は続ける（すべて unavailable）
+      }
+      const data = isWordPressPluginData(raw) ? raw : null;
+      for (const t of wpTechs) {
+        t.wpPlugins = assessWordPressPlugins(t.wpPlugins ?? [], data);
+        if (data) {
+          t.wpAdvisoryData = { fetchedAt: data.fetchedAt, notice: data.notice };
+        }
+      }
+    }
+  }
 
   // 5. セキュリティ診断エンジンの実行
   const securityEngine = new SecurityEngine();
@@ -1183,6 +1212,50 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     }
   }
 
+  // 6.0.1 WordPress プラグイン照合の指摘（§5.4・H12。該当のあるプラグインが 1 つ以上あればサイトで 1 件）
+  const matchedWpPlugins = technologies
+    .flatMap((t) => t.wpPlugins || [])
+    .filter((p) => p.assessment && p.assessment.matchedCount > 0);
+  if (matchedWpPlugins.length > 0) {
+    matchedWpPlugins.sort((a, b) => {
+      const aLower = a.name.toLowerCase();
+      const bLower = b.name.toLowerCase();
+      return aLower < bLower ? -1 : aLower > bLower ? 1 : 0;
+    });
+    const pluginCount = matchedWpPlugins.length;
+    const totalMatches = matchedWpPlugins.reduce(
+      (sum, p) => sum + (p.assessment?.matchedCount ?? 0),
+      0
+    );
+    const listedItems = matchedWpPlugins
+      .slice(0, 5)
+      .map((p) => `${p.name} ${p.version || '版不明'}（${p.assessment?.matchedCount ?? 0} 件）`);
+    const extraSuffix = pluginCount > 5 ? `、ほか ${pluginCount - 5} 個` : '';
+    const resourceKey = Array.from(
+      new Set(
+        matchedWpPlugins.map((p) => `${p.name.toLowerCase()}@${p.version ?? 'unknown'}`)
+      )
+    )
+      .sort()
+      .join(',');
+
+    librarySecurityChecks.push({
+      checkId: 'SEC-WP-PLUGIN-CVE',
+      category: 'library-security',
+      name: 'WordPress プラグインの既知の脆弱性（要確認）',
+      status: 'warning',
+      severity: 'low',
+      observed: `アセットの URL から推定した版と同梱データの照合: 該当のあるプラグイン ${pluginCount} 個・該当の総数 ${totalMatches} 件（${listedItems.join('、')}${extraSuffix}）`,
+      description:
+        'プラグインの版はアセットの URL から推定したもので、推定にもとづく判定であり Needs Review です。この結果だけでは脆弱性の有無を断定できません。',
+      recommendation:
+        'WordPress の管理画面でプラグインの版を確かめ、該当する場合は修正版以上に更新してください。内訳と Wordfence の記録へのリンクは、WordPress の技術の詳細にあります。',
+      referenceUrls: [],
+      scope: url,
+      findingId: generateFindingIdFromCheck('SEC-WP-PLUGIN-CVE', url, resourceKey),
+    });
+  }
+
   const allSecurityChecks = [...librarySecurityChecks, ...baseSecurityChecks];
 
   // 6.1 安定ID (FindingId) の付与と許容・除外設定 (FindingException) の照合 (Rev.2.1 IMP-10 / v1.7.0 T10 IMPL-09)
@@ -1358,6 +1431,7 @@ async function runInspection(tabId?: number): Promise<InspectionReport> {
       }
     },
     hasWebRequestPermission: typeof chrome !== 'undefined' && Boolean(chrome.webRequest),
+    loadWordPressPluginData: loadBundledWordPressPluginData,
   });
 }
 

@@ -299,14 +299,74 @@ export interface TechnologyInstance {
   maxCvss?: number | null;
 }
 
+/** WordPress プラグインの照合状態（v1.8.6 T03） */
+export type WpPluginAssessmentStatus =
+  | 'needs-review'
+  | 'no-match'
+  | 'version-unknown'
+  | 'not-covered'
+  | 'unavailable';
+
+/** 該当した脆弱性記録（v1.8.6 T03） */
+export interface WpPluginAdvisoryMatch {
+  /** Wordfence 記録の UUID（36 文字） */
+  id: string;
+  /** CVE-YYYY-N。無ければ null */
+  cve: string | null;
+  /** CVSS スコア。無ければ（データの 0）null */
+  cvss: number | null;
+  /** 修正版の一覧（無ければ空配列） */
+  patchedVersions: string[];
+  /** すべての版が対象か（範囲が * から *） */
+  allVersions: boolean;
+}
+
+/** プラグインごとの照合結果（v1.8.6 T03。項目の名前は固定） */
+export interface WpPluginAssessment {
+  status: WpPluginAssessmentStatus;
+  /** 収録件数（informational を除く） */
+  recordedCount: number;
+  /** 該当の総数 */
+  matchedCount: number;
+  /** 該当した記録（最大 10 件） */
+  matched: WpPluginAdvisoryMatch[];
+}
+
+/** 著作権およびライセンス表記項目 */
+export interface WpAdvisoryNoticeEntry {
+  notice: string;
+  license: string;
+  licenseUrl: string;
+}
+
+/** 同梱プラグインデータの notice（§4.1） */
+export interface WpAdvisoryNotice {
+  /** 記録詳細ページの URL テンプレート */
+  recordUrl: string;
+  defiant: WpAdvisoryNoticeEntry;
+  mitre: WpAdvisoryNoticeEntry;
+}
+
+/** レポートに保持する同梱プラグインデータのメタ情報（著作権表示と取得日時） */
+export interface WpAdvisoryDataInfo {
+  fetchedAt: string;
+  notice: WpAdvisoryNotice;
+}
+
 /**
- * WordPress プラグイン・テーマの検出情報 (v1.7.1 T09 / K)
+ * WordPress プラグイン・テーマの検出情報 (v1.7.1 T09 / K, v1.8.6 T01)
  */
 export interface WpExtensionInfo {
   /** プラグインまたはテーマのスラッグ名 */
   name: string;
-  /** アセットURLの ver クエリパラメータ（観測された場合） */
+  /** 推定した版（versionStatus が 'estimated' のときだけ持つ）。保存済みの履歴では ?ver= の値 */
   version?: string | null;
+  /** 版の推定の結果（v1.8.6 T01）。保存済みの履歴は持たない */
+  versionStatus?: 'estimated' | 'unknown';
+  /** 版不明で 2 種類以上残ったときの候補（見つかった順に最大 5） */
+  versionCandidates?: string[];
+  /** 同梱プラグイン脆弱性データとの照合結果（v1.8.6 T03。保存済みの履歴は持たない） */
+  assessment?: WpPluginAssessment;
 }
 
 /**
@@ -337,6 +397,8 @@ export interface DetectedTechnology {
   wpPlugins?: WpExtensionInfo[];
   /** WordPress テーマ一覧（WordPress 検出時のみ。脆弱性DBとは照合しない） (v1.7.1 T09 / K) */
   wpThemes?: WpExtensionInfo[];
+  /** WordPress プラグイン脆弱性データの著作権表記と取得日時（v1.8.6 T03。読み込めたときだけ持つ） */
+  wpAdvisoryData?: WpAdvisoryDataInfo;
   /** OS リリースの推定 (v1.8.1 T03) */
   distroInference?: DistroInference;
   /** 技術ごとのディストリでの CVE の判定 (v1.8.1 T06) */

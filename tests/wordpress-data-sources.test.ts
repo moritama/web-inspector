@@ -105,14 +105,32 @@ function endorsingSentences(text: string): string[] {
     .filter((s) => s.length > 0 && ENDORSE_RE.test(s) && !NEGATION_RE.test(s));
 }
 
-/** フィードから写した文（著作権表示・許諾文）は検査の対象から外す（自分で書いた文だけを見る） */
-function withoutFeedText(text: string): string {
-  let t = collapse(text);
-  const n = wpNotice();
-  for (const s of [n.defiant.notice, n.defiant.license, n.mitre.notice, n.mitre.license]) {
-    t = t.split(collapse(s)).join(' ');
+/**
+ * フィードから写した文（著作権表示・許諾文）は検査の対象から外す（自分で書いた文だけを見る）。
+ * 改行は残す（endorsingSentences が行で文を区切るため。改行を潰すと、句点の無い行の肯定の語が
+ * 別の行の否定の語と 1 文につながって見逃される）。各行の中の空白の連続だけをそろえる。
+ */
+function withoutFeedText(text: string, feedTexts?: readonly string[]): string {
+  let t = text
+    .split(/\r?\n/)
+    .map((l) => l.replace(/[^\S\n]+/g, ' '))
+    .join('\n');
+  const list = feedTexts ?? (() => {
+    const n = wpNotice();
+    return [n.defiant.notice, n.defiant.license, n.mitre.notice, n.mitre.license];
+  })();
+  for (const s of list) {
+    t = t.split(s).join(' ');
   }
   return t;
+}
+
+/** 区切りになる要素（ブロック要素と br）の後ろに改行を入れた textContent（隣り合う要素の文が 1 文につながらないように） */
+const BLOCK_SELECTOR = 'p, div, li, dt, dd, h1, h2, h3, h4, h5, h6, section, article, header, footer, blockquote, tr, td, th, br';
+function blockText(root: HTMLElement): string {
+  const clone = root.cloneNode(true) as HTMLElement;
+  for (const el of Array.from(clone.querySelectorAll(BLOCK_SELECTOR))) el.after('\n');
+  return clone.textContent ?? '';
 }
 
 // ===========================================================================
@@ -318,10 +336,11 @@ describe('T05: THIRD_PARTY_NOTICES.md に Wordfence Intelligence と MITRE の�
   });
 
   it('著作権表示と許諾文は、画面の文（WORDPRESS_DATA_NOTICE）と同じものが一字一句あること', () => {
-    const text = collapse(notices());
+    // 検査スクリプトと同じく、空白・改行をそろえずに比べる（折り返しや空白の違いがあれば落ちる）
+    const text = notices();
     const n = wpNotice();
     for (const v of [n.defiant.notice, n.defiant.license, n.defiant.licenseUrl, n.mitre.notice, n.mitre.license, n.mitre.licenseUrl]) {
-      expect(text).toContain(collapse(v));
+      expect(text.includes(v), v.slice(0, 40)).toBe(true);
     }
   });
 });
@@ -336,6 +355,19 @@ describe('T05: Wordfence・Defiant が承認・推奨していると読める文
     expect(endorsingSentences('This extension is endorsed by Defiant.')).toHaveLength(1);
     expect(endorsingSentences('Defiant による承認・推奨を受けたものではありません。')).toHaveLength(0);
     expect(endorsingSentences('This product is not endorsed by Defiant.')).toHaveLength(0);
+  });
+
+  it('検出の確かめ: 句点の無い行の肯定の語は、別の行の否定の語とつながらずに見つかること（NOTICES とカード）', () => {
+    // フィードの文の代わりに合成の文を除く（実装の前でも検出の働きを確かめられるように）
+    const feed = ['Example feed license text.'];
+    const md = '### Example\n\n- ライセンス: Wordfence 推奨のデータ\n  > Example feed license text.\n- 加工の有無: 承認を受けたものではありません。\n';
+    expect(endorsingSentences(withoutFeedText(md, feed))).toEqual(['- ライセンス: Wordfence 推奨のデータ']);
+    const host = document.createElement('div');
+    host.innerHTML = '<div><p>Wordfence 推奨のデータ</p><p>Example feed license text.</p><p>承認を受けたものではありません</p></div>';
+    expect(endorsingSentences(withoutFeedText(blockText(host), feed))).toEqual(['Wordfence 推奨のデータ']);
+    // 断り書きだけなら見つからない（対照）
+    host.innerHTML = '<div><p>Defiant による承認・推奨を受けたものではありません</p></div>';
+    expect(endorsingSentences(withoutFeedText(blockText(host), feed))).toEqual([]);
   });
 
   it('出典の一覧の自分で書いた項目（名前・ライセンスの表記・同梱内容・加工の内容）に無いこと', () => {
@@ -357,7 +389,7 @@ describe('T05: Wordfence・Defiant が承認・推奨していると読める文
     expect(typeof dr.renderWordPressDataSourcesHtml).toBe('function');
     const host = document.createElement('div');
     host.innerHTML = dr.renderWordPressDataSourcesHtml!();
-    expect(endorsingSentences(withoutFeedText(host.textContent ?? ''))).toEqual([]);
+    expect(endorsingSentences(withoutFeedText(blockText(host)))).toEqual([]);
   });
 });
 
@@ -439,7 +471,9 @@ describe('T05: 検査スクリプトが plugins.json の notice と NOTICES・�
   it.each([
     ['Defiant の許諾文が 1 文字違う', (d: WordPressDataNotice) => (d.defiant.license = d.defiant.license + 'x'), /Defiant/],
     ['Defiant の著作権表示の年が違う', (d: WordPressDataNotice) => (d.defiant.notice = d.defiant.notice.replace(/\d{4}/, '1900')), /Defiant/],
+    ['Defiant の規約の URL が違う', (d: WordPressDataNotice) => (d.defiant.licenseUrl = 'https://wordfence.example.test/terms'), /Defiant/],
     ['MITRE の著作権表示が違う', (d: WordPressDataNotice) => (d.mitre.notice = d.mitre.notice + ' '), /MITRE/],
+    ['MITRE の許諾文が 1 文字違う', (d: WordPressDataNotice) => (d.mitre.license = d.mitre.license.slice(0, -1)), /MITRE/],
     ['MITRE の規約の URL が違う', (d: WordPressDataNotice) => (d.mitre.licenseUrl = 'https://cve.example.test/terms'), /MITRE/],
   ])('陰性: 画面の文で %s なら不合格にすること（plugins.json と一字一句）', async (_label, mutate, who) => {
     const check = await loadCheck();

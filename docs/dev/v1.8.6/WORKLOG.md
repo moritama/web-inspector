@@ -133,3 +133,19 @@
   - `test-server/server.mjs` の `/wp-plugins` に `contact-form-7`（推定 5.3.1）と `elementor`（タイムスタンプ除外による版不明）を相対パスで追加し、`scripts/test-e2e-smoke.mjs` に 450px 表示・記録リンク・`scrollWidth > clientWidth + 1` 判定・`SEC-WP-PLUGIN-CVE` 確認の E2E ケースを追加した
 - 外部の事実: Wordfence Intelligence 記録 URL の形式と著作権・許諾表示要件（https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/、https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/、2026-12-23 確認、設計メモ T04 から引用）
 - 未解決: サンドボックス環境では `npx tsc --noEmit` が終了コード 255 となり未実行（後続スクリプトの型検査・Vitest 全件実行・レポート lint で確認予定）。CSV の著作権表示の README 追記は T06 へ申し送り
+
+
+## T05 設計  (2026-12-24 11:14)
+- 変更ファイル: docs/dev/v1.8.6/design/T05.md（新規）, tests/wordpress-data-sources.test.ts（新規）, tests/cookie-domestic-session.test.ts（新規）, tests/release-docs-privacy-notices.test.ts（期待値の変更 1 件）
+- 判断したこと:
+  - 既存の `BUNDLED_DATA_SOURCES`（DB の出典 7 種類）は変えず、新しい一覧 `WORDPRESS_DATA_SOURCES`（wordfence・mitre）を足す。ダッシュボードの欄には新しい関数 `renderWordPressDataSourcesHtml()` のカードを既存の欄の後に足す。Markdown の §16 と `renderDataSourcesHtml()` を変えないので、保存済みの出力との全体比較（display-output-golden・report-lint）は変わらない
+  - 画面の著作権表示・許諾文・規約の URL は、plugins.json の notice の写しを `src/shared/wordpress-data-notice.json` に置く（ダッシュボードは H8 で plugins.json を読めず、欄は調査結果が無くても出すため）。文の正本はフィードで、CI の `check-data-sources.mjs` が plugins.json・THIRD_PARTY_NOTICES.md・画面の JSON の一致を一字一句で確かめる。引数なしの CLI（ci.yml の呼び方）でこの照合が入り、`--db`・`--notices` だけの既存の呼び方は今までどおり
+  - 承認・推奨と読める文は、語（承認・推奨・endorse など）を含む文に否定が無いものとして検出する。断り書きは許す。フィードから写した許諾文は対象外
+  - `eccube`・`basercms` を `KNOWN_COOKIES`（完全一致・小文字）に足す。`eccube_test`・`my_eccube` などは変わらない
+  - `THEBASE_V1` は、セッションの Cookie だと示す一次資料が見つからなかったので general のまま（H13）
+  - PRIVACY_POLICY は、集める情報・権限・通信が増えないので変えない（報告書に書く）
+  - T05 はポップアップの文字列を増やさない。ダッシュボードの欄のはみ出しは目視と E2E の任意のケースで見る
+- 期待値を変えた既存テスト: `tests/release-docs-privacy-notices.test.ts` の「加工の有無」の行の数を、`BUNDLED_DATA_SOURCES.length + WORDPRESS_DATA_SOURCES.length` に（NOTICES に 2 つの節が増えるため）。ほかは調べて変更不要（設計メモの同じ節）
+- 外部の事実: EC-CUBE 4 のセッション名の既定 `eccube`（https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/app/config/eccube/packages/framework.yaml 、https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/.env.dist 、2026-12-24 確認）、baserCMS のセッションの Cookie 名 `BASERCMS`（https://raw.githubusercontent.com/baserproject/basercms/master/plugins/baser-core/config/setting.php 、2026-12-24 確認）、CVE の利用条件（https://www.cve.org/Legal/TermsOfUse の本文を cve-website のソースで確認、2026-12-24）、Wordfence の許諾の条件は指示書 §4.3（2026-12-23 に人が原文で確認）と plugins.json の notice。THEBASE_V1 は一次資料なし
+- 確かめたこと: 新しいテストは実装の前に失敗し、理由は一覧・JSON・カード・NOTICES の節・検査の照合・Cookie の分類が無いこと（テスト自身の誤りではない）。陰性と互換のケースは今も通る。関係する既存テスト 10 ファイルは通る。`npx tsc --noEmit` は誤りなし
+- 未解決: THEBASE_V1 の用途（一次資料が見つかれば authentication にできる。人の確認）

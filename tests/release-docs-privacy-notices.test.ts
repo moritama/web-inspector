@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import * as dataSources from '../src/shared/data-sources';
 import { BUNDLED_DATA_SOURCES } from '../src/shared/data-sources';
 // @ts-expect-error scripts/advisories/pr-plan.mjs は型定義を持たない .mjs モジュール
 import { renderPermissionsPolicyFeaturesDriftSection } from '../scripts/advisories/pr-plan.mjs';
@@ -162,8 +163,11 @@ describe('T05: THIRD_PARTY_NOTICES の「加工の有無」の言い回し（§5
   const notices = read('THIRD_PARTY_NOTICES.md');
   const kakouLines = notices.split('\n').filter((l) => /^\s*-\s*加工の有無\s*[:：]/.test(l));
 
-  it('前提: 同梱データ 7 種類の数だけ「加工の有無」の行がある', () => {
-    expect(kakouLines).toHaveLength(BUNDLED_DATA_SOURCES.length);
+  it('前提: 同梱データ（DB の 7 種類と、v1.8.6 T05 の WordPress のデータの 2 種類）の数だけ「加工の有無」の行がある', () => {
+    // v1.8.6 T05: Wordfence Intelligence と MITRE の節が THIRD_PARTY_NOTICES.md に増える（設計メモ T05「期待値を変えた既存テスト」）
+    const wp = (dataSources as unknown as { WORDPRESS_DATA_SOURCES?: readonly unknown[] }).WORDPRESS_DATA_SOURCES;
+    expect(Array.isArray(wp), 'WORDPRESS_DATA_SOURCES が export されていません').toBe(true);
+    expect(kakouLines).toHaveLength(BUNDLED_DATA_SOURCES.length + wp!.length);
   });
 
   it('陰性: 末尾の括弧書き「（加工）」「…、加工）」が、ファイルのどこにも無いこと', () => {

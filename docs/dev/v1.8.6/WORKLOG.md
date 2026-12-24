@@ -200,3 +200,13 @@
   - PHP `version_compare` の順序規則 — https://www.php.net/manual/ja/function.version-compare.php （設計メモ T03・T06 から引用）
 - 確かめたこと: `node ./node_modules/typescript/bin/tsc --noEmit`（終了コード 0）、`node scripts/check-links.mjs`（合格）。Vitest 全件実行・ビルド・`spec:generate`・`reports:lint` は未実行（後続スクリプトで確認予定）
 - 未解決: なし
+
+## REPORT 完了報告書  (2026-12-24 11:48)
+- 変更ファイル: docs/dev/v1.8.6/COMPLETION_REPORT.md（新規）
+- 判断したこと:
+  - `docs/dev/v1.8.6/REPORT_TEMPLATE.md` をもとに `docs/dev/v1.8.6/COMPLETION_REPORT.md` を作成し、`TODO(報告書)` をすべて解消した
+  - 数値・件数・サイズ・DB 情報・WordPress 用データ・モデル名は `REPORT_DATA.json`・`check-result.json`・`.agy-out/kit-summary.json`・`.agy-out/env.txt`・`.agy-out/diffstat.txt`・`scripts/ci/check-size.mjs` 出力から正確に転記した（モデル名は `env.txt` の一般名表記に統一し製品名を使用せず）
+  - §8 の画面確認項目すべてに確認用 URL と期待表示を設計メモ・指示書 §6 から転記し、外部の事実の URL・確認日一覧も §8 に転記した
+  - §10 の夜間停止タスクは `WORKLOG.md`・`kit-summary.json` より「なし」と記録し、T01 の再試行（`implAttempts: 2 / retries: 1`）および T04 の所要時間（`195 分`）の事実を併記した。各申し送り項目はテンプレートの要点に沿って記載した
+- 外部の事実: なし（既存の設計メモ・WORKLOG・計測結果からの転記のみ）
+- 未解決: なし（E2E 実行および §8 の目視・未解決確認事項は人間が確認）

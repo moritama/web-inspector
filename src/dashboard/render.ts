@@ -37,6 +37,7 @@ import {
   BUNDLED_DATA_SOURCES,
   NVD_NOTICE,
   NVD_TERMS_URL,
+  WORDPRESS_DATA_SOURCES,
 } from '../shared/data-sources';
 import { renderWpPluginAssessmentHtml } from '../shared/wp-plugin-display';
 
@@ -1025,6 +1026,71 @@ export function renderDataSourcesHtml(): string {
       </div>
       <div style="margin-top: 16px; font-size: 12px; color: var(--text-muted);">
         ※ 各データのライセンス本文および詳細な権利義務関係については、リポジトリ同梱の <code>THIRD_PARTY_NOTICES.md</code> を参照してください。
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * WordPress プラグイン照合用データ出典（Wordfence Intelligence / MITRE）の HTML を描画する (v1.8.6 T05)
+ */
+export function renderWordPressDataSourcesHtml(): string {
+  const cardsHtml = WORDPRESS_DATA_SOURCES.map((source) => {
+    const titleLinkHtml = renderSafeExternalLink(source.url, `${source.name} ↗`, {
+      style: 'color: var(--text-main); text-decoration: none; overflow-wrap: anywhere;',
+    });
+    const licenseLinkHtml = renderSafeExternalLink(source.termsUrl, `${source.licenseLabel} ↗`, {
+      style: 'color: var(--accent-color); overflow-wrap: anywhere;',
+    });
+    const termsLinkHtml = renderSafeExternalLink(source.termsUrl, `${source.termsUrl} ↗`, {
+      style: 'color: var(--accent-color); overflow-wrap: anywhere;',
+    });
+
+    const recordLinkNoteHtml =
+      source.id === 'wordfence'
+        ? `
+          <div style="margin-top: 6px;">
+            <strong style="color: var(--text-sub);">記録へのリンク:</strong> <span>${escapeHtml('各記録へのリンク（https://www.wordfence.com/threat-intel/vulnerabilities/id/<記録の ID>）は、プラグインの照合の内訳に表示します。')}</span>
+          </div>`
+        : '';
+
+    return `
+      <div class="card" style="margin-bottom: 12px;" data-source-id="${escapeHtml(source.id)}">
+        <div class="card-header flex-between" style="padding: 12px 16px; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 class="card-title" style="font-size: 14px;">${titleLinkHtml}</h3>
+          </div>
+          <div>
+            <span class="badge" style="background: var(--bg-hover); white-space: normal; overflow-wrap: anywhere;">${licenseLinkHtml}</span>
+          </div>
+        </div>
+        <div class="card-body" style="padding: 12px 16px; font-size: 13px; overflow-wrap: anywhere; word-break: break-word;">
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">利用規約URL:</strong> ${termsLinkHtml}
+          </div>
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">著作権表示:</strong> <span>${escapeHtml(source.copyright)}</span>
+          </div>
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">許諾文:</strong>
+            <blockquote style="margin: 4px 0 0 0; padding: 8px 12px; border-left: 3px solid var(--border-color); background: var(--bg-hover); overflow-wrap: anywhere;">${escapeHtml(source.licenseText)}</blockquote>
+          </div>
+          <div style="margin-bottom: 6px;">
+            <strong style="color: var(--text-sub);">同梱内容:</strong> <span>${escapeHtml(source.contents)}</span>
+          </div>
+          <div>
+            <strong style="color: var(--text-sub);">加工の有無:</strong> <span>${escapeHtml(source.modification)}</span>
+          </div>${recordLinkNoteHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="data-sources-container" style="margin-top: 20px;">
+      <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text-main);">WordPress のプラグインの照合に使うデータ</h3>
+      <div class="data-sources-list">
+        ${cardsHtml}
       </div>
     </div>
   `;

@@ -27,6 +27,7 @@ import {
   renderOverviewLibrarySecHtml,
   renderOverviewSecurityHtml,
   renderDataSourcesHtml,
+  renderWordPressDataSourcesHtml,
 } from './render';
 
 let currentReport: InspectionReport | null = null;
@@ -112,7 +113,7 @@ export async function initDashboard(): Promise<void> {
   applyInitialHashView();
   setupActions();
   if (dataSourcesContainerEl) {
-    dataSourcesContainerEl.innerHTML = renderDataSourcesHtml();
+    dataSourcesContainerEl.innerHTML = renderDataSourcesHtml() + renderWordPressDataSourcesHtml();
   }
   await loadDashboardData();
 }

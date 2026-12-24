@@ -77,3 +77,29 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - 同梱内容: ドメインの区切りの規則（src/security/psl-rules.generated.ts）
 - 加工の有無: 規則を TypeScript の形に変換して加工しています。生成ファイルの先頭に MPL 2.0 の表示を残しています。
 - 本文への参照: Mozilla Public License 2.0 (MPL 2.0) の全文は https://mozilla.org/MPL/2.0/ を参照してください。
+
+### Wordfence Intelligence (Defiant Inc.)
+
+- 出典URL: https://www.wordfence.com/threat-intel/vulnerabilities
+- ライセンス: Defiant の許諾（記録へのリンク・著作権表示・許諾文を含めることが条件）
+- 利用規約URL: https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/
+- 同梱内容: WordPress のプラグインの脆弱性の記録の ID・CVE・CVSS・影響する版の範囲・修正版（data/wordpress-plugins.json）
+- 加工の有無: Wordfence Intelligence の脆弱性データフィードから、プラグインの記録だけを選び、記録の ID・CVE・CVSS・影響する版の範囲・修正版を抜き出して加工しています。記録の文章（題名・説明など）は使っていません。加工した内容は Defiant が提供したものではなく、Defiant による承認・推奨を受けたものでもありません。
+- 記録へのリンク: プラグインの照合の内訳に、各記録へのリンク（https://www.wordfence.com/threat-intel/vulnerabilities/id/<記録の ID>）を表示しています。
+- 置き場所: data/advisories/wordpress/plugins.json（拡張機能の中では data/wordpress-plugins.json）。週次で更新しています。
+- 著作権表示:
+  > Copyright 2012-2026 Defiant Inc.
+- 許諾文:
+  > Defiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.
+
+### CVE (The MITRE Corporation)
+
+- 出典URL: https://www.cve.org/
+- ライセンス: MITRE の CVE の利用条件（著作権表示と許諾文を含めることが条件）
+- 利用規約URL: https://www.cve.org/Legal/TermsOfUse
+- 同梱内容: Wordfence Intelligence の記録に含まれる CVE の ID
+- 加工の有無: Wordfence Intelligence の記録に含まれる CVE の ID だけを使い、「CVE-」を除いた形で持つように加工しています。表示するときに「CVE-」を付け直しています。
+- 著作権表示:
+  > Copyright 1999-2026 The MITRE Corporation
+- 許諾文:
+  > CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.

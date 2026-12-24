@@ -150,3 +150,23 @@
 - 確かめたこと: 新しいテストは実装の前に失敗し、理由は一覧・JSON・カード・NOTICES の節・検査の照合・Cookie の分類が無いこと（テスト自身の誤りではない）。陰性と互換のケースは今も通る。関係する既存テスト 10 ファイルは通る。`npx tsc --noEmit` は誤りなし
 - 未解決: THEBASE_V1 の用途（一次資料が見つかれば authentication にできる。人の確認）
 - テストレビューへの対応: 採用 3 件・却下 0 件（承認・推奨の検査で改行を潰していたのを直し、行とカードのブロック要素ごとに文を区切るようにして、合成の文での検出の確かめを追加／NOTICES の著作権表示・許諾文の一致を、空白・改行をそろえない一字一句の比較に変更／画面の文の不一致のケースに Defiant の規約の URL と MITRE の許諾文を足して 6 文すべてに。詳細は設計メモの「テストレビューへの対応」）。直した後も、新しいテストは実装の前に失敗する（理由は一覧・JSON・カード・NOTICES の節・検査の照合が無いこと）。検出の確かめのケースと test-hygiene は通る
+
+
+## T05 実装  (2026-12-24 11:32)
+- 変更ファイル: src/shared/wordpress-data-notice.json（新規）, src/shared/data-sources.ts, src/dashboard/render.ts, src/dashboard/dashboard.ts, THIRD_PARTY_NOTICES.md, scripts/ci/check-data-sources.mjs, src/security/cookies.ts, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - `data/advisories/wordpress/plugins.json` の `notice` から `recordUrl` を除いた 6 項目をそのまま `src/shared/wordpress-data-notice.json` に複製し、`src/shared/data-sources.ts` に `WORDPRESS_DATA_NOTICE` と `WORDPRESS_DATA_SOURCES`（`wordfence`・`mitre`）を追加した。既存の `BUNDLED_DATA_SOURCES`（7 種類）と `renderDataSourcesHtml()` および Markdown の §16 は変更せず、保存済み出力との後方互換を維持した
+  - `src/dashboard/render.ts` に `renderWordPressDataSourcesHtml()` を追加し、`src/dashboard/dashboard.ts` の `initDashboard` で `renderDataSourcesHtml()` の後に続けて描画した。全リンクは `renderSafeExternalLink`（内部で `safeHref`・`escapeHtml` を使用）で `https:` のみ許可し、カード本体とバッジに `overflow-wrap: anywhere` と `flex-wrap: wrap` を指定して長い許諾文や URL が横にはみ出さないようにした。Wordfence カードには記録 URL 形式（`https://www.wordfence.com/threat-intel/vulnerabilities/id/<記録の ID>`）と内訳表示の説明をテキストとして記載し、承認・推奨と読める表現を避けた（加工欄の否定の断り書きのみ）
+  - `THIRD_PARTY_NOTICES.md` の末尾に Wordfence Intelligence（Defiant Inc.）と CVE（The MITRE Corporation）の節を追加し、著作権表示と許諾文を `plugins.json` と一字一句一致するよう折り返しなしの引用 1 行で記載した
+  - `scripts/ci/check-data-sources.mjs` の `checkDataSources` に任意引数 `wordpressData`・`displayedWordPressNotice` を追加し、`wordpressData !== undefined` のときのみ 6 項目を `THIRD_PARTY_NOTICES.md`（`includes`）および画面用 JSON（`===`）と一字一句照合して Defiant / MITRE 両方の問題を網羅的に報告するようにした（`wordpressData === undefined` のときは警告も issue も足さない）。CLI は引数なし（または `--wordpress-data` 指定時）にリポジトリ既定パスで照合し、`--db` / `--notices` のみ指定時は既存どおり WordPress 照合を行わない
+  - `src/security/cookies.ts` の `KNOWN_COOKIES`（完全一致・小文字）に `eccube: 'authentication'` と `basercms: 'authentication'` を追加した。`KNOWN_COOKIE_PREFIXES` とパターン判定は変更せず、`eccube_test`・`my_eccube`・`eccube2` 等および一次資料で確認できなかった `THEBASE_V1` は `general` のままとした
+  - `PRIVACY_POLICY.md` は収集する情報の種類や外部送信が増えないため変更不要と判断した（Wordfence データは同梱ファイルで外部送信なし、`eccube`/`basercms` は既存 Cookie 収集分の分類更新のみ）
+  - `scripts/test-e2e-smoke.mjs` の `dashboard.html#dataSourcesView` 検証箇所に、`[data-source-id="wordfence"]` と `[data-source-id="mitre"]` の存在および `scrollWidth <= clientWidth + 1` の確認を追加した
+- 外部の事実:
+  - Wordfence Intelligence 利用規約・記録リンク形式・著作権表示・許諾文 — https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/ 、https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/ 、`data/advisories/wordpress/plugins.json`（2026-12-23〜24 確認、設計メモ T05 から引用）
+  - MITRE CVE 利用条件・著作権表示・許諾文 — https://www.cve.org/Legal/TermsOfUse （2026-12-24 確認、設計メモ T05 から引用）
+  - EC-CUBE 4 既定セッション Cookie 名 `eccube` — https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/app/config/eccube/packages/framework.yaml 、https://raw.githubusercontent.com/EC-CUBE/ec-cube/4.3/.env.dist （2026-12-24 確認、設計メモ T05 から引用）
+  - baserCMS 5 セッション Cookie 名 `BASERCMS` — https://raw.githubusercontent.com/baserproject/basercms/master/plugins/baser-core/config/setting.php （2026-12-24 確認、設計メモ T05 から引用）
+  - `THEBASE_V1` は一次資料でセッション Cookie と確認できず `general` 維持（2026-12-24 確認、設計メモ T05 から引用）
+- 確かめたこと: `node ./node_modules/typescript/bin/tsc --noEmit`（終了コード 0）、`node scripts/ci/check-data-sources.mjs`（合格）、`node scripts/check-links.mjs`（合格）、`src/shared/wordpress-data-notice.json` と `plugins.json` の `notice` の完全一致。Vitest 全件実行と E2E は未実行（後続スクリプトで確認予定）
+- 未解決: なし

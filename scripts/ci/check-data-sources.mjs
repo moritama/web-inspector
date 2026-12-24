@@ -15,10 +15,90 @@ const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '..', '..');
 
 /**
- * @param {{ db: any, noticesText: string | null | undefined }} input
+ * 著作権表示・許諾文の照合対象となる WordPress データの提供元定義
+ */
+const WORDPRESS_NOTICE_PROVIDERS = [
+  { key: 'defiant', label: 'Defiant' },
+  { key: 'mitre', label: 'MITRE' },
+];
+
+/**
+ * 照合対象となる notice フィールド定義
+ */
+const WORDPRESS_NOTICE_FIELDS = [
+  { key: 'notice', label: '著作権表示 (notice)' },
+  { key: 'license', label: '許諾文 (license)' },
+  { key: 'licenseUrl', label: '規約の URL (licenseUrl)' },
+];
+
+/**
+ * WordPress プラグイン脆弱性データの著作権表示・許諾文を検証する
+ *
+ * @param {{ wordpressData: any, displayedWordPressNotice?: any, noticesText: string | null | undefined, issues: string[] }} params
+ */
+function checkWordPressNotices({ wordpressData, displayedWordPressNotice, noticesText, issues }) {
+  if (typeof wordpressData !== 'object' || wordpressData === null || Array.isArray(wordpressData)) {
+    issues.push('WordPress プラグイン脆弱性データ (plugins.json) が有効なオブジェクトではありません');
+    return;
+  }
+
+  const wpNotice = wordpressData.notice;
+  if (typeof wpNotice !== 'object' || wpNotice === null || Array.isArray(wpNotice)) {
+    issues.push('WordPress プラグイン脆弱性データに notice がありません');
+    return;
+  }
+
+  const checkDisplayed = displayedWordPressNotice !== undefined;
+  const displayedIsObj =
+    typeof displayedWordPressNotice === 'object' &&
+    displayedWordPressNotice !== null &&
+    !Array.isArray(displayedWordPressNotice);
+
+  if (checkDisplayed && !displayedIsObj) {
+    issues.push('画面表示用の WordPress 著作権設定 (wordpress-data-notice.json) が有効なオブジェクトではありません (Defiant / MITRE)');
+  }
+
+  for (const provider of WORDPRESS_NOTICE_PROVIDERS) {
+    const entry = wpNotice[provider.key];
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+      issues.push(`WordPress データの notice.${provider.key} (${provider.label}) がありません`);
+      continue;
+    }
+
+    const displayedEntry = checkDisplayed && displayedIsObj ? displayedWordPressNotice[provider.key] : undefined;
+    const displayedEntryOk =
+      typeof displayedEntry === 'object' && displayedEntry !== null && !Array.isArray(displayedEntry);
+    if (checkDisplayed && displayedIsObj && !displayedEntryOk) {
+      issues.push(`画面表示用の WordPress 著作権設定に ${provider.key} (${provider.label}) がありません`);
+    }
+
+    for (const field of WORDPRESS_NOTICE_FIELDS) {
+      const value = entry[field.key];
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        issues.push(`WordPress データの notice.${provider.key}.${field.key} (${provider.label} の ${field.label}) が空または文字列ではありません`);
+        continue;
+      }
+
+      if (typeof noticesText === 'string' && !noticesText.includes(value)) {
+        issues.push(`THIRD_PARTY_NOTICES.md に ${provider.label} の ${field.label} が一字一句一致する形で記載されていません`);
+      }
+
+      if (checkDisplayed && displayedIsObj && displayedEntryOk) {
+        if (displayedEntry[field.key] !== value) {
+          issues.push(`画面表示用の ${provider.label} の ${field.label} が plugins.json の notice.${provider.key}.${field.key} と一致しません`);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * 同梱 DB および WordPress プラグインデータの出典・ライセンス・著作権表示を検証する
+ *
+ * @param {{ db: any, noticesText: string | null | undefined, wordpressData?: any, displayedWordPressNotice?: any }} input
  * @returns {{ ok: boolean, issues: string[], warnings: string[] }}
  */
-export function checkDataSources({ db, noticesText }) {
+export function checkDataSources({ db, noticesText, wordpressData, displayedWordPressNotice }) {
   const issues = [];
   const warnings = [];
 
@@ -66,37 +146,86 @@ export function checkDataSources({ db, noticesText }) {
     }
   }
 
+  if (wordpressData !== undefined) {
+    checkWordPressNotices({ wordpressData, displayedWordPressNotice, noticesText, issues });
+  }
+
   return { ok: issues.length === 0, issues, warnings };
 }
 
 function parseArgs(argv) {
   let dbPath = path.join(REPO_ROOT, 'src', 'detection', 'advisory-db.json');
   let noticesPath = path.join(REPO_ROOT, 'THIRD_PARTY_NOTICES.md');
+  let hasDbArg = false;
+  let hasNoticesArg = false;
+  let wordpressDataPath = null;
+  let displayedNoticePath = null;
 
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === '--db' && argv[i + 1]) {
       dbPath = path.resolve(argv[++i]);
+      hasDbArg = true;
     } else if (argv[i] === '--notices' && argv[i + 1]) {
       noticesPath = path.resolve(argv[++i]);
+      hasNoticesArg = true;
+    } else if (argv[i] === '--wordpress-data' && argv[i + 1]) {
+      wordpressDataPath = path.resolve(argv[++i]);
+    } else if (argv[i] === '--displayed-notice' && argv[i + 1]) {
+      displayedNoticePath = path.resolve(argv[++i]);
     }
   }
-  return { dbPath, noticesPath };
+
+  const shouldCheckWordPress = wordpressDataPath !== null || (!hasDbArg && !hasNoticesArg);
+  if (shouldCheckWordPress) {
+    if (wordpressDataPath === null) {
+      wordpressDataPath = path.join(REPO_ROOT, 'data', 'advisories', 'wordpress', 'plugins.json');
+    }
+    if (displayedNoticePath === null) {
+      displayedNoticePath = path.join(REPO_ROOT, 'src', 'shared', 'wordpress-data-notice.json');
+    }
+  }
+
+  return { dbPath, noticesPath, wordpressDataPath, displayedNoticePath };
+}
+
+/**
+ * JSON ファイルを読み込みパースする（存在しない・不正 JSON 時はエラー終了する）
+ *
+ * @param {string} filePath 読み込む JSON ファイルパス
+ * @param {string} label エラー表示用のラベル
+ * @returns {any}
+ */
+function readJsonFileOrExit(filePath, label) {
+  if (!fs.existsSync(filePath)) {
+    console.error(`[check-data-sources] エラー: ${label} が存在しません: ${filePath}`);
+    process.exit(1);
+  }
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`[check-data-sources] エラー: ${label} の JSON 解析に失敗しました (${filePath}): ${message}`);
+    process.exit(1);
+  }
 }
 
 function main() {
-  const { dbPath, noticesPath } = parseArgs(process.argv);
-  if (!fs.existsSync(dbPath)) {
-    console.error(`[check-data-sources] エラー: DB ファイルが存在しません: ${dbPath}`);
-    process.exit(1);
-  }
+  const { dbPath, noticesPath, wordpressDataPath, displayedNoticePath } = parseArgs(process.argv);
+  const db = readJsonFileOrExit(dbPath, 'DB ファイル');
 
-  const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
   let noticesText = null;
   if (fs.existsSync(noticesPath)) {
     noticesText = fs.readFileSync(noticesPath, 'utf-8');
   }
 
-  const result = checkDataSources({ db, noticesText });
+  let wordpressData;
+  let displayedWordPressNotice;
+  if (wordpressDataPath !== null) {
+    wordpressData = readJsonFileOrExit(wordpressDataPath, 'WordPress プラグインデータファイル');
+    displayedWordPressNotice = readJsonFileOrExit(displayedNoticePath, 'WordPress 画面表示用著作権ファイル');
+  }
+
+  const result = checkDataSources({ db, noticesText, wordpressData, displayedWordPressNotice });
 
   for (const w of result.warnings) {
     console.warn(`[check-data-sources] [warn] ${w}`);

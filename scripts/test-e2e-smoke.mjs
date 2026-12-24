@@ -980,6 +980,16 @@ export async function runSmokeTest() {
       if (!panel.textContent?.includes('This product uses the NVD API but is not endorsed or certified by the NVD.')) {
         return { ok: false, error: 'パネルに NVD の表示文が見つかりません' };
       }
+      for (const id of ['wordfence', 'mitre']) {
+        const card = panel.querySelector(`[data-source-id="${id}"]`);
+        if (!card) return { ok: false, error: `data-source-id="${id}" のカードが見つかりません` };
+        if (card.scrollWidth > card.clientWidth + 1) {
+          return {
+            ok: false,
+            error: `data-source-id="${id}" が横にはみ出しています (scrollWidth: ${card.scrollWidth}, clientWidth: ${card.clientWidth})`,
+          };
+        }
+      }
       return { ok: true };
     });
 

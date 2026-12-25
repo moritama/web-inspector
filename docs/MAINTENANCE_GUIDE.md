@@ -381,6 +381,27 @@ WordPress プラグインの照合に使用する同梱データ `data/advisorie
 > **リリース記録 (v1.6.5)**:
 > `release/web-inspector-v1.6.5.zip` はタグ `v1.6.5`（コミット `c825dc9`）から作成されました。以後の main の差分は、ビルド入力(src/、public/、package.json、ロックファイル、ビルド設定、scripts/package.mjs)を含まず、公開用 zip の内容には影響しません。
 
+### 3.0 GitHub Actions のワークフロー一覧
+
+| ワークフロー | いつ動くか | 何をするか | 次につながるもの |
+|---|---|---|---|
+| **CI**（`ci.yml`） | `main` への PR の作成・更新、`main` への push | 型検査・リンク検査・テスト・ビルド、DB の検証（`verify-nvd` を含む）、サイズの上限、DB だけのリリースの予行 | 合格を確かめてから PR をマージする |
+| **Advisory DB Update**（`advisory-db-update.yml`） | 毎週月曜 05:23 JST、手動 | 上流と Wordfence のデータを取得して DB を作り直し、変化があれば PR を作る | 作った PR で CI が動く（起動しないときは 3.8） |
+| **Release**（`release.yml`） | `main` への push で `public/manifest.json` が変わったとき、手動 | 版のタグがまだ無ければ、検証・ビルドし、タグとドラフトのリリースを作り、Chrome Web Store へ提出する | 提出は、3.2 ② の条件をすべて満たすとき以外、人の承認を待つ |
+| **Chrome Web Store Status Check**（`cws-status.yml`） | 毎日 06:17 JST、手動 | ストアの状態を確かめ、却下・停止などを見つけたら Issue を作る | 人が内容を確かめて対処する |
+
+自動化の変数と GitHub App を設定していないときの流れは次のとおりです（**太字**は人の操作）。
+
+1. Advisory DB Update が PR を作る。
+2. **PR を閉じて開き直す**（3.8）と、CI が動く。
+3. **CI の合格と差分を確かめてマージする**と、Release が動く。
+4. **提出を承認する**と、Chrome Web Store の審査が始まる。
+5. 審査を通過したら、**ダッシュボードで公開する**。
+
+文書だけの変更は `public/manifest.json` を変えないため、マージしても Release は動きません。
+
+---
+
 ### 3.1 手動でのパッケージ確認・ストア提出手順
 
 1. **パッケージの確認**:
@@ -403,24 +424,30 @@ v1.7.0 以降では、**「脆弱性 DB だけの更新（第 4 要素リビジ�
 flowchart TD
     subgraph WeeklyJob ["1. 週次 DB 更新 (advisory-db-update.yml)"]
         Cron["毎週月曜 05:23 JST 起動"] --> FetchBuild["上流取得・DB生成・差分分類<br>(diff-db.mjs / bump-db-revision.mjs)"]
-        FetchBuild --> TestStep["検証・単体テスト・ビルド<br>(validate / verify-nvd / npm test)"]
+        FetchBuild --> TestStep["検証・単体テスト・ビルド<br>(validate / npm test / build)"]
         TestStep --> PlanStep["PR計画・ラベル判定<br>(pr-plan.mjs)"]
-        PlanStep -->|minor & テスト合格 &<br>Appトークンあり &<br>ADVISORY_AUTO_MERGE=true| AutoMerge["GitHub App トークンで PR 作成<br>& gh pr merge --auto --squash"]
-        PlanStep -->|major または テスト失敗<br>(db:tests-failing)| ManualReview["PR 作成・人間がレビュー<br>(自動マージしない)"]
+        PlanStep -->|"minor & テスト合格 &<br>Appトークンあり &<br>ADVISORY_AUTO_MERGE=true"| AutoMerge["GitHub App トークンで PR 作成<br>& 自動マージを予約<br>(gh pr merge --auto --squash)"]
+        PlanStep -->|"上記以外（major・テスト失敗・<br>App 未設定など）"| ManualReview["PR 作成・人間がレビュー<br>(自動マージしない)"]
+    end
+
+    subgraph CiJob ["PR の検証 (ci.yml)"]
+        AutoMerge --> CiAuto["CI<br>(verify-nvd / npm test / build / リリースの予行)"]
+        ManualReview -->|"App 未設定なら<br>PR を閉じて開き直す"| CiManual["CI<br>(検証の内容は同じ)"]
     end
 
     subgraph ReleaseJob ["2. リリース判定・ストア提出 (release.yml)"]
-        AutoMerge -->|main へマージ<br>(manifest.json 更新)| Prepare["リリース種別判定<br>(classify-release.mjs)"]
-        ManualReview -->|人間がマージ| Prepare
-        Prepare -->|4要素版 & DB関連ファイルのみ変更<br>& CWS_AUTO_PUBLISH=true| AutoRoute["Environment: chrome-web-store-auto<br>(承認なし / DEFAULT_PUBLISH)"]
-        Prepare -->|コード変更を含む版 または 3要素版<br>または CWS_AUTO_PUBLISH!=true| ManualRoute["Environment: chrome-web-store<br>(レビュアー承認必須 / STAGED_PUBLISH)"]
+        CiAuto -->|"合格で main へ自動マージ<br>(manifest.json 更新)"| Prepare["リリース種別判定<br>(classify-release.mjs)"]
+        CiManual -->|"合格を確かめて人間がマージ"| Prepare
+        Prepare -->|"4要素版 & DB関連ファイルのみ変更<br>& CWS_AUTO_PUBLISH=true"| AutoRoute["Environment: chrome-web-store-auto<br>(承認なし / DEFAULT_PUBLISH)"]
+        Prepare -->|"コード変更を含む版 または 3要素版<br>または CWS_AUTO_PUBLISH!=true"| ManualRoute["Environment: chrome-web-store<br>(レビュアー承認必須 / STAGED_PUBLISH)"]
         AutoRoute --> CwsReview["Chrome Web Store 審査通過後<br>ストアへ自動公開"]
         ManualRoute --> CwsStaged["Chrome Web Store 審査通過後<br>ダッシュボードで人間が公開"]
     end
 
     subgraph MonitorJob ["3. 審査ステータス監視 (cws-status.yml)"]
         CwsReview -.-> DailyCheck["毎日 1 回 status 監視<br>(cws-status.mjs)"]
-        DailyCheck -->|REJECTED / SUSPENDED 等| AlertIssue["GitHub Issue 自動起票・通知<br>(ラベル: cws-status)"]
+        CwsStaged -.-> DailyCheck
+        DailyCheck -->|"REJECTED / SUSPENDED 等"| AlertIssue["GitHub Issue 自動起票・通知<br>(ラベル: cws-status)"]
     end
 ```
 
@@ -503,7 +530,9 @@ sequenceDiagram
 3. **GitHub Environment `chrome-web-store-auto` と GCP Workload Identity Federation の設定**:
    - GitHub に Environment `chrome-web-store-auto` を「Required reviewers なし」「Deployment branches: `main` のみ」で作成します（既存の `chrome-web-store` は Required reviewers ありのまま維持します）。
    - Google Cloud の Workload Identity Pool Provider において、`repo:<owner>/<repo>:environment:chrome-web-store-auto` からの OIDC トークンを許可し、なりすまし防止のため `repository_id` および `repository_owner_id` の数値クレーム条件（immutable ID）を付与します。
-4. **段階的な有効化（2 週間の試行期間）**:
+4. **GitHub Environment `chrome-web-store-status` の設定（審査ステータスの監視用）**:
+   - `cws-status.yml` が使う Environment です。「Required reviewers なし」「Deployment branches: `main` のみ」で作成し、Workload Identity Pool Provider で `repo:<owner>/<repo>:environment:chrome-web-store-status` からの OIDC トークンを許可します。
+5. **段階的な有効化（2 週間の試行期間）**:
    - 最初の 2 週間は `ADVISORY_AUTO_MERGE=false`・`CWS_AUTO_PUBLISH=false` のまま週次ジョブを動かし、生成される PR の差分とテスト結果を確認します。問題がなければ `ADVISORY_AUTO_MERGE=true` $\rightarrow$ `CWS_AUTO_PUBLISH=true` の順に有効化します。
 
 ---

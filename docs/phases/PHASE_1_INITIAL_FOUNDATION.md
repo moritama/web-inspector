@@ -24,7 +24,7 @@ graph TD
     end
 
     ActiveTab -->|DOM走査・アセット収集| CS
-    ActiveTab -->|HTTP通信 (webRequest)| SW
+    ActiveTab -->|"HTTP通信 (webRequest)"| SW
     CS -->|シグナル送信| SW
     SW --> Engine
     Engine --> SW

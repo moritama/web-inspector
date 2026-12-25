@@ -17,9 +17,9 @@ flowchart TD
     subgraph CookieClassification ["Cookie用途別動的判定 (IMP-01)"]
         RawCookie["観測されたCookie"] --> Classify{"用途カテゴリ推定"}
         Classify -->|セッション / 認証トークン| AuthCookie["認証系: HttpOnly + Secure 必須<br>(欠如時: HIGH/MEDIUM)"]
-        Classify -->|CSRFトークン (XSRF)| CsrfCookie["CSRF系: Secure必須<br>※JS読取前提のためHttpOnly欠如は許容"]
+        Classify -->|"CSRFトークン (XSRF)"| CsrfCookie["CSRF系: Secure必須<br>※JS読取前提のためHttpOnly欠如は許容"]
         Classify -->|アクセス解析・広告タグ| TrackingCookie["解析系: Secure推奨<br>※HttpOnly警告は抑制 (LOW/INFO)"]
-        Classify -->|UI設定 (テーマ・言語等)| UiCookie["UI設定系: HttpOnly警告対象外"]
+        Classify -->|"UI設定 (テーマ・言語等)"| UiCookie["UI設定系: HttpOnly警告対象外"]
     end
 
     subgraph CspEvaluation ["CSP構文解析 & フォールバック (IMP-02)"]

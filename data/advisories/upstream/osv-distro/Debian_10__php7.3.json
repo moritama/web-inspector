@@ -3,7 +3,7 @@
     "ecosystem": "Debian:10",
     "name": "php7.3"
   },
-  "fetchedAt": "2026-12-23T02:34:13.094Z",
+  "fetchedAt": "2026-12-25T04:11:00.324Z",
   "vulns": [
     {
       "id": "DLA-3243-1",

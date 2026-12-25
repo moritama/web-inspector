@@ -1146,6 +1146,17 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2026-56449": {
+    "fetchedAt": "2026-12-25T04:11:00.324Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
   "CVE-2026-69151": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {

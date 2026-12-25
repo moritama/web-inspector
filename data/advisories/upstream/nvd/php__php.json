@@ -1,6 +1,6 @@
 {
   "target": "php:php",
-  "fetchedAt": "2026-12-23T02:34:13.094Z",
+  "fetchedAt": "2026-12-25T04:11:00.324Z",
   "cves": [
     {
       "id": "CVE-1999-0058",

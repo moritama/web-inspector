@@ -3,7 +3,7 @@
     "ecosystem": "Ubuntu:22.04:LTS",
     "name": "php8.1"
   },
-  "fetchedAt": "2026-12-25T04:11:00.324Z",
+  "fetchedAt": "2026-12-27T23:59:34.701Z",
   "vulns": [
     {
       "id": "UBUNTU-CVE-2017-7189",
@@ -2080,8 +2080,10 @@
     {
       "id": "USN-9924-1",
       "withdrawn": null,
-      "modified": "2026-12-25T03:17:05.549362845Z",
-      "cves": [],
+      "modified": "2026-12-25T03:28:55.083692303Z",
+      "cves": [
+        "CVE-2026-129289"
+      ],
       "cveLevel": false,
       "affected": [
         {

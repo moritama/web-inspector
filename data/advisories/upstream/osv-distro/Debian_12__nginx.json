@@ -3,7 +3,7 @@
     "ecosystem": "Debian:12",
     "name": "nginx"
   },
-  "fetchedAt": "2026-12-25T04:11:00.324Z",
+  "fetchedAt": "2026-12-27T23:59:34.701Z",
   "vulns": [
     {
       "id": "DEBIAN-CVE-2009-2629",

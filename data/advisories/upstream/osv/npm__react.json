@@ -3,7 +3,7 @@
     "ecosystem": "npm",
     "name": "react"
   },
-  "fetchedAt": "2026-12-25T04:11:00.324Z",
+  "fetchedAt": "2026-12-27T23:59:34.701Z",
   "vulns": [
     {
       "id": "GHSA-g53w-52xc-2j85",

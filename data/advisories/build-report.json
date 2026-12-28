@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-27",
   "products": {
     "jquery": {
       "curated": 4,
@@ -299,17 +299,17 @@
     "advisories": 30,
     "advisoryEntries": 2406,
     "skipped": {
-      "no-cve": 44
+      "no-cve": 43
     },
     "warnings": []
   },
   "distroMapDrift": {
-    "checkedAt": "2026-12-25T04:12:43.279Z",
-    "status": "unchecked",
+    "checkedAt": "2026-12-28T00:00:31.105Z",
+    "status": "none",
     "counts": {
       "drift": 0,
-      "none": 34,
-      "unchecked": 6,
+      "none": 40,
+      "unchecked": 0,
       "outOfScope": 34
     },
     "outOfScopeByFamily": {
@@ -744,11 +744,12 @@
         "mapUpstreamVersions": [
           "2.4.38"
         ],
-        "status": "unchecked",
-        "publishedVersions": [],
+        "status": "none",
+        "publishedVersions": [
+          "2.4.38-3+deb10u8"
+        ],
         "unlistedUpstreamVersions": [],
-        "sourceUrl": "https://sources.debian.org/api/src/apache2/",
-        "error": "HTTP 503 https://sources.debian.org/api/src/apache2/"
+        "sourceUrl": "https://sources.debian.org/api/src/apache2/"
       },
       {
         "family": "debian",
@@ -759,11 +760,12 @@
         "mapUpstreamVersions": [
           "1.14.2"
         ],
-        "status": "unchecked",
-        "publishedVersions": [],
+        "status": "none",
+        "publishedVersions": [
+          "1.14.2-2+deb10u4"
+        ],
         "unlistedUpstreamVersions": [],
-        "sourceUrl": "https://sources.debian.org/api/src/nginx/",
-        "error": "HTTP 503 https://sources.debian.org/api/src/nginx/"
+        "sourceUrl": "https://sources.debian.org/api/src/nginx/"
       },
       {
         "family": "debian",
@@ -781,11 +783,12 @@
           "7.3.29",
           "7.3.31"
         ],
-        "status": "unchecked",
-        "publishedVersions": [],
+        "status": "none",
+        "publishedVersions": [
+          "7.3.31-1~deb10u1"
+        ],
         "unlistedUpstreamVersions": [],
-        "sourceUrl": "https://sources.debian.org/api/src/php7.3/",
-        "error": "HTTP 503 https://sources.debian.org/api/src/php7.3/"
+        "sourceUrl": "https://sources.debian.org/api/src/php7.3/"
       },
       {
         "family": "debian",
@@ -826,11 +829,12 @@
           "2.4.66",
           "2.4.67"
         ],
-        "status": "unchecked",
-        "publishedVersions": [],
+        "status": "none",
+        "publishedVersions": [
+          "2.4.62-1~deb11u1"
+        ],
         "unlistedUpstreamVersions": [],
-        "sourceUrl": "https://sources.debian.org/api/src/apache2/",
-        "error": "HTTP 503 https://sources.debian.org/api/src/apache2/"
+        "sourceUrl": "https://sources.debian.org/api/src/apache2/"
       },
       {
         "family": "debian",
@@ -841,11 +845,12 @@
         "mapUpstreamVersions": [
           "1.18.0"
         ],
-        "status": "unchecked",
-        "publishedVersions": [],
+        "status": "none",
+        "publishedVersions": [
+          "1.18.0-6.1+deb11u3"
+        ],
         "unlistedUpstreamVersions": [],
-        "sourceUrl": "https://sources.debian.org/api/src/nginx/",
-        "error": "HTTP 503 https://sources.debian.org/api/src/nginx/"
+        "sourceUrl": "https://sources.debian.org/api/src/nginx/"
       },
       {
         "family": "debian",
@@ -903,11 +908,12 @@
           "2.4.68",
           "2.4.71"
         ],
-        "status": "unchecked",
-        "publishedVersions": [],
+        "status": "none",
+        "publishedVersions": [
+          "2.4.68-1~deb12u1"
+        ],
         "unlistedUpstreamVersions": [],
-        "sourceUrl": "https://sources.debian.org/api/src/apache2/",
-        "error": "terminated"
+        "sourceUrl": "https://sources.debian.org/api/src/apache2/"
       },
       {
         "family": "debian",
@@ -1067,7 +1073,7 @@
     ]
   },
   "permissionsPolicyFeaturesDrift": {
-    "checkedAt": "2026-12-25T04:15:25.880Z",
+    "checkedAt": "2026-12-28T00:01:18.576Z",
     "status": "none",
     "sourceUrl": "https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md",
     "localCheckedAt": "2026-11-24",

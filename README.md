@@ -77,7 +77,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 
 ## 対応技術スタック & 診断カバレッジ (Coverage)
 
-本拡張機能が検出・診断に対応している全 84 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
+本拡張機能が検出・診断に対応している全 94 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
 ※「バージョン特定」はシグナル定義に `versionRegex` を持つ技術、またはページ実行時（MAIN world）からバージョンを取得できる技術のみ `✅` としています。  
 ※「EOL判定」「既知脆弱性 (CVE)」が `✅` の技術は、外部送信を行わず拡張機能内蔵のオフライン脆弱性データベース（`advisory-db.json`）と完全ローカルで照合されます。
 
@@ -141,13 +141,23 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 |  | **Axios** (`axios`) | ✅ | - | ✅ | script (src) |
 |  | D3.js (`d3`) | - | - | - | script (src) |
 |  | **TinyMCE** (`tinymce`) | ✅ | - | ✅ | dom (.tox-tinymce, .mce-tinymce), script (src) |
-|  | CKEditor (`ckeditor`) | - | - | - | dom (.ck-editor, .cke), script (src) |
+|  | CKEditor (`ckeditor`) | - | - | - | script (src) |
+|  | **CKEditor 4** (`ckeditor4`) | ✅ | - | ✅ | script (src), dom (.cke) |
+|  | CKEditor 5 (`ckeditor5`) | - | - | - | dom (.ck-editor), script (src) |
 |  | Font Awesome (`fontawesome`) | - | - | - | link (href), script (src), dom (i[class*='fa-'], [class*='fas '], [class*='fab ']) |
 |  | Material UI (`material-ui`) | - | - | - | dom ([class*='MuiButton-'], [class*='MuiBox-'], [class*='MuiTypography-']) |
 |  | Astro (`astro`) | ✅ | - | - | dom ([data-astro-cid-], astro-island), meta (generator) |
 |  | SvelteKit (`sveltekit`) | - | - | - | dom (script[data-sveltekit-], div#svelte, link[rel='modulepreload'][href*='_app/immutable/']) |
 |  | **Lodash** (`lodash`) | ✅ | ✅ | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
 |  | **Moment.js** (`moment`) | ✅ | ✅ | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **jQuery UI** (`jquery-ui`) | ✅ | - | ✅ | script (src), link (href) |
+|  | jQuery Migrate (`jquery-migrate`) | ✅ | - | - | script (src) |
+|  | **jQuery Validation** (`jquery-validation`) | ✅ | - | ✅ | script (src) |
+|  | **Handlebars** (`handlebars`) | ✅ | - | ✅ | script (src) |
+|  | **DOMPurify** (`dompurify`) | ✅ | - | ✅ | script (src) |
+|  | **Underscore.js** (`underscore`) | ✅ | - | ✅ | script (src) |
+|  | **Select2** (`select2`) | ✅ | - | ✅ | script (src), link (href) |
+|  | **Swiper** (`swiper`) | ✅ | - | ✅ | script (src), link (href) |
 | **クラウド・外部サービス** | Vercel (`vercel`) | - | - | - | header (server), header (x-vercel-id), header (x-vercel-cache) |
 |  | Netlify (`netlify`) | - | - | - | header (server), header (x-nf-request-id) |
 |  | Firebase Hosting (`firebase-hosting`) | - | - | - | header (x-firebase-hosting) |

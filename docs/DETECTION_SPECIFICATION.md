@@ -102,7 +102,7 @@ v1.6.0で導入され、v1.7.1で確信度連動が強化されたImplication En
 
 ---
 
-## 3. 全調査対象技術 判定基準カタログ (計84技術)
+## 3. 全調査対象技術 判定基準カタログ (計94技術)
 
 > [!NOTE]
 > **カタログの自動整合保証:**  
@@ -207,13 +207,23 @@ Webサーバーは主にHTTPレスポンスの `Server` ヘッダーを主たる
 | `axios` | **Axios** | `script`: `src` | axios(?:\.min)?\.js | 85 | - |
 | `d3` | **D3.js** | `script`: `src` | (?:^\|/)d3(?:\.v[0-9]+)?(?:\.min)?\.js\|/d3@[0-9] | 85 | - |
 | `tinymce` | **TinyMCE** | `dom`: `.tox-tinymce, .mce-tinymce`<br>`script`: `src` | tox-tinymce\|mce-tinymce<br>tinymce(?:\.min)?\.js | 90<br>85 | - |
-| `ckeditor` | **CKEditor** | `dom`: `.ck-editor, .cke`<br>`script`: `src` | ck-editor\|cke_<br>ckeditor(?:\.min)?\.js | 90<br>85 | - |
+| `ckeditor` | **CKEditor** | `script`: `src` | ckeditor(?:\.min)?\.js | 85 | - |
+| `ckeditor4` | **CKEditor 4** | `script`: `src`<br>`dom`: `.cke` | (?://cdn\.ckeditor\.com/\|/ckeditor4@\|/ajax/libs/ckeditor/)4\.\d+\.\d+(?:-[0-9A-Za-z.]+)?/<br>(?:^\|[\s.])cke(?:$\|[\s_]) | 90<br>90 | - |
+| `ckeditor5` | **CKEditor 5** | `dom`: `.ck-editor`<br>`script`: `src` | (?:^\|[\s.])ck-editor(?:$\|\s\|__)<br>/ckeditor5/ | 90<br>85 | - |
 | `fontawesome` | **Font Awesome** | `link`: `href`<br>`script`: `src`<br>`dom`: `i[class*='fa-'], [class*='fas '], [class*='fab ']` | font-?awesome\|use\.fontawesome\.com\|kit\.fontawesome\.com<br>kit\.fontawesome\.com\|font-?awesome<br>fa-\|fas \|fab  | 85<br>85<br>70 | - |
 | `material-ui` | **Material UI** | `dom`: `[class*='MuiButton-'], [class*='MuiBox-'], [class*='MuiTypography-']` | Mui[A-Z][a-zA-Z]+- | 85 | $\rightarrow$ **React** (`possible`) |
 | `astro` | **Astro** | `dom`: `[data-astro-cid-], astro-island`<br>`meta`: `generator` | data-astro-cid-\|astro-island<br>Astro(?:\s+v?([0-9.]+))? | 95<br>95 | - |
 | `sveltekit` | **SvelteKit** | `dom`: `script[data-sveltekit-], div#svelte, link[rel='modulepreload'][href*='_app/immutable/']` | data-sveltekit\|__sveltekit\|_app/immutable\|div#svelte | 95 | $\rightarrow$ **Svelte** (`possible`)<br>$\rightarrow$ **Node.js** (`unknown`) |
 | `lodash` | **Lodash** | `script`: `src` | (?:^\|/)lodash(?:[.-\]\(\d+(?:\.\d+)*))?(?:\.core)?(?:\.min)?\.js\|/lodash@(\d+(?:\.\d+)*)\|/lodash\.js/(\d+(?:\.\d+)*) | 85 | - |
 | `moment` | **Moment.js** | `script`: `src` | (?:^\|/)moment(?:-with-locales)?(?:[.-\]\(\d+(?:\.\d+)*))?(?:\.min)?\.js\|/moment@(\d+(?:\.\d+)*)\|/moment\.js/(\d+(?:\.\d+)*) | 85 | - |
+| `jquery-ui` | **jQuery UI** | `script`: `src`<br>`script`: `src`<br>`link`: `href` | (?:^\|/)jquery-ui(?:-\d+\.\d+\.\d+)?(?:\.custom)?(?:\.min)?\.js\|/ajax/libs/jqueryui/\|code\.jquery\.com/ui/\|/jquery-ui@<br>/wp-includes/js/jquery/ui/[a-z0-9_-]+(?:\.min)?\.js<br>jquery-ui(?:\.theme\|\.structure)?(?:\.min)?\.css | 85<br>85<br>40 | - |
+| `jquery-migrate` | **jQuery Migrate** | `script`: `src`<br>`script`: `src` | (?:^\|/)jquery-migrate(?:-\d+\.\d+\.\d+)?(?:\.min)?\.js\|/ajax/libs/jquery-migrate/\|/jquery-migrate@<br>/wp-includes/js/jquery/jquery-migrate(?:\.min)?\.js | 85<br>85 | - |
+| `jquery-validation` | **jQuery Validation** | `script`: `src` | jquery\.validate(?:\.min)?\.js\|/ajax/libs/jquery-validate/\|/jquery-validation@ | 85 | - |
+| `handlebars` | **Handlebars** | `script`: `src` | (?:^\|/)handlebars(?:\.runtime)?(?:\.min)?\.js\|/ajax/libs/handlebars\.js/\|/handlebars@ | 85 | - |
+| `dompurify` | **DOMPurify** | `script`: `src` | (?:^\|/)purify(?:\.es\|\.cjs)?(?:\.min)?\.js\|/ajax/libs/dompurify/\|/dompurify@ | 85 | - |
+| `underscore` | **Underscore.js** | `script`: `src`<br>`script`: `src` | (?:^\|/)underscore(?:-umd\|-esm)?(?:[.-]min)?\.js\|/ajax/libs/underscore\.js/\|/underscore@<br>/wp-includes/js/underscore(?:\.min)?\.js | 85<br>85 | - |
+| `select2` | **Select2** | `script`: `src`<br>`link`: `href` | (?:^\|/)select2(?:\.full)?(?:\.min)?\.js\|/ajax/libs/select2/\|/select2@<br>(?:^\|/)select2(?:\.min)?\.css | 85<br>40 | - |
+| `swiper` | **Swiper** | `script`: `src`<br>`link`: `href` | (?:^\|/)swiper(?:-element)?(?:-bundle)?(?:\.min)?\.js\|/ajax/libs/swiper/\|/swiper@<br>(?:^\|/)swiper(?:-bundle)?(?:\.min)?\.css | 85<br>40 | - |
 
 ---
 

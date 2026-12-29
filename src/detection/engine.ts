@@ -96,6 +96,31 @@ function isWordPressBundledThirdPartyAsset(url: string): boolean {
   );
 }
 
+/** WordPress の wp-includes 配下で ?ver= を使う対象ライブラリルールID (v1.8.7 T03) */
+const WP_BUNDLED_LIBRARY_RULE_IDS = new Set(['jquery-ui', 'jquery-migrate', 'underscore']);
+
+/**
+ * WordPress 同梱ライブラリの /wp-includes/js/ 配下の ?ver= が WordPress 本体の版と同じなら除外する (v1.8.7 T03)
+ */
+function isWpBundledLibraryVersionDistinctFromCore(
+  ruleId: string,
+  scriptSrc: string,
+  version: string,
+  results: DetectedTechnology[]
+): boolean {
+  if (!WP_BUNDLED_LIBRARY_RULE_IDS.has(ruleId) || !/\/wp-includes\/js\//i.test(scriptSrc)) {
+    return true;
+  }
+  const wp = results.find((r) => r.technology === 'WordPress');
+  if (!wp) return true;
+  const wpVersions = new Set(
+    [wp.version, ...(wp.instances ?? []).map((i) => i.version)].filter(
+      (x): x is string => typeof x === 'string'
+    )
+  );
+  return !wpVersions.has(version);
+}
+
 /** WordPress プラグイン・テーマ配下の同梱ライブラリ用フォルダ名（規則 5） */
 const WP_BUNDLED_VENDOR_DIRS = new Set([
   'lib',
@@ -754,7 +779,7 @@ export class DetectionEngine {
                         ? !isWordPressBundledThirdPartyAsset(scriptSrc) &&
                           !/\/wp-content\/(?:plugins|themes)\//i.test(scriptSrc) &&
                           isValidWordPressCoreVersion(v)
-                        : true;
+                        : isWpBundledLibraryVersionDistinctFromCore(rule.id, scriptSrc, v, results);
                     if (isValidVer) {
                       // WordPress で既に meta[generator] からバージョンが特定されている場合はそちらを優先
                       if (rule.id === 'wordpress' && detectedVersion && versionSource === 'html' && v !== detectedVersion) {
@@ -1142,6 +1167,9 @@ export class DetectionEngine {
     // --- 複数候補の集約・抑制フェーズ (Candidate Consolidation & Suppression) ---
     this.consolidateCandidates(results, input);
 
+    // --- v1.8.7 T03（H6）: CKEditor 4・5 のどちらかに決まったら、4 か 5 か分からない「CKEditor」を出さない ---
+    this.suppressGenericCkeditor(results);
+
     // --- 採用しきい値フィルタ (確信度50%未満の不確定な単独検出を抑制。ただし複数候補集約は保持、cookieScopeDowngraded は一覧に残す) ---
     const filteredResults = results.filter(
       (r) => r.confidence >= 50 || r.technology.includes('(候補)') || r.cookieScopeDowngraded === true
@@ -1215,6 +1243,21 @@ export class DetectionEngine {
     }
 
     return filteredResults.sort((a, b) => b.confidence - a.confidence);
+  }
+
+  /**
+   * CKEditor 4・5 のどちらかに決まった場合、判別不能用の汎用「CKEditor」を抑制する (v1.8.7 T03 / H6)
+   */
+  private suppressGenericCkeditor(results: DetectedTechnology[]): void {
+    const decided = results.some(
+      (r) => r.technology === 'CKEditor 4' || r.technology === 'CKEditor 5'
+    );
+    if (!decided) return;
+    for (let i = results.length - 1; i >= 0; i--) {
+      if (results[i].technology === 'CKEditor') {
+        results.splice(i, 1);
+      }
+    }
   }
 
   /**

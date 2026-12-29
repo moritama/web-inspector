@@ -72,6 +72,10 @@ describe('T02 H3・§4.2: 版にしない URL（陰性）', () => {
     ['TinyMCE', 'https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js', 'Tiny Cloud のメジャーだけの形'],
     ['TinyMCE', 'https://shop.example.test/wp-includes/js/tinymce/tinymce.min.js?ver=4970-20231221', '?ver= は使わない'],
     ['Next.js', 'https://shop.example.test/_next/static/chunks/main-0123abcd4567ef89.js', 'ビルドのハッシュは版ではない'],
+    // 配布元の決まった形ではない、自サイトの任意のパス（版の形の文字列を含んでも版にしない。H3）
+    ['DataTables', 'https://shop.example.test/1.13.6/js/jquery.dataTables.min.js', '自サイトの任意のパス（公式の配布元の形に似せたもの）'],
+    ['Axios', 'https://shop.example.test/assets/1.6.0/axios.min.js', '自サイトの任意のパス'],
+    ['Chart.js', 'https://shop.example.test/vendor/4.4.1/chart.umd.min.js', '自サイトの任意のパス'],
   ])('%s: %s は検出しても版不明（%s）', (name, url) => {
     const tech = find(detect([url]), name);
     expect(tech, `${name} が検出されません`).toBeDefined();

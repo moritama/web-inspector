@@ -98,6 +98,8 @@ interface RuntimeRead {
   result: RuntimeResult;
   log: PageLog;
   injection: { world?: string; target?: { tabId?: number }; func?: unknown; args?: unknown[] } | undefined;
+  /** chrome.scripting.executeScript を呼んだ回数 */
+  injectionCount: number;
   addedGlobals: string[];
 }
 
@@ -156,7 +158,7 @@ async function readRuntime(spec: PageSpec): Promise<RuntimeRead> {
   try {
     const result = await getFetchRuntimeVersions()(TAB_ID);
     const addedGlobals = Object.keys(sandbox).filter((k) => !keysBefore.has(k));
-    return { result, log, injection, addedGlobals };
+    return { result, log, injection, injectionCount: executeScript.mock.calls.length, addedGlobals };
   } finally {
     vi.unstubAllGlobals();
   }
@@ -252,7 +254,8 @@ afterEach(() => {
 
 describe('T02 §4.1: 実行時の変数の読み取り（fetchRuntimeVersions）', () => {
   it('MAIN world で、調査中のタブに 1 回だけ注入すること', async () => {
-    const { injection } = await readRuntime(fullPage());
+    const { injection, injectionCount } = await readRuntime(fullPage());
+    expect(injectionCount).toBe(1);
     expect(injection?.world).toBe('MAIN');
     expect(injection?.target?.tabId).toBe(TAB_ID);
   });
@@ -291,15 +294,24 @@ describe('T02 §4.1: 実行時の変数の読み取り（fetchRuntimeVersions）
     }
   });
 
-  it('拡張に返す値は、文字列か null だけであること（ページのオブジェクトをそのまま返さない）', async () => {
+  it('拡張に返す値は、文字列か null だけであること（ページのオブジェクトをそのまま返さない。ほかの版は取れる）', async () => {
     const { result } = await readRuntime({
       libs: {
         next: { version: { major: 16 } },
         axios: fnWith({ VERSION: 1 }),
         Chart: fnWith({ version: ['4', '4', '1'] }),
         Handlebars: { VERSION: pageFn() },
+        // 正しい版を持つほかの技術（直列化に失敗して結果全体を失う実装を見分けるため）
+        Vue: { version: '3.4.21' },
+        DOMPurify: fnWith({ version: '3.0.6' }),
       },
     });
+    expect(result.versions.vue).toBe('3.4.21');
+    expect(result.versions.dompurify).toBe('3.0.6');
+    for (const key of ['nextjs', 'axios', 'chartjs', 'handlebars']) {
+      expect(result.versions[key] ?? null, key).toBeNull();
+    }
+    expect(Object.keys(result.versions).length).toBeGreaterThan(0);
     for (const [key, value] of Object.entries(result.versions)) {
       expect(value === null || typeof value === 'string', `${key}: ${typeof value}`).toBe(true);
     }
@@ -482,9 +494,9 @@ describe('T02 H2・§4.3: 読み取った値の検証', () => {
     ['40 文字の文字列', '16.' + '0'.repeat(37)],
     ['数値', 16],
     ['オブジェクト', { major: 16, minor: 6 }],
-  ])('Next.js: next.version が %s なら版不明（§4.3。陰性）', async (_label, value) => {
+  ])('Next.js: next.version が %s なら版不明で、ほかの技術の版は取れること（§4.3。陰性）', async (_label, value) => {
     const { validated, report } = await inspectPage(
-      { libs: { next: { version: value } } },
+      { libs: { next: { version: value }, Chart: fnWith({ version: '4.4.1' }), Vue: { version: '3.4.21' } } },
       { scriptUrls: [`${PAGE_URL}_next/static/chunks/main-0123abcd.js`] }
     );
     expect(validated.nextjs ?? null).toBeNull();
@@ -492,6 +504,11 @@ describe('T02 H2・§4.3: 読み取った値の検証', () => {
     expect(next).toBeDefined();
     expect(next?.version ?? null).toBeNull();
     expect(runtimeEvidence(next)).toEqual([]);
+    // その技術だけ版なし。同じページのほかの技術の版はそのまま
+    expect(validated.chartjs).toBe('4.4.1');
+    expect(validated.vue).toBe('3.4.21');
+    expect(findTech(report.technologies, 'Chart.js')?.version).toBe('4.4.1');
+    expect(findTech(report.technologies, 'Vue.js')?.version).toBe('3.4.21');
   });
 
   it('今の検証は変わらない: 不正な値は null、正しい値はそのまま（既存のキーと新しいキーの両方。候補が複数）', async () => {

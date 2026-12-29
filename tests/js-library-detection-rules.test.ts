@@ -277,6 +277,10 @@ describe('T03 §5.1: どちらか分からないときは「CKEditor」（ID cke
     const techs = await inspect({ scripts: [`${HOST}/ckeditor/4.16.0/ckeditor.js`] });
     expectNoVersion(techs, 'CKEditor 4', '4.16.0');
     expectNoVersion(techs, 'CKEditor', '4.16.0');
+    // 配布元の形ではないので 4 系とも決められない → 4 か 5 か分からない「CKEditor」（版不明）のまま（§5.1）
+    expectDetectedWithoutVersion(techs, 'CKEditor');
+    expect(names(techs)).not.toContain('CKEditor 4');
+    expect(names(techs)).not.toContain('CKEditor 5');
   });
 });
 
@@ -463,7 +467,35 @@ describe('T03 H3・§4.2: ?ver= は使わない（/wp-includes/js/ の下の例�
     ['DOMPurify', `${HOST}/js/purify.min.js?ver=3.0.6`, '自サイトの任意のパス'],
     ['jQuery Validation', `${HOST}/js/jquery.validate.min.js?ver=1.19.5`, '自サイトの任意のパス'],
     ['Swiper', `${HOST}/wp-content/plugins/sample-plugin/lib/swiper.min.js?ver=11.0.5`, 'プラグインの下'],
+    // WordPress 同梱と同じファイル名でも、/wp-includes/js/ の外なら ?ver= は使わない
+    ['Underscore.js', `${HOST}/wp-content/themes/sample-theme/js/underscore.min.js?ver=1.13.7`, 'テーマの下。同梱と同じ underscore.min.js'],
+    ['Underscore.js', `${HOST}/wp-content/plugins/sample-plugin/js/underscore.min.js?ver=1.13.7`, 'プラグインの下。同梱と同じ underscore.min.js'],
+    ['jQuery Migrate', `${HOST}/wp-content/plugins/sample-plugin/js/jquery/jquery-migrate.min.js?ver=3.4.1`, 'プラグインの下。同梱と同じ jquery/jquery-migrate.min.js'],
   ])('%s: %s は検出しても版不明（%s）', async (name, url) => {
+    const techs = await inspect({ scripts: [url] });
+    expectDetectedWithoutVersion(techs, name);
+  });
+
+  it.each([
+    ['プラグインの下', `${HOST}/wp-content/plugins/sample-plugin/js/jquery/ui/core.min.js?ver=1.13.3`],
+    ['テーマの下', `${HOST}/wp-content/themes/sample-theme/js/jquery/ui/datepicker.min.js?ver=1.13.3`],
+  ])('jQuery UI: WordPress 同梱と同じ形の jquery/ui/*.js でも、%s（%s）の ?ver= は版にしない', async (_label, url) => {
+    const techs = await inspect({ scripts: [url] });
+    expectNoVersion(techs, 'jQuery UI', '1.13.3');
+  });
+});
+
+describe('T03 H3・§4.2: 配布元の決まった形ではない自サイトの版付きのディレクトリからは版を取らない（陰性）', () => {
+  it.each([
+    ['jQuery UI', `${HOST}/vendor/jquery-ui-1.12.1/jquery-ui.min.js`],
+    ['jQuery Migrate', `${HOST}/vendor/jquery-migrate-3.4.1/jquery-migrate.min.js`],
+    ['jQuery Validation', `${HOST}/vendor/jquery-validation/1.19.5/jquery.validate.min.js`],
+    ['Handlebars', `${HOST}/vendor/handlebars/4.7.8/handlebars.min.js`],
+    ['DOMPurify', `${HOST}/vendor/dompurify/3.0.6/purify.min.js`],
+    ['Underscore.js', `${HOST}/vendor/underscore/1.13.6/underscore-min.js`],
+    ['Select2', `${HOST}/vendor/select2/4.0.13/select2.min.js`],
+    ['Swiper', `${HOST}/vendor/swiper/6.8.4/swiper-bundle.min.js`],
+  ])('%s: %s は検出しても版不明', async (name, url) => {
     const techs = await inspect({ scripts: [url] });
     expectDetectedWithoutVersion(techs, name);
   });
@@ -542,6 +574,44 @@ describe('T03 §4.2: 名前の境界（別のパッケージの版を、その�
     expectVersions(techs, 'jQuery UI', ['1.12.1']);
   });
 
+  it.each([
+    ['jQuery Migrate', `${HOST}/js/my-jquery-migrate-1.2.3.min.js`, '1.2.3'],
+    ['jQuery UI', `${HOST}/js/my-jquery-ui-1.10.4.min.js`, '1.10.4'],
+    ['Select2', 'https://cdn.jsdelivr.net/npm/vue-select2@0.2.6/dist/vue-select2.js', '0.2.6'],
+    ['Swiper', 'https://cdn.jsdelivr.net/npm/vue-awesome-swiper@4.1.1/dist/vue-awesome-swiper.js', '4.1.1'],
+  ])('%s: 名前の前に別の語が付いた別のパッケージ（%s）の版 %s を、その技術の版にしない', async (name, url, version) => {
+    const techs = await inspect({ scripts: [url] });
+    expectNoVersion(techs, name, version);
+  });
+
+  it('select2-bootstrap-5-theme（1.3.0）の CSS と JS では Select2 の版にしない', async () => {
+    const techs = await inspect({
+      styles: ['https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css'],
+      scripts: ['https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.js'],
+    });
+    expectNoVersion(techs, 'Select2', '1.3.0');
+  });
+
+  it('本体と、名前の似た別のパッケージが同じページにあるとき、版は本体の 1 つだけ（jQuery Migrate・jQuery UI・Select2・Swiper。候補が複数）', async () => {
+    const techs = await inspect({
+      styles: ['https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css'],
+      scripts: [
+        'https://code.jquery.com/jquery-migrate-3.4.1.min.js',
+        `${HOST}/js/my-jquery-migrate-1.2.3.min.js`,
+        'https://code.jquery.com/ui/1.13.2/jquery-ui.min.js',
+        `${HOST}/js/my-jquery-ui-1.10.4.min.js`,
+        'https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js',
+        'https://cdn.jsdelivr.net/npm/vue-select2@0.2.6/dist/vue-select2.js',
+        'https://cdn.jsdelivr.net/npm/swiper@6.8.4/swiper-bundle.min.js',
+        'https://cdn.jsdelivr.net/npm/vue-awesome-swiper@4.1.1/dist/vue-awesome-swiper.js',
+      ],
+    });
+    expectVersions(techs, 'jQuery Migrate', ['3.4.1']);
+    expectVersions(techs, 'jQuery UI', ['1.13.2']);
+    expectVersions(techs, 'Select2', ['4.0.13']);
+    expectVersions(techs, 'Swiper', ['6.8.4']);
+  });
+
   it('CKEditor 5 の版（/ckeditor5/41.0.0/）を CKEditor 4 の版にしない', async () => {
     const techs = await inspect({ scripts: ['https://cdn.ckeditor.com/ckeditor5/41.0.0/classic/ckeditor.js'] });
     expectNoVersion(techs, 'CKEditor 4', '41.0.0');
@@ -617,6 +687,15 @@ describe('T03 H3・§4.2: /wp-includes/js/ の下の ?ver= は、jQuery UI・jQu
     });
     expect(find(techs, 'WordPress')?.version).toBe('6.8.1');
     expectDetectedWithoutVersion(techs, 'Underscore.js');
+  });
+
+  it.each([
+    ['jQuery UI', `${HOST}/wp-includes/js/jquery/ui/core.min.js?ver=1.13`, 'メジャーとマイナーだけ'],
+    ['jQuery Migrate', `${HOST}/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4`, 'メジャーとマイナーだけ'],
+    ['Underscore.js', `${HOST}/wp-includes/js/underscore.min.js?ver=6.8`, 'WordPress 本体のような 2 つの数'],
+  ])('%s: /wp-includes/js/ の下でも %s は版にしない（%s。陰性）', async (name, url) => {
+    const techs = await inspect({ scripts: [url] });
+    expectDetectedWithoutVersion(techs, name);
   });
 
   it('/wp-includes/js/ の下でも、ほかの技術（Select2・Swiper）の ?ver= は使わない（陰性）', async () => {

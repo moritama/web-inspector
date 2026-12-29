@@ -240,12 +240,35 @@ describe('DB 生成 (build-db)', () => {
   });
 
   it('取り下げ・スコア無し・除外指定のアドバイザリは収録しない', () => {
+    // v1.8.7 T01（H1・§3.2）: 点数が決まらなくても GitHub の重大度があれば、点数を作らずに収録する。
+    // CVE-2099-0002 は CVSS v4 のベクターと重大度 CRITICAL だけを持つ（v4 から点数は計算しない）
     const { db, report } = build();
     expect(findAdv(db, 'jquery', 'CVE-2099-0004')).toBeUndefined();
-    expect(findAdv(db, 'jquery', 'CVE-2099-0002')).toBeUndefined();
+    expect(findAdv(db, 'jquery', 'CVE-2099-0002')).toMatchObject({
+      cvssScore: null,
+      severity: 'critical',
+      scoreSource: 'GHSA severity (no CVSS v3)',
+    });
     expect(findAdv(db, 'jquery', 'GHSA-aaaa-bbbb-0003')).toBeUndefined();
     expect(report.excluded.map((e) => e.id)).toContain('GHSA-aaaa-bbbb-0003');
-    expect(report.products.jquery.skipped).toMatchObject({ withdrawn: 1, unscored: 1 });
+    expect(report.products.jquery.skipped).toMatchObject({ withdrawn: 1 });
+    expect(report.products.jquery.skipped.unscored ?? 0).toBe(0);
+
+    // 重大度も無いものは、今までどおり収録しない（unscored で数える）
+    const upstream = structuredClone(fixtureUpstream);
+    for (const v of upstream.osv['npm:jquery'].vulns) {
+      if (v.id === 'GHSA-aaaa-bbbb-0002') v.databaseSeverity = null;
+    }
+    const noSeverity = buildDatabase({
+      catalog: fixtureCatalog,
+      curated: fixtureCurated,
+      upstream,
+      previousDb: null,
+      asOf: '2026-10-26',
+      generatedAt: '2026-10-26T00:00:00.000Z',
+    });
+    expect(findAdv(noSeverity.db, 'jquery', 'CVE-2099-0002')).toBeUndefined();
+    expect(noSeverity.report.products.jquery.skipped).toMatchObject({ withdrawn: 1, unscored: 1 });
   });
 
   it('修正版の無い OSV エントリは fixStatus=none', () => {
@@ -312,8 +335,9 @@ describe('DB 生成 (build-db)', () => {
   it('T04 (SPEC-03): coverage.byProduct に製品ごとの収録件数と取得元が出力される', () => {
     const { db } = build();
     expect(db.coverage.byProduct).toBeDefined();
+    // v1.8.7 T01: 点数の無い記録（CVE-2099-0002、重大度 CRITICAL）が収録されるので 1 件増える
     expect(db.coverage.byProduct.jquery).toEqual({
-      count: 3,
+      count: 4,
       sources: ['curated', 'OSV'],
     });
     expect(db.coverage.byProduct.nginx).toEqual({

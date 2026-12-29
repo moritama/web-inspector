@@ -100,3 +100,18 @@
   - `test-server/server.mjs` の `TEST_PAGES` とリクエストハンドラーに `/js-libraries` と `/js-libraries-unknown` を追加した。ヘッダーは `Content-Type: text/html; charset=UTF-8` のみとし、外部ホストのスクリプトは `type="text/plain"`、版定義は `/js-libraries` の inline script のみに置いた
 - 外部の事実: 設計メモ T03 の記載を引用 — CKEditor 4 の外枠 class（https://raw.githubusercontent.com/ckeditor/ckeditor4/master/core/creators/themedui.js 2026-12-30）、CKEditor 5 の外枠 class（https://raw.githubusercontent.com/ckeditor/ckeditor5/master/packages/ckeditor5-ui/src/editorui/boxed/boxededitoruiview.ts 2026-12-30）、CKEditor 5 CDN（https://ckeditor.com/docs/ckeditor5/latest/getting-started/installation/cloud/quick-start.html 2026-12-30）、CKEditor 4 CDN・cdnjs・jsDelivr（https://cdn.ckeditor.com/ 、https://cdnjs.com/libraries/ckeditor 、https://cdn.jsdelivr.net/npm/ckeditor4@4.22.1/ 2026-12-30）、各ライブラリの cdnjs / jsDelivr / jQuery 公式配布元（https://cdnjs.com/ 、https://releases.jquery.com/ 、https://cdn.jsdelivr.net/npm/ 2026-12-30）、WordPress 同梱ライブラリ登録（https://raw.githubusercontent.com/WordPress/WordPress/master/wp-includes/script-loader.php 2026-12-30）
 - 未解決: なし（`./node_modules/.bin/tsc --noEmit`、`frontend.json` の JSON 構文検査、`node --check test-server/server.mjs` は通過。`npm run spec:generate`・全体テスト・`reports:lint` は後続スクリプトが実行）
+
+## T04 設計  (2026-12-30 08:49)
+- 変更ファイル: docs/dev/v1.8.7/design/T04.md（新規）、tests/js-library-advisory-matching.test.ts（新規。114 件）、tests/fixtures/display-outputs/cve-mixed.csv（PHP の行の 1 セル）、tests/display-output-golden.test.ts（先頭のコメントに保存済みの出力を変えた記録を足しただけ。期待値の処理は変えていない）
+- 判断したこと:
+  - CKEditor 4 の -lts は、照合の関数の中で、製品の設定（DB のキー ckeditor4 に detectedVersionSuffix: '-lts'）がある製品だけ、比べるときに版の末尾の -lts を除く。戻り値の版・記録の中身は元のまま。version-matcher は変えない。§5.2 の表は、元の範囲を準備のコミットの stripRangeSuffix に通して DB の範囲にしてから確かめる。ほかの 12 製品と jQuery は、該当する記録が satisfiesVersionRange とちょうど同じことで「変更の前後で同じ」を確かめる
+  - axios は製品の設定（needsReviewOnMatch）で、該当 1 件以上のとき Needs Review・「要確認 n 件」。指摘は今の SEC-CVE-<技術名> の付け方で 1 つの版につき 1 件、warning / low（KEV があっても low。KEV の印は残す）。内訳の重大度・CVSS は元のまま。候補が複数（2 つの版）のとき、技術の状態は Needs Review にする（今は一番古い版の状態になる）
+  - Next.js は製品の設定の findingNote で、指摘の description に注記を足す。39 件の合成の DB で、上位 5 件＋「ほか 34 件」（39 − 5 = 34）と、履歴に保存するレポートが 512 × 1024 = 524,288 バイト以内で 39 件を落とさないことを確かめる（今の実装で通る）
+  - 版不明（H5）: 今の CSV の「該当CVE/GHSA識別子」の列が、版不明（Needs Review）でも「収録 DB 上は該当なし」と出していることを見つけた（13 製品すべてで再現）。T04 で直す（同じ行の statusLabel を入れる）。保存済みの出力 cve-mixed.csv の PHP の行も同じ文面に直した（期待値を変えた既存テスト）。display-output-golden の cve-mixed の csv の 2 件は実装の後に通る
+  - 「照合した製品の数・出典」は、製品ごとの「収録 n 件・取得元」が DB と合うことと解釈した。13 製品に 1〜13 件の別々の件数を入れた DB で確かめる
+  - axios を CVE の件数（vulnerableLibraryCount）に数えるかは指示書に無い。今の要確認の指摘（ディストリ・WordPress プラグイン）に合わせて数えないことを推奨し、テストでは見ない
+  - 製品ごとの設定（axios・ckeditor4・nextjs）の値を設計メモの JSON に書いた。catalog.json は変更禁止なので、設定は src に置く
+  - E2E（/js-libraries のポップアップで技術一覧・Axios の詳細・Axios の指摘の詳細がはみ出さない）の仕様を設計メモに書いた（実装の工程で足す。実行は人）
+  - expectRed: tests/js-library-advisory-matching.test.ts は 27 件失敗・87 件成功（失敗は -lts 4・axios 9・版不明の CSV 13・Next.js の注記 1。成功は陰性・今の動きの固定・表示とサイズ）。tsc --noEmit と test-hygiene は通る
+- 外部の事実: CKEditor 4 の LTS の版の形（4.23.0-lts〜4.25.2-lts）と、4.22.x がオープンソースの最後の版であること（https://raw.githubusercontent.com/ckeditor/ckeditor4/refs/heads/master/CHANGES.md 2026-12-30）。範囲の書き方の混在と今の比較の誤りは指示書 §5.2（人とチャット側で確認）
+- 未解決: なし（axios を vulnerableLibraryCount に数えるかは推奨だけ。人が別の扱いを望むならテストは影響しない）

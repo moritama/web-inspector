@@ -47,3 +47,17 @@
   - `popup/render.ts` の記録カードで `cvssScore` が無い場合は `CVSS なし（重大度 …）` を出し（`0` の扱いは変更しない）、`dashboard/render.ts` の技術一覧バッジは仮の `6.1` をやめて `maxCvss > 0` のときだけ `(CVSS x)` を出すようにした
 - 外部の事実: 設計メモ T01 の記載を引用 — OSV `database_specific.severity`（https://github.com/github/advisory-database 2026-12-30）／4 段階の重大度（https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database 2026-12-30）／OSV スキーマと `MAL-` 接頭辞（https://ossf.github.io/osv-schema/ 2026-12-30）
 - 未解決: なし（DB 再生成・全体テスト・lint は後続スクリプトが実行。`./node_modules/.bin/tsc --noEmit` は通過）
+
+## T02 設計  (2026-12-30 07:08)
+- 変更ファイル: docs/dev/v1.8.7/design/T02.md（新規）、tests/js-library-runtime-versions.test.ts（新規）、tests/js-library-url-versions.test.ts（新規）、tests/js-library-version-snapshots.test.ts（新規）、tests/fixtures/js-library-versions/snapshot-detections.json（新規。スナップショットの検出結果の期待値）
+- 判断したこと:
+  - 本物の `fetchRuntimeVersions` を呼び、`chrome.scripting.executeScript` の偽物が `func` をソースの文字列から作り直して `node:vm` の偽のページで実行する。ページのライブラリは呼び出しと書き換えを記録する Proxy で包み、戻り値は `structuredClone` を通す（1 つで完結・呼ばない・書き換えない・通信しない・文字列か null だけを返す、を確かめる）
+  - 実装の方針として `fetchRuntimeVersions` を named export にする。テストは名前で取り出すので、実装の前も型検査は通る
+  - 11 の変数のキーは §5.1 の ID。エンジンは `rule.id` で引く。T03 で足す 6 技術は、同じ ID の合成のルールで確かめた。ID `ckeditor` の「CKEditor」には `ckeditor4` の版を付けない（§5.1）
+  - URL の版は、今ある技術（Axios・Chart.js・DataTables・TinyMCE）の script の URL だけを T02 で扱う（jsDelivr・unpkg・cdnjs・DataTables の公式の配布元）。§4.3 の URL の行は T03 の技術なので T03 で確かめる。CKEditor の URL の版も T03
+  - H4 は、今ある技術（Chart.js・Axios）で、変数と URL の版が違えば 2 つの版になることを確かめた
+  - スナップショットの検出結果の期待値は、実装の前のコードで同じ手順から作った（13 サイト。対象のライブラリの URL・変数は無いので、変わらないのが正しい）
+  - 既存テストの期待値は変えていない。`tests/service-worker.test.ts` の検証の `toEqual`（キーを足さない）と、`tests/spec-integrity.test.ts` の `RUNTIME_VERSION_TECH_IDS` の写し（生成スクリプトの一覧を T02 で変えない）を、実装の担当への注意に書いた
+  - expectRed: runtime のテストは 48 件すべて失敗（export が無い）。export だけを一時的に足すと 25 件失敗・30 件成功で、失敗の理由は機能が無いこと（一時的な変更は戻した）。URL のテストは 15 件失敗・11 件（陰性）成功。スナップショットのテストは 14 件成功
+- 外部の事実: Chrome の `executeScript`（https://developer.chrome.com/docs/extensions/reference/api/scripting 2026-12-30）、各ライブラリの版の変数（TinyMCE・CKEditor 4・Chart.js・axios・jQuery UI・jQuery Migrate・Handlebars・DOMPurify・Underscore・Next.js の公式の文書とソース 2026-12-30）、CDN の URL の形（jsDelivr・unpkg・cdnjs・Tiny Cloud・CKEditor CDN 2026-12-30）。URL は設計メモの「外部の事実」の表
+- 未解決: README のカバレッジ表の「実行時バージョン取得 (MAIN world)」は、生成スクリプトとテストの写しが今の 6 技術のまま（T03 か T07 で同時に直す）。DataTables の版の変数と公式の配布元の URL の形は、一次資料の文字で確かめられず、指示書 §4.1・§4.2 に従った。`InjectionResult.result` に直列化できない値を返したときの扱いは文書に無く、文字列か null だけを返す設計にした

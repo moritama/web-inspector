@@ -1,0 +1,205 @@
+{
+  "angular.dev": [
+    {
+      "technology": "Angular",
+      "version": "22.2.5",
+      "versions": [
+        "22.2.5"
+      ]
+    },
+    {
+      "technology": "Fastly",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Google Analytics",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Google Tag Manager",
+      "version": null,
+      "versions": []
+    }
+  ],
+  "angularjs.org": [
+    {
+      "technology": "Fastly",
+      "version": null,
+      "versions": []
+    }
+  ],
+  "demo.testfire.net": [
+    {
+      "technology": "Java",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Tomcat",
+      "version": null,
+      "versions": []
+    }
+  ],
+  "getbootstrap.com": [
+    {
+      "technology": "Astro",
+      "version": "7.3.2",
+      "versions": [
+        "7.3.2"
+      ]
+    },
+    {
+      "technology": "Bootstrap",
+      "version": "6.0",
+      "versions": [
+        "6.0"
+      ]
+    },
+    {
+      "technology": "Cloudflare",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Fastly",
+      "version": null,
+      "versions": []
+    }
+  ],
+  "http.badssl.com": [
+    {
+      "technology": "Nginx",
+      "version": "1.10.3",
+      "versions": [
+        "1.10.3"
+      ]
+    }
+  ],
+  "mixed-form.badssl.com": [
+    {
+      "technology": "Nginx",
+      "version": "1.10.3",
+      "versions": [
+        "1.10.3"
+      ]
+    }
+  ],
+  "mixed-script.badssl.com": [
+    {
+      "technology": "Nginx",
+      "version": "1.10.3",
+      "versions": [
+        "1.10.3"
+      ]
+    }
+  ],
+  "mixed.badssl.com": [
+    {
+      "technology": "Nginx",
+      "version": "1.10.3",
+      "versions": [
+        "1.10.3"
+      ]
+    }
+  ],
+  "react.dev": [
+    {
+      "technology": "Google Analytics",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Google Tag Manager",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Next.js",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "React",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Tailwind CSS",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Vercel",
+      "version": null,
+      "versions": []
+    }
+  ],
+  "testasp.vulnweb.com": [
+    {
+      "technology": "Classic ASP",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Microsoft-IIS",
+      "version": "8.5",
+      "versions": [
+        "8.5"
+      ]
+    }
+  ],
+  "testaspnet.vulnweb.com": [
+    {
+      "technology": "ASP.NET",
+      "version": ".NET Framework 2.0〜3.5（CLR 2.0.50727）",
+      "versions": [
+        ".NET Framework 2.0〜3.5（CLR 2.0.50727）"
+      ]
+    },
+    {
+      "technology": "Microsoft-IIS",
+      "version": "8.5",
+      "versions": [
+        "8.5"
+      ]
+    }
+  ],
+  "wordpress.org": [
+    {
+      "technology": "Google Analytics",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Google Tag Manager",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "Nginx",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "PHP",
+      "version": null,
+      "versions": []
+    },
+    {
+      "technology": "WordPress",
+      "version": "7.2",
+      "versions": [
+        "7.2"
+      ]
+    }
+  ],
+  "www.drupal.org": [
+    {
+      "technology": "Fastly",
+      "version": null,
+      "versions": []
+    }
+  ]
+}

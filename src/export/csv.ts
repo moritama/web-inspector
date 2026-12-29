@@ -145,6 +145,10 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
         ? displayInfo.statusLabel
         : displayInfo.isZeroCoverage
         ? 'この技術の脆弱性は収録していません'
+        : tech.advisoryMatchStatus === 'Needs Review' ||
+          tech.offlineMatchStatus === 'Unknown Version' ||
+          !tech.version
+        ? displayInfo.statusLabel
         : '収録 DB 上は該当なし';
 
       const fixStatusText = tech.advisories && tech.advisories.length > 0

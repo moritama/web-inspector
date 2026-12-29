@@ -337,9 +337,15 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
         `
         : '';
 
+    const isNeedsReviewMatch = tech.advisoryMatchStatus === 'Needs Review';
+    const headingColor = isNeedsReviewMatch ? 'var(--warning-color)' : 'var(--danger-color)';
+    const headingTitle = isNeedsReviewMatch
+      ? `脆弱性照合結果（${escapeHtml(displayInfo.statusLabel)}）`
+      : `該当する既知脆弱性 (${tech.advisories.length} 件)`;
+
     cveHtml = `
       <div>
-        <div class="detail-section-title" style="color:var(--danger-color);">該当する既知脆弱性 (${tech.advisories.length} 件) ${staleNotice}</div>
+        <div class="detail-section-title" style="color:${headingColor};">${headingTitle} ${staleNotice}</div>
         <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">照合ステータス: <strong>${escapeHtml(statusLabel)}</strong>（収録 ${displayInfo.count} 件・取得元: ${escapeHtml(displayInfo.sourcesText)}・dataVersion: ${escapeHtml(displayInfo.dataVersion)}）</div>
         <div style="font-size:11px;color:var(--accent-color);margin-bottom:6px;">推奨対応: ${escapeHtml(recommendationText)}</div>
         ${topAdvisories.map((adv) => renderAdvisoryItemHtml(adv, 'advisory-card')).join('')}

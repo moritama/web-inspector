@@ -1105,15 +1105,23 @@ export class DetectionEngine {
         }
 
         const affectedInstance = instances.find((i) => i.advisoryMatchStatus === 'Potentially Affected');
+        const matchedNeedsReviewInstance = instances.find(
+          (i) => i.advisoryMatchStatus === 'Needs Review' && (i.advisories?.length ?? 0) > 0
+        );
         const effectiveMatchStatus = affectedInstance
           ? 'Potentially Affected'
-          : (primaryInstance?.advisoryMatchStatus ?? offlineResult.matchStatus);
-        const effectiveOfflineStatus = affectedInstance
-          ? 'Matched'
-          : (primaryInstance?.offlineMatchStatus ?? offlineResult.offlineMatchStatus);
-        const effectiveStatusLabel = affectedInstance
-          ? affectedInstance.advisoryStatusLabel
-          : (primaryInstance?.advisoryStatusLabel ?? offlineResult.advisoryStatusLabel);
+          : matchedNeedsReviewInstance
+            ? 'Needs Review'
+            : (primaryInstance?.advisoryMatchStatus ?? offlineResult.matchStatus);
+        const effectiveOfflineStatus =
+          affectedInstance || matchedNeedsReviewInstance
+            ? 'Matched'
+            : (primaryInstance?.offlineMatchStatus ?? offlineResult.offlineMatchStatus);
+        const effectiveStatusLabel =
+          affectedInstance?.advisoryStatusLabel ??
+          matchedNeedsReviewInstance?.advisoryStatusLabel ??
+          primaryInstance?.advisoryStatusLabel ??
+          offlineResult.advisoryStatusLabel;
 
         // WordPress の場合はプラグインとテーマの一覧を収集して付与 (v1.7.1 T09 / K, v1.8.6 T01)
         const wpExt =

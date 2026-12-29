@@ -53,7 +53,10 @@ import {
   SecurityCheckResult,
   TechnologyInstance,
 } from '../shared/types';
-import { formatAdvisoryRecommendation } from '../detection/advisory';
+import {
+  formatAdvisoryRecommendation,
+  getAdvisoryProductPolicy,
+} from '../detection/advisory';
 import { assessWordPressPlugins, isWordPressPluginData } from '../detection/wordpress-advisory';
 import { createWordPressPluginDataLoader } from '../detection/wordpress-data-loader';
 
@@ -1050,6 +1053,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
   let mismatchCount = 0;
 
   for (const tech of technologies) {
+    const productPolicy = getAdvisoryProductPolicy(tech.technology);
     const instances: TechnologyInstance[] =
       tech.instances && tech.instances.length > 0
         ? tech.instances
@@ -1130,8 +1134,15 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
         inst.advisoryMatchStatus ??
         (instAdvisories.length > 0 ? 'Potentially Affected' : tech.advisoryMatchStatus);
 
-      if (instMatchStatus === 'Potentially Affected' && instAdvisories.length > 0) {
-        vulnerableLibraryCount++;
+      const isPotentiallyAffectedMatch =
+        instMatchStatus === 'Potentially Affected' && instAdvisories.length > 0;
+      const isNeedsReviewMatch =
+        instMatchStatus === 'Needs Review' && instAdvisories.length > 0;
+
+      if (isPotentiallyAffectedMatch || isNeedsReviewMatch) {
+        if (isPotentiallyAffectedMatch) {
+          vulnerableLibraryCount++;
+        }
         const topAdvisory = instAdvisories[0];
         const severityRank: Record<string, number> = {
           critical: 4,
@@ -1160,9 +1171,14 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
           else highestSeverity = 'low';
         }
 
-        const severity: 'critical' | 'high' | 'medium' | 'low' = hasKev
+        const recordSeverity: 'critical' | 'high' | 'medium' | 'low' = hasKev
           ? 'critical'
           : highestSeverity;
+        // Needs Review で該当する製品（例: axios）は warning / low として扱い、それ以外は従来どおりとする (v1.8.7 T04)
+        const checkStatus: SecurityCheckResult['status'] = isNeedsReviewMatch ? 'warning' : 'fail';
+        const severity: 'critical' | 'high' | 'medium' | 'low' = isNeedsReviewMatch
+          ? 'low'
+          : recordSeverity;
 
         const isEol = instSupportStatus === 'EOL';
 
@@ -1175,6 +1191,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
         const kevNote = kevIds.length > 0 ? ` / CISA KEV: ${kevIds.join(', ')}` : '';
         const kevDescSuffix =
           kevIds.length > 0 ? `（悪用確認済み（CISA KEV）: ${kevIds.join(', ')}）` : '';
+        const policyNoteSuffix = productPolicy?.findingNote ? `\n${productPolicy.findingNote}` : '';
 
         const cveCheckId =
           techCveCheckIdx === 0
@@ -1192,14 +1209,18 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
           `${tech.technology}:${instVersion || 'unknown'}:cve`
         )}${instVersion ? `_${instVersion}` : ''}`;
 
+        const observedText = isNeedsReviewMatch
+          ? `バージョン ${instVersion} に該当する記録 ${instAdvisories.length} 件（要確認。記録の最大の重大度: ${recordSeverity.toUpperCase()}${kevNote}）`
+          : `バージョン ${instVersion} に該当する既知脆弱性 ${instAdvisories.length} 件 (重大度: ${severity.toUpperCase()}${kevNote})`;
+
         librarySecurityChecks.push({
           checkId: cveCheckId,
           category: 'library-security',
           name: cveName,
-          status: 'fail',
+          status: checkStatus,
           severity,
-          observed: `バージョン ${instVersion} に該当する既知脆弱性 ${instAdvisories.length} 件 (重大度: ${severity.toUpperCase()}${kevNote})`,
-          description: `${topAdvisory.summary}${kevDescSuffix}`,
+          observed: observedText,
+          description: `${topAdvisory.summary}${kevDescSuffix}${policyNoteSuffix}`,
           recommendation: cveRecommendation,
           referenceUrls: topAdvisory.referenceUrls,
           scope: url,

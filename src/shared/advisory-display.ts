@@ -87,7 +87,10 @@ export function resolveTechAdvisoryDisplayInfo(
 
   let statusLabel: string;
   if (advList.length > 0) {
-    statusLabel = `既知脆弱性あり (${advList.length}件)`;
+    statusLabel =
+      tech.advisoryMatchStatus === 'Needs Review'
+        ? `要確認 ${advList.length} 件`
+        : `既知脆弱性あり (${advList.length}件)`;
   } else if (isDistro) {
     const upNote =
       typeof upstreamAdvisoriesCount === 'number'

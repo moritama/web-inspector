@@ -115,3 +115,17 @@
   - expectRed: tests/js-library-advisory-matching.test.ts は 27 件失敗・87 件成功（失敗は -lts 4・axios 9・版不明の CSV 13・Next.js の注記 1。成功は陰性・今の動きの固定・表示とサイズ）。tsc --noEmit と test-hygiene は通る
 - 外部の事実: CKEditor 4 の LTS の版の形（4.23.0-lts〜4.25.2-lts）と、4.22.x がオープンソースの最後の版であること（https://raw.githubusercontent.com/ckeditor/ckeditor4/refs/heads/master/CHANGES.md 2026-12-30）。範囲の書き方の混在と今の比較の誤りは指示書 §5.2（人とチャット側で確認）
 - 未解決: なし（axios を vulnerableLibraryCount に数えるかは推奨だけ。人が別の扱いを望むならテストは影響しない）
+
+## T04 実装  (2026-12-30 08:56)
+- 変更ファイル: src/detection/advisory-product-policy.ts（新規）, src/detection/advisory.ts, src/detection/engine.ts, src/shared/advisory-display.ts, src/export/csv.ts, src/popup/render.ts, src/dashboard/render.ts, src/background/service-worker.ts, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - `src/detection/advisory-product-policy.ts` に製品キー（`ckeditor4` / `axios` / `nextjs`）ごとの照合ポリシー（`detectedVersionSuffix` / `needsReviewOnMatch` / `findingNote`）を集約し、`advisory.ts` に DB キーを引く `getAdvisoryProductPolicy` を追加した（テスト用 DB 差し替え `setTestAdvisoryDatabase` に対応）
+  - `src/detection/advisory.ts` の `matchOfflineAdvisories` 手順 4 で、`ckeditor4` のみ比較時に検出版の末尾 `-lts` を除いて `satisfiesVersionRange` に渡し、戻り値の `version`・EOL 照合・記録内容は元のまま維持した。`version-matcher.ts` は変更していない
+  - `axios` など `needsReviewOnMatch: true` の製品で該当が 1 件以上あるときは `matchStatus` を `'Needs Review'`、`advisoryStatusLabel` を `要確認 ${count} 件（収録 ...）` とし、該当 0 件は `'Not Affected'`、版不明は従来のまま維持した
+  - `src/detection/engine.ts` の `detect()` で、`Potentially Affected` のインスタンスが無い場合は `Needs Review` かつ `advisories.length > 0` のインスタンスを優先して技術の状態・ラベルを組み立てるようにした
+  - `src/shared/advisory-display.ts` で `advisories.length > 0` かつ `advisoryMatchStatus === 'Needs Review'` のときに `要確認 ${count} 件` を返すようにし、`popup/render.ts` と `dashboard/render.ts` で「既知脆弱性あり」「該当なし」「安全」を出さずに要確認表示となるよう更新した
+  - `src/export/csv.ts` で、該当記録が無くディストリ版・古い形式・収録対象外のいずれでもない場合に `Needs Review` / `Unknown Version` / 版不明なら `displayInfo.statusLabel` を「該当CVE/GHSA識別子」列へ出力し、「収録 DB 上は該当なし」が出ないように修正した
+  - `src/background/service-worker.ts` の `executeInspection` で、`Needs Review` かつ該当記録あり（axios）のときは 1 版につき 1 件の指摘を `status: 'warning'`・`severity: 'low'`・`observed` に「要確認」と記録の最大重大度（KEV があれば KEV 表記）を含めて生成し、`vulnerableLibraryCount` には加算しないようにした。また `Potentially Affected` を含む該当指摘の `description` 末尾に `findingNote`（axios・Next.js）を追記した
+  - `scripts/test-e2e-smoke.mjs` に `/js-libraries` のポップアップ表示・モーダル・セキュリティ一覧（Axios の low バッジ）・横はみ出し検証（`scrollWidth > clientWidth + 1`）を追加した
+- 外部の事実: 設計メモ T04 の記載を引用 — CKEditor 4 の LTS 版表記（https://raw.githubusercontent.com/ckeditor/ckeditor4/refs/heads/master/CHANGES.md 2026-12-30）
+- 未解決: なし（`./node_modules/.bin/tsc --noEmit` および `node --check scripts/test-e2e-smoke.mjs` は通過。`npm test`・`npm run build`・`npm run reports:lint`・E2E 実機実行は後続スクリプト・確認工程で実施）

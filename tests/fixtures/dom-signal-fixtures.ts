@@ -70,8 +70,17 @@ export const DOM_SIGNAL_FIXTURES: Record<string, DomSignalHtmlFixture> = {
   'tinymce': {
     html: '<div class="tox-tinymce"></div>',
   },
+  // v1.8.7 T03（H6）で「CKEditor」（ID ckeditor）は dom のシグナルを持たなくなる（4 か 5 か分からない ckeditor.js だけ）。
+  // 実装の前の到達性テストのために残す（実装の後は参照されない）
   'ckeditor': {
     html: '<div class="ck-editor"></div>',
+  },
+  // v1.8.7 T03（H6・§5.1）: CKEditor 4 の外枠（themedui.js の class 属性の形）と、CKEditor 5 の外枠（BoxedEditorUIView の class の形）
+  'ckeditor4': {
+    html: '<div id="cke_editor1" class="cke_1 cke cke_reset cke_chrome cke_editor_editor1 cke_ltr"></div>',
+  },
+  'ckeditor5': {
+    html: '<div class="ck ck-reset ck-editor ck-rounded-corners" role="application"></div>',
   },
   'fontawesome': {
     html: '<i class="fa-solid fa-user"></i>',

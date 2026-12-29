@@ -74,3 +74,18 @@
   - `frontend.json` の既存 4 技術（`datatables`, `chartjs`, `axios`, `tinymce`）の `script` シグナルにのみ、配布元の決まった URL 形式（`/@<版>/`、`/ajax/libs/<名前>/<版>/`、`//cdn.datatables.net/<版>/`）に限定した `versionRegex` を追加した
 - 外部の事実: 設計メモ T02 の記載を引用 — Chrome `executeScript`（https://developer.chrome.com/docs/extensions/reference/api/scripting 2026-12-30）／各ライブラリの版変数（TinyMCE・CKEditor 4・Chart.js・axios・jQuery UI・jQuery Migrate・Handlebars・DOMPurify・Underscore・Next.js の公式文書とソース 2026-12-30）／CDN URL の形（jsDelivr・unpkg・cdnjs・Tiny Cloud 2026-12-30）。DataTables の版変数と公式配布元 URL は設計メモに従い指示書 §4.1・§4.2 の確認値を使用
 - 未解決: なし（`./node_modules/.bin/tsc --noEmit` は通過。`npm run spec:generate` と全体テストは後続スクリプトが実行）
+
+## T03 設計  (2026-12-30 07:49)
+- 変更ファイル: docs/dev/v1.8.7/design/T03.md（新規）、tests/js-library-detection-rules.test.ts（新規）、tests/test-server-js-libraries.test.ts（新規）、tests/helpers/page-runtime.ts（新規。ページの inline script を node:vm の偽のページで実行し、本物の fetchRuntimeVersions で読む補助）、tests/fixtures/dom-signal-fixtures.ts（ckeditor4・ckeditor5 のフィクスチャを追加）
+- 判断したこと:
+  - 新しいルールは 10（ckeditor4・ckeditor5・jquery-ui・jquery-migrate・jquery-validation・handlebars・dompurify・underscore・select2・swiper）。ID と表示名は §5.1 の表のとおり。照合は今の aliases の仕組み（表示名の小文字）で効くことを catalog.json で確かめた。CKEditor 5・jQuery Migrate・「CKEditor」はどの製品にも当たらない
+  - 「CKEditor」（ID ckeditor）は dom のシグナルを持たず ckeditor.js の script だけにする（.cke は CKEditor 4、.ck-editor は CKEditor 5 に移す）。CKEditor 4 か 5 が出たら「CKEditor」を出さない処理を engine.ts に足す。CKEditor 5 は版を取らない（検出だけ。版を見せると照合したと誤解されるおそれ）
+  - 版は §4.2 の配布元の形（cdnjs・jsDelivr・unpkg・code.jquery.com・cdn.ckeditor.com）と `<名前>-<版>.js` から。メジャーだけ・メジャーとマイナーだけは版にしない。?ver= は /wp-includes/js/ の下の jQuery UI・jQuery Migrate・Underscore だけで、WordPress 本体の版（同じページで WordPress として出た版）と同じ値は使わない（engine.ts に足す）
+  - CSS のファイル名（jquery-ui・select2・swiper）は重み 40 の補助。単独では確信度 40 < 50 で一覧に出ない。script と一緒なら 85 + round(40 × 0.2) = 93
+  - 提案のルールの JSON を設計メモに全文で載せた。src/ を変えずに、テストの側でルールの一覧を差し替えて流し、新しいテスト 133 件のうち 123 件が通り、残り 10 件はエンジンの変更（「CKEditor」を出さない・WordPress 本体の版）が要るものだけであることを確かめた。試作のページで test-server のテスト 42 件が通った。影響しそうな既存のテスト（rule-reachability・js-library-*・detection・interstitial・review-v1.6.5-acceptance・wp-plugin-version-estimate・service-worker・test-server-wp-plugins*）も通った
+  - 既存のスナップショット 13 件には、足すシグナルの文字列が 1 つも無い（検索して 0 件）。増える検出は 0 件で、T02 のスナップショットの期待値は変えない。test-server の既存のページ /wp-plugins では Swiper（版不明）が新しく出るが、そのページのテストは WordPress だけを見るので変わらない
+  - test-server の 2 ページの本文（HTML）を設計メモに書いた。ヘッダーは Content-Type だけ、script[src] はすべて type="text/plain"、外部の link・img などは置かない。/js-libraries の jQuery UI 1.12.1・Axios 1.6.0 は T04 の目視にもそのまま使える
+  - 既存テストの期待値は変えていない
+  - expectRed: tests/js-library-detection-rules.test.ts は 100 件失敗・33 件成功（失敗はルールが無い・CKEditor が分かれていないため。成功は陰性と aliases の確認）。tests/test-server-js-libraries.test.ts は 35 件失敗・7 件成功（失敗はページが無いため）
+- 外部の事実: CKEditor 4 の外枠の class（ckeditor4 の core/creators/themedui.js 2026-12-30）、CKEditor 5 の外枠の class（ckeditor5 の boxededitoruiview.ts 2026-12-30）、CKEditor 5 の CDN の形（ckeditor.com のクイックスタート 2026-12-30）、cdnjs の名前と URL の形（cdnjs.com 2026-12-30）、jQuery の公式の配布元（releases.jquery.com 2026-12-30）、npm の配布物のファイル名（jsDelivr 2026-12-30）、WordPress 本体の同梱ライブラリのパスと版（WordPress の script-loader.php 2026-12-30）。URL は設計メモの「外部の事実」の表
+- 未解決: README のカバレッジ表の「実行時バージョン取得 (MAIN world)」は、生成スクリプトの RUNTIME_VERSION_TECH_IDS と tests/spec-integrity.test.ts の写しが今の 6 技術のまま（T03 の変更してよい場所に生成スクリプトが無い。T07 で同時に直す）。E2E（scripts/test-e2e-smoke.mjs）は T03 の変更してよい場所に無いため、/js-libraries をポップアップで開いて横にはみ出さない（scrollWidth > clientWidth + 1 が偽）ことを確かめるケースは T04 で足す案とした

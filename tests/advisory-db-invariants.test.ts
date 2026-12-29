@@ -24,7 +24,8 @@ import rawFixtureDb from './fixtures/advisory-db.fixture.json';
  */
 
 /** DB の製品の出どころ（catalog.json のキーは advisory-db.json の libraries のキーと一致させる決まり） */
-const CATALOG_PRODUCTS = Object.keys((catalogJson as { products: Record<string, unknown> }).products);
+const CATALOG = (catalogJson as { products: Record<string, { eol?: unknown }> }).products;
+const CATALOG_PRODUCTS = Object.keys(CATALOG);
 
 describe('同梱 advisory-db.json の不変条件 (Invariants)', () => {
   it('schemaVersion が build-db の出力スキーマと一致し、基本メタデータの書式が正しいこと', () => {
@@ -44,7 +45,9 @@ describe('同梱 advisory-db.json の不変条件 (Invariants)', () => {
       expect(lib, `${key} が存在すること`).toBeDefined();
       expect(Array.isArray(lib.aliases) && lib.aliases.length > 0, `${key}.aliases が非空配列であること`).toBe(true);
       expect(Array.isArray(lib.versions) && lib.versions.length > 0, `${key}.versions が非空配列であること`).toBe(true);
-      expect(Array.isArray(lib.eol) && lib.eol.length > 0, `${key}.eol が非空配列であること`).toBe(true);
+      expect(Array.isArray(lib.eol), `${key}.eol が配列であること`).toBe(true);
+      // catalog.json に eol の取得元が無い製品（サポート期間を判定しないもの）は空、ある製品は非空
+      expect(lib.eol.length > 0, `${key}.eol の有無が catalog.json の eol と一致すること`).toBe(CATALOG[key].eol !== undefined);
     }
   });
 

@@ -1,6 +1,22 @@
 {
+  "CVE-2010-5312": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2011-4969": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
+    "cvss": null,
+    "vulnStatus": "Modified"
+  },
+  "CVE-2012-6662": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
     "cvss": null,
     "vulnStatus": "Modified"
   },
@@ -19,6 +35,17 @@
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": null,
     "vulnStatus": null
+  },
+  "CVE-2015-8861": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
   },
   "CVE-2015-9251": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
@@ -53,6 +80,17 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2016-10744": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2016-4055": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -64,11 +102,33 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2016-7103": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2017-14775": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
       "score": 5.9,
       "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2017-16877": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": null,
       "secondarySource": null
@@ -152,6 +212,17 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2018-18282": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2018-20676": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -185,6 +256,17 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2018-6184": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2018-6341": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -196,11 +278,33 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2019-1010091": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2019-1010266": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
       "score": 6.5,
       "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2019-10742": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": null,
       "secondarySource": null
@@ -251,6 +355,61 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2019-16728": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2019-19919": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2019-20920": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:L/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2019-20922": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2019-25155": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2019-8331": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -289,6 +448,39 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2020-12648": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-15242": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-17480": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2020-19316": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -311,6 +503,50 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2020-26870": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-27193": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-28168": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-28458": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.3,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2020-28500": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -319,6 +555,17 @@
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": 5.3,
       "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-5284": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.4,
+      "secondarySource": "security-advisories@github.com"
     },
     "vulnStatus": "Modified"
   },
@@ -344,6 +591,17 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2020-7746": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2020-8203": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -352,6 +610,28 @@
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": null,
       "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2020-9281": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-21252": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.3,
+      "secondarySource": "security-advisories@github.com"
     },
     "vulnStatus": "Modified"
   },
@@ -388,6 +668,72 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2021-23358": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.2,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 3.3,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-23369": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.6,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-23370": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-23383": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.6,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-23445": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 3.1,
+      "secondarySource": "report@snyk.io"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-26272": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2021-3129": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -398,6 +744,138 @@
       "secondarySource": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
     },
     "vulnStatus": "Analyzed"
+  },
+  "CVE-2021-32808": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.6,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-32809": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.6,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-33829": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-3749": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-37695": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.3,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-37699": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.9,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-39178": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-41164": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.2,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-41165": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.2,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-41182": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-41183": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-41184": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
   },
   "CVE-2021-41773": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
@@ -429,6 +907,28 @@
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": 3.5,
       "secondarySource": "cna@vuldb.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-43306": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.9,
+      "secondarySource": "reefs@jfrog.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2021-43803": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
     },
     "vulnStatus": "Modified"
   },
@@ -464,6 +964,50 @@
       "secondarySource": "security-advisories@github.com"
     },
     "vulnStatus": "Analyzed"
+  },
+  "CVE-2022-21721": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.9,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2022-23494": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.4,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2022-23646": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.9,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2022-24728": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.4,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
   },
   "CVE-2022-24785": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
@@ -509,6 +1053,28 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2022-31147": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2022-31160": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2022-31628": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -517,6 +1083,17 @@
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": 2.3,
       "secondarySource": "security@php.net"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2022-36046": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.3,
+      "secondarySource": "security-advisories@github.com"
     },
     "vulnStatus": "Modified"
   },
@@ -586,6 +1163,72 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2023-45818": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2023-45819": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2023-45857": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2023-46298": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2023-4771": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "cve-coordination@incibe.es"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2023-48219": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
   "CVE-2024-13918": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -619,6 +1262,171 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2024-21908": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-21910": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-21911": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-24815": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-24816": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-29203": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.3,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-29881": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.3,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-34350": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-34351": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-38356": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
+  "CVE-2024-38357": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
+  "CVE-2024-39338": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4,
+      "secondarySource": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-39693": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-43407": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-43411": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 3.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
   "CVE-2024-4577": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -630,12 +1438,89 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2024-45801": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.3,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-46982": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-47831": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.9,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-47875": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 10,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-48910": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 9.1,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2024-51479": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
   "CVE-2024-52301": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
       "score": 7.5,
       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
       "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2024-56332": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "security-advisories@github.com (Secondary)",
       "secondaryScore": null,
       "secondarySource": null
     },
@@ -707,6 +1592,17 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2025-15599": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
   "CVE-2025-1647": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -717,6 +1613,28 @@
       "secondarySource": null
     },
     "vulnStatus": "Deferred"
+  },
+  "CVE-2025-26791": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.5,
+      "secondarySource": "cve@mitre.org"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-27152": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
   },
   "CVE-2025-27515": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
@@ -729,12 +1647,297 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2025-29927": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-30218": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-32421": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 3.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-3573": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "report@snyk.io (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
+  "CVE-2025-48068": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-49005": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 3.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-49826": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-55173": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-57752": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.2,
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-57822": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.2,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-58754": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2025-59471": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.9,
+      "secondarySource": "support@hackerone.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-59472": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 5.9,
+      "secondarySource": "support@hackerone.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2025-62718": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-0540": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "help@fluidattacks.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-101898": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101899": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101900": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101901": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101902": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101903": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101904": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101905": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101906": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101907": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101908": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-101909": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
   "CVE-2026-102279": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
       "score": 3.1,
       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
       "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-103004": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-106444": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-106445": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-106446": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-109344": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-109345": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
       "secondaryScore": null,
       "secondarySource": null
     },
@@ -756,6 +1959,79 @@
     "cvss": null,
     "vulnStatus": "Awaiting Analysis"
   },
+  "CVE-2026-116675": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-116802": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-116803": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-116804": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119346": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119347": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119348": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119349": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119350": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119351": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-119790": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
   "CVE-2026-11998": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -770,6 +2046,28 @@
   "CVE-2026-128083": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-139876": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-140391": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
     "vulnStatus": "Awaiting Analysis"
   },
   "CVE-2026-141416": {
@@ -1036,6 +2334,22 @@
     },
     "vulnStatus": "Undergoing Analysis"
   },
+  "CVE-2026-144292": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-144616": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Awaiting Analysis"
+  },
   "CVE-2026-17495": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -1058,6 +2372,39 @@
     },
     "vulnStatus": "Modified"
   },
+  "CVE-2026-25639": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-27212": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.8,
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-27601": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
   "CVE-2026-27970": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -1068,6 +2415,61 @@
       "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
     },
     "vulnStatus": "Modified"
+  },
+  "CVE-2026-27977": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-27978": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-27979": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-27980": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-29057": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
   },
   "CVE-2026-2950": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
@@ -1088,6 +2490,556 @@
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": null,
       "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-33916": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-33937": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 9.8,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-33938": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 8.1,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-33939": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-33940": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 8.1,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-33941": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.2,
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.2,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-39865": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-40175": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.8,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-41238": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
+  "CVE-2026-41239": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
+  "CVE-2026-41240": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42033": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.4,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.4,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-42034": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42035": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.4,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42036": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42037": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42038": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.8,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42039": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-42040": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 3.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42041": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.8,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-42042": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-42043": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 10,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.2,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-42044": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 6.5,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-42264": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.4,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44486": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44487": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44488": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44489": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 3.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-44490": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.2,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 4.8,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-44492": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.6,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 8.6,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44494": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 8.7,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44495": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44496": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44572": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 3.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-44573": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44574": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 8.1,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44575": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44576": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:L",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-44577": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44578": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.6,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 8.6,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44579": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-44580": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-44581": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-44582": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 3.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-45109": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": 7.5,
+      "secondarySource": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-47423": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.2,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-47759": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-47760": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-47761": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.7,
+      "secondarySource": "security-advisories@github.com"
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-47762": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": 8.7,
+      "secondarySource": "security-advisories@github.com"
     },
     "vulnStatus": "Analyzed"
   },
@@ -1112,6 +3064,39 @@
       "secondarySource": null
     },
     "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-49458": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-49459": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-49978": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
   },
   "CVE-2026-50557": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
@@ -1157,6 +3142,325 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2026-64641": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64642": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 8.2,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64643": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64644": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64645": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64646": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64647": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64648": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-64649": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65898": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.2,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65899": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65900": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65901": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65902": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Modified"
+  },
+  "CVE-2026-65903": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65912": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65913": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-65914": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-66010": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "disclosure@vulncheck.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67312": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67313": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67314": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67315": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67316": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.4,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67317": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67318": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67319": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 3.7,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67320": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-67321": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
   "CVE-2026-69151": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
@@ -1168,11 +3472,98 @@
     },
     "vulnStatus": "Analyzed"
   },
+  "CVE-2026-75604": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 9,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "source": "security-advisories@github.com (Secondary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Deferred"
+  },
+  "CVE-2026-75838": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
   "CVE-2026-88057": {
     "fetchedAt": "2026-12-20T23:40:05.217Z",
     "cvss": {
       "score": 6.1,
       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-94482": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": null,
+    "vulnStatus": "Awaiting Analysis"
+  },
+  "CVE-2026-94483": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 6.5,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-94484": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-94485": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-94486": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.4,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-94543": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "nvd@nist.gov (Primary)",
+      "secondaryScore": null,
+      "secondarySource": null
+    },
+    "vulnStatus": "Analyzed"
+  },
+  "CVE-2026-94544": {
+    "fetchedAt": "2026-12-29T19:46:08.262Z",
+    "cvss": {
+      "score": 4.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
       "source": "nvd@nist.gov (Primary)",
       "secondaryScore": null,
       "secondarySource": null

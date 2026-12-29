@@ -1,0 +1,1014 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "handlebars"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-2cf5-4w76-r9qv",
+      "aliases": [],
+      "summary": "Arbitrary Code Execution in handlebars",
+      "published": "2020-09-04T14:57:38Z",
+      "modified": "2026-09-10T03:48:33.174881747Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:L/I:H/A:L"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://www.npmjs.com/advisories/1316"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.5.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2qvq-rjwj-gvw9",
+      "aliases": [
+        "CVE-2026-33916"
+      ],
+      "summary": "Handlebars.js has Prototype Pollution Leading to XSS through Partial Template Injection",
+      "published": "2026-03-26T22:20:51Z",
+      "modified": "2026-12-21T17:01:33.346244098Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-2qvq-rjwj-gvw9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-23369",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-23383",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-33916",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2w6w-674q-4c4q",
+      "aliases": [
+        "CVE-2026-33937"
+      ],
+      "summary": "Handlebars.js has JavaScript Injection via AST Type Confusion",
+      "published": "2026-03-27T18:19:58Z",
+      "modified": "2026-12-21T17:01:33.386564912Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-2w6w-674q-4c4q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-33937",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://access.redhat.com/errata/RHSA-2026:10175",
+        "https://access.redhat.com/errata/RHSA-2026:34342",
+        "https://access.redhat.com/security/cve/CVE-2026-33937",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2452523",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-33937.json"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3cqr-58rm-57f8",
+      "aliases": [
+        "CVE-2019-20920",
+        "SNYK-JS-HANDLEBARS-534478"
+      ],
+      "summary": "Arbitrary Code Execution in Handlebars",
+      "published": "2022-02-10T20:38:19Z",
+      "modified": "2026-09-10T03:49:16.886485583Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-20920",
+        "https://github.com/handlebars-lang/handlebars.js/commit/156061eb7707575293613d7fdf90e2bdaac029ee",
+        "https://github.com/handlebars-lang/handlebars.js/commit/d54137810a49939fd2ad01a91a34e182ece4528e",
+        "https://snyk.io/vuln/SNYK-JS-HANDLEBARS-534478",
+        "https://www.npmjs.com/advisories/1316",
+        "https://www.npmjs.com/advisories/1324",
+        "https://www.npmjs.com/package/handlebars"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.5.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3mfm-83xf-c92r",
+      "aliases": [
+        "CVE-2026-33938"
+      ],
+      "summary": "Handlebars.js has JavaScript Injection via AST Type Confusion by tampering @partial-block",
+      "published": "2026-03-27T18:20:44Z",
+      "modified": "2026-09-10T03:50:36.784657898Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-3mfm-83xf-c92r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-33938",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-442j-39wm-28r2",
+      "aliases": [],
+      "summary": "Handlebars.js has a Property Access Validation Bypass in container.lookup",
+      "published": "2026-03-29T15:16:37Z",
+      "modified": "2026-09-10T03:50:36.874716263Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-442j-39wm-28r2",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-62gr-4qp9-h98f",
+      "aliases": [
+        "CVE-2019-20922",
+        "SNYK-JS-HANDLEBARS-480388"
+      ],
+      "summary": "Regular Expression Denial of Service in Handlebars",
+      "published": "2022-02-10T20:38:22Z",
+      "modified": "2026-07-08T06:49:32.364286317Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-20922",
+        "https://github.com/handlebars-lang/handlebars.js/commit/8d5530ee2c3ea9f0aee3fde310b9f36887d00b8b",
+        "https://snyk.io/vuln/SNYK-JS-HANDLEBARS-480388",
+        "https://www.npmjs.com/advisories/1300",
+        "https://www.npmjs.com/package/handlebars"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-765h-qjxv-5f44",
+      "aliases": [
+        "CVE-2021-23383"
+      ],
+      "summary": "Prototype Pollution in handlebars",
+      "published": "2022-02-10T23:51:42Z",
+      "modified": "2026-09-10T03:49:11.707510012Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-23383",
+        "https://github.com/handlebars-lang/handlebars.js/commit/f0589701698268578199be25285b2ebea1c1e427",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/handlebars-source/CVE-2021-23383.yml",
+        "https://security.netapp.com/advisory/ntap-20210618-0007",
+        "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARS-1279031",
+        "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWER-1279032",
+        "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1279030",
+        "https://snyk.io/vuln/SNYK-JS-HANDLEBARS-1279029",
+        "https://www.npmjs.com/package/handlebars"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.7.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7rx3-28cr-v5wh",
+      "aliases": [],
+      "summary": "Handlebars.js has a Prototype Method Access Control Gap via Missing __lookupSetter__ Blocklist Entry",
+      "published": "2026-03-29T15:17:15Z",
+      "modified": "2026-09-10T03:50:38.084132596Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-7rx3-28cr-v5wh",
+        "https://github.com/advisories/GHSA-765h-qjxv-5f44",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.6.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8r5x-fm3f-whwj",
+      "aliases": [
+        "CVE-2026-106446"
+      ],
+      "summary": "Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937)",
+      "published": "2026-10-08T17:52:32Z",
+      "modified": "2026-10-08T18:00:08.902906060Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-8r5x-fm3f-whwj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-106446",
+        "https://github.com/handlebars-lang/handlebars.js/pull/2185",
+        "https://github.com/handlebars-lang/handlebars.js/commit/703fdcc5fd6cc8d1cc0c33cc19de40c467c4b8d2",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.10"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.7.10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9cx6-37pm-9jff",
+      "aliases": [
+        "CVE-2026-33939"
+      ],
+      "summary": "Handlebars.js has Denial of Service via Malformed Decorator Syntax in Template Compilation",
+      "published": "2026-03-27T18:21:15Z",
+      "modified": "2026-09-10T03:51:00.150731044Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-9cx6-37pm-9jff",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-33939",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9prh-257w-9277",
+      "aliases": [
+        "CVE-2015-8861"
+      ],
+      "summary": "Cross-Site Scripting in handlebars",
+      "published": "2018-10-23T17:20:12Z",
+      "modified": "2026-09-10T03:47:03.242095655Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2015-8861",
+        "https://github.com/wycats/handlebars.js/pull/1083",
+        "https://blog.srcclr.com/handlebars_vulnerability_research_findings",
+        "https://github.com/advisories/GHSA-9prh-257w-9277",
+        "https://github.com/wycats/handlebars.js",
+        "https://www.npmjs.com/advisories/61",
+        "https://www.sourceclear.com/blog/handlebars_vulnerability_research_findings",
+        "https://www.tenable.com/security/tns-2016-18",
+        "http://www.openwall.com/lists/oss-security/2016/04/20/11",
+        "http://www.securityfocus.com/bid/96434"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.0.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f2jv-r9rf-7988",
+      "aliases": [
+        "CVE-2021-23369"
+      ],
+      "summary": "Remote code execution in handlebars when compiling templates",
+      "published": "2021-05-06T15:57:44Z",
+      "modified": "2026-09-10T03:49:14.829727360Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-23369",
+        "https://github.com/handlebars-lang/handlebars.js/commit/b6d3de7123eebba603e321f04afdbae608e8fea8",
+        "https://github.com/handlebars-lang/handlebars.js/commit/f0589701698268578199be25285b2ebea1c1e427",
+        "https://github.com/wycats/handlebars.js",
+        "https://security.netapp.com/advisory/ntap-20210604-0008",
+        "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARS-1074950",
+        "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWER-1074951",
+        "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1074952",
+        "https://snyk.io/vuln/SNYK-JS-HANDLEBARS-1056767"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.7.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f52g-6jhx-586p",
+      "aliases": [],
+      "summary": "Denial of Service in handlebars",
+      "published": "2020-09-03T23:20:12Z",
+      "modified": "2020-08-31T18:54:21Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://www.npmjs.com/advisories/1300"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g9r4-xpmj-mj65",
+      "aliases": [],
+      "summary": "Prototype Pollution in handlebars",
+      "published": "2020-09-04T15:06:32Z",
+      "modified": "2026-09-10T03:49:13.649783342Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://www.npmjs.com/advisories/1325"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.5.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p8wg-vrv2-v86f",
+      "aliases": [
+        "CVE-2026-106445"
+      ],
+      "summary": "Handlebars: JavaScript Injection via Own Property Check Bypass",
+      "published": "2026-10-08T17:52:26Z",
+      "modified": "2026-10-12T14:45:06.527043960Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-p8wg-vrv2-v86f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-106445",
+        "https://github.com/handlebars-lang/handlebars.js/pull/2185",
+        "https://github.com/handlebars-lang/handlebars.js/commit/ceec388abe1d1aac8f6369860d5f390fa71ef4fa",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.10"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "4.7.10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q2c6-c6pm-g3gh",
+      "aliases": [],
+      "summary": "Arbitrary Code Execution in handlebars",
+      "published": "2020-09-04T15:07:38Z",
+      "modified": "2026-09-10T03:48:58.277710865Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://www.npmjs.com/advisories/1324"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.5.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q42p-pg8m-cqh6",
+      "aliases": [],
+      "summary": "Prototype Pollution in handlebars",
+      "published": "2019-06-05T14:07:48Z",
+      "modified": "2026-09-10T03:48:23.648231681Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/issues/1495",
+        "https://github.com/handlebars-lang/handlebars.js/commit/0d6d8c335ad81bad1b672fc56b6a44f6aa472dac",
+        "https://github.com/handlebars-lang/handlebars.js/commit/7372d4e9dffc9d70c09671aa28b9392a1577fd86",
+        "https://github.com/handlebars-lang/handlebars.js/commit/85c8783b34fc6d36145d8b53885ad0b9e3c3f9c4",
+        "https://github.com/handlebars-lang/handlebars.js/commit/cd38583216dce3252831916323202749431c773e",
+        "https://snyk.io/vuln/SNYK-JS-HANDLEBARS-173692",
+        "https://www.npmjs.com/advisories/755"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.1.0"
+                },
+                {
+                  "fixed": "4.1.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.0.14"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w457-6q6x-cgp9",
+      "aliases": [
+        "CVE-2019-19919"
+      ],
+      "summary": "Prototype Pollution in handlebars",
+      "published": "2019-12-26T17:58:13Z",
+      "modified": "2026-09-10T03:49:25.089815783Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-19919",
+        "https://github.com/wycats/handlebars.js/issues/1558",
+        "https://github.com/handlebars-lang/handlebars.js/commit/156061eb7707575293613d7fdf90e2bdaac029ee",
+        "https://github.com/handlebars-lang/handlebars.js/commit/90ad8d97ad2933852fb83fcc054699dc99e094db",
+        "https://github.com/wycats/handlebars.js/commit/2078c727c627f25d4a149962f05c1e069beb18bc",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-19919",
+        "https://github.com/Nerian/bootstrap-wysihtml5-rails/blob/master/vendor/assets/javascripts/bootstrap-wysihtml5/handlebars.runtime.min.js",
+        "https://github.com/Nerian/bootstrap-wysihtml5-rails/tree/master/vendor/assets/javascripts/bootstrap-wysihtml5",
+        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/bootstrap-wysihtml5-rails/CVE-2019-19919.yml",
+        "https://github.com/wycats/handlebars.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.3.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xhpv-hc6g-r9c6",
+      "aliases": [
+        "CVE-2026-33940"
+      ],
+      "summary": "Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial",
+      "published": "2026-03-27T18:21:44Z",
+      "modified": "2026-12-21T17:01:33.348425666Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-xhpv-hc6g-r9c6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-33940",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://access.redhat.com/errata/RHSA-2026:10175",
+        "https://access.redhat.com/errata/RHSA-2026:34342",
+        "https://access.redhat.com/security/cve/CVE-2026-33940",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2452521",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-33940.json"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xjpj-3mr7-gcpf",
+      "aliases": [
+        "CVE-2026-33941"
+      ],
+      "summary": "Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options",
+      "published": "2026-03-27T18:22:10Z",
+      "modified": "2026-12-21T16:45:46.363292276Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-xjpj-3mr7-gcpf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-33941",
+        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
+        "https://access.redhat.com/errata/RHSA-2026:10175",
+        "https://access.redhat.com/errata/RHSA-2026:34342",
+        "https://access.redhat.com/security/cve/CVE-2026-33941",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2452524",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-33941.json"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.7.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xw65-4hp5-5hc7",
+      "aliases": [
+        "CVE-2026-106444"
+      ],
+      "summary": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates",
+      "published": "2026-10-08T17:52:37Z",
+      "modified": "2026-12-21T16:45:45.882106161Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-xw65-4hp5-5hc7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-106444",
+        "https://github.com/handlebars-lang/handlebars.js/pull/2185",
+        "https://github.com/handlebars-lang/handlebars.js/commit/609d1b11c833c9a3e00f56f2f34d22f425446725",
+        "https://github.com/handlebars-lang/handlebars.js",
+        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.10"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.7.10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

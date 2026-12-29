@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-29",
   "products": {
     "jquery": {
       "curated": 4,
@@ -139,6 +139,122 @@
         "filtered": 93,
         "no-cpe-range": 1
       }
+    },
+    "nextjs": {
+      "curated": 0,
+      "auto": 71,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {
+        "unscored": 13
+      }
+    },
+    "axios": {
+      "curated": 0,
+      "auto": 45,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {
+        "unscored": 13
+      }
+    },
+    "tinymce": {
+      "curated": 0,
+      "auto": 18,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {
+        "unscored": 3
+      }
+    },
+    "ckeditor4": {
+      "curated": 0,
+      "auto": 15,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
+    },
+    "datatables": {
+      "curated": 0,
+      "auto": 2,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
+    },
+    "chartjs": {
+      "curated": 0,
+      "auto": 1,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
+    },
+    "jquery-ui": {
+      "curated": 0,
+      "auto": 6,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {
+        "unscored": 1
+      }
+    },
+    "jquery-validation": {
+      "curated": 0,
+      "auto": 4,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
+    },
+    "handlebars": {
+      "curated": 0,
+      "auto": 18,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {
+        "unscored": 4
+      }
+    },
+    "dompurify": {
+      "curated": 0,
+      "auto": 32,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {
+        "unscored": 3
+      }
+    },
+    "underscore": {
+      "curated": 0,
+      "auto": 2,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
+    },
+    "select2": {
+      "curated": 0,
+      "auto": 1,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
+    },
+    "swiper": {
+      "curated": 0,
+      "auto": 2,
+      "nvdCandidates": 0,
+      "nvdAutoIngest": false,
+      "eolSource": "none",
+      "skipped": {}
     }
   },
   "drift": [
@@ -288,7 +404,7 @@
   ],
   "excluded": [],
   "skippedSummary": {
-    "unscored": 1069,
+    "unscored": 1106,
     "filtered": 544,
     "no-cpe-range": 7
   },

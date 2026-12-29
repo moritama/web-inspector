@@ -105,6 +105,59 @@
       "aliases": ["node", "nodejs", "node.js"],
       "nvd": { "targets": ["nodejs:node.js"], "autoIngest": true },
       "eol": { "slug": "nodejs" }
+    },
+    "nextjs": {
+      "aliases": ["next.js", "nextjs", "next"],
+      "osv": [{ "ecosystem": "npm", "name": "next" }]
+    },
+    "axios": {
+      "aliases": ["axios"],
+      "osv": [{ "ecosystem": "npm", "name": "axios" }]
+    },
+    "tinymce": {
+      "aliases": ["tinymce"],
+      "osv": [{ "ecosystem": "npm", "name": "tinymce" }]
+    },
+    "ckeditor4": {
+      "aliases": ["ckeditor 4", "ckeditor4"],
+      "osv": [{ "ecosystem": "npm", "name": "ckeditor4" }],
+      "rangeVersionSuffix": "-lts"
+    },
+    "datatables": {
+      "aliases": ["datatables", "datatables.net"],
+      "osv": [{ "ecosystem": "npm", "name": "datatables.net" }]
+    },
+    "chartjs": {
+      "aliases": ["chart.js", "chartjs"],
+      "osv": [{ "ecosystem": "npm", "name": "chart.js" }]
+    },
+    "jquery-ui": {
+      "aliases": ["jquery ui", "jquery-ui"],
+      "osv": [{ "ecosystem": "npm", "name": "jquery-ui" }]
+    },
+    "jquery-validation": {
+      "aliases": ["jquery validation", "jquery-validation"],
+      "osv": [{ "ecosystem": "npm", "name": "jquery-validation" }]
+    },
+    "handlebars": {
+      "aliases": ["handlebars", "handlebars.js"],
+      "osv": [{ "ecosystem": "npm", "name": "handlebars" }]
+    },
+    "dompurify": {
+      "aliases": ["dompurify"],
+      "osv": [{ "ecosystem": "npm", "name": "dompurify" }]
+    },
+    "underscore": {
+      "aliases": ["underscore", "underscore.js"],
+      "osv": [{ "ecosystem": "npm", "name": "underscore" }]
+    },
+    "select2": {
+      "aliases": ["select2"],
+      "osv": [{ "ecosystem": "npm", "name": "select2" }]
+    },
+    "swiper": {
+      "aliases": ["swiper"],
+      "osv": [{ "ecosystem": "npm", "name": "swiper" }]
     }
   }
 }

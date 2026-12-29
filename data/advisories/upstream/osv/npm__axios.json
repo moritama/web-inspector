@@ -1,0 +1,2947 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "axios"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "aliases": [
+        "CVE-2026-144616"
+      ],
+      "summary": "Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL",
+      "published": "2026-12-04T03:30:59Z",
+      "modified": "2026-12-23T19:31:39.264297685Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144616",
+        "https://github.com/axios/axios/pull/11476",
+        "https://github.com/axios/axios/pull/11517",
+        "https://github.com/axios/axios/commit/644097e2222d092c3cff5690bd6170f12f0f7303",
+        "https://github.com/axios/axios/commit/7c281d8f7a054a5a1527a50cbe444e217599274a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/blob/v0.35.0/lib/helpers/combineURLs.js#L10-L14",
+        "https://github.com/axios/axios/blob/v1.21.1/lib/helpers/combineURLs.js#L11-L23",
+        "https://github.com/axios/axios/releases/tag/v0.36.0",
+        "https://github.com/axios/axios/releases/tag/v1.22.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.36.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.22.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-35jp-ww65-95wh",
+      "aliases": [
+        "CVE-2026-44494"
+      ],
+      "summary": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`",
+      "published": "2026-05-29T16:04:00Z",
+      "modified": "2026-09-10T03:51:04.268287831Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-35jp-ww65-95wh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44494",
+        "https://github.com/advisories/GHSA-fvcv-3m26-pcqx",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3g43-6gmg-66jw",
+      "aliases": [
+        "CVE-2026-44495"
+      ],
+      "summary": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge",
+      "published": "2026-05-29T16:07:31Z",
+      "modified": "2026-09-10T03:51:04.440180855Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-3g43-6gmg-66jw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44495",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.19.0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3p68-rc4w-qgx5",
+      "aliases": [
+        "CVE-2025-62718"
+      ],
+      "summary": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF",
+      "published": "2026-04-09T17:32:19Z",
+      "modified": "2026-09-10T03:50:42.452672741Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-3p68-rc4w-qgx5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-62718",
+        "https://github.com/axios/axios/pull/10661",
+        "https://github.com/axios/axios/pull/10688",
+        "https://github.com/axios/axios/commit/03cdfc99e8db32a390e12128208b6778492cee9c",
+        "https://github.com/axios/axios/commit/fb3befb6daac6cad26b2e54094d0f2d9e47f24df",
+        "https://datatracker.ietf.org/doc/html/rfc1034#section-3.1",
+        "https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.31.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3pq3-5fj3-cg6v",
+      "aliases": [
+        "CVE-2026-101898"
+      ],
+      "summary": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls",
+      "published": "2026-09-30T15:02:14Z",
+      "modified": "2026-09-30T15:15:04.067807024Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-3pq3-5fj3-cg6v",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101898",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.13.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3w6x-2g7m-8v23",
+      "aliases": [
+        "CVE-2026-42044"
+      ],
+      "summary": "Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`",
+      "published": "2026-05-05T00:19:33Z",
+      "modified": "2026-09-10T03:50:45.398396828Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-3w6x-2g7m-8v23",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42044",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-42h9-826w-cgv3",
+      "aliases": [
+        "CVE-2026-67313"
+      ],
+      "summary": "Axios: Excessive recursion in formDataToJSON can cause denial of service",
+      "published": "2026-07-20T17:58:59Z",
+      "modified": "2026-09-10T03:51:10.187294734Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-42h9-826w-cgv3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67313",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68942",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.28.0"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-42xw-2xvc-qx8m",
+      "aliases": [
+        "CVE-2019-10742"
+      ],
+      "summary": "Denial of Service in axios",
+      "published": "2019-05-29T18:04:45Z",
+      "modified": "2023-11-08T04:00:54.287876Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-10742",
+        "https://github.com/axios/axios/issues/1098",
+        "https://github.com/axios/axios/pull/1485",
+        "https://github.com/axios/axios/commit/acabfbdf00a58bb866c9d070e8a10d1d0dbeb572",
+        "https://app.snyk.io/vuln/SNYK-JS-AXIOS-174505",
+        "https://snyk.io/vuln/SNYK-JS-AXIOS-174505",
+        "https://www.npmjs.com/advisories/880"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.18.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-43fc-jf86-j433",
+      "aliases": [
+        "CVE-2026-25639"
+      ],
+      "summary": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+      "published": "2026-02-09T17:46:14Z",
+      "modified": "2026-09-10T03:50:34.100599628Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-43fc-jf86-j433",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-25639",
+        "https://github.com/axios/axios/pull/7369",
+        "https://github.com/axios/axios/pull/7388",
+        "https://github.com/axios/axios/commit/28c721588c7a77e7503d0a434e016f852c597b57",
+        "https://github.com/axios/axios/commit/d7ff1409c68168d3057fc3891f911b2b92616f9e",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.30.3",
+        "https://github.com/axios/axios/releases/tag/v1.13.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.13.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.30.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-445q-vr5w-6q77",
+      "aliases": [
+        "CVE-2026-42037"
+      ],
+      "summary": "Axios: CRLF Injection in multipart/form-data body via unsanitized blob.type in formDataToStream",
+      "published": "2026-05-05T00:40:45Z",
+      "modified": "2026-09-10T03:50:45.396631689Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-445q-vr5w-6q77",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42037",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-44g4-m2mj-wpvx",
+      "aliases": [
+        "CVE-2026-101899"
+      ],
+      "summary": "Axios: CIDR-form NO_PROXY entries are ignored, causing proxy exclusion bypass for internal IP ranges",
+      "published": "2026-09-30T15:32:30Z",
+      "modified": "2026-09-30T15:45:41.069795706Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-44g4-m2mj-wpvx",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4hjh-wcwx-xvwj",
+      "aliases": [
+        "CVE-2025-58754"
+      ],
+      "summary": "Axios is vulnerable to DoS attack through lack of data size check",
+      "published": "2025-09-11T21:07:55Z",
+      "modified": "2026-09-10T03:50:27.860875468Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-4hjh-wcwx-xvwj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-58754",
+        "https://github.com/axios/axios/pull/7011",
+        "https://github.com/axios/axios/pull/7034",
+        "https://github.com/axios/axios/commit/945435fc51467303768202250debb8d4ae892593",
+        "https://github.com/axios/axios/commit/a1b1d3f073a988601583a604f5f9f5d05a3d0b67",
+        "https://github.com/axios/axios/commit/c30252f685e8f4326722de84923fcbc8cf557f06",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.30.2",
+        "https://github.com/axios/axios/releases/tag/v1.12.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.12.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.28.0"
+                },
+                {
+                  "fixed": "0.30.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4hqw-qxg8-jxx2",
+      "aliases": [
+        "CVE-2026-101900"
+      ],
+      "summary": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders",
+      "published": "2026-09-30T15:34:46Z",
+      "modified": "2026-09-30T15:46:17.701967512Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-4hqw-qxg8-jxx2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101900",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.12.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4w2v-q235-vp99",
+      "aliases": [
+        "CVE-2020-28168"
+      ],
+      "summary": "Axios vulnerable to Server-Side Request Forgery",
+      "published": "2021-01-04T20:59:40Z",
+      "modified": "2026-09-10T03:49:13.774730802Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-28168",
+        "https://github.com/axios/axios/issues/3369",
+        "https://github.com/axios/axios/commit/c7329fefc890050edd51e40e469a154d0117fc55",
+        "https://cert-portal.siemens.com/productcert/pdf/ssa-637483.pdf",
+        "https://lists.apache.org/thread.html/r25d53acd06f29244b8a103781b0339c5e7efee9099a4d52f0c230e4a@%3Ccommits.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/r954d80fd18e9dafef6e813963eb7e08c228151c2b6268ecd63b35d1f@%3Ccommits.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/rdfd2901b8b697a3f6e2c9c6ecc688fd90d7f881937affb5144d61d6e@%3Ccommits.druid.apache.org%3E",
+        "https://snyk.io/vuln/SNYK-JS-AXIOS-1038255",
+        "https://www.npmjs.com/advisories/1594",
+        "https://www.npmjs.com/package/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.21.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-542g-h47m-68v8",
+      "aliases": [
+        "CVE-2026-101901"
+      ],
+      "summary": "Axios: Denial of Service via Unhandled 'error' Event in HTTP/2 ClientHttp2Session Initialization",
+      "published": "2026-09-30T15:01:07Z",
+      "modified": "2026-09-30T15:15:04.061469672Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-542g-h47m-68v8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101901",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.13.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5c9x-8gcm-mpgx",
+      "aliases": [
+        "CVE-2026-42034"
+      ],
+      "summary": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0",
+      "published": "2026-05-05T00:33:25Z",
+      "modified": "2026-09-10T03:50:45.707956373Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-5c9x-8gcm-mpgx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42034",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-62hf-57xw-28j9",
+      "aliases": [
+        "CVE-2026-42039"
+      ],
+      "summary": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data",
+      "published": "2026-05-05T00:34:32Z",
+      "modified": "2026-09-10T03:50:45.703789635Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-62hf-57xw-28j9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42039",
+        "https://github.com/axios/axios/commit/85132ffba1a77609ea5d101c8a413dea7174932f",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.15.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-654m-c8p4-x5fp",
+      "aliases": [
+        "CVE-2026-44489"
+      ],
+      "summary": "Axios has a Patch Bypass: Proxy-Authorization Header Injection via Prototype Pollution — Incomplete Null-Prototype Fix",
+      "published": "2026-05-29T15:51:02Z",
+      "modified": "2026-09-10T03:50:45.767891933Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-654m-c8p4-x5fp",
+        "https://github.com/axios/axios/security/advisories/GHSA-q8qp-cvcw-x6jj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44489",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.2"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
+      "aliases": [
+        "CVE-2026-139876"
+      ],
+      "summary": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+      "published": "2026-12-22T18:38:17Z",
+      "modified": "2026-12-22T18:45:07.587313313Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-6746-99mh-37fc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-139876",
+        "https://github.com/axios/axios/pull/11242",
+        "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/blob/v1.20.0/lib/helpers/composeSignals.js#L36-L46",
+        "https://github.com/axios/axios/releases/tag/v1.21.0",
+        "https://www.vulncheck.com/advisories/axios-1.7.6-before-1.21.0-denial-of-service-via-prototype-polluted-unsubscribe"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.7.6"
+                },
+                {
+                  "fixed": "1.21.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6chq-wfr3-2hj9",
+      "aliases": [
+        "CVE-2026-42035"
+      ],
+      "summary": "Axios: Header Injection via Prototype Pollution",
+      "published": "2026-05-05T00:25:47Z",
+      "modified": "2026-09-10T03:51:04.772235088Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-6chq-wfr3-2hj9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42035",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-777c-7fjr-54vf",
+      "aliases": [
+        "CVE-2026-44488"
+      ],
+      "summary": "Allocation of Resources Without Limits or Throttling in Axios",
+      "published": "2026-06-04T14:21:37Z",
+      "modified": "2026-09-10T03:50:48.738717543Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-777c-7fjr-54vf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44488",
+        "https://github.com/axios/axios/pull/10795",
+        "https://github.com/axios/axios/pull/10796",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.16.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.7.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7q8q-rj6j-mhjq",
+      "aliases": [
+        "CVE-2026-67319"
+      ],
+      "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+      "published": "2026-07-20T22:37:31Z",
+      "modified": "2026-09-10T03:51:10.872027953Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-7q8q-rj6j-mhjq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67319",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69123",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.8.0"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-898c-q2cr-xwhg",
+      "aliases": [
+        "CVE-2026-44490"
+      ],
+      "summary": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions",
+      "published": "2026-05-29T15:54:57Z",
+      "modified": "2026-09-10T03:51:04.811379218Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-898c-q2cr-xwhg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-16487",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44490",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8hc4-vh64-cxmj",
+      "aliases": [
+        "CVE-2024-39338"
+      ],
+      "summary": "Server-Side Request Forgery in axios",
+      "published": "2024-08-12T15:30:49Z",
+      "modified": "2026-09-10T03:50:17.335771859Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-39338",
+        "https://github.com/axios/axios/issues/6463",
+        "https://github.com/axios/axios/pull/6539",
+        "https://github.com/axios/axios/pull/6543",
+        "https://github.com/axios/axios/commit/6b6b605eaf73852fb2dae033f1e786155959de3a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases",
+        "https://github.com/axios/axios/releases/tag/v1.7.4",
+        "https://jeffhacks.com/advisories/2024/06/24/CVE-2024-39338.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.3.2"
+                },
+                {
+                  "fixed": "1.7.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9fr6-4gfg-395g",
+      "aliases": [
+        "CVE-2026-101902"
+      ],
+      "summary": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+      "published": "2026-09-30T15:12:49Z",
+      "modified": "2026-09-30T15:30:03.718390401Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-9fr6-4gfg-395g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101902",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.34.0",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.27.2"
+                },
+                {
+                  "fixed": "0.34.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c29m-xwm3-cm6r",
+      "aliases": [
+        "CVE-2026-101903"
+      ],
+      "summary": "Axios: ReDoS in fromDataURI data: URL parser freezes the Node event loop (DoS)",
+      "published": "2026-09-30T15:03:21Z",
+      "modified": "2026-09-30T15:15:04.064301486Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-c29m-xwm3-cm6r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101903",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.16.1"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cph5-m8f7-6c5x",
+      "aliases": [
+        "CVE-2021-3749"
+      ],
+      "summary": "axios Inefficient Regular Expression Complexity vulnerability",
+      "published": "2021-09-01T18:23:02Z",
+      "modified": "2026-09-10T03:49:08.788547249Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-3749",
+        "https://github.com/axios/axios/commit/5b457116e31db0e88fede6c428e969e87f290929",
+        "https://www.oracle.com/security-alerts/cpujul2022.html",
+        "https://www.npmjs.com/package/axios",
+        "https://lists.apache.org/thread.html/rfc5c478053ff808671aef170f3d9fc9d05cc1fab8fb64431edc66103@%3Ccommits.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/rfa094029c959da0f7c8cd7dc9c4e59d21b03457bf0cedf6c93e1bb0a@%3Cdev.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/rc263bfc5b53afcb7e849605478d73f5556eb0c00d1f912084e407289@%3Ccommits.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/ra15d63c54dc6474b29f72ae4324bcb03038758545b3ab800845de7a1@%3Ccommits.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/r74d0b359408fff31f87445261f0ee13bdfcac7d66f6b8e846face321@%3Ccommits.druid.apache.org%3E",
+        "https://lists.apache.org/thread.html/r7324ecc35b8027a51cb6ed629490fcd3b2d7cf01c424746ed5744bf1@%3Ccommits.druid.apache.org%3E"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.21.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f4gw-2p7v-4548",
+      "aliases": [
+        "CVE-2026-67315"
+      ],
+      "summary": "Axios: NO_PROXY bypass for 0.0.0.0 local addresses in axios",
+      "published": "2026-07-20T22:20:18Z",
+      "modified": "2026-09-10T03:50:51.811859543Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:H/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-f4gw-2p7v-4548",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67315",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68946",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.31.0"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fvcv-3m26-pcqx",
+      "aliases": [
+        "CVE-2026-40175"
+      ],
+      "summary": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain",
+      "published": "2026-04-10T19:47:16Z",
+      "modified": "2026-09-10T03:50:44.273401032Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-fvcv-3m26-pcqx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-40175",
+        "https://github.com/axios/axios/pull/10660",
+        "https://github.com/axios/axios/pull/10660#issuecomment-4224168081",
+        "https://github.com/axios/axios/pull/10688",
+        "https://github.com/axios/axios/commit/03cdfc99e8db32a390e12128208b6778492cee9c",
+        "https://github.com/axios/axios/commit/363185461b90b1b78845dc8a99a1f103d9b122a1",
+        "https://cert-portal.siemens.com/productcert/html/ssa-876049.html",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.31.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gcfj-64vw-6mp9",
+      "aliases": [
+        "CVE-2026-67320"
+      ],
+      "summary": "Axios Node HTTP adapter can use an inherited proxy after interceptor config cloning",
+      "published": "2026-07-20T22:40:07Z",
+      "modified": "2026-09-10T03:50:52.061533850Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-gcfj-64vw-6mp9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67320",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69124",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.31.1"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.2"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hcpx-6fm6-wx23",
+      "aliases": [
+        "CVE-2026-67321"
+      ],
+      "summary": "Axios form serializer maxDepth bypass via {} metatoken",
+      "published": "2026-07-20T22:38:04Z",
+      "modified": "2026-09-08T17:45:04.244507616Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-hcpx-6fm6-wx23",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67321",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69125",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.31.1"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.1"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hfxv-24rg-xrqf",
+      "aliases": [
+        "CVE-2026-44496"
+      ],
+      "summary": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection",
+      "published": "2026-06-04T14:24:06Z",
+      "modified": "2026-09-10T03:50:49.732285826Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-hfxv-24rg-xrqf",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.32.0",
+        "https://github.com/axios/axios/releases/tag/v1.16.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j5f8-grm9-p9fc",
+      "aliases": [
+        "CVE-2026-44486"
+      ],
+      "summary": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection",
+      "published": "2026-06-04T14:15:01Z",
+      "modified": "2026-09-10T03:50:50.017253448Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-j5f8-grm9-p9fc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44486",
+        "https://github.com/axios/axios/pull/10794",
+        "https://github.com/axios/axios/commit/afca61a070728e717203c2bc21e7b589b59b858b",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.32.0",
+        "https://github.com/axios/axios/releases/tag/v1.16.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j8rh-479h-cp32",
+      "aliases": [
+        "CVE-2026-101904"
+      ],
+      "summary": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+      "published": "2026-09-30T15:35:14Z",
+      "modified": "2026-09-30T15:46:18.108444439Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-j8rh-479h-cp32",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101904",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jqh4-m9w3-8hp9",
+      "aliases": [
+        "CVE-2026-67317"
+      ],
+      "summary": "Axios: Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`",
+      "published": "2026-07-20T22:27:12Z",
+      "modified": "2026-09-10T03:50:52.448472902Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-jqh4-m9w3-8hp9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67317",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68947",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.18.0",
+        "https://www.vulncheck.com/advisories/axios-before-maxbodylength-bypass-via-readablestream"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.7.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jr5f-v2jv-69x6",
+      "aliases": [
+        "CVE-2025-27152"
+      ],
+      "summary": "axios Requests Vulnerable To Possible SSRF and Credential Leakage via Absolute URL",
+      "published": "2025-03-07T15:16:00Z",
+      "modified": "2026-09-10T03:50:56.787685282Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-jr5f-v2jv-69x6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-27152",
+        "https://github.com/axios/axios/issues/6463",
+        "https://github.com/axios/axios/pull/6829",
+        "https://github.com/axios/axios/commit/02c3c69ced0f8fd86407c23203835892313d7fde",
+        "https://github.com/axios/axios/commit/fb8eec214ce7744b5ca787f2c3b8339b2f54b00f",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.8.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.8.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.30.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m7pr-hjqh-92cm",
+      "aliases": [
+        "CVE-2026-42038"
+      ],
+      "summary": "Axios: no_proxy bypass via IP alias allows SSRF",
+      "published": "2026-05-05T00:40:17Z",
+      "modified": "2026-09-10T03:51:06.293033204Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-m7pr-hjqh-92cm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42038",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m8m8-qj5v-23w3",
+      "aliases": [
+        "CVE-2026-101905"
+      ],
+      "summary": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inherited createConnection",
+      "published": "2026-09-30T15:32:51Z",
+      "modified": "2026-09-30T15:46:18.253717573Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-m8m8-qj5v-23w3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101905",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.2"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mghh-pgcx-3jjj",
+      "aliases": [
+        "CVE-2026-101906"
+      ],
+      "summary": "Axios: ReDoS (O(N²)) in shouldBypassProxy host normalization, reachable via untrusted redirect Location",
+      "published": "2026-09-30T15:03:02Z",
+      "modified": "2026-09-30T15:15:04.048176303Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-mghh-pgcx-3jjj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101906",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mmx7-hfxf-jppx",
+      "aliases": [
+        "CVE-2026-67316"
+      ],
+      "summary": "Axios: Prototype pollution gadgets can alter axios request construction",
+      "published": "2026-07-20T22:25:07Z",
+      "modified": "2026-09-10T03:50:52.753640421Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-mmx7-hfxf-jppx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67316",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68944",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mwf2-3pr3-8698",
+      "aliases": [
+        "CVE-2026-67318"
+      ],
+      "summary": "Axios: HTTP/2 streamed uploads bypass `maxBodyLength`",
+      "published": "2026-07-20T22:37:03Z",
+      "modified": "2026-09-10T03:50:12.260991190Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-mwf2-3pr3-8698",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67318",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68948",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.13.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p92q-9vqr-4j8v",
+      "aliases": [
+        "CVE-2026-44487"
+      ],
+      "summary": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter",
+      "published": "2026-06-04T14:19:53Z",
+      "modified": "2026-09-10T03:51:09.218790313Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-p92q-9vqr-4j8v",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44487",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.32.0",
+        "https://github.com/axios/axios/releases/tag/v1.16.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pf86-5x62-jrwf",
+      "aliases": [
+        "CVE-2026-42033"
+      ],
+      "summary": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",
+      "published": "2026-05-05T00:26:29Z",
+      "modified": "2026-09-10T03:51:06.658921258Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-pf86-5x62-jrwf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42033",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pjwm-pj3p-43mv",
+      "aliases": [
+        "CVE-2026-44492"
+      ],
+      "summary": "axios's shouldBypassProxy does not recognize IPv4-mapped IPv6 addresses, allowing NO_PROXY bypass (incomplete fix for CVE-2025-62718)",
+      "published": "2026-05-29T15:59:30Z",
+      "modified": "2026-09-10T03:51:06.693575938Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-pjwm-pj3p-43mv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44492",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-62718",
+        "https://access.redhat.com/errata/RHSA-2026:36611",
+        "https://access.redhat.com/errata/RHSA-2026:36754",
+        "https://access.redhat.com/errata/RHSA-2026:36820",
+        "https://access.redhat.com/errata/RHSA-2026:36882",
+        "https://access.redhat.com/errata/RHSA-2026:36883",
+        "https://access.redhat.com/errata/RHSA-2026:40119",
+        "https://access.redhat.com/errata/RHSA-2026:40138"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.0"
+                },
+                {
+                  "fixed": "1.16.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pmv8-rq9r-6j72",
+      "aliases": [
+        "CVE-2026-67312"
+      ],
+      "summary": "Axios: Deep formToJSON Key Recursion Can Cause Denial of Service",
+      "published": "2026-07-20T17:48:18Z",
+      "modified": "2026-09-10T03:51:11.689184227Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-pmv8-rq9r-6j72",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67312",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68941",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/pull/11001",
+        "https://github.com/axios/axios/commit/1417285c69344bbcc6420a021f67dee0c6fedb2d",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.33.0",
+        "https://github.com/axios/axios/releases/tag/v1.18.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.28.0"
+                },
+                {
+                  "fixed": "0.33.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pmwg-cvhr-8vh7",
+      "aliases": [
+        "CVE-2026-42043"
+      ],
+      "summary": "Axios: Incomplete Fix for CVE-2025-62718 — NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+      "published": "2026-05-05T00:20:58Z",
+      "modified": "2026-09-10T03:51:06.691311805Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-pmwg-cvhr-8vh7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42043",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q8qp-cvcw-x6jj",
+      "aliases": [
+        "CVE-2026-42264"
+      ],
+      "summary": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking",
+      "published": "2026-05-05T00:18:38Z",
+      "modified": "2026-09-10T03:50:55.280623838Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-q8qp-cvcw-x6jj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42264",
+        "https://github.com/axios/axios/pull/10779",
+        "https://github.com/axios/axios/commit/47915144662f2733e6c051bdcb895a8c8f0586aa",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.15.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qj83-cq47-w5f8",
+      "aliases": [
+        "CVE-2026-39865"
+      ],
+      "summary": "Axios HTTP/2 Session Cleanup State Corruption Vulnerability",
+      "published": "2026-04-08T15:51:48Z",
+      "modified": "2026-09-10T03:51:02.817552720Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-qj83-cq47-w5f8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-39865",
+        "https://github.com/axios/axios/commit/0588880ac7ddba7594ef179930493884b7e90bf5",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.13.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.13.0"
+                },
+                {
+                  "fixed": "1.13.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r4gj-5m52-g5wh",
+      "aliases": [
+        "CVE-2026-101907"
+      ],
+      "summary": "Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-based SSRF",
+      "published": "2026-09-30T15:31:58Z",
+      "modified": "2026-09-30T15:45:41.466464360Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-r4gj-5m52-g5wh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101907",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.17.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vf2m-468p-8v99",
+      "aliases": [
+        "CVE-2026-42036"
+      ],
+      "summary": "Axios: HTTP adapter streamed responses bypass maxContentLength",
+      "published": "2026-05-05T00:26:57Z",
+      "modified": "2026-09-10T03:50:47.671121168Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-vf2m-468p-8v99",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42036",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vh66-26gq-q6x8",
+      "aliases": [
+        "CVE-2026-101908"
+      ],
+      "summary": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+      "published": "2026-09-30T15:13:16Z",
+      "modified": "2026-09-30T15:30:04.438497820Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-vh66-26gq-q6x8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101908",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.7.0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w9j2-pvgh-6h63",
+      "aliases": [
+        "CVE-2026-42041"
+      ],
+      "summary": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy",
+      "published": "2026-05-05T00:21:39Z",
+      "modified": "2026-09-10T03:50:47.772907977Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-w9j2-pvgh-6h63",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42041",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wf5p-g6vw-rhxx",
+      "aliases": [
+        "CVE-2023-45857"
+      ],
+      "summary": "Axios Cross-Site Request Forgery Vulnerability",
+      "published": "2023-11-08T21:30:37Z",
+      "modified": "2026-09-10T03:49:47.742398623Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-45857",
+        "https://github.com/axios/axios/issues/6006",
+        "https://github.com/axios/axios/issues/6022",
+        "https://github.com/axios/axios/pull/6028",
+        "https://github.com/axios/axios/pull/6091",
+        "https://github.com/axios/axios/commit/2755df562b9c194fba6d8b609a383443f6a6e967",
+        "https://github.com/axios/axios/commit/96ee232bd3ee4de2e657333d4d2191cd389e14d0",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.28.0",
+        "https://github.com/axios/axios/releases/tag/v1.6.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.6.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.8.1"
+                },
+                {
+                  "fixed": "0.28.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x97p-jq2g-jp4f",
+      "aliases": [
+        "CVE-2026-101909"
+      ],
+      "summary": "Axios: Prototype Pollution Gadget in axios toFormData Options",
+      "published": "2026-09-30T15:02:45Z",
+      "modified": "2026-09-30T15:15:04.052506341Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-x97p-jq2g-jp4f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101909",
+        "https://github.com/axios/axios/pull/11141",
+        "https://github.com/axios/axios/commit/d19040bda7a8be2f82c3c6e1a5bc03917daee39a",
+        "https://github.com/axios/axios/commit/d29be181f85f6fe93397a07b1f69606d9622637b",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v0.34.0",
+        "https://github.com/axios/axios/releases/tag/v1.20.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.28.0"
+                },
+                {
+                  "fixed": "0.34.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.1"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xhjh-pmcv-23jw",
+      "aliases": [
+        "CVE-2026-42040"
+      ],
+      "summary": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams",
+      "published": "2026-05-05T00:18:03Z",
+      "modified": "2026-09-10T03:50:48.032269033Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-xhjh-pmcv-23jw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42040",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xj6q-8x83-jv6g",
+      "aliases": [
+        "CVE-2026-67314"
+      ],
+      "summary": "Axios: Prototype pollution auth subfields can inject Basic auth",
+      "published": "2026-07-20T17:51:17Z",
+      "modified": "2026-09-10T03:51:12.571803170Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-xj6q-8x83-jv6g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67314",
+        "https://github.com/axios/axios/pull/11000",
+        "https://github.com/axios/axios/commit/32fc489632377d214db55bfa4e2c48486a7d7ce2",
+        "https://github.com/axios/axios",
+        "https://github.com/axios/axios/releases/tag/v1.18.0",
+        "https://www.vulncheck.com/advisories/axios-before-prototype-pollution-via-auth-subfields"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.15.2"
+                },
+                {
+                  "fixed": "1.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xx6v-rp6x-q39c",
+      "aliases": [
+        "CVE-2026-42042"
+      ],
+      "summary": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion",
+      "published": "2026-05-05T00:25:22Z",
+      "modified": "2026-09-10T03:51:07.425895085Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-xx6v-rp6x-q39c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42042",
+        "https://github.com/axios/axios"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.15.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.31.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAL-2026-2307",
+      "aliases": [
+        "GHSA-fw8c-xr5c-95f9"
+      ],
+      "summary": "Malicious code in axios (npm)",
+      "published": "2026-03-31T03:15:49Z",
+      "modified": "2026-04-07T14:52:30.013937Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": null,
+      "references": [
+        "https://github.com/advisories/GHSA-fw8c-xr5c-95f9",
+        "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan",
+        "https://github.com/axios/axios/issues/10604"
+      ],
+      "affected": [
+        {
+          "ranges": [],
+          "versions": [
+            "0.30.4",
+            "1.14.1"
+          ]
+        }
+      ]
+    }
+  ]
+}

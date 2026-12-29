@@ -62,3 +62,15 @@
 - 外部の事実: Chrome の `executeScript`（https://developer.chrome.com/docs/extensions/reference/api/scripting 2026-12-30）、各ライブラリの版の変数（TinyMCE・CKEditor 4・Chart.js・axios・jQuery UI・jQuery Migrate・Handlebars・DOMPurify・Underscore・Next.js の公式の文書とソース 2026-12-30）、CDN の URL の形（jsDelivr・unpkg・cdnjs・Tiny Cloud・CKEditor CDN 2026-12-30）。URL は設計メモの「外部の事実」の表
 - 未解決: README のカバレッジ表の「実行時バージョン取得 (MAIN world)」は、生成スクリプトとテストの写しが今の 6 技術のまま（T03 か T07 で同時に直す）。DataTables の版の変数と公式の配布元の URL の形は、一次資料の文字で確かめられず、指示書 §4.1・§4.2 に従った。`InjectionResult.result` に直列化できない値を返したときの扱いは文書に無く、文字列か null だけを返す設計にした
 - テストレビューへの対応: 採用 5 件・却下 0 件。異常な値のテストに正しい版を持つ技術を置いた（2 件）、自サイトの任意のパスの URL の陰性 3 件を足した、注入の回数が 1 回であることを確かめた、`executeInspection` がエンジンに検証済みの `validatedVersions` を渡すことを設計メモに明記した。既存テストの期待値は変えていない。対応の後の実装前の結果は、runtime のテストが 48 件失敗・7 件成功、URL のテストが 15 件失敗・14 件成功（詳細は設計メモの「テストレビューへの対応」）
+
+## T02 実装  (2026-12-30 07:17)
+- 変更ファイル: src/background/service-worker.ts, src/detection/engine.ts, src/detection/rules/frontend.json
+- 判断したこと:
+  - `fetchRuntimeVersions` を named export とし、MAIN world に渡す `func` 内で完結する `str` / `isFn` ヘルパーで各読み取りを個別に `try` で囲み、`typeof v === 'string'` だけを返すことで、getter・Proxy 例外の切り分けとページ関数非呼び出し・非書き換えを保証した
+  - 既存 7 キーに加え 11 キー（`nextjs`, `axios`, `tinymce`, `ckeditor4`, `datatables`, `chartjs`, `jquery-ui`, `jquery-migrate`, `handlebars`, `dompurify`, `underscore`）を読み取り、`tinymce` は両方が文字列のときだけ連結、`underscore` と `lodash` は `_.cloneDeep` の有無で切り分けた
+  - `CKEDITOR.version` の最初の空白より前の切り出しは拡張側（`fetchRuntimeVersions` の戻り値処理）で行い、空になれば `null` にした
+  - `executeInspection` から `detectionEngine.detect` へ未検証の `runtimeInfo.versions` ではなく検証済みの `validatedVersions` を渡すように変更した（検証パターン・キー一覧は既存の `toEqual` テストを守るため変更なし）
+  - `engine.ts` の実行時バージョンチェックを `RUNTIME_VERSION_SPECS` で整理し、既存 6 技術の根拠名・表示ラベル・重みを維持したまま 11 キーの `runtime` 根拠（重み 100・確信度 `high`）を追加した（`ckeditor` には `ckeditor4` の値を付けない）
+  - `frontend.json` の既存 4 技術（`datatables`, `chartjs`, `axios`, `tinymce`）の `script` シグナルにのみ、配布元の決まった URL 形式（`/@<版>/`、`/ajax/libs/<名前>/<版>/`、`//cdn.datatables.net/<版>/`）に限定した `versionRegex` を追加した
+- 外部の事実: 設計メモ T02 の記載を引用 — Chrome `executeScript`（https://developer.chrome.com/docs/extensions/reference/api/scripting 2026-12-30）／各ライブラリの版変数（TinyMCE・CKEditor 4・Chart.js・axios・jQuery UI・jQuery Migrate・Handlebars・DOMPurify・Underscore・Next.js の公式文書とソース 2026-12-30）／CDN URL の形（jsDelivr・unpkg・cdnjs・Tiny Cloud 2026-12-30）。DataTables の版変数と公式配布元 URL は設計メモに従い指示書 §4.1・§4.2 の確認値を使用
+- 未解決: なし（`./node_modules/.bin/tsc --noEmit` は通過。`npm run spec:generate` と全体テストは後続スクリプトが実行）

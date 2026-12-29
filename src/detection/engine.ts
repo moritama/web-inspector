@@ -340,6 +340,26 @@ export interface DetectionInput {
   runtimeVersions?: Record<string, string | null>;
 }
 
+/** 実行時バージョンと根拠名・表示ラベルの対応表（rule.id をキーにする） */
+const RUNTIME_VERSION_SPECS: Record<string, { evidenceName: string; label?: string }> = {
+  jquery: { evidenceName: 'window.jQuery.fn.jquery', label: 'jQuery' },
+  vue: { evidenceName: 'window.Vue.version', label: 'Vue' },
+  lodash: { evidenceName: 'window._.VERSION', label: 'Lodash' },
+  moment: { evidenceName: 'window.moment.version', label: 'Moment.js' },
+  angularjs: { evidenceName: 'window.angular.version.full', label: 'AngularJS' },
+  nextjs: { evidenceName: 'window.next.version' },
+  axios: { evidenceName: 'window.axios.VERSION' },
+  tinymce: { evidenceName: 'window.tinymce.majorVersion + minorVersion' },
+  ckeditor4: { evidenceName: 'window.CKEDITOR.version' },
+  datatables: { evidenceName: 'window.DataTable.version' },
+  chartjs: { evidenceName: 'window.Chart.version' },
+  'jquery-ui': { evidenceName: 'window.jQuery.ui.version' },
+  'jquery-migrate': { evidenceName: 'window.jQuery.migrateVersion' },
+  handlebars: { evidenceName: 'window.Handlebars.VERSION' },
+  dompurify: { evidenceName: 'window.DOMPurify.version' },
+  underscore: { evidenceName: 'window._.VERSION' },
+};
+
 export class DetectionEngine {
   private rules: TechnologyRule[];
 
@@ -464,25 +484,6 @@ export class DetectionEngine {
       };
 
       // --- A. JavaScript 実行時バージョンのチェック (ADD-01) ---
-      if (rule.id === 'jquery' && runtime.jquery) {
-        jsVersion = runtime.jquery;
-        detectedVersion = runtime.jquery;
-        versionSource = 'runtime';
-        addEvidence(
-          {
-            type: 'runtime',
-            name: 'window.jQuery.fn.jquery',
-            value: runtime.jquery,
-            source: 'window.jQuery.fn.jquery',
-            detail: `JavaScript実行環境からjQuery ${runtime.jquery} を直接検出`,
-            confidence: 'high',
-            weight: 100,
-          },
-          runtime.jquery,
-          'runtime'
-        );
-      }
-
       if (rule.id === 'bootstrap') {
         const bsVer = runtime.bootstrap5 || runtime.bootstrap4 || runtime.bootstrap;
         if (bsVer) {
@@ -507,82 +508,28 @@ export class DetectionEngine {
             'runtime'
           );
         }
-      }
-
-      if (rule.id === 'vue' && runtime.vue) {
-        jsVersion = runtime.vue;
-        detectedVersion = runtime.vue;
-        versionSource = 'runtime';
-        addEvidence(
-          {
-            type: 'runtime',
-            name: 'window.Vue.version',
-            value: runtime.vue,
-            source: 'window.Vue.version',
-            detail: `JavaScript実行環境からVue ${runtime.vue} を直接検出`,
-            confidence: 'high',
-            weight: 100,
-          },
-          runtime.vue,
-          'runtime'
-        );
-      }
-
-      if (rule.id === 'lodash' && runtime.lodash) {
-        jsVersion = runtime.lodash;
-        detectedVersion = runtime.lodash;
-        versionSource = 'runtime';
-        addEvidence(
-          {
-            type: 'runtime',
-            name: 'window._.VERSION',
-            value: runtime.lodash,
-            source: 'window._.VERSION',
-            detail: `JavaScript実行環境からLodash ${runtime.lodash} を直接検出`,
-            confidence: 'high',
-            weight: 100,
-          },
-          runtime.lodash,
-          'runtime'
-        );
-      }
-
-      if (rule.id === 'moment' && runtime.moment) {
-        jsVersion = runtime.moment;
-        detectedVersion = runtime.moment;
-        versionSource = 'runtime';
-        addEvidence(
-          {
-            type: 'runtime',
-            name: 'window.moment.version',
-            value: runtime.moment,
-            source: 'window.moment.version',
-            detail: `JavaScript実行環境からMoment.js ${runtime.moment} を直接検出`,
-            confidence: 'high',
-            weight: 100,
-          },
-          runtime.moment,
-          'runtime'
-        );
-      }
-
-      if (rule.id === 'angularjs' && runtime.angularjs) {
-        jsVersion = runtime.angularjs;
-        detectedVersion = runtime.angularjs;
-        versionSource = 'runtime';
-        addEvidence(
-          {
-            type: 'runtime',
-            name: 'window.angular.version.full',
-            value: runtime.angularjs,
-            source: 'window.angular.version.full',
-            detail: `JavaScript実行環境からAngularJS ${runtime.angularjs} を直接検出`,
-            confidence: 'high',
-            weight: 100,
-          },
-          runtime.angularjs,
-          'runtime'
-        );
+      } else {
+        const runtimeSpec = RUNTIME_VERSION_SPECS[rule.id];
+        const runtimeVer = runtimeSpec ? runtime[rule.id] : undefined;
+        if (runtimeSpec && typeof runtimeVer === 'string' && runtimeVer.length > 0) {
+          jsVersion = runtimeVer;
+          detectedVersion = runtimeVer;
+          versionSource = 'runtime';
+          const displayLabel = runtimeSpec.label ?? rule.name;
+          addEvidence(
+            {
+              type: 'runtime',
+              name: runtimeSpec.evidenceName,
+              value: runtimeVer,
+              source: runtimeSpec.evidenceName,
+              detail: `JavaScript実行環境から${displayLabel} ${runtimeVer} を直接検出`,
+              confidence: 'high',
+              weight: 100,
+            },
+            runtimeVer,
+            'runtime'
+          );
+        }
       }
 
       // --- B. CSSアセット解析 (ADD-02) ---

@@ -342,6 +342,7 @@
         "type": "script",
         "target": "src",
         "pattern": "(?:jquery\\.)?dataTables(?:\\.min)?\\.js",
+        "versionRegex": "(?://cdn\\.datatables\\.net/|/datatables\\.net@|/ajax/libs/datatables/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 90,
         "detail": "スクリプトURLからDataTablesを検出"
       },
@@ -365,6 +366,7 @@
         "type": "script",
         "target": "src",
         "pattern": "(?:^|/)chart(?:\\.umd)?(?:\\.min)?\\.js|/chart\\.js@|/npm/chart\\.js",
+        "versionRegex": "(?:/chart\\.js@|/ajax/libs/Chart\\.js/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 85,
         "detail": "スクリプトURLからChart.jsを検出"
       }
@@ -381,6 +383,7 @@
         "type": "script",
         "target": "src",
         "pattern": "axios(?:\\.min)?\\.js",
+        "versionRegex": "(?:/axios@|/ajax/libs/axios/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 85,
         "detail": "スクリプトURLからAxiosを検出"
       }
@@ -420,6 +423,7 @@
         "type": "script",
         "target": "src",
         "pattern": "tinymce(?:\\.min)?\\.js",
+        "versionRegex": "(?:/tinymce@|/ajax/libs/tinymce/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 85,
         "detail": "スクリプトURLからTinyMCEを検出"
       }

@@ -136,11 +136,11 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 |  | Tailwind CSS (`tailwind`) | - | - | - | css (class), script (src) |
 |  | Alpine.js (`alpine`) | - | - | - | dom ([x-data], [x-init], [x-bind]), script (src) |
 |  | htmx (`htmx`) | - | - | - | dom ([hx-get], [hx-post], [hx-target], [hx-swap]), script (src) |
-|  | **DataTables** (`datatables`) | - | - | ✅ | dom (table.dataTable, .dataTables_wrapper), script (src), link (href) |
-|  | **Chart.js** (`chartjs`) | - | - | ✅ | script (src) |
-|  | **Axios** (`axios`) | - | - | ✅ | script (src) |
+|  | **DataTables** (`datatables`) | ✅ | - | ✅ | dom (table.dataTable, .dataTables_wrapper), script (src), link (href) |
+|  | **Chart.js** (`chartjs`) | ✅ | - | ✅ | script (src) |
+|  | **Axios** (`axios`) | ✅ | - | ✅ | script (src) |
 |  | D3.js (`d3`) | - | - | - | script (src) |
-|  | **TinyMCE** (`tinymce`) | - | - | ✅ | dom (.tox-tinymce, .mce-tinymce), script (src) |
+|  | **TinyMCE** (`tinymce`) | ✅ | - | ✅ | dom (.tox-tinymce, .mce-tinymce), script (src) |
 |  | CKEditor (`ckeditor`) | - | - | - | dom (.ck-editor, .cke), script (src) |
 |  | Font Awesome (`fontawesome`) | - | - | - | link (href), script (src), dom (i[class*='fa-'], [class*='fas '], [class*='fab ']) |
 |  | Material UI (`material-ui`) | - | - | - | dom ([class*='MuiButton-'], [class*='MuiBox-'], [class*='MuiTypography-']) |

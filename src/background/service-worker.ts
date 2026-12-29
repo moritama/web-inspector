@@ -655,7 +655,7 @@ export async function fetchDomSignals(tabId: number, url: string): Promise<DomSi
 /**
  * MAIN World（ページの実行コンテキスト）からJavaScriptライブラリの実行時バージョンおよびフレームワーク内部プロパティを安全に取得する (ADD-01)
  */
-async function fetchRuntimeVersions(tabId: number): Promise<{
+export async function fetchRuntimeVersions(tabId: number): Promise<{
   versions: Record<string, string | null>;
   frameworkMarkers: string[];
 }> {
@@ -665,31 +665,69 @@ async function fetchRuntimeVersions(tabId: number): Promise<{
       world: 'MAIN',
       func: () => {
         const w = window as any;
-        let bootstrapRuntimeVer: string | null = w.bootstrap?.Modal?.VERSION ?? w.bootstrap?.Tooltip?.VERSION ?? null;
-        if (!bootstrapRuntimeVer && w.bootstrap && typeof w.bootstrap === 'object') {
+        // 1 つの読み取りごとに例外を捕捉し、文字列のときだけ返す（ページの関数を呼ばず値も変換しない）
+        const str = (get: () => unknown): string | null => {
           try {
-            for (const comp of Object.values(w.bootstrap)) {
-              if (comp && (typeof comp === 'function' || typeof comp === 'object') && typeof (comp as any).VERSION === 'string') {
-                bootstrapRuntimeVer = (comp as any).VERSION;
-                break;
+            const v = get();
+            return typeof v === 'string' ? v : null;
+          } catch {
+            return null;
+          }
+        };
+        const isFn = (get: () => unknown): boolean => {
+          try {
+            return typeof get() === 'function';
+          } catch {
+            return false;
+          }
+        };
+
+        let bootstrapRuntimeVer: string | null =
+          str(() => w.bootstrap?.Modal?.VERSION) ?? str(() => w.bootstrap?.Tooltip?.VERSION);
+        if (!bootstrapRuntimeVer) {
+          try {
+            const bs = w.bootstrap;
+            if (bs && typeof bs === 'object') {
+              for (const comp of Object.values(bs)) {
+                if (comp && (typeof comp === 'function' || typeof comp === 'object')) {
+                  const ver = str(() => (comp as any).VERSION);
+                  if (ver !== null) {
+                    bootstrapRuntimeVer = ver;
+                    break;
+                  }
+                }
               }
             }
           } catch {
             // 例外防止
           }
         }
+
+        const tinyMajor = str(() => w.tinymce?.majorVersion);
+        const tinyMinor = str(() => w.tinymce?.minorVersion);
+        // Underscore.js との誤認防止: window._.VERSION は Underscore にも存在するため、cloneDeep 関数の有無で判別 (T07 / DOC-02)
+        const underscoreLike = str(() => w._?.VERSION);
+        const hasCloneDeep = isFn(() => w._?.cloneDeep);
+
         const versions: Record<string, string | null> = {
-          jquery: w.jQuery?.fn?.jquery ?? null,
-          bootstrap4: w.jQuery?.fn?.modal?.Constructor?.VERSION ?? null,
+          jquery: str(() => w.jQuery?.fn?.jquery),
+          bootstrap4: str(() => w.jQuery?.fn?.modal?.Constructor?.VERSION),
           bootstrap5: bootstrapRuntimeVer,
-          vue: w.Vue?.version ?? null,
-          // Underscore.js との誤認防止: window._.VERSION は Underscore にも存在するため、cloneDeep 関数の有無で判別 (T07 / DOC-02)
-          lodash:
-            typeof w._?.cloneDeep === 'function' && typeof w._?.VERSION === 'string'
-              ? w._.VERSION
-              : null,
-          moment: w.moment?.version ?? null,
-          angularjs: w.angular?.version?.full ?? null,
+          vue: str(() => w.Vue?.version),
+          lodash: hasCloneDeep ? underscoreLike : null,
+          moment: str(() => w.moment?.version),
+          angularjs: str(() => w.angular?.version?.full),
+          nextjs: str(() => w.next?.version),
+          axios: str(() => w.axios?.VERSION),
+          tinymce: tinyMajor !== null && tinyMinor !== null ? tinyMajor + '.' + tinyMinor : null,
+          ckeditor4: str(() => w.CKEDITOR?.version),
+          datatables: str(() => w.DataTable?.version) ?? str(() => w.jQuery?.fn?.dataTable?.version),
+          chartjs: str(() => w.Chart?.version),
+          'jquery-ui': str(() => w.jQuery?.ui?.version),
+          'jquery-migrate': str(() => w.jQuery?.migrateVersion),
+          handlebars: str(() => w.Handlebars?.VERSION),
+          dompurify: str(() => w.DOMPurify?.version),
+          underscore: hasCloneDeep ? null : underscoreLike,
         };
 
         const frameworkMarkers: string[] = [];
@@ -740,10 +778,18 @@ async function fetchRuntimeVersions(tabId: number): Promise<{
     });
 
     if (results && results[0]?.result) {
-      return results[0].result as {
+      const extracted = results[0].result as {
         versions: Record<string, string | null>;
         frameworkMarkers: string[];
       };
+      // CKEditor 4 の版表記（例: "4.16.0 (Standard)"）から最初の空白より前だけを切り出す
+      if (extracted.versions && typeof extracted.versions.ckeditor4 === 'string') {
+        const rawCk = extracted.versions.ckeditor4;
+        const spaceIdx = rawCk.search(/\s/);
+        const trimmed = spaceIdx === -1 ? rawCk : rawCk.slice(0, spaceIdx);
+        extracted.versions.ckeditor4 = trimmed.length > 0 ? trimmed : null;
+      }
+      return extracted;
     }
   } catch (e) {
     console.warn('Runtime version extraction skipped (chrome:// or restricted page):', e);
@@ -909,7 +955,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     url,
     dom: domSignals,
     network: networkSignals,
-    runtimeVersions: runtimeInfo.versions,
+    runtimeVersions: validatedVersions,
   });
 
   // 4.1 WordPress のプラグインと同梱データの照合（v1.8.6 T03 / H8・H10・H11。結果は要確認。本体の advisories には足さない）

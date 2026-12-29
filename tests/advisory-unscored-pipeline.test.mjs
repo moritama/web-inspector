@@ -32,6 +32,8 @@ const AS_OF = GENERATED_AT.slice(0, 10);
 
 // CVSS v3.1 のベクター（AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H は仕様書の式で 7.5）
 const V3_VECTOR_75 = 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H';
+// CVSS v3.1 のベクター（C:N/I:N/A:N は ISS = 0 で Impact ≤ 0 のため、仕様書の式で 0.0）
+const V3_VECTOR_ZERO = 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N';
 const V4_VECTOR = 'CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N';
 
 /** スナップショット（compactOsvVuln の形）の 1 件を作る */
@@ -215,6 +217,21 @@ describe('T01 §3.2 生成: 並べ替え・決定性・NaN にならない', () 
     expect(ids.indexOf('GHSA-t01c-0007-ssss')).toBeLessThan(ids.indexOf('GHSA-t01c-0008-vvvv'));
   });
 
+  // 境界: 有効な CVSS 0.0（C:N/I:N/A:N は仕様書の式で Impact ≤ 0 のため 0、重大度は low）は「点数あり」。
+  // null を 0 として引き算すると ID の降順の比較に落ち、点数の無い GHSA-t01c-0004-llll が先になってしまう。
+  // 0 点の記録の ID は辞書順で小さくしている
+  it('境界: 同じ重大度（low）で、点数 0 の記録が点数の無い記録より先になること', () => {
+    const { db } = build((inputs) => {
+      inputs.upstream.osv['npm:alpha-lib'].vulns.push(
+        vuln('GHSA-t01c-0000-zzzz', { severity: [{ type: 'CVSS_V3', score: V3_VECTOR_ZERO }], databaseSeverity: 'LOW' })
+      );
+    });
+    const zero = find(db, 'alpha', 'GHSA-t01c-0000-zzzz');
+    expect(zero, '点数 0 の記録が収録されていること').toMatchObject({ cvssScore: 0, severity: 'low' });
+    const ids = db.libraries.alpha.versions.map((v) => v.cve);
+    expect(ids.indexOf('GHSA-t01c-0000-zzzz')).toBeLessThan(ids.indexOf('GHSA-t01c-0004-llll'));
+  });
+
   it('同じ入力から同じ出力になり、cvssScore は null か有限の数だけ（NaN・undefined にならない）であること', () => {
     const first = build();
     const second = build();
@@ -299,6 +316,18 @@ describe('T01 §3.2 検証（validate-advisories の validateDb）', () => {
   it('陰性: cvssScore が null で、重大度が 4 種類のどれでもない記録は拒否すること', () => {
     const db = structuredClone(validatableDb());
     nullRecord(db).severity = 'moderate';
+    expect(() => validateDb(db)).toThrow();
+  });
+
+  it.each([
+    ['項目が無い（undefined）', undefined],
+    ['null', null],
+    ['空文字', ''],
+  ])('陰性: cvssScore が null で、重大度が %s の記録は拒否すること', (_name, value) => {
+    const db = structuredClone(validatableDb());
+    const r = nullRecord(db);
+    if (value === undefined) delete r.severity;
+    else r.severity = value;
     expect(() => validateDb(db)).toThrow();
   });
 

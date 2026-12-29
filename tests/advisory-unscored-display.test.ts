@@ -22,12 +22,18 @@ import {
   setTestAdvisoryDatabase,
   sortAdvisoriesByPriority,
 } from '../src/detection/advisory';
+import { renderLibrarySecurityTableHtml } from '../src/dashboard/render';
 import { buildDisplayOutputs, DISPLAY_OUTPUT_KINDS, DisplayOutputKind } from './helpers/display-outputs';
 import type { DomSignals, FindingException, InspectionReport } from '../src/shared/types';
 
 const NO_SCORE_SOURCE = 'GHSA severity (no CVSS v3)';
 /** 今の照合が作っている仮の点数（§3.1）と、ダッシュボードの仮の値 */
 const FAKE_SCORES = ['9.8', '7.5', '6.0', '3.5', '5.0', '6.1'];
+/**
+ * JavaScript で数の 5.0・6.0 を文字列にすると「5」「6」になる（`CVSS 5`・`"maxCvss": 5`）。
+ * 小数点も数字も続かない「5」「6」も仮の点数として探す（「CVSS 5.3」は対象外）
+ */
+const FAKE_SCORES_AS_INTEGER = ['5', '6'];
 
 const JQ_VERSION = '2.2.4';
 
@@ -73,6 +79,7 @@ function makeDb(records: SyntheticRecord[]): AdvisoryDatabase {
 
 const UNSCORED_HIGH: SyntheticRecord = { cve: 'GHSA-t01h-0001-hhhh', severity: 'high', cvssScore: null };
 const UNSCORED_LOW: SyntheticRecord = { cve: 'GHSA-t01l-0001-llll', severity: 'low', cvssScore: null };
+const UNSCORED_MEDIUM: SyntheticRecord = { cve: 'GHSA-t01m-0001-mmmm', severity: 'medium', cvssScore: null };
 const SCORED_MEDIUM: SyntheticRecord = { cve: 'CVE-2099-71053', severity: 'medium', cvssScore: 5.3 };
 
 describe('T01 §3.2 照合: 仮の点数を作らず null のまま渡す', () => {
@@ -152,6 +159,30 @@ describe('T01 §3.2 並び順: KEV → 重大度 → 点数。同じ重大度で
       { id: 'CVE-2099-71070', severity: 'high', cvssScore: 7.0 },
     ]);
     expect(sorted.map((a) => a.id)).toEqual(['CVE-2099-71070', 'GHSA-t01s-0011-bbbb', 'CVE-2099-71020', 'GHSA-t01s-0010-aaaa']);
+  });
+
+  // 境界: 有効な CVSS 0.0（cvssScore: 0）は「点数あり」。null・undefined を 0 扱いしない。
+  // ID の降順の比較に落ちると点数の無いもの（GHSA-…）が先になるので、ID は点数の無いものが辞書順で大きくなるようにしている
+  it('sortAdvisoriesByPriority（境界）: 同じ重大度で点数 0 と点数なし（null・undefined）を比べると、点数 0 が先になること', () => {
+    const sorted = sortAdvisoriesByPriority([
+      { id: 'GHSA-t01s-0020-nnnn', severity: 'low', cvssScore: null },
+      { id: 'GHSA-t01s-0021-uuuu', severity: 'low' },
+      { id: 'CVE-2099-71000', severity: 'low', cvssScore: 0 },
+    ]);
+    expect(sorted[0].id).toBe('CVE-2099-71000');
+    expect(sorted.slice(1).map((a) => a.id).sort()).toEqual(['GHSA-t01s-0020-nnnn', 'GHSA-t01s-0021-uuuu']);
+  });
+
+  it('照合の結果の並び順（境界）: 同じ重大度で点数 0 の記録が、点数の無い記録より先になること', () => {
+    const r = matchOfflineAdvisories(
+      'jQuery',
+      JQ_VERSION,
+      makeDb([
+        { cve: 'GHSA-t01s-0022-nnnn', severity: 'low', cvssScore: null },
+        { cve: 'CVE-2099-71001', severity: 'low', cvssScore: 0 },
+      ])
+    );
+    expect(r.advisories.map((a) => a.id)).toEqual(['CVE-2099-71001', 'GHSA-t01s-0022-nnnn']);
   });
 });
 
@@ -246,13 +277,28 @@ function forbiddenHits(text: string): string[] {
   if (/CVSS\s*[:：]?\s*undefined/i.test(text)) hits.push('CVSS undefined');
   if (/CVSS\s*[:：]?\s*0(?:\.0)?(?![.\d])/.test(text)) hits.push('CVSS 0');
   if (/NaN/.test(text)) hits.push('NaN');
-  for (const s of FAKE_SCORES) {
+  for (const s of [...FAKE_SCORES, ...FAKE_SCORES_AS_INTEGER]) {
     const esc = s.replace('.', '\\.');
-    if (new RegExp(`CVSS[^0-9<>"\\n]{0,4}${esc}(?![\\d])`).test(text)) hits.push(`仮の点数 CVSS ${s}`);
-    if (new RegExp(`"(?:cvssScore|maxCvss)"\\s*:\\s*${esc}(?![\\d])`).test(text)) hits.push(`仮の点数 JSON ${s}`);
+    if (new RegExp(`CVSS[^0-9<>"\\n]{0,4}(?<![\\d.])${esc}(?![.\\d])`).test(text)) hits.push(`仮の点数 CVSS ${s}`);
+    if (new RegExp(`"(?:cvssScore|maxCvss)"\\s*:\\s*${esc}(?![.\\d])`).test(text)) hits.push(`仮の点数 JSON ${s}`);
   }
   return hits;
 }
+
+describe('T01 出力の検査の関数（forbiddenHits）自体の確かめ', () => {
+  it('陽性: 小数点の落ちた仮の点数（CVSS 5・"maxCvss": 5・"cvssScore": 6）を見つけること', () => {
+    expect(forbiddenHits('<span>CVE CVSS 5</span>')).toContain('仮の点数 CVSS 5');
+    expect(forbiddenHits('該当 1件 (CVSS 5)')).toContain('仮の点数 CVSS 5');
+    expect(forbiddenHits('{"maxCvss": 5}')).toContain('仮の点数 JSON 5');
+    expect(forbiddenHits('{"cvssScore": 6,')).toContain('仮の点数 JSON 6');
+    expect(forbiddenHits('CVSS 6.0')).toContain('仮の点数 CVSS 6.0');
+  });
+
+  it('陰性: 本物の点数（CVSS 5.3・"maxCvss": 5.3・CVSS 6.5）と「CVSS なし」は見つけないこと', () => {
+    expect(forbiddenHits('<span>CVSS 5.3</span> 該当 1件 (CVSS 5.3) {"maxCvss": 5.3, "cvssScore": 6.5} CVSS 6.5')).toEqual([]);
+    expect(forbiddenHits('CVSS なし（重大度 中）')).toEqual([]);
+  });
+});
 
 /** CSV（全セルを二重引用符で囲む形）を行とセルに分ける */
 function parseCsv(csv: string): string[][] {
@@ -306,6 +352,8 @@ function csvMaxCvssOfJquery(csv: string): string {
 
 const SCENARIOS: Array<[string, SyntheticRecord[]]> = [
   ['点数の無い記録だけが該当', [UNSCORED_HIGH]],
+  // medium の仮の点数（6.0 → 文字列で「6」）と、maxCvss の仮の値（5.0 → 「5」）の経路
+  ['点数の無い medium の記録だけが該当', [UNSCORED_MEDIUM]],
   ['点数の無い記録が複数だけ該当', [UNSCORED_HIGH, UNSCORED_LOW]],
   ['点数のある記録と混ざって該当', [UNSCORED_HIGH, SCORED_MEDIUM]],
 ];
@@ -359,6 +407,27 @@ describe('T01 §3.2 表示: 点数の無い記録は「CVSS なし（重大度 �
     expect(only).toMatch(/(?:CVE|該当)\s*1\s*件/);
     const mixed = buildDisplayOutputs(await inspectWith([UNSCORED_HIGH, SCORED_MEDIUM]))['dashboard.html'];
     expect(mixed).toContain('CVSS 5.3');
+  });
+
+  /** ライブラリのセキュリティの表（renderLibrarySecurityTableHtml）の、jQuery の「該当 n件 …」のバッジの文字列 */
+  const libraryTableBadge = (report: InspectionReport): string => {
+    const html = renderLibrarySecurityTableHtml(report.technologies.filter((t) => t.technology === 'jQuery'));
+    const m = html.match(/該当\s*\d+\s*件[^<]*/);
+    expect(m, 'ライブラリのセキュリティの表に「該当 n件」のバッジがあること').not.toBeNull();
+    return m![0].trim();
+  };
+
+  it('ダッシュボード（ライブラリのセキュリティの表）: 点数の無い記録だけなら「該当 n件」だけで、仮の点数（6.1 など）や CVSS を付けないこと', async () => {
+    const one = libraryTableBadge(await inspectWith([UNSCORED_HIGH]));
+    expect(one).toMatch(/^該当\s*1\s*件/);
+    expect(one).not.toMatch(/CVSS/);
+    const two = libraryTableBadge(await inspectWith([UNSCORED_HIGH, UNSCORED_LOW]));
+    expect(two).toMatch(/^該当\s*2\s*件/);
+    expect(two).not.toMatch(/CVSS/);
+  });
+
+  it('ダッシュボード（ライブラリのセキュリティの表）: 混ざって該当したときは、今までどおり「該当 n件 (CVSS 最大の点数)」であること', async () => {
+    expect(libraryTableBadge(await inspectWith([UNSCORED_HIGH, SCORED_MEDIUM]))).toBe('該当 2件 (CVSS 5.3)');
   });
 
   it('JSON: 点数の無い記録は cvssScore: null（項目は残す）、最大の点数は点数のある記録だけから決まること', async () => {

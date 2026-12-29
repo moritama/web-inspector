@@ -28,3 +28,10 @@
   - 既存テストの期待値の変更は、指示書が挙げた 3 件だけ（設計メモ「期待値を変えた既存テスト」）
 - 外部の事実: GHSA の OSV 形式の重大度は database_specific.severity — https://github.com/github/advisory-database（2026-12-30）／重大度は Low・Moderate・High・Critical の 4 段階 — https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database（2026-12-30）／OSV の ID 接頭辞 MAL は Malicious Packages、severity の type は CVSS_V2・V3・V4・Ubuntu — https://ossf.github.io/osv-schema/（2026-12-30）
 - 未解決: 準備のコミットの DB そのものとの比較は総合チェック C13・C13b と人の確認に任せる。ポップアップ 450px の E2E は、点数の無い記録のページが test-server に入る T04 で足す（仕様は T01 の設計メモ）
+- テストレビューへの対応: 採用 6 件・却下 0 件（詳細は設計メモ「テストレビューへの対応」）
+  - 並び順の境界（点数 0 と点数なし）のテストを、照合・sortAdvisoriesByPriority・生成に足した
+  - 出力の検査で、小数点の落ちた仮の点数（CVSS 5・CVSS 6・"maxCvss": 5）も探すようにし、点数の無い medium だけの通りを足した。検査の関数自体のテストも足した
+  - 検証で、点数が null で重大度が無い（undefined・null・空文字）記録を拒否するテストを足した
+  - ダッシュボードのライブラリのセキュリティの表のバッジを直接確かめるテストを足した
+  - 設計メモ「仕様の解釈 5」を直した（生成の並べ替えは今のまま KEV を見ない。準備のコミットの DB の順を変えないため）
+  - 既存テストの期待値はこれ以上変えていない

@@ -39,6 +39,17 @@ export const MIN_EXTENSION_VERSION = '1.7.0';
 
 const SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 };
 
+/**
+ * CVSS スコアの降順比較（数値がある記録を先、null / undefined は後にする）
+ */
+function compareCvssScoreDesc(aScore, bScore) {
+  const aHasScore = typeof aScore === 'number' && Number.isFinite(aScore);
+  const bHasScore = typeof bScore === 'number' && Number.isFinite(bScore);
+  if (aHasScore && bHasScore) return bScore - aScore;
+  if (aHasScore !== bHasScore) return aHasScore ? -1 : 1;
+  return 0;
+}
+
 function loadOptional(file) {
   return fs.existsSync(file) ? readJson(file) : null;
 }
@@ -78,7 +89,7 @@ function normalizeAuto(adv, ctx) {
     cve: adv.id,
     ...(adv.ghsa && adv.ghsa !== adv.id ? { ghsa: adv.ghsa } : {}),
     cvssScore: adv.cvssScore,
-    severity: deriveSeverity(adv.cvssScore),
+    severity: adv.cvssScore === null ? adv.severity : deriveSeverity(adv.cvssScore),
     title: adv.title,
     ...(adv.summary ? { summary: adv.summary } : {}),
     fixedVersion: adv.fixedVersion,
@@ -194,7 +205,12 @@ export function buildDatabase({ catalog, curated, upstream, previousDb, asOf, ge
     const versions = [...merged.values()].filter((v) => isValidRangeSpec(v.range));
     const invalid = [...merged.values()].filter((v) => !isValidRangeSpec(v.range));
     for (const v of invalid) skipped.push({ id: v.cve, reason: `invalid-range:${v.range}` });
-    versions.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || b.cvssScore - a.cvssScore || b.cve.localeCompare(a.cve));
+    versions.sort(
+      (a, b) =>
+        SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] ||
+        compareCvssScoreDesc(a.cvssScore, b.cvssScore) ||
+        b.cve.localeCompare(a.cve)
+    );
 
     // --- EOL ---
     let eol = [];

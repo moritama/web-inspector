@@ -3,13 +3,11 @@
   "products": {
     "jquery": {
       "curated": 4,
-      "auto": 3,
+      "auto": 4,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
       "eolSource": "endoflife.date",
-      "skipped": {
-        "unscored": 1
-      }
+      "skipped": {}
     },
     "bootstrap": {
       "curated": 2,
@@ -21,13 +19,11 @@
     },
     "react": {
       "curated": 1,
-      "auto": 1,
+      "auto": 2,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
       "eolSource": "endoflife.date",
-      "skipped": {
-        "unscored": 1
-      }
+      "skipped": {}
     },
     "vue": {
       "curated": 0,
@@ -47,13 +43,11 @@
     },
     "angularjs": {
       "curated": 2,
-      "auto": 12,
+      "auto": 13,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
       "eolSource": "curated",
-      "skipped": {
-        "unscored": 1
-      }
+      "skipped": {}
     },
     "lodash": {
       "curated": 2,
@@ -120,13 +114,11 @@
     },
     "laravel": {
       "curated": 2,
-      "auto": 40,
+      "auto": 50,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
       "eolSource": "endoflife.date",
-      "skipped": {
-        "unscored": 10
-      }
+      "skipped": {}
     },
     "nodejs": {
       "curated": 2,
@@ -142,40 +134,36 @@
     },
     "nextjs": {
       "curated": 0,
-      "auto": 71,
+      "auto": 84,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
-      "skipped": {
-        "unscored": 13
-      }
+      "eolSource": "previous-db",
+      "skipped": {}
     },
     "axios": {
       "curated": 0,
-      "auto": 45,
+      "auto": 57,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {
-        "unscored": 13
+        "malware": 1
       }
     },
     "tinymce": {
       "curated": 0,
-      "auto": 18,
+      "auto": 21,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
-      "skipped": {
-        "unscored": 3
-      }
+      "eolSource": "previous-db",
+      "skipped": {}
     },
     "ckeditor4": {
       "curated": 0,
       "auto": 15,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     },
     "datatables": {
@@ -183,7 +171,7 @@
       "auto": 2,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     },
     "chartjs": {
@@ -191,53 +179,47 @@
       "auto": 1,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     },
     "jquery-ui": {
       "curated": 0,
-      "auto": 6,
+      "auto": 7,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
-      "skipped": {
-        "unscored": 1
-      }
+      "eolSource": "previous-db",
+      "skipped": {}
     },
     "jquery-validation": {
       "curated": 0,
       "auto": 4,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     },
     "handlebars": {
       "curated": 0,
-      "auto": 18,
+      "auto": 22,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
-      "skipped": {
-        "unscored": 4
-      }
+      "eolSource": "previous-db",
+      "skipped": {}
     },
     "dompurify": {
       "curated": 0,
-      "auto": 32,
+      "auto": 35,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
-      "skipped": {
-        "unscored": 3
-      }
+      "eolSource": "previous-db",
+      "skipped": {}
     },
     "underscore": {
       "curated": 0,
       "auto": 2,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     },
     "select2": {
@@ -245,7 +227,7 @@
       "auto": 1,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     },
     "swiper": {
@@ -253,7 +235,7 @@
       "auto": 2,
       "nvdCandidates": 0,
       "nvdAutoIngest": false,
-      "eolSource": "none",
+      "eolSource": "previous-db",
       "skipped": {}
     }
   },
@@ -404,9 +386,10 @@
   ],
   "excluded": [],
   "skippedSummary": {
-    "unscored": 1106,
+    "unscored": 1056,
     "filtered": 544,
-    "no-cpe-range": 7
+    "no-cpe-range": 7,
+    "malware": 1
   },
   "staleSources": [],
   "distro": {

@@ -135,7 +135,7 @@ export function renderMarkdown(d) {
     for (const r of rows.slice(0, 200)) lines.push(`| ${cols.map((c) => String(c[1](r) ?? '').replace(/\|/g, '\\|')).join(' | ')} |`);
     if (rows.length > 200) lines.push(`| … 他 ${rows.length - 200} 件 | |`);
   };
-  table('追加', d.added, [['製品', (r) => r.key], ['ID', (r) => r.cve], ['CVSS', (r) => r.cvssScore], ['範囲', (r) => `\`${r.range}\``], ['KEV', (r) => (r.kev ? '✔' : '')], ['出典', (r) => r.scoreSource]]);
+  table('追加', d.added, [['製品', (r) => r.key], ['ID', (r) => r.cve], ['CVSS', (r) => r.cvssScore ?? 'なし'], ['範囲', (r) => `\`${r.range}\``], ['KEV', (r) => (r.kev ? '✔' : '')], ['出典', (r) => r.scoreSource]]);
   table('削除', d.removed, [['製品', (r) => r.key], ['ID', (r) => r.cve], ['origin', (r) => r.origin || 'legacy']]);
   table('変更', d.changed, [['製品', (r) => r.key], ['ID', (r) => r.cve], ['項目', (r) => r.fields.join(', ')], ['変更前', (r) => `\`${JSON.stringify(r.before)}\``], ['変更後', (r) => `\`${JSON.stringify(r.after)}\``]]);
   table('EOL 変更', d.eolChanged, [['製品', (r) => r.key], ['サイクル', (r) => r.cycle], ['変更前', (r) => r.before ?? '(新規)'], ['変更後', (r) => r.after], ['EOL日', (r) => r.eolDate ?? '']]);

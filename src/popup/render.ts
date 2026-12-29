@@ -4,6 +4,7 @@
  */
 
 import {
+  formatAdvisoryCvssLabel,
   formatAdvisoryRecommendation,
   resolveTechAdvisoryDisplayInfo,
   sortAdvisoriesByPriority,
@@ -274,6 +275,12 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
     const fixStatusHtml = adv.fixStatus
       ? `<span class="badge badge-fix-status" style="margin-left:8px;">${escapeHtml(formatFixStatus(adv.fixStatus))}</span>`
       : '';
+    const cvssBadgeHtml =
+      typeof adv.cvssScore === 'number' && Number.isFinite(adv.cvssScore)
+        ? adv.cvssScore > 0
+          ? `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`
+          : ''
+        : `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`;
     return `
           <div class="${cardClass}">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -281,7 +288,7 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
               <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
                 ${kevBadge}
                 <span class="badge ${sevClass}">${sevText}</span>
-                ${adv.cvssScore ? `<span class="badge ${sevClass}">CVSS ${escapeHtml(adv.cvssScore)}</span>` : ''}
+                ${cvssBadgeHtml}
               </div>
             </div>
             <div style="font-weight:600;margin-top:2px;">${escapeHtml(adv.title)}</div>

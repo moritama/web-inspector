@@ -30,6 +30,7 @@ const WILDCARD_CLAUSE_RE = /^(?:(?:=|==|!=)\s*)?v?\d+(?:\.\d+){0,2}\.(?:x|\*)$/i
 const VERSION_CLAUSE_RE = /^(<=|>=|<|>|=|==|!=|\^|~)\s*v?(\d+(?:\.\d+){0,3})(?:-([0-9A-Za-z.-]+))?(?:\+([0-9A-Za-z.-]+))?$/;
 const PRERELEASE_RE = /^(alpha|beta|rc|next|pre|preview|dev|canary|nightly|experimental)(\d+)?(?:\.([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/i;
 const SEVERITIES = new Set(['critical', 'high', 'medium', 'low']);
+const NO_CVSS_SCORE_SOURCE = 'GHSA severity (no CVSS v3)';
 const EOL_STATUSES = new Set(['Supported', 'Maintenance', 'EOL', 'Unknown']);
 const FIX_STATUSES = new Set(['fixed', 'partial', 'none', 'unknown']);
 const ORIGINS = new Set(['curated', 'auto']);
@@ -210,13 +211,24 @@ export function validateDb(db, _options = {}) {
 
       if (!isValidRange(v.range)) throw new Error(`[${key} / ${id}] range が version-matcher で解釈できない書式です: "${v.range}"`);
 
-      if (typeof v.cvssScore !== 'number' || v.cvssScore < 0 || v.cvssScore > 10) {
-        throw new Error(`[${key} / ${id}] 有効な cvssScore (0.0〜10.0) が必須です (実際: ${v.cvssScore})`);
-      }
-      if (!SEVERITIES.has(v.severity)) throw new Error(`[${key} / ${id}] 不正な重大度です: "${v.severity}"`);
-      const expectedSeverity = getExpectedSeverity(v.cvssScore);
-      if (v.severity !== expectedSeverity) {
-        throw new Error(`[${key} / ${id}] 重大度がスコアと不一致です: スコア=${v.cvssScore} -> 期待="${expectedSeverity}", 実際="${v.severity}"`);
+      if (v.cvssScore === null) {
+        if (!SEVERITIES.has(v.severity)) {
+          throw new Error(`[${key} / ${id}] 不正な重大度です: "${v.severity}"`);
+        }
+        if (v.scoreSource !== NO_CVSS_SCORE_SOURCE) {
+          throw new Error(
+            `[${key} / ${id}] cvssScore が null の記録は scoreSource が "${NO_CVSS_SCORE_SOURCE}" である必要があります (実際: "${v.scoreSource}")`
+          );
+        }
+      } else {
+        if (typeof v.cvssScore !== 'number' || Number.isNaN(v.cvssScore) || v.cvssScore < 0 || v.cvssScore > 10) {
+          throw new Error(`[${key} / ${id}] 有効な cvssScore (0.0〜10.0) が必須です (実際: ${v.cvssScore})`);
+        }
+        if (!SEVERITIES.has(v.severity)) throw new Error(`[${key} / ${id}] 不正な重大度です: "${v.severity}"`);
+        const expectedSeverity = getExpectedSeverity(v.cvssScore);
+        if (v.severity !== expectedSeverity) {
+          throw new Error(`[${key} / ${id}] 重大度がスコアと不一致です: スコア=${v.cvssScore} -> 期待="${expectedSeverity}", 実際="${v.severity}"`);
+        }
       }
 
       if (!v.advisoryUrl || typeof v.advisoryUrl !== 'string' || !URL_PREFIXES.some((p) => v.advisoryUrl.startsWith(p)) || /["'<>\s`]/.test(v.advisoryUrl)) {

@@ -328,7 +328,11 @@ export function renderLibrarySecurityTableHtml(techs: DetectedTechnology[]): str
           restAdvisories.length > 0
             ? `<details class="advisory-more" style="margin-top:2px;font-size:11px;"><summary style="cursor:pointer;color:var(--accent-color);">ほか ${restAdvisories.length} 件</summary><div>${restAdvisories.map((a) => escapeHtml(a.id)).join(', ')}</div></details>`
             : '';
-        cveBadge = `${kevBadge}<span class="badge badge-cve">該当 ${sortedAdvisories.length}件 (CVSS ${escapeHtml(t.maxCvss || '6.1')})</span>${fixBadge}<div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${topIdsHtml}</div>${restHtml}`;
+        const cvssSuffix =
+          typeof t.maxCvss === 'number' && Number.isFinite(t.maxCvss) && t.maxCvss > 0
+            ? ` (CVSS ${escapeHtml(t.maxCvss)})`
+            : '';
+        cveBadge = `${kevBadge}<span class="badge badge-cve">該当 ${sortedAdvisories.length}件${cvssSuffix}</span>${fixBadge}<div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${topIdsHtml}</div>${restHtml}`;
       } else if (displayInfo.isDistro) {
         const upstreamRefHtml =
           typeof displayInfo.upstreamAdvisoriesCount === 'number'

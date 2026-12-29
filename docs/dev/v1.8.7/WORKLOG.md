@@ -35,3 +35,15 @@
   - ダッシュボードのライブラリのセキュリティの表のバッジを直接確かめるテストを足した
   - 設計メモ「仕様の解釈 5」を直した（生成の並べ替えは今のまま KEV を見ない。準備のコミットの DB の順を変えないため）
   - 既存テストの期待値はこれ以上変えていない
+
+## T01 実装  (2026-12-30 06:54)
+- 変更ファイル: scripts/advisories/lib/osv.mjs, scripts/advisories/build-db.mjs, scripts/advisories/diff-db.mjs, scripts/validate-advisories.mjs, src/detection/advisory.ts, src/shared/advisory-display.ts, src/popup/render.ts, src/dashboard/render.ts
+- 判断したこと:
+  - `osv.mjs` でグループ化前に `MAL-` 接頭辞（`id` と `aliases`）を `malware` として除外し、点数が無く `databaseSeverity` が `CRITICAL` / `HIGH` / `MODERATE` / `LOW` の記録は `cvssScore: null`・`scoreSource: 'GHSA severity (no CVSS v3)'` で収録する（同一代表 ID に複数記録がある場合は最も重い重大度を採用）
+  - `build-db.mjs` では `cvssScore === null` のとき `deriveSeverity` を呼ばず記録の `severity` を使い、点数ありの記録のキー順は維持した。並べ替えは `compareCvssScoreDesc` で数値あり（`0` を含む）を先・`null` を後にし、KEV 比較は追加しない
+  - `diff-db.mjs` の Markdown 出力で `cvssScore ?? 'なし'` とし、`validate-advisories.mjs` では `cvssScore === null` に対して 4 種の重大度と決まった `scoreSource` のみ検証する
+  - `advisory.ts` で仮の点数（9.8 / 7.5 / 6.0 / 3.5 / 5.0）を廃止して `cvssScore: null` のまま返し、`maxCvss` は有限数値の最大値（無ければ `null`）にした
+  - `advisory-display.ts` に `formatAdvisoryCvssLabel` を追加し、`sortAdvisoriesByPriority` で数値あり（`0` を含む）を `null` / `undefined` より先にした
+  - `popup/render.ts` の記録カードで `cvssScore` が無い場合は `CVSS なし（重大度 …）` を出し（`0` の扱いは変更しない）、`dashboard/render.ts` の技術一覧バッジは仮の `6.1` をやめて `maxCvss > 0` のときだけ `(CVSS x)` を出すようにした
+- 外部の事実: 設計メモ T01 の記載を引用 — OSV `database_specific.severity`（https://github.com/github/advisory-database 2026-12-30）／4 段階の重大度（https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database 2026-12-30）／OSV スキーマと `MAL-` 接頭辞（https://ossf.github.io/osv-schema/ 2026-12-30）
+- 未解決: なし（DB 再生成・全体テスト・lint は後続スクリプトが実行。`./node_modules/.bin/tsc --noEmit` は通過）

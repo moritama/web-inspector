@@ -21,7 +21,7 @@
       "license": "CC-BY-4.0",
       "licenseNote": "OSV.dev 経由で取得し、影響範囲・重大度・タイトルを加工して収録しています",
       "retrievedAt": "2026-12-29T19:46:08.262Z",
-      "recordCount": 305
+      "recordCount": 354
     },
     {
       "name": "OSV.dev (Ubuntu Security Notices)",
@@ -60,7 +60,7 @@
     }
   ],
   "coverage": {
-    "totalAdvisories": 659,
+    "totalAdvisories": 708,
     "technologies": [
       "jquery",
       "bootstrap",
@@ -92,7 +92,7 @@
     ],
     "byProduct": {
       "jquery": {
-        "count": 7,
+        "count": 8,
         "sources": [
           "curated",
           "OSV"
@@ -106,7 +106,7 @@
         ]
       },
       "react": {
-        "count": 2,
+        "count": 3,
         "sources": [
           "curated",
           "OSV"
@@ -125,7 +125,7 @@
         ]
       },
       "angularjs": {
-        "count": 14,
+        "count": 15,
         "sources": [
           "curated",
           "OSV"
@@ -173,7 +173,7 @@
         ]
       },
       "laravel": {
-        "count": 42,
+        "count": 52,
         "sources": [
           "curated",
           "OSV"
@@ -187,19 +187,19 @@
         ]
       },
       "nextjs": {
-        "count": 71,
+        "count": 84,
         "sources": [
           "OSV"
         ]
       },
       "axios": {
-        "count": 45,
+        "count": 57,
         "sources": [
           "OSV"
         ]
       },
       "tinymce": {
-        "count": 18,
+        "count": 21,
         "sources": [
           "OSV"
         ]
@@ -223,7 +223,7 @@
         ]
       },
       "jquery-ui": {
-        "count": 6,
+        "count": 7,
         "sources": [
           "OSV"
         ]
@@ -235,13 +235,13 @@
         ]
       },
       "handlebars": {
-        "count": 18,
+        "count": 22,
         "sources": [
           "OSV"
         ]
       },
       "dompurify": {
-        "count": 32,
+        "count": 35,
         "sources": [
           "OSV"
         ]
@@ -270,7 +270,7 @@
   "integrity": {
     "algorithm": "sha256",
     "target": "libraries",
-    "digest": "3fbc11eb082d628fa6a0914f710a6faaaa2049a6fa17f10ea2496e9712c29ab5",
+    "digest": "9e655e45d23c316252457d134305a59bc36ffcd6f58cc5f4ff675941ceda0fa3",
     "distroDigest": "cb0ac89283ee896fa0bcb75922321a82766ba0c85ce1ee7856a52758fb7dd2fe"
   },
   "libraries": {
@@ -386,6 +386,24 @@
           "scoreSource": "nvd@nist.gov (Primary)",
           "cvssVector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
           "published": "2020-09-01",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 1.6.3",
+          "cve": "CVE-2011-4969",
+          "ghsa": "GHSA-579v-mp3v-rrw5",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "jQuery vulnerable to Cross-Site Scripting (XSS)",
+          "fixedVersion": "1.6.3",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2011-4969",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2022-05-14",
           "origin": "auto",
           "sources": [
             "osv"
@@ -649,6 +667,23 @@
         "reactjs"
       ],
       "versions": [
+        {
+          "range": ">= 0.0.1, < 0.14.0",
+          "cve": "GHSA-hg79-j56m-fxgv",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Cross-Site Scripting in react",
+          "fixedVersion": "0.14.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-hg79-j56m-fxgv",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2020-09-04",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
         {
           "range": ">= 0.4.0, < 0.4.2 || >= 0.5.0, < 0.5.2",
           "cve": "CVE-2013-7035",
@@ -1324,6 +1359,23 @@
           "scoreSource": "nvd@nist.gov (Primary)",
           "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
           "published": "2024-09-09",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 1.6.0",
+          "cve": "GHSA-28hp-fgcr-2r4h",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Cross-Site Scripting via JSONP",
+          "fixedVersion": "1.6.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-28hp-fgcr-2r4h",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2019-06-27",
           "origin": "auto",
           "sources": [
             "osv"
@@ -7165,6 +7217,24 @@
           ]
         },
         {
+          "range": "< 10.50.4 || >= 11.0.0, < 11.56.1 || >= 12.0.0, < 12.68.0 || >= 13.0.0, < 13.27.0",
+          "cve": "CVE-2026-114509",
+          "ghsa": "GHSA-f9x3-7vq9-cph6",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Laravel TokenGuard authentication bypass through non-string API credentials",
+          "fixedVersion": "10.50.4 / 11.56.1 / 12.68.0 / 13.27.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-114509",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-10-23",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": "< 12.60.0 || >= 13.0.0, < 13.10.0",
           "cve": "CVE-2026-48019",
           "ghsa": "GHSA-5vg9-5847-vvmq",
@@ -7308,6 +7378,74 @@
           "scoreSource": "GHSA (CVSS v3.1 vector)",
           "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
           "published": "2021-02-02",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 6.0.0, < 6.20.26 || >= 7.0.0, < 7.30.5 || >= 8.0.0, < 8.40.0",
+          "cve": "GHSA-wq8p-mqvg-2p5h",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "laravel framework SQL Injection via limit and offset functions",
+          "fixedVersion": "6.20.26 / 7.30.5 / 8.40.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-wq8p-mqvg-2p5h",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 6.0.0, < 6.20.14 || >= 7.0.0, < 7.30.4 || >= 8.0.0, < 8.24.0",
+          "cve": "GHSA-jwvj-pwww-3mj5",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "laravel framework Unexpected database bindings via requests",
+          "fixedVersion": "6.20.14 / 7.30.4 / 8.24.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-jwvj-pwww-3mj5",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 5.5.0, < 5.6.30",
+          "cve": "GHSA-6jvx-8ch9-j2jr",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Laravel Cookie serialization vulnerability",
+          "fixedVersion": "5.6.30",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-6jvx-8ch9-j2jr",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 6.20.26 || >= 8.0.0, < 8.40.0",
+          "cve": "GHSA-4mg9-vhxq-vm7j",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "SQL Server LIMIT / OFFSET SQL Injection in laravel/framework and illuminate/database",
+          "fixedVersion": "6.20.26 / 8.40.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-4mg9-vhxq-vm7j",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2021-04-29",
           "origin": "auto",
           "sources": [
             "osv"
@@ -7825,6 +7963,74 @@
           ]
         },
         {
+          "range": ">= 4.0.0, < 4.1.29",
+          "cve": "GHSA-rj3w-99gc-8j58",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Laravel Risk of mass-assignment vulnerabilities",
+          "fixedVersion": "4.1.29",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-rj3w-99gc-8j58",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 4.0.0, < 4.1.26",
+          "cve": "GHSA-p62r-7637-3wwc",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Laravel Hijacked authentication cookies vulnerability",
+          "fixedVersion": "4.1.26",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-p62r-7637-3wwc",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 5.5.40 || >= 5.6.0, < 5.6.15",
+          "cve": "GHSA-7852-w36x-6mf6",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Laravel Encrypter Component Potential Decryption Failure Leading to Unintended Behavior",
+          "fixedVersion": "5.5.40 / 5.6.15",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-7852-w36x-6mf6",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 5.5.0, <= 5.5.49 || >= 6.0.0, < 6.18.34 || >= 7.0.0, < 7.23.2",
+          "cve": "GHSA-44pg-c29v-hp6r",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Laravel Guard bypass in Eloquent models",
+          "fixedVersion": "6.18.34 / 7.23.2",
+          "fixStatus": "partial",
+          "advisoryUrl": "https://github.com/advisories/GHSA-44pg-c29v-hp6r",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2024-05-15",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": "< 12.73.0 || >= 13.0.0, < 13.43.0",
           "cve": "CVE-2026-142626",
           "ghsa": "GHSA-5xc4-gpwg-p8wq",
@@ -7876,6 +8082,24 @@
           "scoreSource": "security-advisories@github.com (Secondary)",
           "cvssVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
           "published": "2026-09-29",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 12.71.0 || >= 13.0.0, < 13.40.0",
+          "cve": "CVE-2026-128083",
+          "ghsa": "GHSA-63hm-g96r-2m2q",
+          "cvssScore": null,
+          "severity": "low",
+          "title": "Laravel: Task Output Injection - Concurrency Process",
+          "fixedVersion": "12.71.0 / 13.40.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-128083",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-13",
           "origin": "auto",
           "sources": [
             "osv"
@@ -9855,6 +10079,74 @@
           ]
         },
         {
+          "range": ">= 16.2.0, < 16.3.6",
+          "cve": "GHSA-vcvr-r3jv-pc5j",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Next.js: Remote Code Execution in next/og ImageResponse",
+          "fixedVersion": "16.3.6",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-vcvr-r3jv-pc5j",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 16.0.0, < 16.4.1",
+          "cve": "GHSA-673q-mjm6-r5xr",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Next.js: Unauthenticated Remote Code Execution in ‘use cache‘ functions returning typed arrays",
+          "fixedVersion": "16.4.1",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-10-22",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 10.0.0, < 15.5.24 || >= 16.0.0, < 16.3.3",
+          "cve": "GHSA-2xp9-vwfh-vxw4",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+          "fixedVersion": "15.5.24 / 16.3.3",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-08",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 10.0.0, < 15.5.28 || >= 16.0.0, < 16.4.1",
+          "cve": "GHSA-2464-fhr4-w9xw",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+          "fixedVersion": "15.5.28 / 16.4.1",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-10-22",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": ">= 13.4.13, < 15.5.16 || >= 16.0.0, < 16.2.5",
           "cve": "CVE-2026-44578",
           "ghsa": "GHSA-c4j6-fc7j-m34r",
@@ -10433,6 +10725,41 @@
           "scoreSource": "nvd@nist.gov (Primary)",
           "cvssVector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
           "published": "2017-12-05",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 0.9.9, < 5.1.0",
+          "cve": "GHSA-5vj8-3v2h-h38v",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Remote Code Execution in next",
+          "fixedVersion": "5.1.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-5vj8-3v2h-h38v",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2020-09-04",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 13.0.0, < 15.5.28 || >= 16.0.0, < 16.4.1",
+          "cve": "CVE-2026-94482",
+          "ghsa": "GHSA-p3m5-59mp-jv5r",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Next.js: Denial of Service in App Router using Server Actions",
+          "fixedVersion": "15.5.28 / 16.4.1",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-94482",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-10-22",
           "origin": "auto",
           "sources": [
             "osv"
@@ -11084,6 +11411,132 @@
           ]
         },
         {
+          "range": ">= 16.3.0, < 16.4.5",
+          "cve": "CVE-2026-119790",
+          "ghsa": "GHSA-mfr8-8qww-v76h",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: Information disclosure across root params when a ’use cache’ function is called through unstable_cache()",
+          "fixedVersion": "16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119790",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-16",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 16.2.0, < 16.4.5",
+          "cve": "CVE-2026-119351",
+          "ghsa": "GHSA-vc7v-qv4w-wrv8",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: Cache leak across root param values in nested ’use cache’ functions via delayed inner stream metadata",
+          "fixedVersion": "16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119351",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-17",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 16.4.0, < 16.4.5",
+          "cve": "CVE-2026-119350",
+          "ghsa": "GHSA-vvgp-ww4w-46vf",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params",
+          "fixedVersion": "16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119350",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-19",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 16.0.0, < 16.4.5",
+          "cve": "CVE-2026-119349",
+          "ghsa": "GHSA-rhh4-g77r-r9qj",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+          "fixedVersion": "16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119349",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-19",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 15.5.29 || >= 16.0.0, < 16.4.5",
+          "cve": "CVE-2026-119348",
+          "ghsa": "GHSA-pc58-hwjq-p385",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+          "fixedVersion": "15.5.29 / 16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119348",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-19",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 15.0.0, < 15.5.29 || >= 16.0.0, < 16.4.5",
+          "cve": "CVE-2026-119347",
+          "ghsa": "GHSA-7qx7-33qx-rqx2",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: SVG rejection bypass in the image optimization",
+          "fixedVersion": "15.5.29 / 16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119347",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-19",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 15.0.0, < 15.5.29 || >= 16.0.0, < 16.4.5",
+          "cve": "CVE-2026-119346",
+          "ghsa": "GHSA-f3mh-rxg3-f5g2",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+          "fixedVersion": "15.5.29 / 16.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-119346",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-11-19",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": ">= 13.4.6, < 15.5.16 || >= 16.0.0, < 16.2.5",
           "cve": "CVE-2026-44582",
           "ghsa": "GHSA-vfv6-92ff-j949",
@@ -11681,6 +12134,132 @@
           ]
         },
         {
+          "range": ">= 0.28.0, < 0.34.0 || >= 1.15.1, < 1.20.0",
+          "cve": "CVE-2026-101909",
+          "ghsa": "GHSA-x97p-jq2g-jp4f",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: Prototype Pollution Gadget in axios toFormData Options",
+          "fixedVersion": "0.34.0 / 1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101909",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.17.0, < 1.20.0",
+          "cve": "CVE-2026-101907",
+          "ghsa": "GHSA-r4gj-5m52-g5wh",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-based SSRF",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101907",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.15.0, < 1.20.0",
+          "cve": "CVE-2026-101906",
+          "ghsa": "GHSA-mghh-pgcx-3jjj",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: ReDoS (O(N²)) in shouldBypassProxy host normalization, reachable via untrusted redirect Location",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101906",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.15.2, < 1.20.0",
+          "cve": "CVE-2026-101905",
+          "ghsa": "GHSA-m8m8-qj5v-23w3",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inherited createConnection",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101905",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.16.1, < 1.20.0",
+          "cve": "CVE-2026-101903",
+          "ghsa": "GHSA-c29m-xwm3-cm6r",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: ReDoS in fromDataURI data: URL parser freezes the Node event loop (DoS)",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101903",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.13.0, < 1.20.0",
+          "cve": "CVE-2026-101901",
+          "ghsa": "GHSA-542g-h47m-68v8",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: Denial of Service via Unhandled ’error’ Event in HTTP/2 ClientHttp2Session Initialization",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101901",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.13.0, < 1.20.0",
+          "cve": "CVE-2026-101898",
+          "ghsa": "GHSA-3pq3-5fj3-cg6v",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101898",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": ">= 1.15.2, < 1.18.0",
           "cve": "CVE-2026-67314",
           "ghsa": "GHSA-xj6q-8x83-jv6g",
@@ -11966,6 +12545,96 @@
           ]
         },
         {
+          "range": ">= 1.7.0, < 1.20.0",
+          "cve": "CVE-2026-101908",
+          "ghsa": "GHSA-vh66-26gq-q6x8",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101908",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.0.0, < 1.20.0",
+          "cve": "CVE-2026-101904",
+          "ghsa": "GHSA-j8rh-479h-cp32",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101904",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 0.27.2, < 0.34.0 || >= 1.0.0, < 1.20.0",
+          "cve": "CVE-2026-101902",
+          "ghsa": "GHSA-9fr6-4gfg-395g",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+          "fixedVersion": "0.34.0 / 1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101902",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.12.0, < 1.20.0",
+          "cve": "CVE-2026-101900",
+          "ghsa": "GHSA-4hqw-qxg8-jxx2",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101900",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": ">= 1.15.0, < 1.20.0",
+          "cve": "CVE-2026-101899",
+          "ghsa": "GHSA-44g4-m2mj-wpvx",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Axios: CIDR-form NO_PROXY entries are ignored, causing proxy exclusion bypass for internal IP ranges",
+          "fixedVersion": "1.20.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-101899",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-09-30",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": ">= 0.8.0, < 0.33.0 || >= 1.0.0, < 1.18.0",
           "cve": "CVE-2026-67319",
           "ghsa": "GHSA-7q8q-rj6j-mhjq",
@@ -12011,6 +12680,24 @@
         "tinymce"
       ],
       "versions": [
+        {
+          "range": ">= 7.9.3, < 7.9.4 || >= 8.5.1, < 8.9.3",
+          "cve": "CVE-2026-116675",
+          "ghsa": "GHSA-mf2p-h6hf-fcwm",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "TinyMCE Cross-Site Scripting (XSS) vulnerability using media plugin ‘data-mce-object‘ serialization",
+          "fixedVersion": "7.9.4 / 8.9.3",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-116675",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-10-27",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
         {
           "range": "< 5.11.0 || >= 6.0.0, < 6.8.4 || >= 7.0.0, < 7.2.0",
           "cve": "CVE-2024-38357",
@@ -12348,6 +13035,40 @@
           "scoreSource": "nvd@nist.gov (Primary)",
           "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
           "published": "2026-06-05",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 5.7.1",
+          "cve": "GHSA-5vm8-hhgr-jcjp",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Cross-site scripting vulnerability in TinyMCE",
+          "fixedVersion": "5.7.1",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-5vm8-hhgr-jcjp",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2021-05-28",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 5.6.0",
+          "cve": "GHSA-h96f-fc7c-9r55",
+          "cvssScore": null,
+          "severity": "low",
+          "title": "Regex denial of service vulnerability in codesample plugin",
+          "fixedVersion": "5.6.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-h96f-fc7c-9r55",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2021-01-06",
           "origin": "auto",
           "sources": [
             "osv"
@@ -12844,6 +13565,24 @@
           "sources": [
             "osv"
           ]
+        },
+        {
+          "range": "< 1.10.0",
+          "cve": "CVE-2012-6662",
+          "ghsa": "GHSA-qqxp-xp9v-vvx6",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "jquery-ui Tooltip widget vulnerable to XSS",
+          "fixedVersion": "1.10.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2012-6662",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2017-10-24",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
         }
       ],
       "eol": []
@@ -13035,6 +13774,24 @@
           ]
         },
         {
+          "range": ">= 3.0.0, < 4.7.10",
+          "cve": "CVE-2026-106445",
+          "ghsa": "GHSA-p8wg-vrv2-v86f",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Handlebars: JavaScript Injection via Own Property Check Bypass",
+          "fixedVersion": "4.7.10",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-106445",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-10-08",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": "< 4.7.9",
           "cve": "CVE-2026-33941",
           "ghsa": "GHSA-xjpj-3mr7-gcpf",
@@ -13185,6 +13942,40 @@
           ]
         },
         {
+          "range": "< 3.0.8 || >= 4.0.0, < 4.5.3",
+          "cve": "GHSA-q2c6-c6pm-g3gh",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Arbitrary Code Execution in handlebars",
+          "fixedVersion": "3.0.8 / 4.5.3",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-q2c6-c6pm-g3gh",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2020-09-04",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 3.0.8 || >= 4.0.0, < 4.5.3",
+          "cve": "GHSA-g9r4-xpmj-mj65",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "Prototype Pollution in handlebars",
+          "fixedVersion": "3.0.8 / 4.5.3",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-g9r4-xpmj-mj65",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2020-09-04",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": "< 4.0.0",
           "cve": "CVE-2015-8861",
           "ghsa": "GHSA-9prh-257w-9277",
@@ -13260,6 +14051,23 @@
           ]
         },
         {
+          "range": ">= 4.0.0, < 4.4.5",
+          "cve": "GHSA-f52g-6jhx-586p",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "Denial of Service in handlebars",
+          "fixedVersion": "4.4.5",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-f52g-6jhx-586p",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2020-09-03",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": ">= 4.0.0, < 4.7.9",
           "cve": "GHSA-442j-39wm-28r2",
           "cvssScore": 3.7,
@@ -13305,6 +14113,23 @@
           ]
         },
         {
+          "range": "< 2.0.7",
+          "cve": "GHSA-mjjq-c88q-qhr6",
+          "cvssScore": null,
+          "severity": "critical",
+          "title": "Cross-Site Scripting in dompurify",
+          "fixedVersion": "2.0.7",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://github.com/advisories/GHSA-mjjq-c88q-qhr6",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2020-09-03",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
           "range": ">= 3.4.4, < 3.4.5",
           "cve": "CVE-2026-47423",
           "ghsa": "GHSA-87xg-pxx2-7hvx",
@@ -13337,6 +14162,24 @@
           "scoreSource": "disclosure@vulncheck.com (Secondary)",
           "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
           "published": "2026-06-18",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 3.5.0",
+          "cve": "CVE-2026-144292",
+          "ghsa": "GHSA-hrxw-jjj6-2g2j",
+          "cvssScore": null,
+          "severity": "high",
+          "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested ＜form＞ makes a template expression reassemble when sanitized output is reparsed",
+          "fixedVersion": "3.5.0",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144292",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-12-03",
           "origin": "auto",
           "sources": [
             "osv"
@@ -13888,6 +14731,24 @@
           "scoreSource": "nvd@nist.gov (Primary)",
           "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
           "published": "2020-08-28",
+          "origin": "auto",
+          "sources": [
+            "osv"
+          ]
+        },
+        {
+          "range": "< 3.4.13",
+          "cve": "CVE-2026-75838",
+          "ghsa": "GHSA-55q2-fjhq-7xh7",
+          "cvssScore": null,
+          "severity": "medium",
+          "title": "DOMPurify: IN_PLACE hook removal leaves a detached subtree executable, causing XSS",
+          "fixedVersion": "3.4.13",
+          "fixStatus": "fixed",
+          "advisoryUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-75838",
+          "verifiedAt": "2026-12-29",
+          "scoreSource": "GHSA severity (no CVSS v3)",
+          "published": "2026-08-07",
           "origin": "auto",
           "sources": [
             "osv"

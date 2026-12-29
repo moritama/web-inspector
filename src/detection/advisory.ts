@@ -47,7 +47,7 @@ export interface LibraryVersionAdvisory {
   ghsa?: string;
   aliases?: string[];
   severity?: 'critical' | 'high' | 'medium' | 'low' | 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
-  cvssScore?: number;
+  cvssScore?: number | null;
   title: string;
   fixedVersion?: string | null;
   fixStatus?: AdvisoryFixStatus;
@@ -737,13 +737,10 @@ export function matchOfflineAdvisories(
           else if (adv.cvssScore > 0) normalizedSeverity = 'low';
         }
 
-        let defaultCvss = 5.0;
-        if (normalizedSeverity === 'critical') defaultCvss = 9.8;
-        else if (normalizedSeverity === 'high') defaultCvss = 7.5;
-        else if (normalizedSeverity === 'medium') defaultCvss = 6.0;
-        else if (normalizedSeverity === 'low') defaultCvss = 3.5;
-
-        const actualCvss = typeof adv.cvssScore === 'number' ? adv.cvssScore : defaultCvss;
+        const actualCvss =
+          typeof adv.cvssScore === 'number' && Number.isFinite(adv.cvssScore)
+            ? adv.cvssScore
+            : null;
         const fixStatus = getEffectiveFixStatus(adv);
         const kev = Boolean(adv.kev);
         const kevDateAdded = adv.kevDateAdded ?? null;
@@ -795,11 +792,11 @@ export function matchOfflineAdvisories(
     // KEV → 重大度 → CVSS の順にソート (SPEC-03)
     const sortedAdvisories = sortAdvisoriesByPriority(matchedAdvisories);
 
-    // 最大CVSSスコア計算
-    const maxCvss =
-      sortedAdvisories.length > 0
-        ? Math.max(...sortedAdvisories.map((a) => a.cvssScore || 5.0))
-        : null;
+    // 最大CVSSスコア計算（点数のある記録だけを対象とし、1 件も無ければ null）
+    const numericScores = sortedAdvisories
+      .map((a) => a.cvssScore)
+      .filter((s): s is number => typeof s === 'number' && Number.isFinite(s));
+    const maxCvss = numericScores.length > 0 ? Math.max(...numericScores) : null;
 
     // 照合ステータス決定 (Matched / No Match)
     const offlineMatchStatus: OfflineMatchStatus =

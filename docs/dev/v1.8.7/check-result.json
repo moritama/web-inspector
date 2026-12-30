@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-30T05:20:15.830Z",
+  "checkedAt": "2026-12-30T05:38:10.605Z",
   "targetVersion": "1.8.7",
   "baseRef": "3969f1c",
-  "mode": "full",
-  "passed": 60,
-  "failed": 1,
-  "warned": 1,
+  "mode": "full+e2e",
+  "passed": 63,
+  "failed": 0,
+  "warned": 0,
   "results": [
     {
       "id": "C01",
@@ -17,7 +17,7 @@
       "id": "C02",
       "title": "npm test が全件合格し、skip が 0 件",
       "status": "PASS",
-      "detail": "Tests  6820 passed (6820) (13s)"
+      "detail": "Tests  6820 passed (6820) (11s)"
     },
     {
       "id": "C03a",
@@ -34,14 +34,14 @@
     {
       "id": "C04",
       "title": "DB だけのリリースの予行（scripts/ci/rehearse-db-release.mjs）が合格",
-      "status": "FAIL",
-      "detail": "Tests  1 failed | 6819 passed (6820) (11s) 末尾: + Received | - 0 | + 2 | ❯ tests/ci-mermaid-check.test.ts:341:29 | 339|     expect(fs.existsSync(SCRIPT_PATH), 'scripts/ci/check-mermaid.mjs … | 340|     const r = runCli(REPO_ROOT); | 341|     expect(r.status, r.out).toBe(0); | |                             ^ | 342|   }, 120_000); | 343| }); | ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯ | 予行失敗: 終了コード 1"
+      "status": "PASS",
+      "detail": "Tests  6820 passed (6820) (11s)"
     },
     {
       "id": "C05",
       "title": "作業ツリーに未コミットの変更が無い",
-      "status": "WARN",
-      "detail": "1 件（ほかの項目は途中の変更を見ている可能性があります）: docs/dev/v1.8.7/COMPLETION_REPORT.md"
+      "status": "PASS",
+      "detail": ""
     },
     {
       "id": "C06",
@@ -108,6 +108,12 @@
       "title": "キットのログに、全タスクのモデル・retry 回数・所要時間がある",
       "status": "PASS",
       "detail": "8 タスク分"
+    },
+    {
+      "id": "C16",
+      "title": "npm run test:e2e（test-server を別に起動しておく）",
+      "status": "PASS",
+      "detail": "(78s)"
     },
     {
       "id": "C18",

@@ -180,3 +180,16 @@
   - `.github/workflows/advisory-db-update.yml` の `Test & build` ステップ内で `npm test` の後・`npm run build` の前に `npm run advisories:verify-nvd`（`--online` なし）をパイプを使わず独立実行し、出力を `$RUNNER_TEMP/test-output.log` に追記、3 つとも 0 のときだけ `tests_passed=true`（それ以外は `tests_passed=false`）を `$GITHUB_OUTPUT` に 1 回出力するようにした
 - 外部の事実: 設計メモ T06 の記載を引用 — GitHub Actions の既定シェル `bash -e {0}`（https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax 2026-12-30）／`$GITHUB_OUTPUT` の書式（https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands 2026-12-30）／`mermaid.parse()` の戻り値と例外（https://mermaid.js.org/config/usage.html 2026-12-30）／`happy-dom` の `Window`（https://github.com/capricorn86/happy-dom/wiki/Window 2026-12-30）／CommonMark コードフェンス規則（https://spec.commonmark.org/0.31.2/#fenced-code-blocks 2026-12-30）／`git ls-files -z` と pathspec（https://git-scm.com/docs/git-ls-files 、https://git-scm.com/docs/gitglossary 2026-12-30）
 - 未解決: なし（`./node_modules/.bin/tsc --noEmit`、`node --check scripts/ci/check-mermaid.mjs`、`actionlint .github/workflows/ci.yml .github/workflows/advisory-db-update.yml`、および対象ファイル群に対する `checkMermaidSources`（35 図すべて通過）は確認済み。CLI の `git ls-files` はサンドボックス内の制約で `EPERM` となるため、`vitest` 全体実行は後続スクリプトが実施）
+
+## T07 設計  (2026-12-30 14:20)
+- 変更ファイル: docs/dev/v1.8.7/design/T07.md（新規）、tests/release-docs-js-libraries.test.ts（新規。146 件）、tests/spec-integrity.test.ts（カバレッジ表の比較の中の、実行時の版を取る技術の一覧に 11 の ID を追加）
+- 判断したこと:
+  - 衛生チェックの「1.8.7 で通る」は、版 1.8.6 の T06 と同じく、package.json の版と次のパッチ版の両方でリポジトリのテストの違反が 0 件、と言い直した。版の一致は既存のテスト（spec-integrity・release-docs・release-version）が見る。test:links は release-docs-privacy-notices、Mermaid の検査は ci-mermaid-check の既存のテストが見る（重ねて書かない）
+  - `scripts/generate-spec-catalog.mjs` の `RUNTIME_VERSION_TECH_IDS` が版 1.8.6 までの 6 つのままで、README のカバレッジ表で Next.js などの「バージョン特定」が `-` になり、表の注記と合わない。指示書の「カバレッジ表は spec:generate」を、生成された表が実際と合うこと、と読み、§4.1 の 11 の技術を足すことを実装の方針にした。既存の spec-integrity の同じ一覧も 11 足した（期待値の変更。実装で生成の一覧を直すまで 1 件落ちる）
+  - README は生成部分の外に「CVSS なし」と axios を含む節を求め、13 製品・変数と URL・版不明は照合しない・axios は要確認で low と Node.js・「CVSS なし（重大度」・点数を作らない・CKEditor 5 は照合しない、と陰性（断定する語・「CVSS null」「CVSS 0」）を見る
+  - DETECTION_SPECIFICATION は §3 の外で、`jQuery.ui.version`（変数）・`/ajax/libs/`（URL）・`-lts`・`ckeditor5` を含む節にそれぞれの要点の語があることを見る
+  - MAINTENANCE_GUIDE は、製品の足し方（catalog.json と aliases の節）、2.2 の CVSS の無い記録の決まり、verify-nvd の失敗（コードブロックの外）、Mermaid の検査を見る
+  - PRIVACY_POLICY の今の文は、ページの JavaScript の変数から版を読むことを書いていないので足りないと判断し、日本語と英語で 1 項ずつ足す方針にした（文面は人が承認する）。陰性として、第 4 章の権限の表が manifest と同じことを見る
+  - 設計の時点の実行: 新しいファイルは 116 件失敗・30 件成功（失敗は文書と生成の一覧がまだ無いこと）。spec-integrity はカバレッジ表の 1 件が失敗。release-docs 系・release-version・test-hygiene の 293 件は通る。`npx tsc --noEmit` は通る
+- 外部の事実: 新しく確かめた外部の値は無い。文書に書く値は T01〜T06 の設計メモの表（GitHub の重大度と `database_specific.severity`、OSV の `MAL`、11 の変数、jsDelivr・unpkg の範囲、CKEditor 4 の `-lts`、CKEditor 5 の class と CDN、mermaid.parse）とリポジトリのコードから取る
+- 未解決: PRIVACY_POLICY に足す 1 項の文面は人の承認が要る（完了報告書の人の確認に書く）

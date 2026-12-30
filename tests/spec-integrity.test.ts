@@ -331,6 +331,7 @@ describe('仕様書・ルール定義の整合性テスト (Specification Integr
     const coverageSection = readmeContent.slice(startIdx, endIdx);
 
     // 実行時バージョン取得 (MAIN world) 対応の技術ID一覧 (scripts/generate-spec-catalog.mjs と同一)
+    // v1.8.7 T07: 指示書 §4.1 の 11 の変数の技術（fetchRuntimeVersions が読む runtimeVersions のキー。§5.1 の ID と同じ）を追加
     const runtimeVersionTechIds = new Set([
       'jquery',
       'bootstrap',
@@ -338,6 +339,17 @@ describe('仕様書・ルール定義の整合性テスト (Specification Integr
       'lodash',
       'moment',
       'angularjs',
+      'nextjs',
+      'axios',
+      'tinymce',
+      'ckeditor4',
+      'datatables',
+      'chartjs',
+      'jquery-ui',
+      'jquery-migrate',
+      'handlebars',
+      'dompurify',
+      'underscore',
     ]);
 
     const escapePipeForReadme = (str: string): string => {

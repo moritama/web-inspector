@@ -1,0 +1,1127 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "tinymce"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-27gm-ghr9-4v95",
+      "aliases": [
+        "CVE-2020-17480"
+      ],
+      "summary": "Cross-site scripting vulnerability in TinyMCE",
+      "published": "2020-01-30T21:22:15Z",
+      "modified": "2026-07-08T06:00:37.470385260Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-27gm-ghr9-4v95",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-17480",
+        "https://github.com/tinymce/tinymce",
+        "https://portswigger.net/daily-swig/xss-vulnerability-patched-in-tinymce",
+        "https://www.tiny.cloud/docs/release-notes/release-notes514/#securityfixes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.9.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "5.0.0"
+                },
+                {
+                  "fixed": "5.1.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-438c-3975-5x3f",
+      "aliases": [
+        "CVE-2024-29203"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability in handling iframes",
+      "published": "2024-03-26T21:23:47Z",
+      "modified": "2026-09-10T03:50:10.591117659Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-438c-3975-5x3f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-29203",
+        "https://github.com/tinymce/tinymce/commit/bcdea2ad14e3c2cea40743fb48c63bba067ae6d1",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/tinymce/6/6.8.1-release-notes/#new-convert_unsafe_embeds-option-that-controls-whether-object-and-embed-elements-will-be-converted-to-more-restrictive-alternatives-namely-img-for-image-mime-types-video-for-video-mime-types-audio-audio-mime-types-or-iframe-for-other-or-unspecified-mime-types",
+        "https://www.tiny.cloud/docs/tinymce/7/7.0-release-notes/#sandbox_iframes-editor-option-is-now-defaulted-to-true"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "6.8.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5359-pvf2-pw78",
+      "aliases": [
+        "CVE-2024-29881"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability in handling external SVG files through Object or Embed elements",
+      "published": "2024-03-26T21:23:45Z",
+      "modified": "2026-09-10T03:50:10.436142638Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-5359-pvf2-pw78",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-29881",
+        "https://github.com/tinymce/tinymce/commit/bcdea2ad14e3c2cea40743fb48c63bba067ae6d1",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/tinymce/6/6.8.1-release-notes/#new-convert_unsafe_embeds-option-that-controls-whether-object-and-embed-elements-will-be-converted-to-more-restrictive-alternatives-namely-img-for-image-mime-types-video-for-video-mime-types-audio-audio-mime-types-or-iframe-for-other-or-unspecified-mime-types",
+        "https://www.tiny.cloud/docs/tinymce/7/7.0-release-notes/#convert_unsafe_embeds-editor-option-is-now-defaulted-to-true"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "7.0.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5h9g-x5rv-25wg",
+      "aliases": [
+        "CVE-2024-21908"
+      ],
+      "summary": "Cross-site scripting vulnerability in TinyMCE",
+      "published": "2021-10-22T16:24:02Z",
+      "modified": "2026-07-08T06:52:56.328447513Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-5h9g-x5rv-25wg",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/release-notes/release-notes59/#securityfixes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5vm8-hhgr-jcjp",
+      "aliases": [],
+      "summary": "Cross-site scripting vulnerability in TinyMCE",
+      "published": "2021-05-28T19:18:53Z",
+      "modified": "2021-05-27T21:29:43Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-5vm8-hhgr-jcjp"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9hcv-j9pv-qmph",
+      "aliases": [
+        "CVE-2024-38356",
+        "PYSEC-2026-1301"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability using noneditable_regexp option",
+      "published": "2024-06-19T15:07:08Z",
+      "modified": "2026-09-10T03:50:16.204200468Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:L/SA:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-9hcv-j9pv-qmph",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-38356",
+        "https://github.com/tinymce/tinymce/commit/5acb741665a98e83d62b91713c800abbff43b00d",
+        "https://github.com/tinymce/tinymce/commit/a9fb858509f86dacfa8b01cfd34653b408983ac0",
+        "https://github.com/tinymce/tinymce",
+        "https://owasp.org/www-community/attacks/xss",
+        "https://www.tiny.cloud/docs/tinymce/6/6.8.4-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/7/7.2-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/latest/7.2-release-notes/#overview"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.11.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.8.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.0.0"
+                },
+                {
+                  "fixed": "7.2.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c78w-2gw7-gjv3",
+      "aliases": [
+        "CVE-2019-1010091"
+      ],
+      "summary": "XSS in TinyMCE",
+      "published": "2020-05-11T20:00:15Z",
+      "modified": "2023-11-08T04:00:40.663547Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-c78w-2gw7-gjv3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-1010091",
+        "https://github.com/tinymce/tinymce/issues/4394"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.9.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "5.0.0"
+                },
+                {
+                  "fixed": "5.2.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gg8r-xjwq-4w92",
+      "aliases": [
+        "CVE-2022-23494"
+      ],
+      "summary": "Cross-site scripting vulnerability in TinyMCE alerts",
+      "published": "2022-12-08T23:30:01Z",
+      "modified": "2023-11-08T04:08:19.194114Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-gg8r-xjwq-4w92",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-23494",
+        "https://github.com/tinymce/tinymce/commit/6923d85eba6de3e08ebc9c5a387b5abdaa21150e",
+        "https://github.com/tinymce/tinymce/commit/8bb2d2646d4e1a718fce61a775fa22e9d317b32d",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/release-notes/release-notes5107/#securityfixes",
+        "https://www.tiny.cloud/docs/tinymce/6/6.3-release-notes/#security-fixes",
+        "https://www.tiny.cloud/docs/tinymce/6/file-image-upload/#images_upload_handler"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.3.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.10.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h96f-fc7c-9r55",
+      "aliases": [],
+      "summary": "Regex denial of service vulnerability in codesample plugin",
+      "published": "2021-01-06T19:25:46Z",
+      "modified": "2021-01-06T19:25:24Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-h96f-fc7c-9r55",
+        "https://www.npmjs.com/package/tinymce",
+        "https://www.tiny.cloud/docs/release-notes/release-notes56/#securityfixes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.6.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hgqx-r2hp-jr38",
+      "aliases": [
+        "CVE-2023-45819"
+      ],
+      "summary": "TinyMCE XSS vulnerability in notificationManager.open API",
+      "published": "2023-10-19T16:42:57Z",
+      "modified": "2024-02-16T08:21:41.101570Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-hgqx-r2hp-jr38",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-45819",
+        "https://github.com/tinymce/tinymce",
+        "https://tiny.cloud/docs/release-notes/release-notes5108/#securityfixes",
+        "https://tiny.cloud/docs/tinymce/6/6.7.1-release-notes/#security-fixes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.7.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.10.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mf2p-h6hf-fcwm",
+      "aliases": [
+        "CVE-2026-116675"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability using media plugin `data-mce-object` serialization",
+      "published": "2026-10-27T21:07:12Z",
+      "modified": "2026-10-27T21:15:04.912450737Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-mf2p-h6hf-fcwm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116675",
+        "https://github.com/tinymce/tinymce/commit/bd1ab5ef024c648c3f9c0b409e54a6c227c7d8a2",
+        "https://github.com/tinymce/tinymce",
+        "https://github.com/tinymce/tinymce/releases/tag/8.9.3",
+        "https://www.tiny.cloud/docs/tinymce/7/7.9.4-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/latest/8.9.3-release-notes/#overview"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "8.5.1"
+                },
+                {
+                  "fixed": "8.9.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.9.3"
+                },
+                {
+                  "fixed": "7.9.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh5m-5hw4-5c69",
+      "aliases": [
+        "CVE-2026-47760"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability using sanitization bypass through nested SVGs",
+      "published": "2026-06-05T20:09:38Z",
+      "modified": "2026-09-10T03:51:09.366977370Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-mh5m-5hw4-5c69",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-47760",
+        "https://github.com/tinymce/tinymce"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.8.0"
+                },
+                {
+                  "fixed": "7.1.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q742-qvgc-gc2f",
+      "aliases": [
+        "CVE-2026-47759"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability using through data-mce- prefixed src, href, style attributes",
+      "published": "2026-06-05T20:27:50Z",
+      "modified": "2026-09-10T03:51:10.328388649Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-q742-qvgc-gc2f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-47759",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/tinymce/7/7.9.3-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/8/8.5.1-release-notes/#overview"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "5.10.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "7.9.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "8.0.0"
+                },
+                {
+                  "fixed": "8.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r8hm-w5f7-wj39",
+      "aliases": [
+        "CVE-2024-21910",
+        "PYSEC-2026-632"
+      ],
+      "summary": "Cross-site scripting vulnerability in TinyMCE plugins",
+      "published": "2021-11-02T15:42:52Z",
+      "modified": "2026-07-08T06:53:11.097496175Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-r8hm-w5f7-wj39",
+        "https://github.com/jazzband/django-tinymce/issues/366",
+        "https://github.com/jazzband/django-tinymce/releases/tag/3.4.0",
+        "https://github.com/tinymce/tinymce",
+        "https://pypi.org/project/django-tinymce/3.4.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.10.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v626-r774-j7f8",
+      "aliases": [
+        "CVE-2023-48219"
+      ],
+      "summary": "TinyMCE vulnerable to mutation Cross-site Scripting via special characters in unescaped text nodes",
+      "published": "2023-11-15T18:32:34Z",
+      "modified": "2026-09-10T03:50:00.193358264Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-v626-r774-j7f8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-48219",
+        "https://github.com/tinymce/tinymce",
+        "https://github.com/tinymce/tinymce/releases/tag/5.10.9",
+        "https://github.com/tinymce/tinymce/releases/tag/6.7.3",
+        "https://tiny.cloud/docs/release-notes/release-notes5109",
+        "https://tiny.cloud/docs/tinymce/6/6.7.3-release-notes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.10.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.7.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v65r-p3vv-jjfv",
+      "aliases": [
+        "CVE-2023-45818"
+      ],
+      "summary": "TinyMCE mXSS vulnerability in undo/redo, getContent API, resetContent API, and Autosave plugin",
+      "published": "2023-10-19T16:36:29Z",
+      "modified": "2026-09-10T03:49:25.360614574Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-v65r-p3vv-jjfv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-45818",
+        "https://github.com/tinymce/tinymce",
+        "https://researchgate.net/publication/266654651_mXSS_attacks_Attacking_well-secured_web-applications_by_using_innerHTML_mutations",
+        "https://tiny.cloud/docs/release-notes/release-notes5108/#securityfixes",
+        "https://tiny.cloud/docs/tinymce/6/6.7.1-release-notes/#security-fixes",
+        "https://www.tiny.cloud/docs/api/tinymce.html/tinymce.html.saxparser"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.7.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.10.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v98h-vmpc-fpqv",
+      "aliases": [
+        "CVE-2026-47762"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability through `mce:protected` comments",
+      "published": "2026-06-05T20:29:07Z",
+      "modified": "2026-07-15T21:15:18.068923354Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-v98h-vmpc-fpqv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-47762",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/tinymce/7/7.9.3-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/8/8.5.1-release-notes/#overview"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "5.10.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "7.9.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "8.0.0"
+                },
+                {
+                  "fixed": "8.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vg35-5wq7-3x7w",
+      "aliases": [
+        "CVE-2026-47761"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability using media plugin `data-mce-object` injection",
+      "published": "2026-06-05T20:29:43Z",
+      "modified": "2026-09-10T03:50:51.700296282Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-vg35-5wq7-3x7w",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-47761",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/tinymce/7/7.9.3-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/8/8.5.1-release-notes/#overview"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "5.10.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "7.9.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "8.0.0"
+                },
+                {
+                  "fixed": "8.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vrv8-v4w8-f95h",
+      "aliases": [
+        "CVE-2020-12648"
+      ],
+      "summary": "Cross-site scripting vulnerability in TinyMCE",
+      "published": "2020-08-11T14:55:01Z",
+      "modified": "2023-11-08T04:02:10.978052Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-vrv8-v4w8-f95h",
+        "https://github.com/tinymce/tinymce/pull/5843",
+        "https://github.com/tinymce/tinymce/commit/2b71c922214d388838d930806207a66c14e80f63",
+        "https://github.com/tinymce/tinymce/commit/696e43658dc9750ec24fdc4650bd2be9653daf5b",
+        "https://github.com/tinymce/tinymce",
+        "https://www.tiny.cloud/docs/release-notes/release-notes54/#securityfixes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.9.11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "5.0.0"
+                },
+                {
+                  "fixed": "5.4.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w7jx-j77m-wp65",
+      "aliases": [
+        "CVE-2024-21911"
+      ],
+      "summary": "Cross-site scripting vulnerability in TinyMCE",
+      "published": "2021-01-06T19:27:54Z",
+      "modified": "2026-07-08T06:53:10.736643901Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-w7jx-j77m-wp65",
+        "https://www.npmjs.com/package/tinymce",
+        "https://www.tiny.cloud/docs/release-notes/release-notes56/#securityfixes"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.6.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w9jx-4g6g-rp7x",
+      "aliases": [
+        "CVE-2024-38357",
+        "PYSEC-2026-1302"
+      ],
+      "summary": "TinyMCE Cross-Site Scripting (XSS) vulnerability using noscript elements",
+      "published": "2024-06-19T15:07:03Z",
+      "modified": "2026-09-10T03:50:17.091452211Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:L/SA:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/tinymce/tinymce/security/advisories/GHSA-w9jx-4g6g-rp7x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-38357",
+        "https://github.com/tinymce/tinymce/commit/5acb741665a98e83d62b91713c800abbff43b00d",
+        "https://github.com/tinymce/tinymce/commit/a9fb858509f86dacfa8b01cfd34653b408983ac0",
+        "https://github.com/tinymce/tinymce",
+        "https://owasp.org/www-community/attacks/xss",
+        "https://www.tiny.cloud/docs/tinymce/6/6.8.4-release-notes/#overview",
+        "https://www.tiny.cloud/docs/tinymce/7/7.2-release-notes/#overview"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.11.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.8.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.0.0"
+                },
+                {
+                  "fixed": "7.2.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

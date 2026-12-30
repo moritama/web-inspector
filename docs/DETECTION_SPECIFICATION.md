@@ -1,7 +1,7 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
-**対象バージョン：** v1.8.6  
-**最終更新日：** 2026年12月24日  
+**対象バージョン：** v1.8.7  
+**最終更新日：** 2026年12月30日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
 ---
@@ -102,7 +102,7 @@ v1.6.0で導入され、v1.7.1で確信度連動が強化されたImplication En
 
 ---
 
-## 3. 全調査対象技術 判定基準カタログ (計84技術)
+## 3. 全調査対象技術 判定基準カタログ (計94技術)
 
 > [!NOTE]
 > **カタログの自動整合保証:**  
@@ -176,7 +176,7 @@ Webサーバーは主にHTTPレスポンスの `Server` ヘッダーを主たる
 | `movable-type` | **Movable Type** | `dom`: `form[action*='mt-search.cgi']`<br>`meta`: `generator`<br>`script`: `src`<br>`link`: `href` | ^form\[action\*='mt-search\.cgi'\]$<br>^Movable Type(?:\s\|$)<br>/mt-static/<br>/mt-static/ | 80<br>95<br>30<br>30 | - |
 | `basercms` | **baserCMS** | `meta`: `generator`<br>`cookie`: `BASERCMS` | ^basercms(?:\s\|$)<br>^BASERCMS$ | 95<br>75 | $\rightarrow$ **PHP** (`unknown`) |
 | `a-blog-cms` | **a-blog cms** | `meta`: `generator`<br>`link`: `href`<br>`script`: `src` | ^a-blog cms(?:\s\|$)<br>/themes/system/<br>/themes/system/\|/acms\.js(?:[?#]\|$) | 95<br>30<br>30 | $\rightarrow$ **PHP** (`unknown`) |
-| `shopify` | **Shopify** | `header`: `server`<br>`script`: `src`<br>`link`: `href` | cloudflare.*shopify\|Shopify<br>cdn\.shopify\.com<br>cdn\.shopify\.com | 90<br>90<br>85 | - |
+| `shopify` | **Shopify** | `header`: `server`<br>`script`: `src`<br>`link`: `href`<br>`script`: `src`<br>`link`: `href`<br>`cookie`: `_shopify_essential` | cloudflare.*shopify\|Shopify<br>cdn\.shopify\.com<br>cdn\.shopify\.com<br>^https?://[^/?#]+/cdn/shop/<br>^https?://[^/?#]+/cdn/shop/<br>^_shopify_essential$ | 90<br>90<br>85<br>85<br>80<br>75 | - |
 | `colorme-shop` | **カラーミーショップ** | `script`: `src`<br>`link`: `href`<br>`cookie`: `colorme_` | ^https?://(?:[^/?#]+\.)?shop-pro\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>^https?://(?:[^/?#]+\.)?shop-pro\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>^colorme_ | 85<br>80<br>75 | - |
 | `makeshop` | **MakeShop** | `script`: `src`<br>`link`: `href`<br>`cookie`: `_mssvti`<br>`cookie`: `tempid`<br>`script`: `src`<br>`link`: `href` | ^https?://[^/?#]+\.makeshop\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>^https?://[^/?#]+\.makeshop\.jp(?::[0-9]+)?(?:[/?#]\|$)<br>_mssvti$<br>^(?:tempid\|slvd)$<br>/makeshop_bxslider/<br>/makeshop_bxslider/ | 85<br>80<br>75<br>30<br>30<br>30 | - |
 | `futureshop` | **futureshop** | `script`: `src`<br>`cookie`: `__fs_u_t`<br>`cookie`: `cma-shopkey` | ^https?://[^/?#]+\.future-shop\.(?:jp\|net)(?::[0-9]+)?(?:[/?#]\|$)<br>^__fs_(?:u_t\|c_s)$<br>^cma-shopkey$ | 85<br>75<br>30 | - |
@@ -207,13 +207,23 @@ Webサーバーは主にHTTPレスポンスの `Server` ヘッダーを主たる
 | `axios` | **Axios** | `script`: `src` | axios(?:\.min)?\.js | 85 | - |
 | `d3` | **D3.js** | `script`: `src` | (?:^\|/)d3(?:\.v[0-9]+)?(?:\.min)?\.js\|/d3@[0-9] | 85 | - |
 | `tinymce` | **TinyMCE** | `dom`: `.tox-tinymce, .mce-tinymce`<br>`script`: `src` | tox-tinymce\|mce-tinymce<br>tinymce(?:\.min)?\.js | 90<br>85 | - |
-| `ckeditor` | **CKEditor** | `dom`: `.ck-editor, .cke`<br>`script`: `src` | ck-editor\|cke_<br>ckeditor(?:\.min)?\.js | 90<br>85 | - |
+| `ckeditor` | **CKEditor** | `script`: `src` | ckeditor(?:\.min)?\.js | 85 | - |
+| `ckeditor4` | **CKEditor 4** | `script`: `src`<br>`dom`: `.cke` | (?://cdn\.ckeditor\.com/\|/ckeditor4@\|/ajax/libs/ckeditor/)4\.\d+\.\d+(?:-[0-9A-Za-z.]+)?/<br>(?:^\|[\s.])cke(?:$\|[\s_]) | 90<br>90 | - |
+| `ckeditor5` | **CKEditor 5** | `dom`: `.ck-editor`<br>`script`: `src` | (?:^\|[\s.])ck-editor(?:$\|\s\|__)<br>/ckeditor5/ | 90<br>85 | - |
 | `fontawesome` | **Font Awesome** | `link`: `href`<br>`script`: `src`<br>`dom`: `i[class*='fa-'], [class*='fas '], [class*='fab ']` | font-?awesome\|use\.fontawesome\.com\|kit\.fontawesome\.com<br>kit\.fontawesome\.com\|font-?awesome<br>fa-\|fas \|fab  | 85<br>85<br>70 | - |
 | `material-ui` | **Material UI** | `dom`: `[class*='MuiButton-'], [class*='MuiBox-'], [class*='MuiTypography-']` | Mui[A-Z][a-zA-Z]+- | 85 | $\rightarrow$ **React** (`possible`) |
 | `astro` | **Astro** | `dom`: `[data-astro-cid-], astro-island`<br>`meta`: `generator` | data-astro-cid-\|astro-island<br>Astro(?:\s+v?([0-9.]+))? | 95<br>95 | - |
 | `sveltekit` | **SvelteKit** | `dom`: `script[data-sveltekit-], div#svelte, link[rel='modulepreload'][href*='_app/immutable/']` | data-sveltekit\|__sveltekit\|_app/immutable\|div#svelte | 95 | $\rightarrow$ **Svelte** (`possible`)<br>$\rightarrow$ **Node.js** (`unknown`) |
 | `lodash` | **Lodash** | `script`: `src` | (?:^\|/)lodash(?:[.-\]\(\d+(?:\.\d+)*))?(?:\.core)?(?:\.min)?\.js\|/lodash@(\d+(?:\.\d+)*)\|/lodash\.js/(\d+(?:\.\d+)*) | 85 | - |
 | `moment` | **Moment.js** | `script`: `src` | (?:^\|/)moment(?:-with-locales)?(?:[.-\]\(\d+(?:\.\d+)*))?(?:\.min)?\.js\|/moment@(\d+(?:\.\d+)*)\|/moment\.js/(\d+(?:\.\d+)*) | 85 | - |
+| `jquery-ui` | **jQuery UI** | `script`: `src`<br>`script`: `src`<br>`link`: `href` | (?:^\|/)jquery-ui(?:-\d+\.\d+\.\d+)?(?:\.custom)?(?:\.min)?\.js\|/ajax/libs/jqueryui/\|code\.jquery\.com/ui/\|/jquery-ui@<br>/wp-includes/js/jquery/ui/[a-z0-9_-]+(?:\.min)?\.js<br>jquery-ui(?:\.theme\|\.structure)?(?:\.min)?\.css | 85<br>85<br>40 | - |
+| `jquery-migrate` | **jQuery Migrate** | `script`: `src`<br>`script`: `src` | (?:^\|/)jquery-migrate(?:-\d+\.\d+\.\d+)?(?:\.min)?\.js\|/ajax/libs/jquery-migrate/\|/jquery-migrate@<br>/wp-includes/js/jquery/jquery-migrate(?:\.min)?\.js | 85<br>85 | - |
+| `jquery-validation` | **jQuery Validation** | `script`: `src` | jquery\.validate(?:\.min)?\.js\|/ajax/libs/jquery-validate/\|/jquery-validation@ | 85 | - |
+| `handlebars` | **Handlebars** | `script`: `src` | (?:^\|/)handlebars(?:\.runtime)?(?:\.min)?\.js\|/ajax/libs/handlebars\.js/\|/handlebars@ | 85 | - |
+| `dompurify` | **DOMPurify** | `script`: `src` | (?:^\|/)purify(?:\.es\|\.cjs)?(?:\.min)?\.js\|/ajax/libs/dompurify/\|/dompurify@ | 85 | - |
+| `underscore` | **Underscore.js** | `script`: `src`<br>`script`: `src` | (?:^\|/)underscore(?:-umd\|-esm)?(?:[.-]min)?\.js\|/ajax/libs/underscore\.js/\|/underscore@<br>/wp-includes/js/underscore(?:\.min)?\.js | 85<br>85 | - |
+| `select2` | **Select2** | `script`: `src`<br>`link`: `href` | (?:^\|/)select2(?:\.full)?(?:\.min)?\.js\|/ajax/libs/select2/\|/select2@<br>(?:^\|/)select2(?:\.min)?\.css | 85<br>40 | - |
+| `swiper` | **Swiper** | `script`: `src`<br>`link`: `href` | (?:^\|/)swiper(?:-element)?(?:-bundle)?(?:\.min)?\.js\|/ajax/libs/swiper/\|/swiper@<br>(?:^\|/)swiper(?:-bundle)?(?:\.min)?\.css | 85<br>40 | - |
 
 ---
 
@@ -489,6 +499,45 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 
 #### 診断項目の出力（`SEC-WP-PLUGIN-CVE`）
 - `SEC-WP-PLUGIN-CVE` (`warning` / `low`): 該当が 1 件以上のプラグインが 1 つ以上あるとき、サイトで 1 件だけ要確認の指摘として出力します（`category` は `library-security`）。`observed` には該当のあるプラグイン数・該当総数・プラグインごとの版と件数（最大 5 つ）を示し、アセットの URL から推定した版による判定のため断定できない旨と管理画面で版を確認して修正版以上に更新する推奨案内を記載します。例外設定の `findingId` は該当プラグインの `slug`（小文字）と版の組の集合から生成するため、配列の並び順には左右されません。
+
+### 6.8 JS ライブラリの版の取得と CKEditor 4・5 の区別（v1.8.7）
+
+#### 実行時の変数からの版取得（`fetchRuntimeVersions`）
+- **読み取り方式と保護**: Service Worker の `fetchRuntimeVersions`（`src/background/service-worker.ts`）が `chrome.scripting.executeScript`（MAIN world）で 1 つの関数として実行し、既存の 6 技術に加えて次の 11 技術（合計 17 キー）の版の文字列だけを読み取ります。各読み取りは個別に `try` で囲んで例外を捕捉するため、1 つの変数読み取りや getter が例外を投げてもほかの版は取得できます。ページの関数を呼び出さず、ページ側の値を書き換えません。
+- **検証規則**: MAIN world から返る値は `typeof v === 'string'` の文字列だけを返し、Service Worker 側で文字列であること、長さ 1〜32 文字であること、版の形（`/^\d+(\.\d+){0,3}([-+.][0-9A-Za-z.-]{1,16})?$/`）を満たすことを検証します。変数から版が取れた場合は強い根拠（重み 100・確信度 `high`）として扱います。
+- **取得対象の変数一覧**:
+  - Next.js (`nextjs`): `next.version`
+  - Axios (`axios`): `axios.VERSION`
+  - TinyMCE (`tinymce`): `tinymce.majorVersion` と `tinymce.minorVersion`（両方が文字列のとき `<major>.<minor>` として連結）
+  - CKEditor 4 (`ckeditor4`): `CKEDITOR.version`（例: `"4.16.0 (Standard)"` は最初の空白より前だけを切り出して使う）
+  - DataTables (`datatables`): `DataTable.version`、無ければ `jQuery.fn.dataTable.version`
+  - Chart.js (`chartjs`): `Chart.version`
+  - jQuery UI (`jquery-ui`): `jQuery.ui.version`
+  - jQuery Migrate (`jquery-migrate`): `jQuery.migrateVersion`
+  - Handlebars (`handlebars`): `Handlebars.VERSION`
+  - DOMPurify (`dompurify`): `DOMPurify.version`
+  - Underscore.js (`underscore`): `_.VERSION`（`_.cloneDeep` が関数でないときだけ Underscore とみなし、関数なら Lodash と判定して区別する）
+  - （なお、jQuery Validation・Select2・Swiper には実行時の版の変数が無いため URL だけから版を取ります）
+
+#### 配布元の URL からの版取得と複数版・版不明の扱い
+- **対象の URL パターン**: `src/detection/rules/frontend.json` の `versionRegex` は、次の決まった形の配布元 URL だけから版を抽出します（自サイトの任意のディレクトリ名や `?ver=` からは原則として取りません）。
+  - cdnjs: `/ajax/libs/<名前>/<版>/`
+  - jsDelivr・unpkg: `<名前>@<版>`
+  - ファイル名形式: `<名前>-<版>.js`（jQuery UI・jQuery Migrate だけ。CSS からは版を取らない）
+  - 公式配布元: `code.jquery.com/ui/<版>/`、`cdn.datatables.net/<版>/`、`cdn.ckeditor.com/<版>/`
+- **メジャーだけ・マイナーだけの除外**: `swiper@11` や `chart.js@4.4` のようにメジャーだけ、またはメジャーとマイナーだけの指定（範囲指定）は、実際に配られる版が分からないため版にしません。
+- **名前の境界の保護**: `jquery.validate.unobtrusive.js`、`underscore.string.js`、`chartjs-plugin-*` などの関連パッケージやプラグイン名から誤って本体の版を取らないよう、パッケージ名の境界を限定しています。
+- **`?ver=` と `/wp-includes/js/` の例外**: クエリ `?ver=` は一般のライブラリ URL では使いません。例外として `/wp-includes/js/` の下にある jQuery UI・jQuery Migrate・Underscore のアセットだけは `?ver=` を参照しますが、同じページで検出された WordPress 本体の版と同じ値であれば使いません（WordPress が付与した本体の版と区別するため）。
+- **複数の版（`instances`）と「版不明」**: 実行時の変数と配布元の URL で異なる版が観測された場合は、どちらも捨てずに 6.2 節の `instances` として複数の版を保持して照合します。変数と URL のどちらからも版が取れない場合は「版不明」とし、照合しません（「安全」「該当なし」といった断定的な表示も行いません）。
+
+#### CKEditor 4 と CKEditor 5 の区別
+- **判別の手がかり**: 共通のファイル名 `ckeditor.js` は 4 と 5 の両方に存在するため、それだけでは版を分けません。URL に 4 系の版（`ckeditor4`）または実行時変数 `CKEDITOR` があれば `ckeditor4`（CKEditor 4）、DOM の `.ck-editor` または CDN パス `/ckeditor5/` があれば `ckeditor5`（CKEditor 5）として区別します。
+- **判別不能時の `ckeditor`**: 4 と 5 のどちらの手がかりも無い場合（例: 自サイト配下の `ckeditor.js` のみ）は技術 ID `ckeditor`（表示名「CKEditor」）とし、版不明のまま照合しません（過去に保存された履歴との互換性を保つため `ckeditor` の表示名は書き換えません）。
+- **CKEditor 5 の非照合**: CKEditor 5（`ckeditor5`）は検出だけを行い、脆弱性・EOL の照合は行いません（CKEditor 4 のデータで CKEditor 5 を照合しないよう分離しています）。また、`ckeditor4` と `ckeditor5` のいずれかが検出された場合、汎用の「CKEditor」は出力しません。
+
+#### CKEditor 4 の `-lts` 版の比較（`advisory-product-policy.ts`）
+- **末尾 `-lts` の除去**: GitHub Advisory Database の CKEditor 4 には `< 4.24.0-lts` と `< 4.25.0` の両方の範囲表記が存在します。CKEditor 4 だけ、比較のときに範囲側（`catalog.json` の `rangeVersionSuffix` と `build-db.mjs`）と検出した版側（`src/detection/advisory-product-policy.ts` の `detectedVersionSuffix` と `matchOfflineAdvisories`）の両方から末尾の `-lts` を除いて比較します。
+- **他製品への非影響と表示の維持**: ほかの製品の比較規則は変えません。また、画面やレポートに表示する版は元の表記（例: `4.25.1-lts`）のまま維持します。
 
 ---
 

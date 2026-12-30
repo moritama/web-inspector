@@ -1,0 +1,177 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "jquery-validation"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-ffmh-x56j-9rc3",
+      "aliases": [
+        "CVE-2022-31147"
+      ],
+      "summary": "jquery-validation Regular Expression Denial of Service due to arbitrary input to url2 method",
+      "published": "2022-07-05T22:56:58Z",
+      "modified": "2023-11-08T04:09:27.606150Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/jquery-validation/jquery-validation/security/advisories/GHSA-ffmh-x56j-9rc3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-31147",
+        "https://github.com/jquery-validation/jquery-validation/commit/5bbd80d27fc6b607d2f7f106c89522051a9fb0dd",
+        "https://github.com/jquery-validation/jquery-validation",
+        "https://github.com/jquery-validation/jquery-validation/releases/tag/1.19.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.19.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j9m2-h2pv-wvph",
+      "aliases": [
+        "CVE-2021-43306"
+      ],
+      "summary": "Regular expression denial of service in jquery-validation",
+      "published": "2022-06-03T00:00:59Z",
+      "modified": "2024-11-12T14:55:23Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-43306",
+        "https://github.com/jquery-validation/jquery-validation/pull/2428",
+        "https://github.com/jquery-validation/jquery-validation/commit/69cb17ed774b427f7e2ffcdf197968231725c30e",
+        "https://github.com/jquery-validation/jquery-validation",
+        "https://research.jfrog.com/vulnerabilities/jquery-validation-redos-xray-211348"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.19.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jxwx-85vp-gvwm",
+      "aliases": [
+        "CVE-2021-21252"
+      ],
+      "summary": "Regular Expression Denial of Service in jquery-validation",
+      "published": "2021-01-13T18:21:54Z",
+      "modified": "2026-07-08T06:29:20.727643255Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/jquery-validation/jquery-validation/security/advisories/GHSA-jxwx-85vp-gvwm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-21252",
+        "https://github.com/jquery-validation/jquery-validation/pull/2371",
+        "https://github.com/jquery-validation/jquery-validation/commit/5d8f29eef363d043a8fec4eb86d42cadb5fa5f7d",
+        "https://github.com/jquery-validation/jquery-validation",
+        "https://jqueryvalidation.org/#installation-via-package-managers",
+        "https://lists.debian.org/debian-lts-announce/2023/08/msg00040.html",
+        "https://security.netapp.com/advisory/ntap-20210219-0005",
+        "https://securitylab.github.com/advisories/GHSL-2020-294-redos-jquery-validation",
+        "https://www.npmjs.com/package/jquery-validation"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.19.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rrj2-ph5q-jxw2",
+      "aliases": [
+        "CVE-2025-3573"
+      ],
+      "summary": "jquery-validation vulnerable to Cross-site Scripting",
+      "published": "2025-04-15T06:30:34Z",
+      "modified": "2025-04-15T14:57:12.326333Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-3573",
+        "https://github.com/jquery-validation/jquery-validation/pull/2462",
+        "https://github.com/jquery-validation/jquery-validation/commit/7a490d8f39bd988027568ddcf51755e1f4688902",
+        "https://github.com/jquery-validation/jquery-validation",
+        "https://security.snyk.io/vuln/SNYK-JS-JQUERYVALIDATION-5952285"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "web-inspector",
-  "version": "1.8.6",
+  "version": "1.8.7",
   "description": "Chrome / Edge対応 Web技術検出＆セキュリティ診断ブラウザ拡張機能",
   "type": "module",
   "scripts": {
@@ -16,6 +16,7 @@
     "test": "npm run typecheck && npm run test:links && vitest run",
     "test:watch": "vitest",
     "test:links": "node scripts/check-links.mjs",
+    "test:mermaid": "node scripts/ci/check-mermaid.mjs",
     "test:e2e": "npm run build && node scripts/test-e2e-smoke.mjs",
     "test-server": "node test-server/server.mjs",
     "reports:collect": "node scripts/collect-reports.mjs",
@@ -37,6 +38,7 @@
     "@types/chrome": "^0.0.268",
     "@types/node": "^20.12.7",
     "happy-dom": "^21.0.4",
+    "mermaid": "^13.0.0",
     "playwright": "^1.64.1",
     "typescript": "^5.4.5",
     "vite": "^5.2.11",

@@ -1,0 +1,684 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "ckeditor4"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-4fc4-4p5g-6w89",
+      "aliases": [
+        "BIT-drupal-2022-24728",
+        "BIT-drupal-2022-24729",
+        "CVE-2022-24728",
+        "CVE-2022-24729",
+        "DRUPAL-CORE-2022-005",
+        "GHSA-f6rf-9m92-x2hh"
+      ],
+      "summary": "Cross-site Scripting in CKEditor4",
+      "published": "2022-03-16T22:47:55Z",
+      "modified": "2025-12-10T23:41:01.388999Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-4fc4-4p5g-6w89",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-24728",
+        "https://github.com/ckeditor/ckeditor4/commit/d158413449692d920a778503502dcb22881bc949",
+        "https://ckeditor.com/cke4/release/CKEditor-4.18.0",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VR76VBN5GW5QUBJFHVXRX36UZ6YTCMW6",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WOZGMCYDB2OKKULFXZKM6V7JJW4ZZHJP",
+        "https://securitylab.github.com/advisories/GHSL-2022-009_ckeditor4",
+        "https://www.drupal.org/sa-core-2022-005",
+        "https://www.oracle.com/security-alerts/cpujul2022.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4m44-5j2g-xf64",
+      "aliases": [
+        "CVE-2020-27193"
+      ],
+      "summary": "Improper Neutralization of Input During Web Page Generation in CKEditor4",
+      "published": "2022-05-24T17:34:01Z",
+      "modified": "2023-11-08T04:03:20.891208Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-27193",
+        "https://ckeditor.com/blog/CKEditor-4.15.1-with-a-security-patch-released",
+        "https://ckeditor.com/cke4/release/CKEditor-4.15.1",
+        "https://ckeditor.com/ckeditor-4/download",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://www.oracle.com//security-alerts/cpujul2021.html",
+        "https://www.oracle.com/security-alerts/cpuApr2021.html",
+        "https://www.oracle.com/security-alerts/cpuoct2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.15.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6226-h7ff-ch6c",
+      "aliases": [
+        "CVE-2021-32808"
+      ],
+      "summary": "Widget feature vulnerability allowing to execute JavaScript code using undo functionality",
+      "published": "2021-08-23T19:40:48Z",
+      "modified": "2026-07-08T06:28:18.242088680Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-6226-h7ff-ch6c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-32808",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://github.com/ckeditor/ckeditor4/releases/tag/4.16.2",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/NYA354LJP47KCVJMTUO77ZCX3ZK42G3T",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/UVOYN2WKDPLKCNILIGEZM236ABQASLGW",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WAGNWHFIQAVCP537KFFS2A2GDG66J7XD",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpuoct2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.13.0"
+                },
+                {
+                  "fixed": "4.16.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6v96-m24v-f58j",
+      "aliases": [
+        "CVE-2024-43411"
+      ],
+      "summary": "CKEditor4 low-risk cross-site scripting (XSS) vulnerability linked to potential domain takeover",
+      "published": "2024-08-21T18:31:00Z",
+      "modified": "2024-11-18T16:27:06Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-6v96-m24v-f58j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-43411",
+        "https://github.com/ckeditor/ckeditor4/commit/b5069c9cb769ea22eae1cbd7200f22b1cf2e3a7f",
+        "https://github.com/ckeditor/ckeditor4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.22.0"
+                },
+                {
+                  "fixed": "4.25.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7889-rm5j-hpgg",
+      "aliases": [
+        "CVE-2021-32809"
+      ],
+      "summary": "Clipboard feature vulnerability allowing to inject arbitrary HTML into the editor using paste functionality",
+      "published": "2021-08-23T19:40:57Z",
+      "modified": "2026-07-08T06:28:59.379859954Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-7889-rm5j-hpgg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-32809",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/NYA354LJP47KCVJMTUO77ZCX3ZK42G3T",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/UVOYN2WKDPLKCNILIGEZM236ABQASLGW",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WAGNWHFIQAVCP537KFFS2A2GDG66J7XD",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpuoct2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.5.2"
+                },
+                {
+                  "fixed": "4.16.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7h26-63m7-qhf2",
+      "aliases": [
+        "BIT-drupal-2021-41165",
+        "CVE-2021-41165"
+      ],
+      "summary": "HTML comments vulnerability allowing to execute JavaScript code",
+      "published": "2021-11-17T21:58:25Z",
+      "modified": "2026-07-08T06:28:44.197637595Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-7h26-63m7-qhf2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41165",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://github.com/ckeditor/ckeditor4/blob/major/CHANGES.md#ckeditor-417",
+        "https://www.drupal.org/sa-core-2021-011",
+        "https://www.oracle.com/security-alerts/cpuapr2022.html",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpujul2022.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7r32-vfj5-c2jv",
+      "aliases": [
+        "CVE-2024-43407"
+      ],
+      "summary": "Code Snippet GeSHi plugin in CKEditor 4 has reflected cross-site scripting (XSS) vulnerability",
+      "published": "2024-08-21T18:29:15Z",
+      "modified": "2025-02-18T19:38:09.951044Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-7r32-vfj5-c2jv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-43407",
+        "https://github.com/ckeditor/ckeditor4/commit/71072c9f7f263329841bd38e7e5309074c82ef94",
+        "https://github.com/ckeditor/ckeditor4/commit/951e7d75fcbcaa2590b0719fb0bb0dd0539ca6fa",
+        "https://github.com/ckeditor/ckeditor4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.25.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fq6h-4g8v-qqvm",
+      "aliases": [
+        "CVE-2024-24815"
+      ],
+      "summary": "CKEditor4 Cross-site Scripting vulnerability caused by incorrect CDATA detection",
+      "published": "2024-02-07T17:30:37Z",
+      "modified": "2026-09-10T03:50:06.171222645Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-fq6h-4g8v-qqvm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-24815",
+        "https://github.com/ckeditor/ckeditor4/commit/8ed1a3c93d0ae5f49f4ecff5738ab8a2972194cb",
+        "https://ckeditor.com/docs/ckeditor4/latest/api/CKEDITOR_dtd.html#property-S-cdata",
+        "https://ckeditor.com/docs/ckeditor4/latest/features/fullpage.html",
+        "https://ckeditor.com/docs/ckeditor4/latest/guide/dev_advanced_content_filter.html",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://www.drupal.org/sa-contrib-2024-009"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.24.0-lts"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m94c-37g6-cjhc",
+      "aliases": [
+        "CVE-2021-37695"
+      ],
+      "summary": "Fake objects feature vulnerability allowing to execute JavaScript code using malformed HTML.",
+      "published": "2021-08-23T19:42:15Z",
+      "modified": "2026-07-08T06:27:37.865588876Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-m94c-37g6-cjhc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-37695",
+        "https://github.com/ckeditor/ckeditor4/commit/de3c001540715f9c3801aaa38a1917de46cfcf58",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://lists.debian.org/debian-lts-announce/2021/11/msg00007.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/NYA354LJP47KCVJMTUO77ZCX3ZK42G3T",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/UVOYN2WKDPLKCNILIGEZM236ABQASLGW",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WAGNWHFIQAVCP537KFFS2A2GDG66J7XD",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpuoct2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.16.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mw2c-vx6j-mg76",
+      "aliases": [
+        "CVE-2024-24816"
+      ],
+      "summary": "CKEditor4 Cross-site Scripting vulnerability in samples with enabled the preview feature",
+      "published": "2024-02-07T17:31:34Z",
+      "modified": "2026-09-10T03:50:06.370654056Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-mw2c-vx6j-mg76",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-24816",
+        "https://github.com/ckeditor/ckeditor4/commit/8ed1a3c93d0ae5f49f4ecff5738ab8a2972194cb",
+        "https://ckeditor.com/cke4/addon/preview",
+        "https://github.com/ckeditor/ckeditor4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.24.0-lts"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pvmx-g8h5-cprj",
+      "aliases": [
+        "BIT-drupal-2021-41164",
+        "CVE-2021-41164"
+      ],
+      "summary": "Advanced Content Filter (ACF) vulnerability allowing to execute JavaScript code using malformed HTML",
+      "published": "2021-11-17T21:55:10Z",
+      "modified": "2026-07-08T06:28:08.168219118Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-pvmx-g8h5-cprj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41164",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://github.com/ckeditor/ckeditor4/blob/major/CHANGES.md#ckeditor-417",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VR76VBN5GW5QUBJFHVXRX36UZ6YTCMW6",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WOZGMCYDB2OKKULFXZKM6V7JJW4ZZHJP",
+        "https://www.drupal.org/sa-core-2021-011",
+        "https://www.oracle.com/security-alerts/cpuapr2022.html",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpujul2022.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rgx6-rjj4-c388",
+      "aliases": [
+        "BIT-drupal-2021-33829",
+        "CVE-2021-33829",
+        "DRUPAL-CORE-2021-003"
+      ],
+      "summary": "ckeditor4 vulnerable to cross-site scripting",
+      "published": "2021-06-21T17:16:42Z",
+      "modified": "2025-12-10T23:41:06.105880Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-33829",
+        "https://ckeditor.com/blog/ckeditor-4.16.1-with-accessibility-enhancements/#improvements-for-comments-in-html-parser",
+        "https://github.com/FriendsOfPHP/security-advisories/blob/master/drupal/core/CVE-2021-33829.yaml",
+        "https://github.com/FriendsOfPHP/security-advisories/blob/master/drupal/drupal/CVE-2021-33829.yaml",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://lists.debian.org/debian-lts-announce/2021/11/msg00007.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/NYA354LJP47KCVJMTUO77ZCX3ZK42G3T",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/UVOYN2WKDPLKCNILIGEZM236ABQASLGW",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WAGNWHFIQAVCP537KFFS2A2GDG66J7XD",
+        "https://www.drupal.org/sa-core-2021-003"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.14.0"
+                },
+                {
+                  "fixed": "4.16.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vcjf-mgcg-jxjq",
+      "aliases": [
+        "BIT-drupal-2020-9281",
+        "CVE-2020-9281"
+      ],
+      "summary": "CKEditor 4.0 vulnerability in the HTML Data Processor",
+      "published": "2021-05-07T16:32:17Z",
+      "modified": "2023-12-06T01:00:42.367230Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-9281",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/7OJ4BSS3VEAEXPNSOOUAXX6RDNECGZNO",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/L322YA73LCV3TO7ORY45WQDAFJVNKXBE",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M4HHYQ6N452XTCIROFMJOTYEUWSB6FR4",
+        "https://www.oracle.com/security-alerts/cpuApr2021.html",
+        "https://www.oracle.com/security-alerts/cpujan2021.html",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpuoct2020.html",
+        "https://www.oracle.com/security-alerts/cpuoct2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wh5w-82f3-wrxh",
+      "aliases": [
+        "CVE-2023-4771"
+      ],
+      "summary": "CKEditor cross-site scripting vulnerability in AJAX sample",
+      "published": "2024-02-07T17:34:11Z",
+      "modified": "2024-02-07T18:43:08.208352Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/ckeditor/ckeditor4/security/advisories/GHSA-wh5w-82f3-wrxh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-4771",
+        "https://github.com/ckeditor/ckeditor4/commit/8ed1a3c93d0ae5f49f4ecff5738ab8a2972194cb",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://www.incibe.es/en/incibe-cert/notices/aviso/cross-site-scripting-vulnerability-cksource-ckeditor"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.24.0-lts"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wpvm-wqr4-p7cw",
+      "aliases": [
+        "CVE-2021-26272"
+      ],
+      "summary": "Inclusion of Functionality from Untrusted Control Sphere in CKEditor 4",
+      "published": "2021-10-13T15:34:09Z",
+      "modified": "2023-11-08T04:05:20.473530Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-26272",
+        "https://ckeditor.com/blog/CKEditor-4.16-with-improved-image-pasting-High-Contrast-support-and-a-new-color-API/#security-comes-first",
+        "https://github.com/ckeditor/ckeditor4",
+        "https://github.com/ckeditor/ckeditor4/blob/major/CHANGES.md#ckeditor-416",
+        "https://www.oracle.com//security-alerts/cpujul2021.html",
+        "https://www.oracle.com/security-alerts/cpujan2022.html",
+        "https://www.oracle.com/security-alerts/cpuoct2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.16.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

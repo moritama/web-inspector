@@ -13,6 +13,25 @@ import { compareVersions, toIsoDate, uniq } from './util.mjs';
 
 export const OSV_QUERY_URL = 'https://api.osv.dev/v1/query';
 
+/** CVSS v3 等のスコアが決まらず、GHSA の重大度だけで収録するときの scoreSource */
+export const NO_CVSS_SCORE_SOURCE = 'GHSA severity (no CVSS v3)';
+
+/** GitHub Advisory Database (OSV database_specific.severity) から DB の重大度への対応表 */
+export const GHSA_SEVERITY_MAP = {
+  CRITICAL: 'critical',
+  HIGH: 'high',
+  MODERATE: 'medium',
+  LOW: 'low',
+};
+
+/** 悪意のあるパッケージ（Malicious Packages Repository）の ID 接頭辞 */
+export const MALWARE_ID_PREFIX = 'MAL-';
+
+/** 悪意のあるパッケージを除外したときの skip 理由 */
+export const SKIP_REASON_MALWARE = 'malware';
+
+const SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 };
+
 /**
  * 取得段階: パッケージ単位で全脆弱性を取得する (ページング対応)
  * @param {{ ecosystem: string, name: string }} pkg
@@ -82,6 +101,14 @@ export function osvToAdvisories(compacts, ctx = {}) {
       skipped.push({ id: c.id, reason: 'withdrawn' });
       continue;
     }
+    const isMalware =
+      (typeof c.id === 'string' && c.id.startsWith(MALWARE_ID_PREFIX)) ||
+      (Array.isArray(c.aliases) &&
+        c.aliases.some((alias) => typeof alias === 'string' && alias.startsWith(MALWARE_ID_PREFIX)));
+    if (isMalware) {
+      skipped.push({ id: c.id, reason: SKIP_REASON_MALWARE });
+      continue;
+    }
     const { primaryId, cve, ghsa } = pickIds(c);
     const merged = byId.get(primaryId) || { compacts: [], cve, ghsa };
     merged.compacts.push(c);
@@ -110,7 +137,7 @@ export function osvToAdvisories(compacts, ctx = {}) {
       continue;
     }
 
-    // スコア: NVD Primary > (NVD Secondary) > OSV/GHSA の CVSS v3 ベクター計算
+    // スコア: NVD Primary > (NVD Secondary) > OSV/GHSA の CVSS v3 ベクター計算 > GHSA 重大度（点数なし）
     const nvd = cve ? ctx.nvdScores?.get(cve) : null;
     let cvss = nvd && nvd.score !== null ? nvd : null;
     if (!cvss) {
@@ -121,6 +148,21 @@ export function osvToAdvisories(compacts, ctx = {}) {
           cvss = { score: computed.score, vector: v3.score, source: `${ghsa ? 'GHSA' : 'OSV'} (CVSS v${computed.version} vector)` };
           break;
         }
+      }
+    }
+    if (!cvss) {
+      let bestSeverity = null;
+      for (const c of group) {
+        const raw = c.databaseSeverity;
+        if (typeof raw === 'string' && Object.prototype.hasOwnProperty.call(GHSA_SEVERITY_MAP, raw)) {
+          const mapped = GHSA_SEVERITY_MAP[raw];
+          if (!bestSeverity || SEVERITY_RANK[mapped] < SEVERITY_RANK[bestSeverity]) {
+            bestSeverity = mapped;
+          }
+        }
+      }
+      if (bestSeverity) {
+        cvss = { score: null, vector: null, source: NO_CVSS_SCORE_SOURCE, severity: bestSeverity };
       }
     }
     if (!cvss) {
@@ -149,6 +191,7 @@ export function osvToAdvisories(compacts, ctx = {}) {
       cvssScore: cvss.score,
       cvssVector: cvss.vector || null,
       scoreSource: cvss.source,
+      ...(cvss.severity ? { severity: cvss.severity } : {}),
       published,
       modified,
       advisoryUrl: cve

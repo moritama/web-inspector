@@ -1,0 +1,5049 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "next"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-223j-4rm8-mrmf",
+      "aliases": [
+        "CVE-2025-30218"
+      ],
+      "summary": "Next.js may leak x-middleware-subrequest-id to external hosts",
+      "published": "2025-04-02T22:35:37Z",
+      "modified": "2025-10-13T15:35:50Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-223j-4rm8-mrmf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-30218",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/cve-2025-30218-5DREmEH765PoeAsrNNQj3O"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.3.5"
+                },
+                {
+                  "fixed": "12.3.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.5.9"
+                },
+                {
+                  "fixed": "13.5.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.2.25"
+                },
+                {
+                  "fixed": "14.2.26"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.3"
+                },
+                {
+                  "fixed": "15.2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2464-fhr4-w9xw",
+      "aliases": [],
+      "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+      "published": "2026-10-22T15:52:53Z",
+      "modified": "2026-10-22T16:00:09.125335909Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-96889",
+        "https://github.com/vercel/next.js/commit/5e3b687b5edb868b064bdc058d768a7021e7f6ad",
+        "https://github.com/vercel/next.js/commit/9571ec899f063df6533351bec390ccb2cc0af6a3",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.28",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "15.5.28"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-25mp-g6fv-mqxx",
+      "aliases": [
+        "CVE-2021-43803"
+      ],
+      "summary": "Unexpected server crash in Next.js.",
+      "published": "2021-12-07T21:12:09Z",
+      "modified": "2026-07-08T06:29:22.632770062Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-25mp-g6fv-mqxx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-43803",
+        "https://github.com/vercel/next.js/pull/32080",
+        "https://github.com/vercel/next.js/commit/6d98b4fb4315dec1badecf0e9bdc212a4272b264",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v11.1.3",
+        "https://github.com/vercel/next.js/releases/v12.0.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.0.0"
+                },
+                {
+                  "fixed": "12.0.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "11.1.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-267c-6grr-h53f",
+      "aliases": [
+        "CVE-2026-44575"
+      ],
+      "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes",
+      "published": "2026-05-11T15:54:24Z",
+      "modified": "2026-09-10T03:51:03.970900692Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-267c-6grr-h53f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44575",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-26hh-7cqf-hhc6",
+      "aliases": [
+        "CVE-2026-45109"
+      ],
+      "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
+      "published": "2026-05-11T16:21:19Z",
+      "modified": "2026-11-04T03:45:10.188462703Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-267c-6grr-h53f",
+        "https://github.com/vercel/next.js/security/advisories/GHSA-26hh-7cqf-hhc6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-45109",
+        "https://access.redhat.com/errata/RHSA-2026:34608",
+        "https://access.redhat.com/errata/RHSA-2026:37272",
+        "https://access.redhat.com/errata/RHSA-2026:40974",
+        "https://access.redhat.com/errata/RHSA-2026:54435",
+        "https://access.redhat.com/security/cve/CVE-2026-45109",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2477190",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0"
+                },
+                {
+                  "fixed": "15.5.18"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2xp9-vwfh-vxw4",
+      "aliases": [],
+      "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+      "published": "2026-09-08T21:21:12Z",
+      "modified": "2026-09-08T21:30:04.767189946Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/strukturag/libheif/security/advisories/GHSA-g89c-p67h-r497",
+        "https://github.com/vercel/next.js/security/advisories/GHSA-2xp9-vwfh-vxw4",
+        "https://github.com/vercel/next.js/pull/97875",
+        "https://github.com/vercel/next.js/pull/97931",
+        "https://github.com/vercel/next.js/commit/3a15b4ac6ac8e70b1a9b18ecc18e8434462899b3",
+        "https://github.com/vercel/next.js/commit/409772ec807def20132d251ad48fd8d8ad4c73c2",
+        "https://github.com/vercel/next.js/commit/7a5937a8ab20b89d0a961f75eabb11577f5d5998",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.24",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.3"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "15.5.24"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-36qx-fr4f-26g5",
+      "aliases": [
+        "CVE-2026-44573"
+      ],
+      "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n",
+      "published": "2026-05-11T15:53:51Z",
+      "modified": "2026-09-10T03:51:04.325298044Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-36qx-fr4f-26g5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44573",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.2.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-39w2-rjm5-chcv",
+      "aliases": [
+        "CVE-2026-94486"
+      ],
+      "summary": "Next.js has information disclosure in development server's Model Context Protocol endpoint",
+      "published": "2026-10-07T20:31:51Z",
+      "modified": "2026-10-07T20:45:05.342044468Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-39w2-rjm5-chcv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94486",
+        "https://github.com/vercel/next.js/commit/2d9f50a409312696145b82b3157aadb6b1fef476",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3f5c-4qxj-vmpf",
+      "aliases": [
+        "CVE-2017-16877"
+      ],
+      "summary": "Next.js Directory Traversal Vulnerability",
+      "published": "2017-12-05T02:04:14Z",
+      "modified": "2024-04-22T19:49:35Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-16877",
+        "https://github.com/vercel/next.js/commit/02fe7cf63f6265d73bdaf8bc50a4f2fb539dcd00",
+        "https://github.com/zeit/next.js",
+        "https://github.com/zeit/next.js/releases/tag/2.4.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "2.4.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3g8h-86w9-wvmq",
+      "aliases": [
+        "CVE-2026-44572"
+      ],
+      "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned",
+      "published": "2026-05-11T16:12:07Z",
+      "modified": "2026-09-10T03:51:04.422954573Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-3g8h-86w9-wvmq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44572",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.2.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3h52-269p-cp9r",
+      "aliases": [
+        "CVE-2025-48068"
+      ],
+      "summary": "Information exposure in Next.js dev server due to lack of origin verification",
+      "published": "2025-05-28T21:52:13Z",
+      "modified": "2026-09-10T03:49:36.489791181Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-3h52-269p-cp9r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-48068",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/cve-2025-48068"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.2.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "13.0"
+                },
+                {
+                  "fixed": "14.2.30"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3w37-wq28-93x7",
+      "aliases": [
+        "CVE-2026-94544"
+      ],
+      "summary": "Next.js: Pending `use cache` fill can leak Draft Mode content into regular responses and persisted pages",
+      "published": "2026-10-07T20:32:13Z",
+      "modified": "2026-10-07T20:45:06.346844328Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-3w37-wq28-93x7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94544",
+        "https://github.com/vercel/next.js/commit/bd9214f9a32854a011bf5fe58e481dffe1bbf598",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.3.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3x4c-7xq6-9pq8",
+      "aliases": [
+        "CVE-2026-27980"
+      ],
+      "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage",
+      "published": "2026-03-17T16:17:06Z",
+      "modified": "2026-09-10T03:50:36.950018769Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-3x4c-7xq6-9pq8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-27980",
+        "https://github.com/vercel/next.js/commit/39eb8e0ac498b48855a0430fbf4c22276a73b4bd",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.1.7"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.1.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "15.5.14"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4342-x723-ch2f",
+      "aliases": [
+        "CVE-2025-57822"
+      ],
+      "summary": "Next.js Improper Middleware Redirect Handling Leads to SSRF",
+      "published": "2025-08-29T21:33:09Z",
+      "modified": "2026-09-10T03:50:26.545785200Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-4342-x723-ch2f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-57822",
+        "https://github.com/vercel/next.js/commit/9c9aaed5bb9338ef31b0517ccf0ab4414f2093d8",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/cve-2025-57822"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "14.2.32"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0-canary.0"
+                },
+                {
+                  "fixed": "15.4.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4633-3j49-mh5q",
+      "aliases": [
+        "CVE-2026-64647"
+      ],
+      "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences",
+      "published": "2026-07-22T23:06:12Z",
+      "modified": "2026-09-10T03:50:51.390157243Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-4633-3j49-mh5q",
+        "https://github.com/vercel/next.js/pull/96008",
+        "https://github.com/vercel/next.js/commit/025bf4a5f7b47fb7758c4ebf1c931a61c451c082",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-492v-c6pp-mqqv",
+      "aliases": [
+        "CVE-2026-44574"
+      ],
+      "summary": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection",
+      "published": "2026-05-11T15:54:08Z",
+      "modified": "2026-09-10T03:51:04.588942784Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-492v-c6pp-mqqv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44574",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4c39-4ccg-62r3",
+      "aliases": [
+        "CVE-2026-64646"
+      ],
+      "summary": "Next.js: Unbounded Server Action payload in Edge runtime",
+      "published": "2026-07-22T23:02:43Z",
+      "modified": "2026-09-10T03:50:51.398762372Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-4c39-4ccg-62r3",
+        "https://github.com/vercel/next.js/commit/57c31f724d746e86a9e8b92aa8be538a922446a4",
+        "https://github.com/vercel/next.js/commit/9a4651e754f70b12e397694ffc41f44c3ba8cc17",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4jqv-mc3x-m676",
+      "aliases": [
+        "CVE-2026-94543"
+      ],
+      "summary": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+      "published": "2026-10-07T20:32:06Z",
+      "modified": "2026-10-07T20:45:06.342983181Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-4jqv-mc3x-m676",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94543",
+        "https://github.com/vercel/next.js/commit/52c94abdd2ea5f416f5e8353ea8a2edd3fe311b8",
+        "https://github.com/vercel/next.js/commit/719e4c67d6e92df60246f95e1d96e2dd60789a52",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.27",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.5.27"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5f7q-jpqc-wp7h",
+      "aliases": [
+        "CVE-2025-59472"
+      ],
+      "summary": "Next.js has Unbounded Memory Consumption via PPR Resume Endpoint ",
+      "published": "2026-01-28T15:20:55Z",
+      "modified": "2026-09-10T03:50:32.644775462Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-5f7q-jpqc-wp7h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-59472",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/summaries-of-cve-2025-59471-and-cve-2025-59472"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.1.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0-canary.0"
+                },
+                {
+                  "last_affected": "15.0.0-canary.205"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.1-canary.0"
+                },
+                {
+                  "last_affected": "15.0.1-canary.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.2-canary.0"
+                },
+                {
+                  "last_affected": "15.0.2-canary.11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.3-canary.0"
+                },
+                {
+                  "last_affected": "15.0.3-canary.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.4-canary.0"
+                },
+                {
+                  "last_affected": "15.0.4-canary.52"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.1.1-canary.0"
+                },
+                {
+                  "last_affected": "15.1.1-canary.27"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0-canary.0"
+                },
+                {
+                  "last_affected": "15.2.0-canary.77"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.1-canary.0"
+                },
+                {
+                  "last_affected": "15.2.1-canary.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.2-canary.0"
+                },
+                {
+                  "last_affected": "15.2.2-canary.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.0-canary.0"
+                },
+                {
+                  "last_affected": "15.3.0-canary.46"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.1-canary.0"
+                },
+                {
+                  "last_affected": "15.3.1-canary.15"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.0-canary.0"
+                },
+                {
+                  "last_affected": "15.4.0-canary.130"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.2-canary.0"
+                },
+                {
+                  "last_affected": "15.4.2-canary.56"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.1-canary.0"
+                },
+                {
+                  "last_affected": "15.5.1-canary.39"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.6.0-canary.0"
+                },
+                {
+                  "fixed": "15.6.0-canary.61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5j59-xgg2-r9c4",
+      "aliases": [],
+      "summary": "Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up",
+      "published": "2025-12-12T17:21:57Z",
+      "modified": "2026-09-10T03:50:31.426401725Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-5j59-xgg2-r9c4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-67779",
+        "https://github.com/vercel/next.js",
+        "https://nextjs.org/blog/security-update-2025-12-11",
+        "https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components",
+        "https://www.cve.org/CVERecord?id=CVE-2025-55184",
+        "https://www.facebook.com/security/advisories/cve-2025-67779"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.3.1-canary.0"
+                },
+                {
+                  "fixed": "14.2.35"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.6"
+                },
+                {
+                  "fixed": "15.0.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.1.10"
+                },
+                {
+                  "fixed": "15.1.11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.7"
+                },
+                {
+                  "fixed": "15.2.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.7"
+                },
+                {
+                  "fixed": "15.3.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.9"
+                },
+                {
+                  "fixed": "15.4.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.8"
+                },
+                {
+                  "fixed": "15.5.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.6.0-canary.59"
+                },
+                {
+                  "fixed": "15.6.0-canary.60"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.9"
+                },
+                {
+                  "fixed": "16.0.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.1.0-canary.17"
+                },
+                {
+                  "fixed": "16.1.0-canary.19"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5vj8-3v2h-h38v",
+      "aliases": [],
+      "summary": "Remote Code Execution in next",
+      "published": "2020-09-04T18:04:08Z",
+      "modified": "2022-04-28T19:57:43Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js",
+        "https://www.npmjs.com/advisories/1538"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "5.1.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-673q-mjm6-r5xr",
+      "aliases": [],
+      "summary": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+      "published": "2026-10-22T16:42:31Z",
+      "modified": "2026-10-22T17:00:04.201859111Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-673q-mjm6-r5xr",
+        "https://github.com/vercel/next.js/commit/a4cea6aec5da89d116b8960e113189cf51745d2f",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-67rr-84xm-4c7r",
+      "aliases": [
+        "CVE-2025-49826"
+      ],
+      "summary": "Next.JS vulnerability can lead to DoS via cache poisoning ",
+      "published": "2025-07-03T21:14:48Z",
+      "modified": "2025-07-03T21:49:52Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-67rr-84xm-4c7r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-49826",
+        "https://github.com/vercel/next.js/commit/16bfce64ef2157f2c1dfedcfdb7771bc63103fd2",
+        "https://github.com/vercel/next.js/commit/a15b974ed707d63ad4da5b74c1441f5b7b120e93",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.1.8",
+        "https://vercel.com/changelog/cve-2025-49826"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.4-canary.51"
+                },
+                {
+                  "fixed": "15.1.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-68g3-v927-f742",
+      "aliases": [
+        "CVE-2026-64648"
+      ],
+      "summary": "Next.js: Cache confusion of response bodies for requests with bodies",
+      "published": "2026-07-22T23:08:17Z",
+      "modified": "2026-09-10T03:51:10.587986551Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-68g3-v927-f742",
+        "https://github.com/vercel/next.js/commit/062f66700b52a5d6bba2c0605d55577ab7ad262c",
+        "https://github.com/vercel/next.js/commit/73b94872bc343d09494b50394d8c08eb9fc8e56a",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6gpp-xcg3-4w24",
+      "aliases": [
+        "CVE-2026-64642"
+      ],
+      "summary": "Next.js: Middleware / Proxy bypass in App Router applications using Turbopack and single locale",
+      "published": "2026-07-22T22:59:38Z",
+      "modified": "2026-09-10T03:51:10.700589078Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-6gpp-xcg3-4w24",
+        "https://github.com/vercel/next.js/pull/96014",
+        "https://github.com/vercel/next.js/commit/6bf4df14508ad6c0cd46af50c6051ee42f2d9151",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-77r5-gw3j-2mpf",
+      "aliases": [
+        "CVE-2024-34350"
+      ],
+      "summary": "Next.js Vulnerable to HTTP Request Smuggling",
+      "published": "2024-05-09T21:07:00Z",
+      "modified": "2026-09-10T03:50:11.528318840Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-77r5-gw3j-2mpf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-34350",
+        "https://github.com/vercel/next.js/commit/44eba020c615f0d9efe431f84ada67b81576f3f5",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/compare/v13.5.0...v13.5.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.4.0"
+                },
+                {
+                  "fixed": "13.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7gfc-8cq8-jh5f",
+      "aliases": [
+        "CVE-2024-51479"
+      ],
+      "summary": "Next.js authorization bypass vulnerability",
+      "published": "2024-12-17T15:09:06Z",
+      "modified": "2025-09-10T21:12:24Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-7gfc-8cq8-jh5f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-51479",
+        "https://github.com/vercel/next.js/commit/1c8234eb20bc8afd396b89999a00f06b61d72d7b",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v14.2.15"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "9.5.5"
+                },
+                {
+                  "fixed": "14.2.15"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7m27-7ghc-44w9",
+      "aliases": [
+        "CVE-2024-56332"
+      ],
+      "summary": "Next.js Allows a Denial of Service (DoS) with Server Actions",
+      "published": "2025-01-03T20:19:29Z",
+      "modified": "2026-09-10T03:50:21.823305821Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-7m27-7ghc-44w9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-56332",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.5.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.0.0"
+                },
+                {
+                  "fixed": "14.2.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.1.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7qx7-33qx-rqx2",
+      "aliases": [
+        "CVE-2026-119347"
+      ],
+      "summary": "Next.js: SVG rejection bypass in the image optimization",
+      "published": "2026-11-19T22:23:06Z",
+      "modified": "2026-11-19T22:45:06.164972711Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119347",
+        "https://github.com/vercel/next.js/commit/4f133352e639589ad9872b9b55307b89b258e41b",
+        "https://github.com/vercel/next.js/commit/e66e656e7d423a828bdca5f87e82cef7038c57a6",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.29",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.5.29"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-89xv-2m56-2m9x",
+      "aliases": [
+        "CVE-2026-64649"
+      ],
+      "summary": "Next.js: Server-Side Request Forgery in Server Actions on custom servers",
+      "published": "2026-07-22T23:09:48Z",
+      "modified": "2026-09-10T03:50:51.547474623Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-89xv-2m56-2m9x",
+        "https://github.com/vercel/next.js/commit/b51206321854193208c0805ba42acc49287f942b",
+        "https://github.com/vercel/next.js/commit/e3e5666ccead3a15162793d697af5e48b7cc0498",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.1.1"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8h8q-6873-q5fj",
+      "aliases": [],
+      "summary": "Next.js Vulnerable to Denial of Service with Server Components",
+      "published": "2026-05-11T14:50:27Z",
+      "modified": "2026-09-10T03:51:04.979274056Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/facebook/react/security/advisories/GHSA-rv78-f8rc-xrxh",
+        "https://github.com/vercel/next.js/security/advisories/GHSA-8h8q-6873-q5fj",
+        "https://github.com/vitejs/vite-plugin-react/security/advisories/GHSA-w94c-4vhp-22gx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-23870",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-955p-x3mx-jcvp",
+      "aliases": [
+        "CVE-2026-64643"
+      ],
+      "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints",
+      "published": "2026-07-22T23:00:34Z",
+      "modified": "2026-09-10T03:51:11.198992864Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-955p-x3mx-jcvp",
+        "https://github.com/vercel/next.js/commit/1b0c3ae912a3ad925c60065cc8d55b070fa8bcd3",
+        "https://github.com/vercel/next.js/commit/ff12a6124e1504f17b62de948b8a553fdecaef7b",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9g9p-9gw9-jx7f",
+      "aliases": [
+        "CVE-2025-59471"
+      ],
+      "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration",
+      "published": "2026-01-27T19:18:25Z",
+      "modified": "2026-09-10T03:50:59.013924260Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-9g9p-9gw9-jx7f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-59471",
+        "https://github.com/vercel/next.js/commit/500ec83743639addceaede95e95913398975156c",
+        "https://github.com/vercel/next.js/commit/e5b834d208fe0edf64aa26b5d76dcf6a176500ec",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.10",
+        "https://github.com/vercel/next.js/releases/tag/v16.1.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "15.5.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.6.0-canary.0"
+                },
+                {
+                  "fixed": "16.1.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9gr3-7897-pp7m",
+      "aliases": [
+        "CVE-2021-39178"
+      ],
+      "summary": "XSS in Image Optimization API for Next.js",
+      "published": "2021-09-01T18:24:22Z",
+      "modified": "2026-07-08T06:27:32.575463730Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-9gr3-7897-pp7m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-39178",
+        "https://github.com/vercel/next.js/pull/28620",
+        "https://github.com/vercel/next.js/commit/7afc97c5744b38bdf36aa7f87625f438224688aa",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v11.1.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "11.1.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9qr9-h5gf-34mp",
+      "aliases": [],
+      "summary": "Next.js is vulnerable to RCE in React flight protocol",
+      "published": "2025-12-03T19:07:11Z",
+      "modified": "2026-09-10T03:50:31.796397588Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/facebook/react/security/advisories/GHSA-fv66-9v8q-g76r",
+        "https://github.com/vercel/next.js/security/advisories/GHSA-9qr9-h5gf-34mp",
+        "https://github.com/vitejs/vite-plugin-react/security/advisories/GHSA-fmh4-wr37-44fp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-55182",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.3.0-canary.77"
+                },
+                {
+                  "fixed": "15.0.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.1.0-canary.0"
+                },
+                {
+                  "fixed": "15.1.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0-canary.0"
+                },
+                {
+                  "fixed": "15.2.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.0-canary.0"
+                },
+                {
+                  "fixed": "15.3.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.0-canary.0"
+                },
+                {
+                  "fixed": "15.4.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.0-canary.0"
+                },
+                {
+                  "fixed": "15.5.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-canary.0"
+                },
+                {
+                  "fixed": "16.0.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c4j6-fc7j-m34r",
+      "aliases": [
+        "CVE-2026-44578"
+      ],
+      "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades",
+      "published": "2026-05-11T15:55:15Z",
+      "modified": "2026-09-10T03:50:46.499274814Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-c4j6-fc7j-m34r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44578",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.4.13"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c59h-r6p8-q9wc",
+      "aliases": [
+        "CVE-2023-46298"
+      ],
+      "summary": "Next.js missing cache-control header may lead to CDN caching empty reply",
+      "published": "2023-10-22T03:30:23Z",
+      "modified": "2023-11-08T04:13:42.231979Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-46298",
+        "https://github.com/vercel/next.js/issues/45301",
+        "https://github.com/vercel/next.js/pull/54732",
+        "https://github.com/vercel/next.js/commit/20d05958ff853e9c9e42139ffec294336881c648",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/compare/v13.4.20-canary.12...v13.4.20-canary.13"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "13.4.20-canary.13"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cjq9-62q9-8jv4",
+      "aliases": [
+        "CVE-2026-94483"
+      ],
+      "summary": "Next.js has Server-Side Request Forgery in Image Optimization",
+      "published": "2026-10-07T20:30:55Z",
+      "modified": "2026-10-07T20:45:06.190363835Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-cjq9-62q9-8jv4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94483",
+        "https://github.com/vercel/next.js/commit/e002ad68bd676bb0ed0c87bb22e3590304763e0b",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f3mh-rxg3-f5g2",
+      "aliases": [
+        "CVE-2026-119346"
+      ],
+      "summary": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+      "published": "2026-11-19T22:23:21Z",
+      "modified": "2026-11-19T22:45:06.180078081Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-f3mh-rxg3-f5g2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119346",
+        "https://github.com/vercel/next.js/commit/809be725f033ec7aa4c658ba2b7a084cb039d1f2",
+        "https://github.com/vercel/next.js/commit/9fc04bd869ded4900bed7d069832aa2c5f56fa29",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.29",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.5.29"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f82v-jwr5-mffw",
+      "aliases": [
+        "CVE-2025-29927"
+      ],
+      "summary": "Authorization Bypass in Next.js Middleware",
+      "published": "2025-03-21T15:20:12Z",
+      "modified": "2026-12-22T17:00:38.179596824Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+        "https://github.com/vercel/next.js/commit/52a078da3884efe6501613c7834a3d02a91676d2",
+        "https://github.com/vercel/next.js/commit/5fd3ae8f8542677c6294f32d18022731eab6fe48",
+        "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v12.3.5",
+        "https://github.com/vercel/next.js/releases/tag/v13.5.9",
+        "https://github.com/vercel/next.js/releases/tag/v14.2.25",
+        "https://github.com/vercel/next.js/releases/tag/v15.2.3"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "13.5.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.0.0"
+                },
+                {
+                  "fixed": "14.2.25"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.2.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.0.0"
+                },
+                {
+                  "fixed": "12.3.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f87g-xv8r-7p7x",
+      "aliases": [
+        "CVE-2026-94485"
+      ],
+      "summary": "Next.js has information disclosure in App Router metadata image routes via dynamicParams bypass",
+      "published": "2026-10-07T20:31:33Z",
+      "modified": "2026-10-07T20:45:04.338515172Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-f87g-xv8r-7p7x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94485",
+        "https://github.com/vercel/next.js/commit/2d9f50a409312696145b82b3157aadb6b1fef476",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ffhc-5mcf-pf4q",
+      "aliases": [
+        "CVE-2026-44581"
+      ],
+      "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces",
+      "published": "2026-05-11T15:57:12Z",
+      "modified": "2026-09-10T03:51:05.447940563Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-ffhc-5mcf-pf4q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44581",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.4.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fmvm-x8mv-47mj",
+      "aliases": [
+        "CVE-2022-23646"
+      ],
+      "summary": "Improper CSP in Image Optimization API for Next.js versions between 10.0.0 and 12.1.0",
+      "published": "2022-02-17T17:19:18Z",
+      "modified": "2023-11-08T04:08:26.298810Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-fmvm-x8mv-47mj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-23646",
+        "https://github.com/vercel/next.js/pull/34075",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v12.1.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "12.1.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fq54-2j52-jc42",
+      "aliases": [
+        "CVE-2024-39693"
+      ],
+      "summary": "Next.js Denial of Service (DoS) condition",
+      "published": "2024-07-10T16:03:06Z",
+      "modified": "2026-09-10T03:50:16.556447999Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-fq54-2j52-jc42",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-39693",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.3.1"
+                },
+                {
+                  "fixed": "13.5.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fq77-7p7r-83rj",
+      "aliases": [
+        "CVE-2020-5284"
+      ],
+      "summary": "Directory Traversal in Next.js",
+      "published": "2020-03-30T20:40:50Z",
+      "modified": "2026-09-10T03:48:29.156713141Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/zeit/next.js/security/advisories/GHSA-fq77-7p7r-83rj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-5284",
+        "https://github.com/zeit/next.js/releases/tag/v9.3.2",
+        "https://www.npmjs.com/advisories/1503"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "9.3.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fr5h-rqp8-mj6g",
+      "aliases": [
+        "CVE-2024-34351"
+      ],
+      "summary": "Next.js Server-Side Request Forgery in Server Actions",
+      "published": "2024-05-09T21:18:57Z",
+      "modified": "2026-09-10T03:50:00.353665045Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-fr5h-rqp8-mj6g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-34351",
+        "https://github.com/vercel/next.js/pull/62561",
+        "https://github.com/vercel/next.js/commit/8f7a6ca7d21a97bc9f7a1bbe10427b5ad74b9085",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.4.0"
+                },
+                {
+                  "fixed": "14.1.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g5qg-72qw-gw5v",
+      "aliases": [
+        "CVE-2025-57752"
+      ],
+      "summary": "Next.js Affected by Cache Key Confusion for Image Optimization API Routes",
+      "published": "2025-08-29T22:06:22Z",
+      "modified": "2026-09-10T03:50:26.953168554Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-g5qg-72qw-gw5v",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-57752",
+        "https://github.com/vercel/next.js/pull/82114",
+        "https://github.com/vercel/next.js/commit/6b12c60c61ee80cb0443ccd20de82ca9b4422ddd",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/cve-2025-57752"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "14.2.31"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g77x-44xx-532m",
+      "aliases": [
+        "CVE-2024-47831"
+      ],
+      "summary": "Denial of Service condition in Next.js image optimization",
+      "published": "2024-10-14T19:45:21Z",
+      "modified": "2026-09-10T03:50:19.720748758Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-g77x-44xx-532m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-47831",
+        "https://github.com/vercel/next.js/commit/d11cbc9ff0b1aaefabcba9afe1e562e0b1fde65a",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "14.2.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ggv3-7p47-pfv8",
+      "aliases": [
+        "CVE-2026-29057"
+      ],
+      "summary": "Next.js: HTTP request smuggling in rewrites",
+      "published": "2026-03-17T16:17:15Z",
+      "modified": "2026-09-10T03:50:39.201962373Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-ggv3-7p47-pfv8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-29057",
+        "https://github.com/vercel/next.js/commit/dc98c04f376c6a1df76ec3e0a2d07edf4abdabd6",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.13",
+        "https://github.com/vercel/next.js/releases/tag/v16.1.7"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.1.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "9.5.0"
+                },
+                {
+                  "fixed": "15.5.13"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gp8f-8m3g-qvj9",
+      "aliases": [
+        "CVE-2024-46982"
+      ],
+      "summary": "Next.js Cache Poisoning",
+      "published": "2024-09-17T21:58:09Z",
+      "modified": "2026-09-10T03:50:18.787070679Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-gp8f-8m3g-qvj9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-46982",
+        "https://github.com/vercel/next.js/commit/7ed7f125e07ef0517a331009ed7e32691ba403d3",
+        "https://github.com/vercel/next.js/commit/bd164d53af259c05f1ab434004bcfdd3837d7cda",
+        "https://github.com/vercel/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.5.1"
+                },
+                {
+                  "fixed": "13.5.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.0.0"
+                },
+                {
+                  "fixed": "14.2.10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gx5p-jg67-6x7h",
+      "aliases": [
+        "CVE-2026-44580"
+      ],
+      "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input",
+      "published": "2026-05-11T15:56:38Z",
+      "modified": "2026-09-10T03:51:05.785143220Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-gx5p-jg67-6x7h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44580",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h25m-26qc-wcjf",
+      "aliases": [],
+      "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components",
+      "published": "2026-01-28T15:38:01Z",
+      "modified": "2026-09-10T03:50:33.105717591Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/facebook/react/security/advisories/GHSA-83fc-fqcc-2hmg",
+        "https://github.com/vercel/next.js/security/advisories/GHSA-h25m-26qc-wcjf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-23864",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/summary-of-cve-2026-23864"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.0.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.1.1-canary.0"
+                },
+                {
+                  "fixed": "15.1.12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0-canary.0"
+                },
+                {
+                  "fixed": "15.2.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.0-canary.0"
+                },
+                {
+                  "fixed": "15.3.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.0-canary.0"
+                },
+                {
+                  "fixed": "15.4.11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.1-canary.0"
+                },
+                {
+                  "fixed": "15.5.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.6.0-canary.0"
+                },
+                {
+                  "fixed": "15.6.0-canary.61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.0.11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.1.0-canary.0"
+                },
+                {
+                  "fixed": "16.1.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h27x-g6w4-24gq",
+      "aliases": [
+        "CVE-2026-27979"
+      ],
+      "summary": "Next.js: Unbounded postponed resume buffering can lead to DoS",
+      "published": "2026-03-17T16:16:49Z",
+      "modified": "2026-03-19T18:48:06.587119Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-h27x-g6w4-24gq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-27979",
+        "https://github.com/vercel/next.js/commit/c885d4825f800dd1e49ead37274dcd08cdd6f3f1",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.1.7"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.1"
+                },
+                {
+                  "fixed": "16.1.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h64f-5h5j-jqjh",
+      "aliases": [
+        "CVE-2026-44577"
+      ],
+      "summary": "Next.js has a Denial of Service in the Image Optimization API",
+      "published": "2026-05-11T15:56:05Z",
+      "modified": "2026-09-10T03:50:47.151545588Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-h64f-5h5j-jqjh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44577",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "10.0.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h694-7cp9-m8p3",
+      "aliases": [
+        "CVE-2026-103004"
+      ],
+      "summary": "next.js cache leak across root param values in nested 'use cache' functions",
+      "published": "2026-10-22T16:08:40Z",
+      "modified": "2026-10-22T16:30:40.995176219Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-h694-7cp9-m8p3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-103004",
+        "https://github.com/vercel/next.js/commit/e92db4536a7f34ae2dbda583cfa1b4e0d06d1865",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.3.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jcc7-9wpm-mj36",
+      "aliases": [
+        "CVE-2026-27977"
+      ],
+      "summary": "Next.js: null origin can bypass dev HMR websocket CSRF checks",
+      "published": "2026-03-17T15:29:48Z",
+      "modified": "2026-03-25T19:49:01.129152Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-jcc7-9wpm-mj36",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-27977",
+        "https://github.com/vercel/next.js/commit/862f9b9bb41d235e0d8cf44aa811e7fd118cee2a",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.1.7"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.1"
+                },
+                {
+                  "fixed": "16.1.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m34x-wgrh-g897",
+      "aliases": [
+        "CVE-2018-6184"
+      ],
+      "summary": "Directory traversal vulnerability in Next.js",
+      "published": "2018-01-24T19:38:52Z",
+      "modified": "2023-11-08T04:00:21.025418Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-6184",
+        "https://github.com/advisories/GHSA-m34x-wgrh-g897",
+        "https://github.com/vercel/next.js/releases/tag/4.2.3",
+        "https://github.com/zeit/next.js"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "4.2.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m99w-x7hq-7vfj",
+      "aliases": [
+        "CVE-2026-64641"
+      ],
+      "summary": "Next.js: Denial of Service in App Router using Server Actions",
+      "published": "2026-07-22T22:59:01Z",
+      "modified": "2026-09-10T03:50:52.718971454Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-m99w-x7hq-7vfj",
+        "https://github.com/vercel/next.js/pull/96013",
+        "https://github.com/vercel/next.js/commit/019628571641dec57aaf349ba0c360e3964e6f12",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mcj8-r9mp-w47p",
+      "aliases": [
+        "CVE-2026-94484"
+      ],
+      "summary": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service",
+      "published": "2026-10-07T20:31:13Z",
+      "modified": "2026-10-07T20:45:04.800999218Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-mcj8-r9mp-w47p",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94484",
+        "https://github.com/vercel/next.js/commit/52c94abdd2ea5f416f5e8353ea8a2edd3fe311b8",
+        "https://github.com/vercel/next.js/commit/719e4c67d6e92df60246f95e1d96e2dd60789a52",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.27",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.5.27"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mfr8-8qww-v76h",
+      "aliases": [
+        "CVE-2026-119790"
+      ],
+      "summary": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()",
+      "published": "2026-11-16T18:51:22Z",
+      "modified": "2026-11-16T19:15:07.264710675Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h",
+        "https://github.com/vercel/next.js/commit/d605874e5a4b8b6b7dca1b6e07bcabb44d0e2e5b",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.3.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mg66-mrh9-m8jx",
+      "aliases": [
+        "CVE-2026-44579"
+      ],
+      "summary": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components",
+      "published": "2026-05-11T15:56:24Z",
+      "modified": "2026-09-10T03:51:06.389070018Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-mg66-mrh9-m8jx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44579",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mq59-m269-xvcx",
+      "aliases": [
+        "CVE-2026-27978"
+      ],
+      "summary": "Next.js: null origin can bypass Server Actions CSRF checks",
+      "published": "2026-03-17T15:30:14Z",
+      "modified": "2026-03-19T18:31:23.523529Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-mq59-m269-xvcx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-27978",
+        "https://github.com/vercel/next.js/commit/a27a11d78e748a8c7ccfd14b7759ad2b9bf097d8",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.1.7"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.1"
+                },
+                {
+                  "fixed": "16.1.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mwv6-3258-q52c",
+      "aliases": [],
+      "summary": "Next Vulnerable to Denial of Service with Server Components",
+      "published": "2025-12-11T22:49:27Z",
+      "modified": "2026-09-10T03:50:31.942194779Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-mwv6-3258-q52c",
+        "https://github.com/vercel/next.js",
+        "https://nextjs.org/blog/security-update-2025-12-11",
+        "https://www.cve.org/CVERecord?id=CVE-2025-55184"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.3.0"
+                },
+                {
+                  "fixed": "14.2.34"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0-canary.0"
+                },
+                {
+                  "fixed": "15.0.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.1.1-canary.0"
+                },
+                {
+                  "fixed": "15.1.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0-canary.0"
+                },
+                {
+                  "fixed": "15.2.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.0-canary.0"
+                },
+                {
+                  "fixed": "15.3.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.0-canary.0"
+                },
+                {
+                  "fixed": "15.4.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.1-canary.0"
+                },
+                {
+                  "fixed": "15.5.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.6.0-canary.0"
+                },
+                {
+                  "fixed": "15.6.0-canary.59"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.0.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.1.0-canary.0"
+                },
+                {
+                  "fixed": "16.1.0-canary.17"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p293-qw3h-jr36",
+      "aliases": [
+        "CVE-2026-75604"
+      ],
+      "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+      "published": "2026-09-08T20:51:40Z",
+      "modified": "2026-09-08T21:00:06.133833950Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-p293-qw3h-jr36",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-75604",
+        "https://github.com/vercel/next.js/commit/968b9fcb26bdeb8e0a861a9df05361474666d51b",
+        "https://github.com/vercel/next.js/commit/b0f3460a92b955d3ca41fccff9a525a2b910fbf3",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.24",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.3"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.4.0"
+                },
+                {
+                  "fixed": "15.5.24"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.3.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p3m5-59mp-jv5r",
+      "aliases": [
+        "CVE-2026-94482"
+      ],
+      "summary": "Next.js: Denial of Service in App Router using Server Actions",
+      "published": "2026-10-22T15:50:34Z",
+      "modified": "2026-10-22T16:00:09.130954454Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-p3m5-59mp-jv5r",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.28",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.28"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p9j2-gv94-2wf4",
+      "aliases": [
+        "CVE-2026-64645"
+      ],
+      "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname",
+      "published": "2026-07-22T23:02:23Z",
+      "modified": "2026-09-10T03:51:11.554671163Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-p9j2-gv94-2wf4",
+        "https://github.com/vercel/next.js/commit/35f501357e9b0fe7c950b0d6aa8fcf5343f707e9",
+        "https://github.com/vercel/next.js/commit/d3033266c6dff23f7be71e19341fe3a8c6e2c599",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.0.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pc58-hwjq-p385",
+      "aliases": [
+        "CVE-2026-119348"
+      ],
+      "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+      "published": "2026-11-19T22:20:34Z",
+      "modified": "2026-11-19T22:45:06.189800429Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-pc58-hwjq-p385",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119348",
+        "https://github.com/vercel/next.js/commit/2842833be3a5a1e5fef0c5fb8c96df74742eef2a",
+        "https://github.com/vercel/next.js/commit/848ec29a3fbe68c02edb022efe19b04356997c32",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.29",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "15.5.29"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q4gf-8mx6-v5v3",
+      "aliases": [],
+      "summary": "Next.js has a Denial of Service with Server Components",
+      "published": "2026-04-10T15:35:47Z",
+      "modified": "2026-09-10T03:51:02.717818177Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-q4gf-8mx6-v5v3",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/summary-of-cve-2026-23869"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.0"
+                },
+                {
+                  "fixed": "15.5.15"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.2.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q8wf-6r8g-63ch",
+      "aliases": [
+        "CVE-2026-64644"
+      ],
+      "summary": "Next.js: Denial of Service in the Image Optimization API using SVGs",
+      "published": "2026-07-22T23:02:05Z",
+      "modified": "2026-09-10T03:50:52.922204835Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-q8wf-6r8g-63ch",
+        "https://github.com/vercel/next.js/pull/96006",
+        "https://github.com/vercel/next.js/commit/93cb90891402fa4c47798d03cb9e05c13233766c",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.21",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.0"
+                },
+                {
+                  "fixed": "15.5.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qpjv-v59x-3qc4",
+      "aliases": [
+        "CVE-2025-32421"
+      ],
+      "summary": "Next.js Race Condition to Cache Poisoning",
+      "published": "2025-05-15T14:12:26Z",
+      "modified": "2025-09-26T17:48:29Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-qpjv-v59x-3qc4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-32421",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/cve-2025-32421"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "14.2.24"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.1.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qw96-mm2g-c8m7",
+      "aliases": [
+        "CVE-2018-18282"
+      ],
+      "summary": "Next.js has cross site scripting (XSS) vulnerability via the 404 or 500 /_error page",
+      "published": "2018-10-15T21:43:12Z",
+      "modified": "2023-11-08T04:00:05.061101Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-18282",
+        "https://github.com/advisories/GHSA-qw96-mm2g-c8m7",
+        "https://github.com/zeit/next.js",
+        "https://github.com/zeit/next.js/releases/tag/7.0.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.0.0"
+                },
+                {
+                  "fixed": "7.0.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r2fc-ccr8-96c4",
+      "aliases": [
+        "CVE-2025-49005"
+      ],
+      "summary": "Next.js has a Cache poisoning vulnerability due to omission of the Vary header",
+      "published": "2025-07-03T20:30:18Z",
+      "modified": "2026-09-10T03:50:26.244210069Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-r2fc-ccr8-96c4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-49005",
+        "https://github.com/vercel/next.js/issues/79346",
+        "https://github.com/vercel/next.js/pull/79939",
+        "https://github.com/vercel/next.js/commit/ec202eccf05820b60c6126d6411fe16766ecc066",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.3.3",
+        "https://vercel.com/changelog/cve-2025-49005"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.0"
+                },
+                {
+                  "fixed": "15.3.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rhh4-g77r-r9qj",
+      "aliases": [
+        "CVE-2026-119349"
+      ],
+      "summary": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+      "published": "2026-11-19T22:20:11Z",
+      "modified": "2026-11-19T22:45:06.179610242Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-rhh4-g77r-r9qj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119349",
+        "https://github.com/vercel/next.js/commit/6596840a0fa3c2633735b05e41ca3d9ab01ece41",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vc7v-qv4w-wrv8",
+      "aliases": [
+        "CVE-2026-119351"
+      ],
+      "summary": "Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata",
+      "published": "2026-11-17T16:13:26Z",
+      "modified": "2026-11-17T16:30:03.656391421Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-vc7v-qv4w-wrv8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119351",
+        "https://github.com/vercel/next.js/commit/80c96ede21798d4ad54da12fe50d5b00a09b06e3",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.2.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vcvr-r3jv-pc5j",
+      "aliases": [],
+      "summary": "Next.js: Remote Code Execution in next/og ImageResponse",
+      "published": "2026-09-30T14:48:30Z",
+      "modified": "2026-10-01T03:56:48.683494153Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-vcvr-r3jv-pc5j",
+        "https://github.com/vercel/satori/security/advisories/GHSA-wx4j-mvgx-mqwp",
+        "https://github.com/vercel/next.js/commit/868fad38690d72088868f299fa2bef339b26838e",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.6"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.2.0"
+                },
+                {
+                  "fixed": "16.3.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vfv6-92ff-j949",
+      "aliases": [
+        "CVE-2026-44582"
+      ],
+      "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting",
+      "published": "2026-05-11T15:56:48Z",
+      "modified": "2026-09-10T03:50:47.660786493Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-vfv6-92ff-j949",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44582",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.4.6"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vvgp-ww4w-46vf",
+      "aliases": [
+        "CVE-2026-119350"
+      ],
+      "summary": "Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params",
+      "published": "2026-11-19T22:18:08Z",
+      "modified": "2026-11-19T22:45:06.174752352Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-vvgp-ww4w-46vf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119350",
+        "https://github.com/vercel/next.js/commit/18eeffb5fabd91911852d44cf56948b3f2cbee04",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+        "https://nextjs.org/blog/november-2026-security-release"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.4.0"
+                },
+                {
+                  "fixed": "16.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vxf5-wxwp-m7g9",
+      "aliases": [
+        "CVE-2021-37699"
+      ],
+      "summary": "Open Redirect in Next.js",
+      "published": "2021-08-12T14:51:14Z",
+      "modified": "2026-07-08T06:00:27.645033544Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-vxf5-wxwp-m7g9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-37699",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v11.1.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "11.1.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w37m-7fhw-fmv9",
+      "aliases": [],
+      "summary": "Next Server Actions Source Code Exposure ",
+      "published": "2025-12-11T22:49:56Z",
+      "modified": "2026-09-10T03:50:32.139022825Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-w37m-7fhw-fmv9",
+        "https://github.com/vercel/next.js",
+        "https://nextjs.org/blog/security-update-2025-12-11",
+        "https://www.cve.org/CVERecord?id=CVE-2025-55183"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0-canary.0"
+                },
+                {
+                  "fixed": "15.0.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.1.1-canary.0"
+                },
+                {
+                  "fixed": "15.1.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.2.0-canary.0"
+                },
+                {
+                  "fixed": "15.2.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.3.0-canary.0"
+                },
+                {
+                  "fixed": "15.3.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.4.0-canary.0"
+                },
+                {
+                  "fixed": "15.4.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.5.1-canary.0"
+                },
+                {
+                  "fixed": "15.5.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.6.0-canary.0"
+                },
+                {
+                  "fixed": "15.6.0-canary.59"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0-beta.0"
+                },
+                {
+                  "fixed": "16.0.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.1.0-canary.0"
+                },
+                {
+                  "fixed": "16.1.0-canary.17"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wfc6-r584-vfw7",
+      "aliases": [
+        "CVE-2026-44576"
+      ],
+      "summary": "Next.js vulnerable to cache poisoning in React Server Component responses",
+      "published": "2026-05-11T15:54:46Z",
+      "modified": "2026-09-10T03:50:47.913886310Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:L"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-wfc6-r584-vfw7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44576",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.16",
+        "https://github.com/vercel/next.js/releases/tag/v16.2.5"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.2.0"
+                },
+                {
+                  "fixed": "15.5.16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "16.0.0"
+                },
+                {
+                  "fixed": "16.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wff4-fpwg-qqv3",
+      "aliases": [
+        "CVE-2022-36046",
+        "PYSEC-2022-43188"
+      ],
+      "summary": "Unexpected server crash in Next.js",
+      "published": "2022-08-30T20:38:34Z",
+      "modified": "2026-07-13T07:26:53.150769655Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-wff4-fpwg-qqv3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-36046",
+        "https://github.com/vercel/next.js/releases/tag/v12.2.4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.2.3"
+                },
+                {
+                  "fixed": "12.2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wr66-vrwm-5g5x",
+      "aliases": [
+        "CVE-2022-21721"
+      ],
+      "summary": "Denial of Service Vulnerability in next.js",
+      "published": "2022-01-28T23:09:22Z",
+      "modified": "2026-09-10T03:49:11.471300399Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-wr66-vrwm-5g5x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-21721",
+        "https://github.com/vercel/next.js/pull/33503",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v12.0.9"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "12.0.0"
+                },
+                {
+                  "fixed": "12.0.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x56p-c8cg-q435",
+      "aliases": [
+        "CVE-2020-15242"
+      ],
+      "summary": "Open Redirect in Next.js versions",
+      "published": "2020-10-08T19:28:07Z",
+      "modified": "2026-09-10T03:48:35.467139366Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-x56p-c8cg-q435",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-15242",
+        "https://github.com/vercel/next.js",
+        "https://github.com/zeit/next.js/releases/tag/v9.5.4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "9.5.0"
+                },
+                {
+                  "fixed": "9.5.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xv57-4mr9-wg8v",
+      "aliases": [
+        "CVE-2025-55173"
+      ],
+      "summary": "Next.js Content Injection Vulnerability for Image Optimization",
+      "published": "2025-08-29T21:59:55Z",
+      "modified": "2026-09-10T03:50:27.715566208Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-xv57-4mr9-wg8v",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-55173",
+        "https://github.com/vercel/next.js/commit/6b12c60c61ee80cb0443ccd20de82ca9b4422ddd",
+        "https://github.com/vercel/next.js",
+        "https://vercel.com/changelog/cve-2025-55173",
+        "http://vercel.com/changelog/cve-2025-55173"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.9.9"
+                },
+                {
+                  "fixed": "14.2.31"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "15.0.0"
+                },
+                {
+                  "fixed": "15.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

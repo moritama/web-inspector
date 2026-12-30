@@ -39,6 +39,17 @@ export const MIN_EXTENSION_VERSION = '1.7.0';
 
 const SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 };
 
+/**
+ * CVSS スコアの降順比較（数値がある記録を先、null / undefined は後にする）
+ */
+function compareCvssScoreDesc(aScore, bScore) {
+  const aHasScore = typeof aScore === 'number' && Number.isFinite(aScore);
+  const bHasScore = typeof bScore === 'number' && Number.isFinite(bScore);
+  if (aHasScore && bHasScore) return bScore - aScore;
+  if (aHasScore !== bHasScore) return aHasScore ? -1 : 1;
+  return 0;
+}
+
 function loadOptional(file) {
   return fs.existsSync(file) ? readJson(file) : null;
 }
@@ -78,7 +89,7 @@ function normalizeAuto(adv, ctx) {
     cve: adv.id,
     ...(adv.ghsa && adv.ghsa !== adv.id ? { ghsa: adv.ghsa } : {}),
     cvssScore: adv.cvssScore,
-    severity: deriveSeverity(adv.cvssScore),
+    severity: adv.cvssScore === null ? adv.severity : deriveSeverity(adv.cvssScore),
     title: adv.title,
     ...(adv.summary ? { summary: adv.summary } : {}),
     fixedVersion: adv.fixedVersion,
@@ -94,6 +105,18 @@ function normalizeAuto(adv, ctx) {
     origin: 'auto',
     sources: adv.sources,
   };
+}
+
+/**
+ * 範囲の版の末尾に付く、正式版の印を除く (catalog.json の rangeVersionSuffix。例: CKEditor 4 の "4.24.0-lts")
+ * SemVer ではプレリリースとして扱われ、version-matcher が範囲を解釈できず見逃しになるため。修正版の表示 (fixedVersion) は元のまま残す
+ */
+export function stripRangeSuffix(range, suffix) {
+  if (!suffix) return range;
+  return range
+    .split(/(\s*\|\|\s*|\s*,\s*)/)
+    .map((part) => (part.endsWith(suffix) ? part.slice(0, -suffix.length) : part))
+    .join('');
 }
 
 /**
@@ -130,7 +153,7 @@ export function buildDatabase({ catalog, curated, upstream, previousDb, asOf, ge
     }
     if (osvCompacts.length > 0) {
       const r = osvToAdvisories(osvCompacts, { nvdScores });
-      autoCandidates.push(...r.advisories);
+      autoCandidates.push(...r.advisories.map((adv) => ({ ...adv, range: stripRangeSuffix(adv.range, product.rangeVersionSuffix) })));
       skipped.push(...r.skipped);
     }
 
@@ -182,7 +205,12 @@ export function buildDatabase({ catalog, curated, upstream, previousDb, asOf, ge
     const versions = [...merged.values()].filter((v) => isValidRangeSpec(v.range));
     const invalid = [...merged.values()].filter((v) => !isValidRangeSpec(v.range));
     for (const v of invalid) skipped.push({ id: v.cve, reason: `invalid-range:${v.range}` });
-    versions.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || b.cvssScore - a.cvssScore || b.cve.localeCompare(a.cve));
+    versions.sort(
+      (a, b) =>
+        SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] ||
+        compareCvssScoreDesc(a.cvssScore, b.cvssScore) ||
+        b.cve.localeCompare(a.cve)
+    );
 
     // --- EOL ---
     let eol = [];

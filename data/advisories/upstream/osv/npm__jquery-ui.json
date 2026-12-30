@@ -1,0 +1,329 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "jquery-ui"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-9gj3-hwp5-pmwc",
+      "aliases": [
+        "BIT-drupal-2021-41182",
+        "CVE-2021-41182"
+      ],
+      "summary": "XSS in the `altField` option of the Datepicker widget in jquery-ui",
+      "published": "2021-10-26T14:55:02Z",
+      "modified": "2026-07-08T06:29:23.458833655Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/jquery/jquery-ui/security/advisories/GHSA-9gj3-hwp5-pmwc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41182",
+        "https://github.com/jquery/jquery-ui/pull/1954/commits/6809ce843e5ac4128108ea4c15cbc100653c2b63",
+        "https://www.tenable.com/security/tns-2022-09",
+        "https://www.oracle.com/security-alerts/cpujul2022.html",
+        "https://www.oracle.com/security-alerts/cpuapr2022.html",
+        "https://www.drupal.org/sa-core-2022-002",
+        "https://www.drupal.org/sa-contrib-2022-004",
+        "https://security.netapp.com/advisory/ntap-20211118-0004",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.13.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gpqq-952q-5327",
+      "aliases": [
+        "BIT-drupal-2021-41184",
+        "CVE-2021-41184"
+      ],
+      "summary": "XSS in the `of` option of the `.position()` util in jquery-ui",
+      "published": "2021-10-26T14:55:12Z",
+      "modified": "2026-07-08T06:29:35.518768285Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/jquery/jquery-ui/security/advisories/GHSA-gpqq-952q-5327",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41184",
+        "https://github.com/jquery/jquery-ui/commit/effa323f1505f2ce7a324e4f429fa9032c72f280",
+        "https://www.tenable.com/security/tns-2022-09",
+        "https://www.oracle.com/security-alerts/cpujul2022.html",
+        "https://www.oracle.com/security-alerts/cpuapr2022.html",
+        "https://www.drupal.org/sa-core-2022-001",
+        "https://security.netapp.com/advisory/ntap-20211118-0004",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SNXA7XRKGINWSUIPIZ6ZBCTV6N3KSHES",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SGSY236PYSFYIEBRGDERLA7OSY6D7XL4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.13.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h6gj-6jjq-h8g9",
+      "aliases": [
+        "CVE-2022-31160"
+      ],
+      "summary": "jQuery UI vulnerable to XSS when refreshing a checkboxradio with an HTML-like initial text label",
+      "published": "2022-07-18T17:07:36Z",
+      "modified": "2025-07-21T19:01:07.439663Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/jquery/jquery-ui/security/advisories/GHSA-h6gj-6jjq-h8g9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-31160",
+        "https://github.com/jquery/jquery-ui/commit/8cc5bae1caa1fcf96bf5862c5646c787020ba3f9",
+        "https://blog.jqueryui.com/2022/07/jquery-ui-1-13-2-released",
+        "https://github.com/jquery-ui-rails/jquery-ui-rails/blob/master/VERSIONS.md",
+        "https://github.com/jquery-ui-rails/jquery-ui-rails/releases/tag/v8.0.0-release",
+        "https://github.com/jquery/jquery-ui",
+        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/jquery-ui-rails/CVE-2022-31160.yml",
+        "https://lists.debian.org/debian-lts-announce/2022/12/msg00015.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/6XBR3G3JR5ZIOJDO4224M3INXDS2VFDD"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.13.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hpcf-8vf9-q4gj",
+      "aliases": [
+        "CVE-2016-7103"
+      ],
+      "summary": "jQuery-UI vulnerable to Cross-site Scripting in dialog closeText",
+      "published": "2017-10-24T18:33:35Z",
+      "modified": "2024-03-11T05:20:56.476279Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-7103",
+        "https://github.com/jquery/api.jqueryui.com/issues/281",
+        "https://github.com/jquery/jquery-ui/pull/1622",
+        "https://github.com/jquery-ui-rails/jquery-ui-rails/commit/d504a40538fe5f7998439ad2f8fc5c4a1f843f1c",
+        "https://github.com/jquery/jquery-ui/commit/9644e7bae9116edaf8d37c5b38cb32b892f10ff6",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HVKIOWSXL2RF2ULNAP7PHESYCFSZIJE3",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SGSY236PYSFYIEBRGDERLA7OSY6D7XL4",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/E2I4UHPIW26FIALH7GGZ3IYUUA53VOOJ",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/HVKIOWSXL2RF2ULNAP7PHESYCFSZIJE3",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SGSY236PYSFYIEBRGDERLA7OSY6D7XL4"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.12.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j7qv-pgf6-hvh4",
+      "aliases": [
+        "BIT-drupal-2021-41183",
+        "CVE-2021-41183"
+      ],
+      "summary": "XSS in `*Text` options of the Datepicker widget in jquery-ui",
+      "published": "2021-10-26T14:55:21Z",
+      "modified": "2026-07-08T06:27:53.914646565Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/jquery/jquery-ui/security/advisories/GHSA-j7qv-pgf6-hvh4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41183",
+        "https://github.com/jquery/jquery-ui/pull/1953",
+        "https://www.tenable.com/security/tns-2022-09",
+        "https://www.oracle.com/security-alerts/cpujul2022.html",
+        "https://www.oracle.com/security-alerts/cpuapr2022.html",
+        "https://www.drupal.org/sa-core-2022-002",
+        "https://www.drupal.org/sa-core-2022-001",
+        "https://www.drupal.org/sa-contrib-2022-004",
+        "https://security.netapp.com/advisory/ntap-20211118-0004"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.13.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qqxp-xp9v-vvx6",
+      "aliases": [
+        "CVE-2012-6662"
+      ],
+      "summary": "jquery-ui Tooltip widget vulnerable to XSS",
+      "published": "2017-10-24T18:33:37Z",
+      "modified": "2025-04-14T22:25:51.702749Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2012-6662",
+        "https://github.com/jquery/jquery/issues/2432",
+        "https://github.com/jquery/jquery-ui/commit/5fee6fd5000072ff32f2d65b6451f39af9e0e39e",
+        "https://github.com/jquery/jquery-ui/commit/f2854408cce7e4b7fc6bf8676761904af9c96bde",
+        "https://exchange.xforce.ibmcloud.com/vulnerabilities/98697",
+        "https://github.com/jquery/jquery",
+        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/jquery-ui-rails/CVE-2012-6662.yml",
+        "http://bugs.jqueryui.com/ticket/8859",
+        "http://bugs.jqueryui.com/ticket/8861",
+        "http://rhn.redhat.com/errata/RHSA-2015-0442.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wcm2-9c89-wmfm",
+      "aliases": [
+        "CVE-2010-5312"
+      ],
+      "summary": "Cross-site Scripting in jquery-ui",
+      "published": "2017-10-24T18:33:38Z",
+      "modified": "2025-04-14T22:27:41.280021Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2010-5312",
+        "https://github.com/jquery/jquery-ui/commit/7e9060c109b928769a664dbcc2c17bd21231b6f3",
+        "https://www.drupal.org/sa-core-2022-002",
+        "https://web.archive.org/web/20170316161850/http://www.securitytracker.com/id/1037035",
+        "https://web.archive.org/web/20150316023043/http://www.securityfocus.com/bid/71106",
+        "https://security.netapp.com/advisory/ntap-20190416-0007",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SGSY236PYSFYIEBRGDERLA7OSY6D7XL4",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/HVKIOWSXL2RF2ULNAP7PHESYCFSZIJE3",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SGSY236PYSFYIEBRGDERLA7OSY6D7XL4",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HVKIOWSXL2RF2ULNAP7PHESYCFSZIJE3"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.7.0"
+                },
+                {
+                  "fixed": "1.10.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

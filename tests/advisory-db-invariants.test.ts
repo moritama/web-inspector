@@ -24,7 +24,10 @@ import rawFixtureDb from './fixtures/advisory-db.fixture.json';
  */
 
 /** DB の製品の出どころ（catalog.json のキーは advisory-db.json の libraries のキーと一致させる決まり） */
-const CATALOG_PRODUCTS = Object.keys((catalogJson as { products: Record<string, unknown> }).products);
+const CATALOG = (catalogJson as { products: Record<string, { eol?: unknown }> }).products;
+const CATALOG_PRODUCTS = Object.keys(CATALOG);
+/** v1.8.7 T01（§3.2）: 点数が決まらず、GitHub の重大度だけで収録した記録の scoreSource */
+const NO_CVSS_SCORE_SOURCE = 'GHSA severity (no CVSS v3)';
 
 describe('同梱 advisory-db.json の不変条件 (Invariants)', () => {
   it('schemaVersion が build-db の出力スキーマと一致し、基本メタデータの書式が正しいこと', () => {
@@ -44,7 +47,9 @@ describe('同梱 advisory-db.json の不変条件 (Invariants)', () => {
       expect(lib, `${key} が存在すること`).toBeDefined();
       expect(Array.isArray(lib.aliases) && lib.aliases.length > 0, `${key}.aliases が非空配列であること`).toBe(true);
       expect(Array.isArray(lib.versions) && lib.versions.length > 0, `${key}.versions が非空配列であること`).toBe(true);
-      expect(Array.isArray(lib.eol) && lib.eol.length > 0, `${key}.eol が非空配列であること`).toBe(true);
+      expect(Array.isArray(lib.eol), `${key}.eol が配列であること`).toBe(true);
+      // catalog.json に eol の取得元が無い製品（サポート期間を判定しないもの）は空、ある製品は非空
+      expect(lib.eol.length > 0, `${key}.eol の有無が catalog.json の eol と一致すること`).toBe(CATALOG[key].eol !== undefined);
     }
   });
 
@@ -63,7 +68,7 @@ describe('同梱 advisory-db.json の不変条件 (Invariants)', () => {
           range: string;
           title: string;
           severity: string;
-          cvssScore: number;
+          cvssScore: number | null;
           fixedVersion: string | null;
           fixStatus?: string;
           advisoryUrl: string;
@@ -82,7 +87,12 @@ describe('同梱 advisory-db.json の不変条件 (Invariants)', () => {
         expect(isValidRange(v.range), `${libKey} (${v.cve}): ${v.range} が validate-advisories の構文チェックに合格すること`).toBe(true);
         expect(typeof v.title === 'string' && v.title.length > 0, `${libKey} (${v.cve}): title が非空文字列`).toBe(true);
         expect(['critical', 'high', 'medium', 'low']).toContain(v.severity);
-        expect(typeof v.cvssScore === 'number' && v.cvssScore >= 0 && v.cvssScore <= 10).toBe(true);
+        // v1.8.7 T01（H1・§3.2）: 点数の無い記録は cvssScore: null と決まった scoreSource で収録する。点数は作らない
+        if (v.cvssScore === null) {
+          expect(v.scoreSource, `${libKey} (${v.cve}): 点数の無い記録の scoreSource`).toBe(NO_CVSS_SCORE_SOURCE);
+        } else {
+          expect(typeof v.cvssScore === 'number' && v.cvssScore >= 0 && v.cvssScore <= 10).toBe(true);
+        }
         expect(v.fixedVersion === null || typeof v.fixedVersion === 'string').toBe(true);
         if (v.fixStatus !== undefined) {
           expect(['fixed', 'partial', 'none', 'unknown']).toContain(v.fixStatus);

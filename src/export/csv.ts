@@ -83,11 +83,11 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
   const BOM = '\uFEFF';
 
   // 1. レポートヘッダーサマリー
-  rows.push([`Web Technology & Security Inspector 調査レポート (v${report.extensionVersion || '1.8.6'})`].map(escapeCsv).join(','));
+  rows.push([`Web Technology & Security Inspector 調査レポート (v${report.extensionVersion || '1.8.7'})`].map(escapeCsv).join(','));
   rows.push(['調査日時', report.inspectedAt].map(escapeCsv).join(','));
   rows.push(['調査対象URL', report.url].map(escapeCsv).join(','));
   rows.push(['ホスト名', report.hostname].map(escapeCsv).join(','));
-  rows.push(['ツールバージョン', report.extensionVersion || '1.8.6'].map(escapeCsv).join(','));
+  rows.push(['ツールバージョン', report.extensionVersion || '1.8.7'].map(escapeCsv).join(','));
   rows.push(['ルールバージョン', report.rulesVersion].map(escapeCsv).join(','));
   rows.push(['脆弱性DBバージョン', formatAdvisoryDbVersion(report.advisoryDatabaseVersion)].map(escapeCsv).join(','));
   rows.push(['HTTPS利用', report.summary.isHttps ? 'はい' : 'いいえ (HTTP)'].map(escapeCsv).join(','));
@@ -145,6 +145,10 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
         ? displayInfo.statusLabel
         : displayInfo.isZeroCoverage
         ? 'この技術の脆弱性は収録していません'
+        : tech.advisoryMatchStatus === 'Needs Review' ||
+          tech.offlineMatchStatus === 'Unknown Version' ||
+          !tech.version
+        ? displayInfo.statusLabel
         : '収録 DB 上は該当なし';
 
       const fixStatusText = tech.advisories && tech.advisories.length > 0

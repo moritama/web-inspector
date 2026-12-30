@@ -24,7 +24,7 @@ export const README_FILE = path.join(ROOT_DIR, 'README.md');
 export const CATALOG_FILE = path.join(ROOT_DIR, 'data', 'advisories', 'catalog.json');
 
 /**
- * content-script.ts (MAIN world ブリッジ) で実行時バージョン取得に対応している技術ID一覧
+ * Service Worker の fetchRuntimeVersions (MAIN world) で実行時バージョン取得に対応している技術ID一覧
  */
 export const RUNTIME_VERSION_TECH_IDS = new Set([
   'jquery',
@@ -33,6 +33,17 @@ export const RUNTIME_VERSION_TECH_IDS = new Set([
   'lodash',
   'moment',
   'angularjs',
+  'nextjs',
+  'axios',
+  'tinymce',
+  'ckeditor4',
+  'datatables',
+  'chartjs',
+  'jquery-ui',
+  'jquery-migrate',
+  'handlebars',
+  'dompurify',
+  'underscore',
 ]);
 
 function loadRuleJson(filename) {

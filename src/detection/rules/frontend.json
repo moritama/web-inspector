@@ -342,6 +342,7 @@
         "type": "script",
         "target": "src",
         "pattern": "(?:jquery\\.)?dataTables(?:\\.min)?\\.js",
+        "versionRegex": "(?://cdn\\.datatables\\.net/|/datatables\\.net@|/ajax/libs/datatables/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 90,
         "detail": "スクリプトURLからDataTablesを検出"
       },
@@ -365,6 +366,7 @@
         "type": "script",
         "target": "src",
         "pattern": "(?:^|/)chart(?:\\.umd)?(?:\\.min)?\\.js|/chart\\.js@|/npm/chart\\.js",
+        "versionRegex": "(?:/chart\\.js@|/ajax/libs/Chart\\.js/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 85,
         "detail": "スクリプトURLからChart.jsを検出"
       }
@@ -381,6 +383,7 @@
         "type": "script",
         "target": "src",
         "pattern": "axios(?:\\.min)?\\.js",
+        "versionRegex": "(?:/axios@|/ajax/libs/axios/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 85,
         "detail": "スクリプトURLからAxiosを検出"
       }
@@ -420,6 +423,7 @@
         "type": "script",
         "target": "src",
         "pattern": "tinymce(?:\\.min)?\\.js",
+        "versionRegex": "(?:/tinymce@|/ajax/libs/tinymce/)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
         "weight": 85,
         "detail": "スクリプトURLからTinyMCEを検出"
       }
@@ -433,18 +437,58 @@
     "description": "コラボレーションやマークダウンに対応した最新のモダンリッチテキストエディタ",
     "signals": [
       {
-        "type": "dom",
-        "target": ".ck-editor, .cke",
-        "pattern": "ck-editor|cke_",
-        "weight": 90,
-        "detail": "DOMクラス（.ck-editor）からCKEditorを検出"
-      },
-      {
         "type": "script",
         "target": "src",
         "pattern": "ckeditor(?:\\.min)?\\.js",
         "weight": 85,
         "detail": "スクリプトURLからCKEditorを検出"
+      }
+    ]
+  },
+  {
+    "id": "ckeditor4",
+    "name": "CKEditor 4",
+    "category": "js-css-library",
+    "website": "https://ckeditor.com/ckeditor-4/",
+    "description": "CKEditor の 4 系（旧来の WYSIWYG エディタ）",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?://cdn\\.ckeditor\\.com/|/ckeditor4@|/ajax/libs/ckeditor/)4\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?/",
+        "versionRegex": "(?://cdn\\.ckeditor\\.com/|/ckeditor4@|/ajax/libs/ckeditor/)(4\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 90,
+        "detail": "配布元のURL（4 系の版）からCKEditor 4を検出"
+      },
+      {
+        "type": "dom",
+        "target": ".cke",
+        "pattern": "(?:^|[\\s.])cke(?:$|[\\s_])",
+        "weight": 90,
+        "detail": "DOMクラス（.cke / cke_*）からCKEditor 4を検出"
+      }
+    ]
+  },
+  {
+    "id": "ckeditor5",
+    "name": "CKEditor 5",
+    "category": "js-css-library",
+    "website": "https://ckeditor.com/ckeditor-5/",
+    "description": "CKEditor の 5 系（モジュール構成のリッチテキストエディタ）",
+    "signals": [
+      {
+        "type": "dom",
+        "target": ".ck-editor",
+        "pattern": "(?:^|[\\s.])ck-editor(?:$|\\s|__)",
+        "weight": 90,
+        "detail": "DOMクラス（.ck-editor）からCKEditor 5を検出"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/ckeditor5/",
+        "weight": 85,
+        "detail": "スクリプトURL（/ckeditor5/）からCKEditor 5を検出"
       }
     ]
   },
@@ -587,6 +631,187 @@
         "versionRegex": "(?:/moment@|/moment\\.js/|(?:^|/)moment(?:-with-locales)?[.-])(\\d+(?:\\.\\d+)*)",
         "weight": 85,
         "detail": "スクリプトURLからMoment.jsを検出"
+      }
+    ]
+  },
+  {
+    "id": "jquery-ui",
+    "name": "jQuery UI",
+    "category": "js-css-library",
+    "website": "https://jqueryui.com/",
+    "description": "jQuery の上に作られた UI 部品・効果・操作のライブラリ",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)jquery-ui(?:-\\d+\\.\\d+\\.\\d+)?(?:\\.custom)?(?:\\.min)?\\.js|/ajax/libs/jqueryui/|code\\.jquery\\.com/ui/|/jquery-ui@",
+        "versionRegex": "(?:(?:/ajax/libs/jqueryui/|code\\.jquery\\.com/ui/|/jquery-ui@)(?=\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?/)|/jquery-ui-(?=\\d+\\.\\d+\\.\\d+(?:\\.custom)?(?:\\.min)?\\.js))(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z]+(?:\\.[0-9A-Za-z]+)*)?)(?=/|(?:\\.custom)?(?:\\.min)?\\.js)",
+        "weight": 85,
+        "detail": "スクリプトURLからjQuery UIを検出"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/wp-includes/js/jquery/ui/[a-z0-9_-]+(?:\\.min)?\\.js",
+        "versionRegex": "/wp-includes/js/jquery/ui/[a-z0-9_-]+(?:\\.min)?\\.js\\?(?:[^#]*&)?ver=(\\d+\\.\\d+\\.\\d+)(?=[&#]|$)",
+        "weight": 85,
+        "detail": "WordPress 同梱の jQuery UI（/wp-includes/js/jquery/ui/）を検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "jquery-ui(?:\\.theme|\\.structure)?(?:\\.min)?\\.css",
+        "weight": 40,
+        "detail": "CSSファイル名からjQuery UIの手がかりを検出（補助）"
+      }
+    ]
+  },
+  {
+    "id": "jquery-migrate",
+    "name": "jQuery Migrate",
+    "category": "js-css-library",
+    "website": "https://github.com/jquery/jquery-migrate",
+    "description": "古い jQuery の API を新しい jQuery で使えるようにする互換用のプラグイン",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)jquery-migrate(?:-\\d+\\.\\d+\\.\\d+)?(?:\\.min)?\\.js|/ajax/libs/jquery-migrate/|/jquery-migrate@",
+        "versionRegex": "(?:(?:/ajax/libs/jquery-migrate/|/jquery-migrate@)(?=\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?/)|/jquery-migrate-(?=\\d+\\.\\d+\\.\\d+(?:\\.min)?\\.js))(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z]+(?:\\.[0-9A-Za-z]+)*)?)(?=/|(?:\\.min)?\\.js)",
+        "weight": 85,
+        "detail": "スクリプトURLからjQuery Migrateを検出"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/wp-includes/js/jquery/jquery-migrate(?:\\.min)?\\.js",
+        "versionRegex": "/wp-includes/js/jquery/jquery-migrate(?:\\.min)?\\.js\\?(?:[^#]*&)?ver=(\\d+\\.\\d+\\.\\d+)(?=[&#]|$)",
+        "weight": 85,
+        "detail": "WordPress 同梱の jQuery Migrate を検出"
+      }
+    ]
+  },
+  {
+    "id": "jquery-validation",
+    "name": "jQuery Validation",
+    "category": "js-css-library",
+    "website": "https://jqueryvalidation.org/",
+    "description": "フォームの入力検証を行う jQuery プラグイン",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "jquery\\.validate(?:\\.min)?\\.js|/ajax/libs/jquery-validate/|/jquery-validation@",
+        "versionRegex": "(?:/ajax/libs/jquery-validate/|/jquery-validation@)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 85,
+        "detail": "スクリプトURLからjQuery Validationを検出"
+      }
+    ]
+  },
+  {
+    "id": "handlebars",
+    "name": "Handlebars",
+    "category": "js-css-library",
+    "website": "https://handlebarsjs.com/",
+    "description": "テンプレートから HTML を組み立てるテンプレートエンジン",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)handlebars(?:\\.runtime)?(?:\\.min)?\\.js|/ajax/libs/handlebars\\.js/|/handlebars@",
+        "versionRegex": "(?:/ajax/libs/handlebars\\.js/|/handlebars@)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 85,
+        "detail": "スクリプトURLからHandlebarsを検出"
+      }
+    ]
+  },
+  {
+    "id": "dompurify",
+    "name": "DOMPurify",
+    "category": "js-css-library",
+    "website": "https://github.com/cure53/DOMPurify",
+    "description": "HTML から危険な要素や属性を取り除くサニタイズ用のライブラリ",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)purify(?:\\.es|\\.cjs)?(?:\\.min)?\\.js|/ajax/libs/dompurify/|/dompurify@",
+        "versionRegex": "(?:/ajax/libs/dompurify/|/dompurify@)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 85,
+        "detail": "スクリプトURLからDOMPurifyを検出"
+      }
+    ]
+  },
+  {
+    "id": "underscore",
+    "name": "Underscore.js",
+    "category": "js-css-library",
+    "website": "https://underscorejs.org/",
+    "description": "配列やオブジェクトを扱う関数をまとめたユーティリティライブラリ",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)underscore(?:-umd|-esm)?(?:[.-]min)?\\.js|/ajax/libs/underscore\\.js/|/underscore@",
+        "versionRegex": "(?:/ajax/libs/underscore\\.js/|/underscore@)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 85,
+        "detail": "スクリプトURLからUnderscore.jsを検出"
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "/wp-includes/js/underscore(?:\\.min)?\\.js",
+        "versionRegex": "/wp-includes/js/underscore(?:\\.min)?\\.js\\?(?:[^#]*&)?ver=(\\d+\\.\\d+\\.\\d+)(?=[&#]|$)",
+        "weight": 85,
+        "detail": "WordPress 同梱の Underscore.js を検出"
+      }
+    ]
+  },
+  {
+    "id": "select2",
+    "name": "Select2",
+    "category": "js-css-library",
+    "website": "https://select2.org/",
+    "description": "セレクトボックスに検索や複数選択を加える jQuery プラグイン",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)select2(?:\\.full)?(?:\\.min)?\\.js|/ajax/libs/select2/|/select2@",
+        "versionRegex": "(?:/ajax/libs/select2/|/select2@)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 85,
+        "detail": "スクリプトURLからSelect2を検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "(?:^|/)select2(?:\\.min)?\\.css",
+        "weight": 40,
+        "detail": "CSSファイル名からSelect2の手がかりを検出（補助）"
+      }
+    ]
+  },
+  {
+    "id": "swiper",
+    "name": "Swiper",
+    "category": "js-css-library",
+    "website": "https://swiperjs.com/",
+    "description": "タッチ操作に対応したスライダー（カルーセル）のライブラリ",
+    "signals": [
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "(?:^|/)swiper(?:-element)?(?:-bundle)?(?:\\.min)?\\.js|/ajax/libs/swiper/|/swiper@",
+        "versionRegex": "(?:/ajax/libs/swiper/|/swiper@)(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)(?=/)",
+        "weight": 85,
+        "detail": "スクリプトURLからSwiperを検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "(?:^|/)swiper(?:-bundle)?(?:\\.min)?\\.css",
+        "weight": 40,
+        "detail": "CSSファイル名からSwiperの手がかりを検出（補助）"
       }
     ]
   }

@@ -206,7 +206,11 @@ export function renderOverviewLibrarySecHtml(techs: DetectedTechnology[]): strin
     .map((t) => {
       const issues: string[] = [];
       if (t.supportStatus === 'EOL') issues.push(`EOL (${t.eolDate || 'サポート終了'})`);
-      if (t.advisories && t.advisories.length > 0) issues.push(`CVE ${t.advisories.length}件`);
+      const isNeedsReviewMatch =
+        t.advisoryMatchStatus === 'Needs Review' && (t.advisories?.length ?? 0) > 0;
+      if (t.advisories && t.advisories.length > 0) {
+        issues.push(isNeedsReviewMatch ? `要確認 ${t.advisories.length} 件` : `CVE ${t.advisories.length}件`);
+      }
       const hasKev = t.advisories?.some((a) => a.kev === true) ?? false;
       if (hasKev) issues.push('悪用確認済み（CISA KEV）');
       if (t.versionIntegrity?.status === 'mismatch') issues.push('CSS/JS不一致');
@@ -221,7 +225,7 @@ export function renderOverviewLibrarySecHtml(techs: DetectedTechnology[]): strin
           </div>
           <div style="display:flex;gap:4px;align-items:center;">
             ${hasKev ? '<span class="badge badge-kev">悪用確認済み（CISA KEV）</span>' : ''}
-            <span class="badge ${t.supportStatus === 'EOL' ? 'badge-eol' : 'badge-cve'}">要確認</span>
+            <span class="badge ${t.supportStatus === 'EOL' ? 'badge-eol' : isNeedsReviewMatch ? 'badge-medium' : 'badge-cve'}">要確認</span>
           </div>
         </div>
       `;
@@ -328,7 +332,15 @@ export function renderLibrarySecurityTableHtml(techs: DetectedTechnology[]): str
           restAdvisories.length > 0
             ? `<details class="advisory-more" style="margin-top:2px;font-size:11px;"><summary style="cursor:pointer;color:var(--accent-color);">ほか ${restAdvisories.length} 件</summary><div>${restAdvisories.map((a) => escapeHtml(a.id)).join(', ')}</div></details>`
             : '';
-        cveBadge = `${kevBadge}<span class="badge badge-cve">該当 ${sortedAdvisories.length}件 (CVSS ${escapeHtml(t.maxCvss || '6.1')})</span>${fixBadge}<div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${topIdsHtml}</div>${restHtml}`;
+        const cvssSuffix =
+          typeof t.maxCvss === 'number' && Number.isFinite(t.maxCvss) && t.maxCvss > 0
+            ? ` (CVSS ${escapeHtml(t.maxCvss)})`
+            : '';
+        const matchBadge =
+          t.advisoryMatchStatus === 'Needs Review'
+            ? `<span class="badge badge-medium">要確認 ${sortedAdvisories.length} 件${cvssSuffix}</span>`
+            : `<span class="badge badge-cve">該当 ${sortedAdvisories.length}件${cvssSuffix}</span>`;
+        cveBadge = `${kevBadge}${matchBadge}${fixBadge}<div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${topIdsHtml}</div>${restHtml}`;
       } else if (displayInfo.isDistro) {
         const upstreamRefHtml =
           typeof displayInfo.upstreamAdvisoriesCount === 'number'
@@ -515,9 +527,14 @@ export function renderFullTechnologiesHtml(
             </details>
           `
               : '';
+          const isNeedsReviewMatch = t.advisoryMatchStatus === 'Needs Review';
+          const advHeadingColor = isNeedsReviewMatch ? 'var(--warning-color)' : 'var(--danger-color)';
+          const advHeadingLabel = isNeedsReviewMatch
+            ? `脆弱性照合結果（${escapeHtml(displayInfo.statusLabel)}）:`
+            : `該当する既知脆弱性 (CVE / GHSA) (${t.advisories.length}件):`;
           advisoriesSectionHtml = `
           <div style="margin-top:8px;">
-            <strong style="color:var(--danger-color);">該当する既知脆弱性 (CVE / GHSA) (${t.advisories.length}件):</strong>
+            <strong style="color:${advHeadingColor};">${advHeadingLabel}</strong>
             <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">収録 ${displayInfo.count} 件・取得元: ${escapeHtml(displayInfo.sourcesText)}・dataVersion: ${escapeHtml(displayInfo.dataVersion)}</div>
             <div style="font-size:12px;color:var(--accent-color);margin-top:2px;">推奨対応: ${escapeHtml(recText)}</div>
             <ul class="advisory-list" style="padding-left:18px;margin-top:4px;">
@@ -589,7 +606,7 @@ export function renderFullTechnologiesHtml(
           ${t.distroHint ? `<span class="badge badge-medium" title="${escapeHtml(t.distroHint)}">ディストリ版（バックポートの可能性）</span>` : ''}
           ${t.supportStatus === 'EOL' ? `<span class="badge badge-eol">${escapeHtml(t.eolInfo?.label || 'EOL')}</span>` : t.eolInfo?.label ? `<span class="badge badge-medium">${escapeHtml(t.eolInfo.label)}</span>` : ''}
           ${t.advisories && t.advisories.some((a) => a.kev === true) ? '<span class="badge badge-kev">悪用確認済み（CISA KEV）</span>' : ''}
-          ${t.advisories && t.advisories.length > 0 ? `<span class="badge badge-cve">CVE ${t.advisories.length}件</span>` : ''}
+          ${t.advisories && t.advisories.length > 0 ? (t.advisoryMatchStatus === 'Needs Review' ? `<span class="badge badge-medium">要確認 ${t.advisories.length} 件</span>` : `<span class="badge badge-cve">CVE ${t.advisories.length}件</span>`) : ''}
           <span class="badge ${t.confidenceLevel === 'high' ? 'badge-high' : 'badge-medium'}">確信度 ${t.confidence}</span>
         </div>
       </div>

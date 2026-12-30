@@ -605,20 +605,24 @@ const BASE_RULES: TechnologyRule[] = ALL_TECHNOLOGY_RULES.filter((r) => !NEW_IDS
 const withoutNew = (results: DetectedTechnology[]): DetectedTechnology[] =>
   results.filter((t) => !NEW_NAMES.includes(t.technology));
 
-describe('T03: Shopify のルールは変えない（§4.2）', () => {
-  it('Shopify のルールの定義が T03 の前と同じ', () => {
+// v1.8.7 T05（H11）で Shopify の手がかり（自サイトの /cdn/shop/ の script・link、Cookie _shopify_essential）を足したため、
+// シグナルの全体一致から「T03 の前からある 3 つのシグナルが変わらずに残っている」に変えた（設計メモ docs/dev/v1.8.7/design/T05.md）。
+describe('T03: Shopify のルールの元の手がかりは変えない（§4.2）', () => {
+  it('Shopify のルールの ID・名前・カテゴリと、T03 の前からある 3 つのシグナルが同じ', () => {
     const shopify = ruleById('shopify');
     expect(shopify).toBeDefined();
-    expect({ id: shopify!.id, name: shopify!.name, category: shopify!.category, signals: shopify!.signals }).toEqual({
+    expect({ id: shopify!.id, name: shopify!.name, category: shopify!.category }).toEqual({
       id: 'shopify',
       name: 'Shopify',
       category: 'cms',
-      signals: [
+    });
+    expect(shopify!.signals).toEqual(
+      expect.arrayContaining([
         { type: 'header', target: 'server', pattern: 'cloudflare.*shopify|Shopify', weight: 90 },
         { type: 'script', target: 'src', pattern: 'cdn\\.shopify\\.com', weight: 90 },
         { type: 'link', target: 'href', pattern: 'cdn\\.shopify\\.com', weight: 85 },
-      ],
-    });
+      ])
+    );
   });
 });
 

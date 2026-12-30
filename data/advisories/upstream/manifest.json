@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-27T23:59:34.701Z",
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
   "sources": {
     "distro-eol:almalinux": {
       "status": "ok",
@@ -89,13 +89,13 @@
     },
     "kev": {
       "status": "ok",
-      "count": 1867,
-      "fetchedAt": "2026-12-27T23:59:34.701Z"
+      "count": 1874,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
     },
     "nvd-scores": {
       "status": "ok",
-      "count": 110,
-      "fetchedAt": "2026-12-27T23:59:34.701Z",
+      "count": 341,
+      "fetchedAt": "2026-12-29T19:46:08.262Z",
       "errors": 0
     },
     "nvd:apache:http_server": {
@@ -363,15 +363,55 @@
       "count": 15,
       "fetchedAt": "2026-12-27T23:59:34.701Z"
     },
+    "osv:npm:axios": {
+      "status": "ok",
+      "count": 58,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
     "osv:npm:bootstrap": {
       "status": "ok",
       "count": 11,
       "fetchedAt": "2026-12-27T23:59:34.701Z"
     },
+    "osv:npm:chart.js": {
+      "status": "ok",
+      "count": 1,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:ckeditor4": {
+      "status": "ok",
+      "count": 15,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:datatables.net": {
+      "status": "ok",
+      "count": 2,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:dompurify": {
+      "status": "ok",
+      "count": 35,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:handlebars": {
+      "status": "ok",
+      "count": 22,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
     "osv:npm:jquery": {
       "status": "ok",
       "count": 8,
       "fetchedAt": "2026-12-27T23:59:34.701Z"
+    },
+    "osv:npm:jquery-ui": {
+      "status": "ok",
+      "count": 7,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:jquery-validation": {
+      "status": "ok",
+      "count": 4,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
     },
     "osv:npm:lodash": {
       "status": "ok",
@@ -383,6 +423,11 @@
       "count": 5,
       "fetchedAt": "2026-12-27T23:59:34.701Z"
     },
+    "osv:npm:next": {
+      "status": "ok",
+      "count": 84,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
     "osv:npm:react": {
       "status": "ok",
       "count": 2,
@@ -392,6 +437,26 @@
       "status": "ok",
       "count": 1,
       "fetchedAt": "2026-12-27T23:59:34.701Z"
+    },
+    "osv:npm:select2": {
+      "status": "ok",
+      "count": 1,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:swiper": {
+      "status": "ok",
+      "count": 2,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:tinymce": {
+      "status": "ok",
+      "count": 21,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
+    },
+    "osv:npm:underscore": {
+      "status": "ok",
+      "count": 2,
+      "fetchedAt": "2026-12-29T19:46:08.262Z"
     },
     "osv:npm:vue": {
       "status": "ok",

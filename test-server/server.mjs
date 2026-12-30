@@ -112,6 +112,9 @@ export const TEST_PAGES = [
   { path: '/ec-links-only', label: 'ホステッドEC 店へのリンクだけ（陰性）' },
   { path: '/ec-lookalike', label: 'ホステッドEC 似たドメインだけ（陰性）' },
   { path: '/wp-plugins', label: 'WordPress プラグインの版の推定（ハッシュ・時刻・同梱ライブラリを版にしない）' },
+  { path: '/js-libraries', label: 'JS ライブラリの版（実行時の変数と配布元の URL）' },
+  { path: '/js-libraries-unknown', label: 'JS ライブラリの版不明だけ（陰性）' },
+  { path: '/cms-shopify-own-domain', label: 'Shopify（自サイトの /cdn/shop/ と Cookie _shopify_essential）' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -526,6 +529,30 @@ export function createRequestHandler(options) {
 
     // --- ホステッド EC 確認ページ (v1.8.5 T03) ---
     // 外部ホストへの通信を防ぐため、script は type="text/plain" で配置し、外部の link/img/iframe 等は置かない
+    if (pathname === '/cms-shopify-own-domain') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader(
+        'Set-Cookie',
+        '_shopify_essential=mock_shopify_essential_01; Path=/cms-shopify-own-domain; HttpOnly; SameSite=Lax'
+      );
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopify 自サイト手がかり検証 (/cms-shopify-own-domain)</title>
+  <link rel="stylesheet" href="/cdn/shop/t/1/assets/base.css">
+</head>
+<body>
+  <main>
+    <h1>Shopify 自サイト手がかり検証 (/cms-shopify-own-domain)</h1>
+    <p>自サイトの /cdn/shop/ の script・link と host-only の Cookie（_shopify_essential、Path=/cms-shopify-own-domain）を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="/cdn/shop/t/1/assets/theme.js"></script>
+</body>
+</html>`);
+    }
+
     if (pathname === '/ec-colorme') {
       res.setHeader('Content-Type', 'text/html; charset=UTF-8');
       res.setHeader('Set-Cookie', 'colorme_session=mock_colorme_session_01; Path=/ec-colorme; HttpOnly; SameSite=Lax');
@@ -1612,6 +1639,67 @@ export function createRequestHandler(options) {
   <script src="https://ssl.google-analytics.com/ga.js"></script>
 </body>
 </html>`);
+  }
+
+  // --- /js-libraries・/js-libraries-unknown (v1.8.7 T03: JS ライブラリの版の取得と陰性) ---
+  if (pathname === '/js-libraries') {
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.writeHead(200);
+    const content = `
+      <h1>JS ライブラリの版の取得 (/js-libraries)</h1>
+      <p>変数はこのページの inline script で定義しています。外部の script は type="text/plain" なので読み込まれません。</p>
+      <script>
+        window.next = { version: '15.1.8' };
+        window.axios = function axios() {};
+        window.axios.VERSION = '1.6.0';
+        window.tinymce = { majorVersion: '5', minorVersion: '10.0' };
+        window.CKEDITOR = { version: '4.16.0 (Standard)' };
+        window.DataTable = function DataTable() {};
+        window.DataTable.version = '1.13.6';
+        window.Chart = function Chart() {};
+        window.Chart.version = '4.4.1';
+        window.jQuery = function jQuery() {};
+        window.jQuery.fn = { jquery: '3.7.1' };
+        window.jQuery.ui = { version: '1.12.1' };
+        window.jQuery.migrateVersion = '3.4.1';
+        window.Handlebars = { VERSION: '4.7.7' };
+        window.DOMPurify = function DOMPurify() {};
+        window.DOMPurify.version = '2.0.17';
+        window._ = function underscore() {};
+        window._.VERSION = '1.12.0';
+      </script>
+      <script type="text/plain" src="/js/jquery-ui.min.js"></script>
+      <script type="text/plain" src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+      <script type="text/plain" src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+      <script type="text/plain" src="https://cdn.jsdelivr.net/npm/swiper@6.8.4/swiper-bundle.min.js"></script>
+      <div id="cke_editor1" class="cke_1 cke cke_reset cke_chrome cke_editor_editor1 cke_ltr">CKEditor 4 の外枠（見本）</div>
+      <div class="ck ck-reset ck-editor ck-rounded-corners" role="application">CKEditor 5 の外枠（見本）</div>
+    `;
+    return res.end(createLayout('JS ライブラリの版の取得', content));
+  }
+
+  if (pathname === '/js-libraries-unknown') {
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.writeHead(200);
+    const content = `
+      <h1>JS ライブラリの版不明 (/js-libraries-unknown)</h1>
+      <p>版の分からない形の URL だけを置いています（変数は定義しません）。script は type="text/plain" なので読み込まれません。</p>
+      <script type="text/plain" src="/_next/static/chunks/main-0123abcd4567ef89.js"></script>
+      <script type="text/plain" src="/js/axios.min.js"></script>
+      <script type="text/plain" src="/js/tinymce/tinymce.min.js"></script>
+      <script type="text/plain" src="/vendor/ckeditor/ckeditor.js"></script>
+      <script type="text/plain" src="/js/jquery.dataTables.min.js"></script>
+      <script type="text/plain" src="/js/chart.umd.min.js"></script>
+      <script type="text/plain" src="/js/jquery-ui.min.js"></script>
+      <script type="text/plain" src="/js/jquery-migrate.min.js"></script>
+      <script type="text/plain" src="/js/jquery.validate.min.js"></script>
+      <script type="text/plain" src="/js/handlebars.min.js"></script>
+      <script type="text/plain" src="/js/purify.min.js"></script>
+      <script type="text/plain" src="/js/underscore-min.js"></script>
+      <script type="text/plain" src="/theme/js/select2.min.js?ver=6.8.1"></script>
+      <script type="text/plain" src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    `;
+    return res.end(createLayout('JS ライブラリの版不明', content));
   }
 
   // --- /wp-plugins (v1.8.6 T01: WordPress プラグイン・テーマの版の推定) ---

@@ -1,0 +1,1483 @@
+{
+  "package": {
+    "ecosystem": "npm",
+    "name": "dompurify"
+  },
+  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "vulns": [
+    {
+      "id": "GHSA-39q2-94rc-95cp",
+      "aliases": [
+        "CVE-2026-65903"
+      ],
+      "summary": "DOMPurify's ADD_TAGS function form bypasses FORBID_TAGS due to short-circuit evaluation",
+      "published": "2026-04-16T00:46:35Z",
+      "modified": "2026-09-10T03:50:42.379451428Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-39q2-94rc-95cp",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-55q2-fjhq-7xh7",
+      "aliases": [
+        "CVE-2026-75838"
+      ],
+      "summary": "DOMPurify: IN_PLACE hook removal leaves a detached subtree executable, causing XSS",
+      "published": "2026-08-07T15:30:47Z",
+      "modified": "2026-09-10T03:51:13.069736975Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-55q2-fjhq-7xh7",
+        "https://github.com/cure53/DOMPurify/pull/1557",
+        "https://github.com/cure53/DOMPurify/commit/3067f7746769",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.13"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.13"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-63q7-h895-m982",
+      "aliases": [
+        "CVE-2020-26870"
+      ],
+      "summary": "Cross-site Scripting in dompurify",
+      "published": "2020-12-18T22:51:40Z",
+      "modified": "2023-11-08T04:03:20.096890Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-26870",
+        "https://github.com/cure53/DOMPurify/commit/02724b8eb048dd219d6725b05c3000936f11d62d",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/compare/2.0.16...2.0.17",
+        "https://lists.debian.org/debian-lts-announce/2020/10/msg00029.html",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-26870",
+        "https://research.securitum.com/mutation-xss-via-mathml-mutation-dompurify-2-0-17-bypass",
+        "https://snyk.io/vuln/SNYK-JS-DOMPURIFY-1016634",
+        "https://www.oracle.com//security-alerts/cpujul2021.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.0.17"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6688-9rhm-gjv2",
+      "aliases": [
+        "CVE-2026-109345"
+      ],
+      "summary": "DOMPurify: IN_PLACE returns a force-removed rawtext root whose text carries attacker markup — pure HTML reparse executes",
+      "published": "2026-10-05T23:43:53Z",
+      "modified": "2026-10-13T02:56:32.032824370Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-6688-9rhm-gjv2",
+        "https://github.com/cure53/DOMPurify/pull/1636",
+        "https://github.com/cure53/DOMPurify/commit/b9b9d80f7e401771c2ccaef5f45def7eec8f27d7",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.16"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.16"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-76mc-f452-cxcm",
+      "aliases": [
+        "CVE-2026-65902"
+      ],
+      "summary": "DOMPurify: Hook mutation of `data.allowedTags` / `data.allowedAttributes` permanently pollutes `DEFAULT_ALLOWED_TAGS` / `DEFAULT_ALLOWED_ATTR`",
+      "published": "2026-06-15T19:59:09Z",
+      "modified": "2026-09-10T03:50:48.671563897Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-76mc-f452-cxcm",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-87xg-pxx2-7hvx",
+      "aliases": [
+        "CVE-2026-47423"
+      ],
+      "summary": "DOMPurify XSS via selectedcontent re-clone",
+      "published": "2026-06-01T14:07:29Z",
+      "modified": "2026-06-01T14:26:26.946773Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-87xg-pxx2-7hvx",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.4.4"
+                },
+                {
+                  "fixed": "3.4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8hgg-xxm5-3873",
+      "aliases": [
+        "CVE-2019-25155"
+      ],
+      "summary": "DOMPurify Open Redirect vulnerability",
+      "published": "2023-11-14T21:30:51Z",
+      "modified": "2023-11-15T20:41:41.228602Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-25155",
+        "https://github.com/cure53/DOMPurify/pull/337",
+        "https://github.com/cure53/DOMPurify/commit/7601c33a57e029cce51d910eda5179a3f1b51c83",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/compare/1.0.10...1.0.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.0.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c2j3-45gr-mqc4",
+      "aliases": [
+        "CVE-2026-66010"
+      ],
+      "summary": "DOMPurify: `CUSTOM_ELEMENT_HANDLING` bypasses `afterSanitizeElements` for allowed custom elements.",
+      "published": "2026-07-21T19:41:07Z",
+      "modified": "2026-10-02T23:00:15.983015754Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-c2j3-45gr-mqc4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-66010",
+        "https://github.com/cure53/DOMPurify/pull/1537",
+        "https://github.com/cure53/DOMPurify/commit/a9ca1e537422319a557a9a2aa61f003b23b4a197",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.12",
+        "https://www.vulncheck.com/advisories/dompurify-before-hook-bypass-via-custom-element-handling"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.12"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c6gr-qvv4-5v3f",
+      "aliases": [
+        "CVE-2026-116802"
+      ],
+      "summary": "DOMPurify: SMIL attributeName=href guard is skipped when PARSER_MEDIA_TYPE is application/xhtml+xml",
+      "published": "2026-10-22T16:24:23Z",
+      "modified": "2026-10-27T10:56:08.682782458Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-c6gr-qvv4-5v3f",
+        "https://github.com/cure53/DOMPurify/pull/1672",
+        "https://github.com/cure53/DOMPurify/commit/a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.17"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.17"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cg2g-xh64-v4q7",
+      "aliases": [
+        "CVE-2026-116804"
+      ],
+      "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: split template expressions survive in attached shadow root content on DOM output modes",
+      "published": "2026-10-22T16:25:31Z",
+      "modified": "2026-11-19T00:15:04.697883878Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-cg2g-xh64-v4q7",
+        "https://github.com/cure53/DOMPurify/pull/1672",
+        "https://github.com/cure53/DOMPurify/commit/a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.17"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.4.4"
+                },
+                {
+                  "fixed": "3.4.17"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-chqj-j4fh-rw7m",
+      "aliases": [
+        "CVE-2019-16728"
+      ],
+      "summary": "Cross-Site Scripting in dompurify",
+      "published": "2020-08-28T21:25:11Z",
+      "modified": "2023-11-08T04:01:20.360896Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-16728",
+        "https://lists.debian.org/debian-lts-announce/2020/10/msg00029.html",
+        "https://research.securitum.com/dompurify-bypass-using-mxss",
+        "https://www.npmjs.com/advisories/1205"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.0.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cj63-jhhr-wcxv",
+      "aliases": [
+        "CVE-2026-65913"
+      ],
+      "summary": "DOMPurify USE_PROFILES prototype pollution allows event handlers",
+      "published": "2026-04-03T03:45:08Z",
+      "modified": "2026-09-10T03:50:43.832723479Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-cj63-jhhr-wcxv",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.3.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.3.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cjmm-f4jc-qw8r",
+      "aliases": [
+        "CVE-2026-65912"
+      ],
+      "summary": "DOMPurify ADD_ATTR predicate skips URI validation",
+      "published": "2026-04-03T03:46:07Z",
+      "modified": "2026-09-10T03:50:43.891527437Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-cjmm-f4jc-qw8r",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.3.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.3.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cmwh-pvxp-8882",
+      "aliases": [
+        "CVE-2026-65898"
+      ],
+      "summary": "DOMPurify: Permanent `ALLOWED_ATTR` pollution via `setConfig()` bypassing the hook clone-guard (incomplete fix of the 3.4.7 hook-pollution patch)",
+      "published": "2026-06-18T14:27:37Z",
+      "modified": "2026-09-10T03:51:08.631772464Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-cmwh-pvxp-8882",
+        "https://github.com/cure53/DOMPurify/pull/1482",
+        "https://github.com/cure53/DOMPurify/commit/011bc3b2fcc4be17aa76f9030e8668207717acb9",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.11"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.11"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-crv5-9vww-q3g8",
+      "aliases": [
+        "CVE-2026-41239"
+      ],
+      "summary": "DOMPurify has a SAFE_FOR_TEMPLATES bypass in RETURN_DOM mode",
+      "published": "2026-04-22T17:32:54Z",
+      "modified": "2026-09-10T03:50:43.947374186Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-crv5-9vww-q3g8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41239",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.10"
+                },
+                {
+                  "fixed": "3.4.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gvmj-g25r-r7wr",
+      "aliases": [
+        "CVE-2026-65900"
+      ],
+      "summary": "DOMPurify: SAFE_FOR_TEMPLATES bypass - template expressions survive sanitization inside <template> content when using DOM output modes",
+      "published": "2026-06-15T20:02:40Z",
+      "modified": "2026-09-10T03:50:49.714722650Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:P"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-gvmj-g25r-r7wr",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "3.4.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gx9m-whjm-85jf",
+      "aliases": [
+        "CVE-2024-47875"
+      ],
+      "summary": "DOMpurify has a nesting-based mXSS",
+      "published": "2024-10-11T17:27:29Z",
+      "modified": "2026-09-10T03:50:19.701944559Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:H"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-gx9m-whjm-85jf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-47875",
+        "https://github.com/cure53/DOMPurify/commit/0ef5e537a514f904b6aa1d7ad9e749e365d7185f",
+        "https://github.com/cure53/DOMPurify/commit/6ea80cd8b47640c20f2f230c7920b1f4ce4fdf7a",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/blob/0ef5e537a514f904b6aa1d7ad9e749e365d7185f/test/test-suite.js#L2098",
+        "https://lists.debian.org/debian-lts-announce/2025/02/msg00010.html",
+        "http://seclists.org/fulldisclosure/2025/Apr/14"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.5.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "3.1.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h7mw-gpvr-xq4m",
+      "aliases": [
+        "CVE-2026-41240"
+      ],
+      "summary": "DOMPurify: FORBID_TAGS bypassed by function-based ADD_TAGS predicate (asymmetry with FORBID_ATTR fix)",
+      "published": "2026-04-22T17:34:17Z",
+      "modified": "2026-09-10T03:50:44.461574947Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-h7mw-gpvr-xq4m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41240",
+        "https://github.com/cure53/DOMPurify/commit/c361baa18dbdcb3344a41110f4c48ad85bf48f80",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h8r8-wccr-v5f2",
+      "aliases": [
+        "CVE-2026-65914"
+      ],
+      "summary": "DOMPurify is vulnerable to mutation-XSS via Re-Contextualization ",
+      "published": "2026-03-27T20:41:29Z",
+      "modified": "2026-09-10T03:51:00.386265480Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-h8r8-wccr-v5f2",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.3.2"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.3.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hpcv-96wg-7vj8",
+      "aliases": [
+        "CVE-2026-49458"
+      ],
+      "summary": "DOMPurify: Cross-realm IN_PLACE sanitization leaves executable markup intact via realm-bound `instanceof` checks",
+      "published": "2026-06-15T19:56:35Z",
+      "modified": "2026-09-10T03:50:49.943821317Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-hpcv-96wg-7vj8",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "aliases": [
+        "CVE-2026-144292"
+      ],
+      "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+      "published": "2026-12-03T23:56:52Z",
+      "modified": "2026-12-18T06:12:41.866097508Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144292",
+        "https://github.com/cure53/DOMPurify/pull/1744",
+        "https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.5.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.5.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mjjq-c88q-qhr6",
+      "aliases": [],
+      "summary": "Cross-Site Scripting in dompurify",
+      "published": "2020-09-03T21:22:00Z",
+      "modified": "2021-09-29T20:13:06Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/2.0.7",
+        "https://www.npmjs.com/advisories/1223"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.0.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mmhx-hmjr-r674",
+      "aliases": [
+        "CVE-2024-45801"
+      ],
+      "summary": "DOMPurify allows tampering by prototype pollution",
+      "published": "2024-09-16T20:34:26Z",
+      "modified": "2026-11-27T15:45:07.556395093Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "HIGH",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-mmhx-hmjr-r674",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-45801",
+        "https://github.com/cure53/DOMPurify/commit/1e520262bf4c66b5efda49e2316d6d1246ca7b21",
+        "https://github.com/cure53/DOMPurify/commit/26e1d69ca7f769f5c558619d644d90dd8bf26ebc",
+        "https://github.com/cure53/DOMPurify",
+        "https://lists.debian.org/debian-lts-announce/2026/11/msg00070.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.5.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "3.1.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrv2-3pqr-j5jr",
+      "aliases": [
+        "CVE-2026-116803"
+      ],
+      "summary": "DOMPurify IN_PLACE: hook that removes a parent or sibling leaves the detached subtree's event handlers armed (incomplete fix for GHSA-p98j-92pf-mc4p)",
+      "published": "2026-10-22T16:24:52Z",
+      "modified": "2026-12-29T14:45:09.169314427Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-mrv2-3pqr-j5jr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116803",
+        "https://github.com/cure53/DOMPurify/pull/1672",
+        "https://github.com/cure53/DOMPurify/commit/a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.17",
+        "https://www.vulncheck.com/advisories/dompurify-before-3.4.17-dom-xss-via-in-place-hook-detached-subtrees"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.17"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p3vf-v8qc-cwcr",
+      "aliases": [
+        "CVE-2024-48910"
+      ],
+      "summary": "DOMPurify vulnerable to tampering by prototype polution",
+      "published": "2024-10-31T14:23:34Z",
+      "modified": "2025-11-03T21:31:29Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "CRITICAL",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-p3vf-v8qc-cwcr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-48910",
+        "https://github.com/cure53/DOMPurify/commit/d1dd0374caef2b4c56c3bd09fe1988c3479166dc",
+        "https://github.com/cure53/DOMPurify",
+        "https://lists.debian.org/debian-lts-announce/2025/02/msg00010.html"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.4.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p98j-92pf-mc4p",
+      "aliases": [
+        "CVE-2026-109344"
+      ],
+      "summary": "DOMPurify: IN_PLACE: node-removing afterSanitize hook leaves detached subtree event handlers armed, causing DOM XSS",
+      "published": "2026-09-30T15:37:57Z",
+      "modified": "2026-10-13T02:56:22.039126210Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-p98j-92pf-mc4p",
+        "https://github.com/cure53/DOMPurify/pull/1636",
+        "https://github.com/cure53/DOMPurify/commit/b9b9d80f7e401771c2ccaef5f45def7eec8f27d7",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.16"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.4.13"
+                },
+                {
+                  "fixed": "3.4.16"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "aliases": [
+        "CVE-2026-140391"
+      ],
+      "summary": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
+      "published": "2026-12-03T18:07:54Z",
+      "modified": "2026-12-18T06:12:41.816506554Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-qm7q-q8h9-jg8q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140391",
+        "https://github.com/cure53/DOMPurify",
+        "https://www.vulncheck.com/advisories/dompurify-before-3.4.18-safe-for-templates-bypass-leading-to-xss"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r47g-fvhr-h676",
+      "aliases": [
+        "CVE-2026-49459"
+      ],
+      "summary": "DOMPurify: IN_PLACE mode preserves attributes of a clobbered root element, allowing XSS via attacker-controlled root DOM",
+      "published": "2026-06-15T19:53:05Z",
+      "modified": "2026-09-10T03:51:09.479024802Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-r47g-fvhr-h676",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rp9w-3fw7-7cwq",
+      "aliases": [
+        "CVE-2026-49978"
+      ],
+      "summary": "DOMPurify IN_PLACE Sanitization Bypass via Attached Shadow Root Inside <template>.content",
+      "published": "2026-06-15T20:01:45Z",
+      "modified": "2026-09-10T03:50:50.441575092Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-rp9w-3fw7-7cwq",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v2wj-7wpq-c8vv",
+      "aliases": [
+        "CVE-2026-0540"
+      ],
+      "summary": "DOMPurify contains a Cross-site Scripting vulnerability",
+      "published": "2026-03-03T18:31:33Z",
+      "modified": "2026-09-10T03:50:41.055616171Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-0540",
+        "https://github.com/cure53/DOMPurify/commit/302b51de22535cc90235472c52e3401bedd46f80",
+        "https://github.com/cure53/DOMPurify/commit/fca0a938b4261ddc9c0293a289935a9029c049f5",
+        "https://fluidattacks.com/advisories/daft",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.3.2",
+        "https://www.vulncheck.com/advisories/dompurify-xss-via-missing-rawtext-elements-in-safe-for-xml"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.1.3"
+                },
+                {
+                  "fixed": "3.3.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "2.5.3"
+                },
+                {
+                  "fixed": "2.5.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v8jm-5vwx-cfxm",
+      "aliases": [
+        "CVE-2025-15599"
+      ],
+      "summary": "DOMPurify contains a Cross-site Scripting vulnerability",
+      "published": "2026-03-03T18:31:33Z",
+      "modified": "2026-09-10T03:50:41.219995330Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-15599",
+        "https://github.com/cure53/DOMPurify/commit/c861f5a83fb8d90800f1680f855fee551161ac2b",
+        "https://github.com/cure53/DOMPurify",
+        "https://www.vulncheck.com/advisories/dompurify-xss-via-textarea-rawtext-bypass-in-safe-for-xml",
+        "https://www.vulncheck.com/advisories/dompurify-xss-via-textarea-rawtext-bypass-in-safeforxml"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.1.3"
+                },
+                {
+                  "fixed": "3.2.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "2.5.3"
+                },
+                {
+                  "last_affected": "2.5.8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v9jr-rg53-9pgp",
+      "aliases": [
+        "CVE-2026-41238"
+      ],
+      "summary": "DOMPurify: Prototype Pollution to XSS Bypass via CUSTOM_ELEMENT_HANDLING Fallback",
+      "published": "2026-04-22T17:31:32Z",
+      "modified": "2026-09-10T03:51:03.414330043Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-v9jr-rg53-9pgp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41238",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.4.0"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.0.1"
+                },
+                {
+                  "fixed": "3.4.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vhxf-7vqr-mrjg",
+      "aliases": [
+        "CVE-2025-26791"
+      ],
+      "summary": "DOMPurify allows Cross-site Scripting (XSS)",
+      "published": "2025-02-14T09:31:22Z",
+      "modified": "2026-09-10T03:50:06.152680854Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "databaseSeverity": "MODERATE",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-26791",
+        "https://github.com/cure53/DOMPurify/commit/d18ffcb554e0001748865da03ac75dd7829f0f02",
+        "https://ensy.zip/posts/dompurify-323-bypass",
+        "https://github.com/cure53/DOMPurify",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.2.4",
+        "https://nsysean.github.io/posts/dompurify-323-bypass"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vxr8-fq34-vvx9",
+      "aliases": [
+        "CVE-2026-65899"
+      ],
+      "summary": "DOMPurify: Trusted Types policy survives `clearConfig()` and can poison later `RETURN_TRUSTED_TYPE` output",
+      "published": "2026-06-15T20:12:53Z",
+      "modified": "2026-09-10T03:50:12.262708400Z",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-vxr8-fq34-vvx9",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.4.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x4vx-rjvf-j5p4",
+      "aliases": [
+        "CVE-2026-65901"
+      ],
+      "summary": "DOMPurify: `IN_PLACE` mode trusts attacker-controlled `nodeName` on live non-form nodes, allowing script retention and XSS via attacker-supplied DOM objects",
+      "published": "2026-06-15T20:00:02Z",
+      "modified": "2026-09-10T03:50:51.192721006Z",
+      "withdrawn": null,
+      "severity": [],
+      "databaseSeverity": "LOW",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-x4vx-rjvf-j5p4",
+        "https://github.com/cure53/DOMPurify"
+      ],
+      "affected": [
+        {
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "3.4.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

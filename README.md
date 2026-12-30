@@ -1,6 +1,6 @@
 # Web Technology & Security Inspector
 
-[![Version](https://img.shields.io/badge/version-1.8.6-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.8.7-blue.svg)](package.json)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-success.svg)](public/manifest.json)
 [![Browser](https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-brightgreen.svg)](#インストール方法-chrome--edge)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](tsconfig.json)
@@ -16,7 +16,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 - [Web Technology \& Security Inspector](#web-technology--security-inspector)
   - [目次](#目次)
   - [主な特徴・原則](#主な特徴原則)
-  - [機能一覧 (v1.8.6)](#機能一覧-v186)
+  - [機能一覧 (v1.8.7)](#機能一覧-v187)
   - [対応技術スタック \& 診断カバレッジ (Coverage)](#対応技術スタック--診断カバレッジ-coverage)
   - [システムアーキテクチャ](#システムアーキテクチャ)
     - [診断・通信シーケンス](#診断通信シーケンス)
@@ -40,7 +40,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 
 ---
 
-## 機能一覧 (v1.8.6)
+## 機能一覧 (v1.8.7)
 
 | 機能ID | 項目 | 概要 |
 |---|---|---|
@@ -77,7 +77,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 
 ## 対応技術スタック & 診断カバレッジ (Coverage)
 
-本拡張機能が検出・診断に対応している全 84 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
+本拡張機能が検出・診断に対応している全 94 技術の一覧です（`npm run spec:generate` により `src/detection/rules/*.json` および `data/advisories/catalog.json` から自動生成）。  
 ※「バージョン特定」はシグナル定義に `versionRegex` を持つ技術、またはページ実行時（MAIN world）からバージョンを取得できる技術のみ `✅` としています。  
 ※「EOL判定」「既知脆弱性 (CVE)」が `✅` の技術は、外部送信を行わず拡張機能内蔵のオフライン脆弱性データベース（`advisory-db.json`）と完全ローカルで照合されます。
 
@@ -117,7 +117,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 |  | Movable Type (`movable-type`) | ✅ | - | - | dom (form[action*='mt-search.cgi']), meta (generator), script (src), link (href) |
 |  | baserCMS (`basercms`) | - | - | - | meta (generator), cookie (BASERCMS) |
 |  | a-blog cms (`a-blog-cms`) | - | - | - | meta (generator), link (href), script (src) |
-|  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href) |
+|  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href), cookie (_shopify_essential) |
 |  | カラーミーショップ (`colorme-shop`) | - | - | - | script (src), link (href), cookie (colorme_) |
 |  | MakeShop (`makeshop`) | - | - | - | script (src), link (href), cookie (_mssvti), cookie (tempid) |
 |  | futureshop (`futureshop`) | - | - | - | script (src), cookie (__fs_u_t), cookie (cma-shopkey) |
@@ -125,7 +125,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 |  | STORES (`stores`) | - | - | - | script (src), link (href), cookie (shop_sid) |
 |  | Wix (`wix`) | - | - | - | meta (generator), header (x-wix-request-id), script (src) |
 | **フロントエンドFW / UI** | **React** (`react`) | ✅ | ✅ | ✅ | dom ([data-reactroot], [data-reactid], __reactContainer$), script (src) |
-|  | Next.js (`nextjs`) | - | - | - | dom (script#__NEXT_DATA__), script (src), link (href), header (x-powered-by) |
+|  | **Next.js** (`nextjs`) | ✅ | - | ✅ | dom (script#__NEXT_DATA__), script (src), link (href), header (x-powered-by), 実行時バージョン取得 (MAIN world) |
 |  | **Vue.js** (`vue`) | ✅ | ✅ | ✅ | dom ([data-v-], [data-v-app], __vue_app__), script (src), dom (#__nuxt), 実行時バージョン取得 (MAIN world) |
 |  | Nuxt (`nuxtjs`) | - | - | - | dom (#__nuxt, script#__NUXT_DATA__), script (src), link (href) |
 |  | **Angular** (`angular`) | ✅ | ✅ | ✅ | dom ([ng-version]), dom ([_nghost-], [_ngcontent-], [ng-server-context]) |
@@ -136,18 +136,28 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 |  | Tailwind CSS (`tailwind`) | - | - | - | css (class), script (src) |
 |  | Alpine.js (`alpine`) | - | - | - | dom ([x-data], [x-init], [x-bind]), script (src) |
 |  | htmx (`htmx`) | - | - | - | dom ([hx-get], [hx-post], [hx-target], [hx-swap]), script (src) |
-|  | DataTables (`datatables`) | - | - | - | dom (table.dataTable, .dataTables_wrapper), script (src), link (href) |
-|  | Chart.js (`chartjs`) | - | - | - | script (src) |
-|  | Axios (`axios`) | - | - | - | script (src) |
+|  | **DataTables** (`datatables`) | ✅ | - | ✅ | dom (table.dataTable, .dataTables_wrapper), script (src), link (href), 実行時バージョン取得 (MAIN world) |
+|  | **Chart.js** (`chartjs`) | ✅ | - | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **Axios** (`axios`) | ✅ | - | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
 |  | D3.js (`d3`) | - | - | - | script (src) |
-|  | TinyMCE (`tinymce`) | - | - | - | dom (.tox-tinymce, .mce-tinymce), script (src) |
-|  | CKEditor (`ckeditor`) | - | - | - | dom (.ck-editor, .cke), script (src) |
+|  | **TinyMCE** (`tinymce`) | ✅ | - | ✅ | dom (.tox-tinymce, .mce-tinymce), script (src), 実行時バージョン取得 (MAIN world) |
+|  | CKEditor (`ckeditor`) | - | - | - | script (src) |
+|  | **CKEditor 4** (`ckeditor4`) | ✅ | - | ✅ | script (src), dom (.cke), 実行時バージョン取得 (MAIN world) |
+|  | CKEditor 5 (`ckeditor5`) | - | - | - | dom (.ck-editor), script (src) |
 |  | Font Awesome (`fontawesome`) | - | - | - | link (href), script (src), dom (i[class*='fa-'], [class*='fas '], [class*='fab ']) |
 |  | Material UI (`material-ui`) | - | - | - | dom ([class*='MuiButton-'], [class*='MuiBox-'], [class*='MuiTypography-']) |
 |  | Astro (`astro`) | ✅ | - | - | dom ([data-astro-cid-], astro-island), meta (generator) |
 |  | SvelteKit (`sveltekit`) | - | - | - | dom (script[data-sveltekit-], div#svelte, link[rel='modulepreload'][href*='_app/immutable/']) |
 |  | **Lodash** (`lodash`) | ✅ | ✅ | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
 |  | **Moment.js** (`moment`) | ✅ | ✅ | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **jQuery UI** (`jquery-ui`) | ✅ | - | ✅ | script (src), link (href), 実行時バージョン取得 (MAIN world) |
+|  | jQuery Migrate (`jquery-migrate`) | ✅ | - | - | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **jQuery Validation** (`jquery-validation`) | ✅ | - | ✅ | script (src) |
+|  | **Handlebars** (`handlebars`) | ✅ | - | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **DOMPurify** (`dompurify`) | ✅ | - | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **Underscore.js** (`underscore`) | ✅ | - | ✅ | script (src), 実行時バージョン取得 (MAIN world) |
+|  | **Select2** (`select2`) | ✅ | - | ✅ | script (src), link (href) |
+|  | **Swiper** (`swiper`) | ✅ | - | ✅ | script (src), link (href) |
 | **クラウド・外部サービス** | Vercel (`vercel`) | - | - | - | header (server), header (x-vercel-id), header (x-vercel-cache) |
 |  | Netlify (`netlify`) | - | - | - | header (server), header (x-nf-request-id) |
 |  | Firebase Hosting (`firebase-hosting`) | - | - | - | header (x-firebase-hosting) |
@@ -381,6 +391,14 @@ npm run package
 - テーマは名前と推定した版を表示するだけで、照合しません。WordPress 本体は今までどおり NVD などのデータで照合します。
 - 内訳の各件に Wordfence の記録へのリンクを表示し、Defiant の著作権表示（CVE があれば MITRE の著作権表示も）を表示します。出典・著作権表示・許諾文の全文は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
 - CSV の書き出しには記録へのリンクの列だけを入れ、著作権表示と許諾文は入れません。CSV を共有するときは、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にある Defiant と MITRE の著作権表示と許諾文を添えてください。
+
+### JS ライブラリの版の取得と照合（v1.8.7）
+
+- 照合する製品: Next.js、Axios、TinyMCE、CKEditor 4、DataTables、Chart.js、jQuery UI、jQuery Validation、Handlebars、DOMPurify、Underscore.js、Select2、Swiper（製品ごとの対応は上のカバレッジ表を参照してください）。CKEditor 5 と jQuery Migrate は検出と版の表示だけで、照合しません。
+- 版の取得と「版不明」の扱い: ページの実行時の変数（`jQuery.ui.version` など、版の文字列だけ）と、配布元の決まった形の URL（`/ajax/libs/<名前>/<版>/`、`<名前>@<版>` など）から版を取ります。版が取れないときは「版不明」と表示し、照合しません。
+- Axios の扱い: Axios は該当があっても要確認（Needs Review）とし、指摘の重大度は low にします（axios の脆弱性には Node.js で動くときだけ影響するものが多く含まれるためです）。内訳の各記録の重大度と CVSS は元のまま示します。
+- CVSS の値が無い記録の表示: 値が無い記録は GitHub の重大度だけで「CVSS なし（重大度 高）」のように示します。CVSS の点数は作りません（推測で埋めず、「CVSS null」や「CVSS 0」のような仮の数値も出しません）。
+- ローカル完結・断定の回避: 照合は同梱したデータでブラウザの中だけで行い、調べた内容を外部へ送信しません（また、環境や利用状況に依存するため「安全」「該当なし」といった断定的な表現は使いません）。
 
 ---
 

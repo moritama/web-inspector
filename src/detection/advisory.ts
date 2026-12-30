@@ -26,6 +26,11 @@ import {
 } from '../security/version-matcher';
 import rawAdvisoryDb from './advisory-db.json';
 import {
+  AdvisoryProductPolicy,
+  getAdvisoryProductPolicyByKey,
+} from './advisory-product-policy';
+export type { AdvisoryProductPolicy };
+import {
   formatAdvisoryRecommendation,
   getEffectiveFixStatus,
   resolveRecommendedVersion,
@@ -47,7 +52,7 @@ export interface LibraryVersionAdvisory {
   ghsa?: string;
   aliases?: string[];
   severity?: 'critical' | 'high' | 'medium' | 'low' | 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
-  cvssScore?: number;
+  cvssScore?: number | null;
   title: string;
   fixedVersion?: string | null;
   fixStatus?: AdvisoryFixStatus;
@@ -302,6 +307,23 @@ function findLibraryEntry(
     }
   }
   return { targetKey: null, targetEntry: null };
+}
+
+/**
+ * 技術名に対応する製品固有の照合ポリシーを返す (v1.8.7 T04)
+ */
+export function getAdvisoryProductPolicy(
+  technology: string,
+  dbOverride?: Partial<AdvisoryDatabase>
+): AdvisoryProductPolicy | null {
+  const effectiveOverride = dbOverride ?? testAdvisoryDbOverride ?? undefined;
+  const activeDb: AdvisoryDatabase = {
+    ...advisoryDb,
+    ...effectiveOverride,
+    libraries: effectiveOverride?.libraries ?? advisoryDb.libraries,
+  };
+  const { targetKey } = findLibraryEntry(technology, activeDb);
+  return getAdvisoryProductPolicyByKey(targetKey);
 }
 
 /**
@@ -718,9 +740,16 @@ export function matchOfflineAdvisories(
     }
 
     // 4. 脆弱性 (CVE / GHSA) 突合
+    const policy = getAdvisoryProductPolicyByKey(targetKey);
+    // CKEditor 4 等、末尾の正式版印を除いて比較すべき製品だけ比較用文字列を作る (H7 / §5.2)
+    const compareVersion =
+      policy?.detectedVersionSuffix && version.endsWith(policy.detectedVersionSuffix)
+        ? version.slice(0, -policy.detectedVersionSuffix.length)
+        : version;
+
     const matchedAdvisories: SecurityAdvisory[] = [];
     for (const adv of targetEntry.versions) {
-      if (satisfiesVersionRange(version, adv.range)) {
+      if (satisfiesVersionRange(compareVersion, adv.range)) {
         const rawSev = (adv.severity || '').toLowerCase();
         let normalizedSeverity: 'critical' | 'high' | 'medium' | 'low' = 'medium';
         if (
@@ -737,13 +766,10 @@ export function matchOfflineAdvisories(
           else if (adv.cvssScore > 0) normalizedSeverity = 'low';
         }
 
-        let defaultCvss = 5.0;
-        if (normalizedSeverity === 'critical') defaultCvss = 9.8;
-        else if (normalizedSeverity === 'high') defaultCvss = 7.5;
-        else if (normalizedSeverity === 'medium') defaultCvss = 6.0;
-        else if (normalizedSeverity === 'low') defaultCvss = 3.5;
-
-        const actualCvss = typeof adv.cvssScore === 'number' ? adv.cvssScore : defaultCvss;
+        const actualCvss =
+          typeof adv.cvssScore === 'number' && Number.isFinite(adv.cvssScore)
+            ? adv.cvssScore
+            : null;
         const fixStatus = getEffectiveFixStatus(adv);
         const kev = Boolean(adv.kev);
         const kevDateAdded = adv.kevDateAdded ?? null;
@@ -795,25 +821,29 @@ export function matchOfflineAdvisories(
     // KEV → 重大度 → CVSS の順にソート (SPEC-03)
     const sortedAdvisories = sortAdvisoriesByPriority(matchedAdvisories);
 
-    // 最大CVSSスコア計算
-    const maxCvss =
-      sortedAdvisories.length > 0
-        ? Math.max(...sortedAdvisories.map((a) => a.cvssScore || 5.0))
-        : null;
+    // 最大CVSSスコア計算（点数のある記録だけを対象とし、1 件も無ければ null）
+    const numericScores = sortedAdvisories
+      .map((a) => a.cvssScore)
+      .filter((s): s is number => typeof s === 'number' && Number.isFinite(s));
+    const maxCvss = numericScores.length > 0 ? Math.max(...numericScores) : null;
 
     // 照合ステータス決定 (Matched / No Match)
-    const offlineMatchStatus: OfflineMatchStatus =
-      sortedAdvisories.length > 0 ? 'Matched' : 'No Match';
-    const matchStatus: AdvisoryMatchStatus =
-      sortedAdvisories.length > 0 ? 'Potentially Affected' : 'Not Affected';
+    const hasMatches = sortedAdvisories.length > 0;
+    const offlineMatchStatus: OfflineMatchStatus = hasMatches ? 'Matched' : 'No Match';
+    const matchStatus: AdvisoryMatchStatus = hasMatches
+      ? policy?.needsReviewOnMatch
+        ? 'Needs Review'
+        : 'Potentially Affected'
+      : 'Not Affected';
 
     // 5. EOL・サポート状況突合
     const eolInfo = matchEolPolicy(targetKey || technology, version, targetEntry.eol);
 
-    const statusLabel =
-      sortedAdvisories.length > 0
-        ? `既知脆弱性あり (${sortedAdvisories.length}件)`
-        : `収録 DB 上は該当なし（収録 ${coverageInfo.count} 件・取得元: ${coverageInfo.sources.join(' / ')}・dataVersion: ${coverageInfo.dataVersion}）`;
+    const statusLabel = hasMatches
+      ? policy?.needsReviewOnMatch
+        ? `要確認 ${sortedAdvisories.length} 件（収録 ${coverageInfo.count} 件・取得元: ${coverageInfo.sources.join(' / ')}・dataVersion: ${coverageInfo.dataVersion}）`
+        : `既知脆弱性あり (${sortedAdvisories.length}件)`
+      : `収録 DB 上は該当なし（収録 ${coverageInfo.count} 件・取得元: ${coverageInfo.sources.join(' / ')}・dataVersion: ${coverageInfo.dataVersion}）`;
 
     return {
       technology,

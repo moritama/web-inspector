@@ -4,6 +4,7 @@
  */
 
 import {
+  formatAdvisoryCvssLabel,
   formatAdvisoryRecommendation,
   resolveTechAdvisoryDisplayInfo,
   sortAdvisoriesByPriority,
@@ -274,6 +275,12 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
     const fixStatusHtml = adv.fixStatus
       ? `<span class="badge badge-fix-status" style="margin-left:8px;">${escapeHtml(formatFixStatus(adv.fixStatus))}</span>`
       : '';
+    const cvssBadgeHtml =
+      typeof adv.cvssScore === 'number' && Number.isFinite(adv.cvssScore)
+        ? adv.cvssScore > 0
+          ? `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`
+          : ''
+        : `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`;
     return `
           <div class="${cardClass}">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -281,7 +288,7 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
               <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
                 ${kevBadge}
                 <span class="badge ${sevClass}">${sevText}</span>
-                ${adv.cvssScore ? `<span class="badge ${sevClass}">CVSS ${escapeHtml(adv.cvssScore)}</span>` : ''}
+                ${cvssBadgeHtml}
               </div>
             </div>
             <div style="font-weight:600;margin-top:2px;">${escapeHtml(adv.title)}</div>
@@ -330,9 +337,15 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
         `
         : '';
 
+    const isNeedsReviewMatch = tech.advisoryMatchStatus === 'Needs Review';
+    const headingColor = isNeedsReviewMatch ? 'var(--warning-color)' : 'var(--danger-color)';
+    const headingTitle = isNeedsReviewMatch
+      ? `脆弱性照合結果（${escapeHtml(displayInfo.statusLabel)}）`
+      : `該当する既知脆弱性 (${tech.advisories.length} 件)`;
+
     cveHtml = `
       <div>
-        <div class="detail-section-title" style="color:var(--danger-color);">該当する既知脆弱性 (${tech.advisories.length} 件) ${staleNotice}</div>
+        <div class="detail-section-title" style="color:${headingColor};">${headingTitle} ${staleNotice}</div>
         <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">照合ステータス: <strong>${escapeHtml(statusLabel)}</strong>（収録 ${displayInfo.count} 件・取得元: ${escapeHtml(displayInfo.sourcesText)}・dataVersion: ${escapeHtml(displayInfo.dataVersion)}）</div>
         <div style="font-size:11px;color:var(--accent-color);margin-bottom:6px;">推奨対応: ${escapeHtml(recommendationText)}</div>
         ${topAdvisories.map((adv) => renderAdvisoryItemHtml(adv, 'advisory-card')).join('')}
@@ -681,7 +694,12 @@ export function renderTechRowHtml(tech: DetectedTechnology): string {
   if (tech.advisories && tech.advisories.length > 0) {
     const hasKev = tech.advisories.some((a) => a.kev === true);
     const kevBadge = hasKev ? '<span class="badge badge-kev">悪用確認済み（CISA KEV）</span>' : '';
-    cveBadgeHtml = `${kevBadge}<span class="badge badge-cve">CVE ${tech.maxCvss ? `CVSS ${tech.maxCvss}` : `${tech.advisories.length}件`}</span>`;
+    // 要確認の製品（axios）は、一覧でも詳細と同じ「要確認 n 件」にする (v1.8.7 H8)
+    const matchBadge =
+      tech.advisoryMatchStatus === 'Needs Review'
+        ? `<span class="badge badge-medium">要確認 ${tech.advisories.length} 件</span>`
+        : `<span class="badge badge-cve">CVE ${tech.maxCvss ? `CVSS ${tech.maxCvss}` : `${tech.advisories.length}件`}</span>`;
+    cveBadgeHtml = `${kevBadge}${matchBadge}`;
   }
 
   // 不一致バッジ

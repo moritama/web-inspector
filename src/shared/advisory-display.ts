@@ -87,7 +87,10 @@ export function resolveTechAdvisoryDisplayInfo(
 
   let statusLabel: string;
   if (advList.length > 0) {
-    statusLabel = `既知脆弱性あり (${advList.length}件)`;
+    statusLabel =
+      tech.advisoryMatchStatus === 'Needs Review'
+        ? `要確認 ${advList.length} 件`
+        : `既知脆弱性あり (${advList.length}件)`;
   } else if (isDistro) {
     const upNote =
       typeof upstreamAdvisoriesCount === 'number'
@@ -303,6 +306,7 @@ export function formatAdvisoryRecommendation(
 
 /**
  * 脆弱性一覧を表示優先順位（KEV → 重大度 → CVSS降順）でソートする (v1.7.0 T04 / SPEC-03)
+ * 同じ重大度では数値のスコアを持つ記録を先（降順）、スコアなし（null・undefined）の記録を後に並べる。
  */
 export function sortAdvisoriesByPriority<
   T extends {
@@ -330,12 +334,40 @@ export function sortAdvisoriesByPriority<
     const rDiff = rankOf(a.severity) - rankOf(b.severity);
     if (rDiff !== 0) return rDiff;
 
-    const scoreA = typeof a.cvssScore === 'number' ? a.cvssScore : 0;
-    const scoreB = typeof b.cvssScore === 'number' ? b.cvssScore : 0;
-    if (scoreB !== scoreA) return scoreB - scoreA;
+    const aHasScore = typeof a.cvssScore === 'number' && Number.isFinite(a.cvssScore);
+    const bHasScore = typeof b.cvssScore === 'number' && Number.isFinite(b.cvssScore);
+    if (aHasScore && bHasScore) {
+      if (b.cvssScore! !== a.cvssScore!) return b.cvssScore! - a.cvssScore!;
+    } else if (aHasScore !== bHasScore) {
+      return aHasScore ? -1 : 1;
+    }
 
     const idA = a.id || a.cve || '';
     const idB = b.id || b.cve || '';
     return idB.localeCompare(idA);
   });
+}
+
+const ADVISORY_SEVERITY_LABELS: Record<string, string> = {
+  critical: '緊急',
+  high: '高',
+  medium: '中',
+  low: '低',
+};
+
+/**
+ * 脆弱性記録 1 件の CVSS ラベル文字列を生成する (v1.8.7 T01)
+ * - 数値の cvssScore がある場合: `CVSS ${score}`
+ * - 無い場合（null / undefined）: `CVSS なし（重大度 ${label}）`
+ */
+export function formatAdvisoryCvssLabel(adv: {
+  cvssScore?: number | null;
+  severity?: string;
+}): string {
+  if (typeof adv.cvssScore === 'number' && Number.isFinite(adv.cvssScore)) {
+    return `CVSS ${adv.cvssScore}`;
+  }
+  const sevKey = String(adv.severity || '').toLowerCase();
+  const label = ADVISORY_SEVERITY_LABELS[sevKey] ?? '不明';
+  return `CVSS なし（重大度 ${label}）`;
 }

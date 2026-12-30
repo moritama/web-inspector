@@ -1584,6 +1584,126 @@ export async function runSmokeTest() {
     await wpPopupPage.close();
     console.log('  ✓ WordPress プラグイン照合 (/wp-plugins) 450px 表示検証合格 (詳細モーダル・記録リンク・横はみ出しなし・SEC-WP-PLUGIN-CVE 1件 low)');
 
+    // -------------------------------------------------------------
+    // 検証 15: /js-libraries のポップアップで、要確認と注記がはみ出さない (v1.8.7 T04)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [15] JS ライブラリ照合 (/js-libraries) ポップアップ表示検証 (v1.8.7 T04) を検証中...');
+    await page.goto('http://localhost:3000/js-libraries', { waitUntil: 'networkidle' });
+    const jsLibsTabId = await serviceWorker.evaluate(async () => {
+      const tabs = await chrome.tabs.query({ url: '*://localhost/*' });
+      return tabs.length > 0 ? tabs[0].id : null;
+    });
+
+    const jsLibsPopupPage = await context.newPage();
+    await jsLibsPopupPage.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'networkidle' });
+    await jsLibsPopupPage.evaluate((tId) => {
+      const origSendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
+      chrome.runtime.sendMessage = function (message, ...args) {
+        if (message && message.type === 'INSPECT_CURRENT_TAB' && message.tabId === undefined) {
+          message.tabId = tId;
+        }
+        return origSendMessage(message, ...args);
+      };
+    }, jsLibsTabId);
+
+    await jsLibsPopupPage.click('#rescanBtn');
+    await jsLibsPopupPage.waitForSelector('#techsList .item-row', { timeout: 10000 });
+
+    const jsLibsTechEval = await jsLibsPopupPage.evaluate(() => {
+      const techsList = document.getElementById('techsList');
+      if (!techsList) {
+        return { ok: false, error: '#techsList が見つかりません' };
+      }
+      if (techsList.scrollWidth > techsList.clientWidth + 1) {
+        return { ok: false, error: `#techsList が横にはみ出しています (scrollWidth: ${techsList.scrollWidth}, clientWidth: ${techsList.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+
+      const rows = Array.from(document.querySelectorAll('#techsList .item-row'));
+      const findRow = (name) => rows.find((r) => (r.querySelector('.item-name')?.textContent || '').trim() === name);
+
+      const axiosRow = findRow('Axios');
+      if (!axiosRow) {
+        return { ok: false, error: '技術一覧に Axios の行が見つかりません' };
+      }
+      const jquiRow = findRow('jQuery UI');
+      if (!jquiRow) {
+        return { ok: false, error: '技術一覧に jQuery UI の行が見つかりません' };
+      }
+
+      // Axios の詳細モーダルを確認
+      axiosRow.click();
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) {
+        return { ok: false, error: '#modalBody が見つかりません' };
+      }
+      if (!(modalBody.textContent || '').includes('要確認')) {
+        return { ok: false, error: 'Axios の詳細モーダルに「要確認」が見つかりません' };
+      }
+      if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+        return { ok: false, error: `Axios 詳細モーダルで #modalBody が横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `Axios 詳細モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+      document.getElementById('closeModalBtn')?.click();
+
+      // jQuery UI の詳細モーダルを確認
+      jquiRow.click();
+      if (!/(CVE|GHSA)-/.test(modalBody.textContent || '')) {
+        return { ok: false, error: 'jQuery UI の詳細モーダルに既知の脆弱性 ID (CVE / GHSA) が見つかりません' };
+      }
+      document.getElementById('closeModalBtn')?.click();
+
+      return { ok: true };
+    });
+
+    if (!jsLibsTechEval.ok) {
+      await jsLibsPopupPage.close();
+      throw new Error(`[JS ライブラリ照合技術一覧検証エラー] ${jsLibsTechEval.error}`);
+    }
+
+    await jsLibsPopupPage.click('[data-tab="securityTab"]');
+    await jsLibsPopupPage.waitForSelector('#securityList .item-row', { timeout: 10000 });
+
+    const jsLibsSecEval = await jsLibsPopupPage.evaluate(() => {
+      const rows = Array.from(document.querySelectorAll('#securityList .item-row'));
+      const axiosCheckRow = rows.find((r) => {
+        const nameText = r.querySelector('.item-name')?.textContent || '';
+        return nameText.includes('Axios') && nameText.includes('既知脆弱性');
+      });
+      if (!axiosCheckRow) {
+        return { ok: false, error: 'セキュリティ一覧に Axios の既知脆弱性の指摘が見つかりません' };
+      }
+      const lowBadge = axiosCheckRow.querySelector('.badge.sev-low');
+      if (!lowBadge || (lowBadge.textContent || '').trim() !== '注意') {
+        return { ok: false, error: 'Axios の指摘のバッジが low（「注意」）ではありません' };
+      }
+
+      axiosCheckRow.click();
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) {
+        return { ok: false, error: '指摘詳細の #modalBody が見つかりません' };
+      }
+      if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+        return { ok: false, error: `Axios 指摘モーダルで #modalBody が横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `Axios 指摘モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+      return { ok: true };
+    });
+
+    if (!jsLibsSecEval.ok) {
+      await jsLibsPopupPage.close();
+      throw new Error(`[JS ライブラリ照合セキュリティ一覧検証エラー] ${jsLibsSecEval.error}`);
+    }
+
+    await jsLibsPopupPage.close();
+    console.log('  ✓ JS ライブラリ照合 (/js-libraries) ポップアップ表示検証合格 (要確認・low バッジ・jQuery UI 内訳・横はみ出しなし)');
+
     console.log('[e2e-smoke] ✅ 包括的スモークE2Eテスト完全合格！全検証（肯定/否定/エッジケース/CVE文言assert/エクスポート保存/Canary保護）が実機で確認されました。');
   } finally {
     if (context) {

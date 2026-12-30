@@ -28,14 +28,25 @@ function runSerializedHistoryMutation<T>(operation: () => Promise<T>): Promise<T
 }
 
 /**
- * 文字列中に含まれる http(s) URL からクエリとフラグメントを除去する (IMPL-07)
+ * 文字列中に含まれる http(s) URL からクエリとフラグメントを除去する (IMPL-07, v1.8.7 T05)
+ * - URL で始まる文字列は最初の空白文字の前までを URL として扱い、後ろの注記（例: 「 (v版)」）を残す
  */
 function maskUrlsInText(text: string | undefined): string {
   if (!text) return '';
-  if (/^https?:\/\//i.test(text.trim())) {
-    return stripUrlQueryAndFragment(text.trim());
+  const replaceInlineUrls = (s: string): string =>
+    s.replace(/https?:\/\/[^\s"'<>)+]+/gi, (match) => stripUrlQueryAndFragment(match));
+
+  const trimmed = text.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    const wsIdx = trimmed.search(/\s/);
+    if (wsIdx === -1) {
+      return stripUrlQueryAndFragment(trimmed);
+    }
+    const firstUrl = trimmed.slice(0, wsIdx);
+    const rest = trimmed.slice(wsIdx);
+    return `${stripUrlQueryAndFragment(firstUrl)}${replaceInlineUrls(rest)}`;
   }
-  return text.replace(/https?:\/\/[^\s"'<>)+]+/gi, (match) => stripUrlQueryAndFragment(match));
+  return replaceInlineUrls(text);
 }
 
 function sanitizeEvidenceItem(ev: Evidence): Evidence {

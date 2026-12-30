@@ -1704,6 +1704,63 @@ export async function runSmokeTest() {
     await jsLibsPopupPage.close();
     console.log('  ✓ JS ライブラリ照合 (/js-libraries) ポップアップ表示検証合格 (要確認・low バッジ・jQuery UI 内訳・横はみ出しなし)');
 
+    // -------------------------------------------------------------
+    // 検証 16: WordPress テーマの style.css キャッシュ読み取り (/wp-themes・/wp-themes-nostore)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [16] WordPress テーマの style.css 読み取り (/wp-themes, /wp-themes-nostore) を検証中...');
+    const readStyleRequestCount = async () => {
+      const res = await fetch('http://localhost:3000/__wp-themes/style-requests');
+      if (!res.ok) {
+        throw new Error(`/__wp-themes/style-requests の取得に失敗しました: ${res.status}`);
+      }
+      const data = await res.json();
+      return data.count;
+    };
+
+    await page.goto('http://localhost:3000/wp-themes', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const wpThemeCountBefore = await readStyleRequestCount();
+    const wpThemesReport = await inspectCurrentTabAgain();
+    const wpThemeCountAfter = await readStyleRequestCount();
+    if (wpThemeCountAfter !== wpThemeCountBefore) {
+      throw new Error(
+        `/wp-themes: 調査の間に style.css への通信が増えました (調査前: ${wpThemeCountBefore}, 調査後: ${wpThemeCountAfter})`
+      );
+    }
+
+    const wpTechThemes = wpThemesReport?.technologies?.find((t) => t.technology === 'WordPress');
+    const astraTheme = wpTechThemes?.wpThemes?.find((th) => th.name.toLowerCase() === 'astra');
+    const childTheme = wpTechThemes?.wpThemes?.find((th) => th.name.toLowerCase() === 'wpi-child-theme');
+    if (!astraTheme || astraTheme.version !== '4.0.0' || astraTheme.versionSource !== 'style-css') {
+      throw new Error(`/wp-themes: astra が 4.0.0 (style-css) ではありません (実際: ${JSON.stringify(astraTheme)})`);
+    }
+    if (!childTheme || childTheme.version !== '1.2.0' || childTheme.parentTheme !== 'astra') {
+      throw new Error(
+        `/wp-themes: wpi-child-theme が 1.2.0 / 親 astra ではありません (実際: ${JSON.stringify(childTheme)})`
+      );
+    }
+    if (JSON.stringify(wpThemesReport).includes('WPI-THEME-STYLE-BODY-MARKER')) {
+      throw new Error('/wp-themes: レポートの JSON に style.css 本文の目印が含まれています');
+    }
+
+    await page.goto('http://localhost:3000/wp-themes-nostore', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const wpNoStoreCountBefore = await readStyleRequestCount();
+    const wpNoStoreReport = await inspectCurrentTabAgain();
+    const wpNoStoreCountAfter = await readStyleRequestCount();
+    if (wpNoStoreCountAfter !== wpNoStoreCountBefore) {
+      throw new Error(
+        `/wp-themes-nostore: 調査の間に style.css への通信が増えました (調査前: ${wpNoStoreCountBefore}, 調査後: ${wpNoStoreCountAfter})`
+      );
+    }
+
+    const wpTechNoStore = wpNoStoreReport?.technologies?.find((t) => t.technology === 'WordPress');
+    const astraNoStore = wpTechNoStore?.wpThemes?.find((th) => th.name.toLowerCase() === 'astra');
+    if (!astraNoStore || astraNoStore.versionStatus !== 'unknown' || astraNoStore.version) {
+      throw new Error(`/wp-themes-nostore: astra が版不明ではありません (実際: ${JSON.stringify(astraNoStore)})`);
+    }
+    console.log('  ✓ WordPress テーマの style.css キャッシュ読み取り (/wp-themes, /wp-themes-nostore) 合格 (追加通信 0 回・親子解決・no-store 版不明)');
+
     console.log('[e2e-smoke] ✅ 包括的スモークE2Eテスト完全合格！全検証（肯定/否定/エッジケース/CVE文言assert/エクスポート保存/Canary保護）が実機で確認されました。');
   } finally {
     if (context) {

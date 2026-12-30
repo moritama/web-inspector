@@ -365,6 +365,10 @@ export interface WpExtensionInfo {
   versionStatus?: 'estimated' | 'unknown';
   /** 版不明で 2 種類以上残ったときの候補（見つかった順に最大 5） */
   versionCandidates?: string[];
+  /** 版の取得元（テーマ用）。'style-css' は style.css ヘッダー、'asset-ver' は ?ver= 推定 */
+  versionSource?: 'style-css' | 'asset-ver';
+  /** 子テーマの場合の親テーマスラッグ */
+  parentTheme?: string;
   /** 同梱プラグイン脆弱性データとの照合結果（v1.8.6 T03。保存済みの履歴は持たない） */
   assessment?: WpPluginAssessment;
 }

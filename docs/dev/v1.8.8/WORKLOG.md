@@ -40,3 +40,14 @@
 - テストレビューへの対応（工程 3）: 採用 2 件・却下 0 件
   - C58 の静的検査を、コードの形 `cache: 'only-if-cached'` のあるファイルのうち 1 つ以上に指定がそろっていればよい形にした（コメントだけのファイル・読み取りを別のファイルに分ける構成を落とさない）
   - 偽のページの文脈に `performance` を足した（`performance.now()` で時間を測る実装も動く）
+
+## T01 実装  (2026-12-31 00:58)
+- 変更ファイル: src/shared/types.ts, src/detection/wordpress-theme.ts, src/background/service-worker.ts, src/content/content-script.ts, test-server/server.mjs, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - `src/detection/wordpress-theme.ts` を新設し、`parseThemeStyleHeader`・`resolveWordPressThemes`・対象 URL 選択 (`selectThemeStyleUrls`)・スラッグ抽出 (`extractThemeSlugFromStyleUrl`) を実装した。`resolveWordPressThemes` では規則 4 の判定を書き換え前のスナップショット値で行い、規則 4 適用時は `version`・`versionCandidates`・`versionSource` のプロパティを削除して未設定にそろえた
+  - `fetchThemeStyleHeaders` を `src/background/service-worker.ts` に実装して export し、`chrome.scripting.executeScript`（ISOLATED world）内で完結する関数から `cache: 'only-if-cached'`・`mode: 'same-origin'`・`credentials: 'same-origin'`・`accept: text/css,*/*;q=0.1` の 1 回限りの fetch を行い、ストリームで先頭 8,192 バイトまで読み取って残りをキャンセルするようにした。1 URL あたり 1 秒・全体 2 秒のタイムアウトを `AbortController` で管理し、本文の生文字列はヘッダー解析後すぐに破棄して保持・出力しない
+  - `executeInspection` では WordPress の `wpThemes` が 1 件以上ある場合に対象 URL を選んで読み取り、`fetchThemeStyleHeaders` を渡さない場合や対象 URL が無い場合でも `resolveWordPressThemes` を通して規則 2〜5 が効くようにした
+  - `test-server/server.mjs` に `/wp-themes`・`/wp-themes-nostore`・両ページの style.css エンドポイント・リクエスト数記録 `/__wp-themes/style-requests` を追加し、`scripts/test-e2e-smoke.mjs` に調査前後で通信数が増えないことの検証（検証 16）を追加した
+  - 実行確認: `./node_modules/.bin/tsc --noEmit` がエラー 0 で通過した（Vitest 全件実行と E2E はスクリプト・人が実行）
+- 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T01.md`）の「外部の事実」の表にある値のみを使用（`get_file_data`・`WP_Theme`・`get_body_class`・Fetch 仕様の `only-if-cached` — いずれも 2026-12-31 確認）
+- 未解決: なし

@@ -58,6 +58,13 @@ import {
   getAdvisoryProductPolicy,
 } from '../detection/advisory';
 import { assessWordPressPlugins, isWordPressPluginData } from '../detection/wordpress-advisory';
+import {
+  extractThemeSlugFromStyleUrl,
+  parseThemeStyleHeader,
+  resolveWordPressThemes,
+  selectThemeStyleUrls,
+  ThemeStyleHeader,
+} from '../detection/wordpress-theme';
 import { createWordPressPluginDataLoader } from '../detection/wordpress-data-loader';
 
 const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.7';
@@ -802,6 +809,133 @@ export async function fetchRuntimeVersions(tabId: number): Promise<{
 }
 
 /**
+ * ページ内で読み込み済みのテーマ style.css をブラウザのキャッシュのみから先頭 8 KiB だけ読み取り、
+ * Version / Template ヘッダーのみを返す (v1.8.8 T01 / H1・H2)
+ */
+export async function fetchThemeStyleHeaders(
+  tabId: number,
+  urls: string[]
+): Promise<ThemeStyleHeader[]> {
+  if (!Array.isArray(urls) || urls.length === 0) {
+    return [];
+  }
+
+  try {
+    if (typeof chrome === 'undefined' || !chrome.scripting?.executeScript) {
+      return [];
+    }
+
+    const results = await chrome.scripting.executeScript({
+      target: { tabId },
+      world: 'ISOLATED',
+      func: async (targetUrls: string[]): Promise<Array<string | null>> => {
+        const HEAD_LIMIT_BYTES = 8192;
+        const PER_URL_TIMEOUT_MS = 1000;
+        const TOTAL_TIMEOUT_MS = 2000;
+        const startedAt = Date.now();
+
+        const readOne = async (targetUrl: string): Promise<string | null> => {
+          const remaining = TOTAL_TIMEOUT_MS - (Date.now() - startedAt);
+          if (remaining <= 0) {
+            return null;
+          }
+          const timeoutMs = Math.min(PER_URL_TIMEOUT_MS, remaining);
+          const controller = new AbortController();
+          const timer = setTimeout(() => {
+            try {
+              controller.abort();
+            } catch {
+              // 中断失敗は無視
+            }
+          }, timeoutMs);
+
+          try {
+            const res = await fetch(targetUrl, {
+              cache: 'only-if-cached',
+              mode: 'same-origin',
+              credentials: 'same-origin',
+              headers: {
+                accept: 'text/css,*/*;q=0.1',
+              },
+              signal: controller.signal,
+            });
+            if (!res || !res.ok || !res.body) {
+              return null;
+            }
+            const reader = res.body.getReader();
+            const chunks: Uint8Array[] = [];
+            let totalBytes = 0;
+            try {
+              while (totalBytes < HEAD_LIMIT_BYTES) {
+                const { done, value } = await reader.read();
+                if (done || !value) {
+                  break;
+                }
+                const remain = HEAD_LIMIT_BYTES - totalBytes;
+                if (value.byteLength >= remain) {
+                  chunks.push(value.subarray(0, remain));
+                  totalBytes += remain;
+                  break;
+                }
+                chunks.push(value);
+                totalBytes += value.byteLength;
+              }
+            } finally {
+              try {
+                await reader.cancel();
+              } catch {
+                // ストリームキャンセル失敗は無視
+              }
+            }
+
+            const combined = new Uint8Array(totalBytes);
+            let offset = 0;
+            for (const c of chunks) {
+              combined.set(c, offset);
+              offset += c.byteLength;
+            }
+            return new TextDecoder('utf-8', { fatal: false }).decode(combined);
+          } catch {
+            return null;
+          } finally {
+            clearTimeout(timer);
+          }
+        };
+
+        return Promise.all(targetUrls.map((u) => readOne(u)));
+      },
+      args: [urls],
+    });
+
+    if (!Array.isArray(results) || results.length === 0) {
+      return [];
+    }
+    const rawTexts = results[0]?.result;
+    if (!Array.isArray(rawTexts)) {
+      return [];
+    }
+
+    const headers: ThemeStyleHeader[] = [];
+    const count = Math.min(urls.length, rawTexts.length);
+    for (let i = 0; i < count; i++) {
+      const text = rawTexts[i];
+      if (typeof text !== 'string') {
+        continue;
+      }
+      const slug = extractThemeSlugFromStyleUrl(urls[i]);
+      if (!slug) {
+        continue;
+      }
+      const { version, template } = parseThemeStyleHeader(text);
+      headers.push({ slug, version, template });
+    }
+    return headers;
+  } catch {
+    return [];
+  }
+}
+
+/**
  * 調査処理の依存関係インターフェース (テスト容易性とモック注入用)
  */
 export interface InspectionDependencies {
@@ -816,6 +950,8 @@ export interface InspectionDependencies {
   hasWebRequestPermission?: boolean;
   /** WordPress プラグインの脆弱性データの読み込み（渡さなければ照合しない） */
   loadWordPressPluginData?: () => Promise<unknown>;
+  /** WordPress テーマの style.css をキャッシュだけから読む（渡さなければ読まない） */
+  fetchThemeStyleHeaders?: (tabId: number, urls: string[]) => Promise<ThemeStyleHeader[]>;
 }
 
 /**
@@ -960,6 +1096,38 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     network: networkSignals,
     runtimeVersions: validatedVersions,
   });
+
+  // 4.0.5 WordPress テーマの style.css キャッシュ読み取りと版・親子関係の解決（H1〜H4）
+  const wpThemeTechs = technologies.filter(
+    (t) => t.technology === 'WordPress' && Array.isArray(t.wpThemes) && t.wpThemes.length > 0
+  );
+  if (wpThemeTechs.length > 0) {
+    const targetStyleUrls = selectThemeStyleUrls(domSignals.linkUrls || [], url);
+    let styleHeaders: ThemeStyleHeader[] = [];
+    if (targetStyleUrls.length > 0 && deps.fetchThemeStyleHeaders) {
+      try {
+        const rawHeaders = await deps.fetchThemeStyleHeaders(currentTabId, targetStyleUrls);
+        if (Array.isArray(rawHeaders)) {
+          styleHeaders = rawHeaders.filter(
+            (h): h is ThemeStyleHeader =>
+              Boolean(h) &&
+              typeof h === 'object' &&
+              typeof h.slug === 'string' &&
+              (h.version === null || typeof h.version === 'string') &&
+              (h.template === null || typeof h.template === 'string')
+          );
+        }
+      } catch {
+        styleHeaders = [];
+      }
+    }
+    const bodyClasses = (domSignals.htmlSnippets || []).flatMap((snippet) =>
+      typeof snippet === 'string' ? snippet.trim().split(/\s+/).filter(Boolean) : []
+    );
+    for (const t of wpThemeTechs) {
+      t.wpThemes = resolveWordPressThemes(t.wpThemes ?? [], { styleHeaders, bodyClasses });
+    }
+  }
 
   // 4.1 WordPress のプラグインと同梱データの照合（v1.8.6 T03 / H8・H10・H11。結果は要確認。本体の advisories には足さない）
   if (deps.loadWordPressPluginData) {
@@ -1499,6 +1667,7 @@ async function runInspection(tabId?: number): Promise<InspectionReport> {
     },
     hasWebRequestPermission: typeof chrome !== 'undefined' && Boolean(chrome.webRequest),
     loadWordPressPluginData: loadBundledWordPressPluginData,
+    fetchThemeStyleHeaders,
   });
 }
 

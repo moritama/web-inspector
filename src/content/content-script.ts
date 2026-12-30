@@ -246,6 +246,7 @@ function inspectCssAssets(baseUri?: string): InspectedCssAsset[] {
     // ※ブラウザのCSSOM仕様上、sheet.cssRules にはCSSコメントが保持されず、
     // 受動的調査（追加リクエストなし）では外部CSS内のコメントを読み取れないため、
     // URLパス・ファイル名・クエリパラメータからのみバージョンを抽出する (DOC-06)。
+    // （例外: WordPress テーマの style.css は service worker の側でキャッシュから先頭だけ読む）
 
     if (detectedLib || /bootstrap|tailwind|bulma/i.test(href)) {
       assets.push({

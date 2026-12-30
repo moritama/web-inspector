@@ -395,10 +395,10 @@ describe('Markdown Report Generation (Rev.2.1 IMP-12)', () => {
       expect(roadmapSection).toContain('**継続的改善 (LOW):**');
 
       // 各行が要確認の指摘名と recommendation の 1 文目になっていること
+      // （今回の版の T05 / H9:既知の脆弱性の指摘（SEC-CVE-）だけは推奨対応を全文で出す。ほかの指摘は 1 文目のまま）
       expect(roadmapSection).toContain(
-        '- **jQuery 既知脆弱性 (CVE-2020-11023)**: 修正済みバージョン（v3.5.0 以上）への速やかなアップデートを推奨します。'
+        '- **jQuery 既知脆弱性 (CVE-2020-11023)**: 修正済みバージョン（v3.5.0 以上）への速やかなアップデートを推奨します。なお、追加の検証も行ってください。'
       );
-      expect(roadmapSection).not.toContain('なお、追加の検証も行ってください。');
       expect(roadmapSection).toContain(
         '- **X-Content-Type-Options**: Webサーバーで「X-Content-Type-Options: nosniff」を付与してください。'
       );

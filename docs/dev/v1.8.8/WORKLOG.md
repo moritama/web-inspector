@@ -181,3 +181,22 @@
   - 実行確認: `./node_modules/.bin/tsc --noEmit` および `node --check scripts/test-e2e-smoke.mjs` がエラー 0 で通過した（Vitest 全件実行および E2E はスクリプト・人が実行）
 - 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T04.md`）の「外部の事実」の表にある値のみを使用（Wordfence の記録 URL プレフィックス `https://www.wordfence.com/threat-intel/vulnerabilities/id/` — 版 1.8.6 T04 で https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/ にて確認済み、著作権表示の形 — 指示書 §7.1 および T02 2026-12-30 確認、同梱 `themes.json` の `astra` 4.0.0 収録 — 2026-12-31 確認）
 - 未解決: ビルド・E2E の実機確認は人の実行待ち
+
+## T05 設計  (2026-12-31 08:36)
+- 担当: 設計とテストの担当
+- 変更ファイル: `docs/dev/v1.8.8/design/T05.md`（新）、`tests/finding-display-improvements.test.ts`（新）、`tests/fixtures/cve-finding-baseline.json`（新。T05 の設計の時点の実装で記録した `SEC-CVE-` の指摘 8 件）、`tests/fixtures/display-outputs/cve-mixed.popup.html`（保存済みの出力を変えた）、`tests/display-output-golden.test.ts`（冒頭の変更の記録だけ）、`tests/markdown.test.ts`（E3 の期待値を変えた）
+- 判断したこと:
+  - 指摘名は、かっこの中の ID が 1〜3 件なら今と同じ、4 件以上なら「(ID1, ID2, ID3 ほか n 件)」。かっこと区切りは今の半角のまま（指示書の「かっこと区切りは今の書き方」）。並べ替えない（今の照合の順の先頭 3 件）
+  - 名前のほか（findingId・observed・description・recommendation など）は、設計の時点の実装で記録した値と `toEqual` で比べる（記録は合成のページ `https://findings.example.test/` と合成の DB）
+  - 許容・除外の照合（`matchFindingException`）は、旧形式（v1.6.6 以前）の ID を名前から作って照合している。名前を短くすると旧形式の許容が外れるので、照合には短くする前の名前を渡すことにした（K3 の趣旨。安全側）。旧形式の許容が当たり続けるテストを足した
+  - §13 は checkId が `SEC-CVE-` で始まる指摘だけ全文（改行は空白にして 1 行）。`SEC-EOL-`・`SEC-WP-PLUGIN-CVE`・ヘッダーは 1 文目のまま
+  - 注記は Markdown が DB を引かずに出せるよう、service worker が該当のある技術に注記の項目（任意）を付け、Markdown の §6 の表の後に製品ごとに 1 回出す方針にした（テストは項目名に頼らず、調査の全体から確かめる）
+  - ポップアップの題名と要約は、前後の空白を除いた完全一致で同じとみなす（大文字と小文字は区別）。出さないときは要約の行を改行ごと除く形に決め、HTML の形を設計メモに空白まで書いた
+- 期待値を変えた既存テスト（全件）:
+  - `tests/fixtures/display-outputs/cve-mixed.popup.html`（`tests/display-output-golden.test.ts` の保存済みの出力）: 題名と要約が同じ 21 枚のカードから要約の行を除いた（26 − 5 = 21。要約が違う 5 枚とほかの出力は変えていない）。理由: H9「題名と要約が同じなら 1 回だけ出す」。今の出力から題名と同じ要約の行を除いたものと一字一句同じことを、一時的なテストで確かめた（確かめた後に消した）
+  - `tests/markdown.test.ts` の E3: `SEC-CVE-JQUERY` の §13 の行を、1 文目だけから全文に変えた。ヘッダーの行が 1 文目だけである期待は変えていない。理由: H9「§13 で既知の脆弱性の推奨対応を途中で切らない」
+- 外部の事実: なし（注記の文は `src/detection/advisory-product-policy.ts` の今の値）
+- 確かめたこと: `tests/finding-display-improvements.test.ts` の 53 件のうち 18 件が機能の無いことで失敗し、35 件（前提・陰性・記録と同じ値・許容・全件の表示・保存済みのレポート）が通る。期待値を変えた既存テスト 3 件（golden の popup.html 2 件・markdown の E3 1 件）も実装の前は失敗する。影響を探した既存テスト（report-lint・js-library-advisory-matching・service-worker・security・ui-escaping・legacy-advisory・advisory-unscored-display・exceptions・test-hygiene）は通る。`npx tsc --noEmit` はエラー 0
+- 未解決:
+  - 履歴の差分（`src/storage/diff.ts`）は指摘を名前で比べるので、版 1.8.8 より前のレポートと比べると、4 件以上の指摘が「新しい問題」と「解消」に 1 回だけ出ることがある。T05 で変えてよい場所に無いので変えない（人の判断）
+  - 幅 450px のはみ出しの実測は E2E（設計メモの「実装の方針」7。人が実行）

@@ -23,6 +23,7 @@ export const SIZE_LIMITS = {
   dist: 3 * 1024 * 1024,            // 3 MiB
   distro: 800 * 1024,               // 800 KiB (v1.8.1 T05 / H8)
   wordpressPlugins: 8 * 1024 * 1024, // 8 MiB (v1.8.6 T02 / H6)
+  wordpressThemes: 1 * 1024 * 1024,  // 1 MiB (v1.8.8 T02 / H5)
 };
 
 /** 警告しきい値の比率 (80%) */
@@ -168,11 +169,11 @@ export function measureDirBytes(dir) {
 
 /**
  * DB および dist ディレクトリのサイズを検証する。
- * @param {{ advisoryDbPath?: string, distDir?: string, wordpressDataPath?: string }} [options]
+ * @param {{ advisoryDbPath?: string, distDir?: string, wordpressDataPath?: string, wordpressThemesPath?: string }} [options]
  * @returns {{
  *   ok: boolean,
  *   results: Array<{
- *     target: 'advisoryDb' | 'dist' | 'distro' | 'wordpressPlugins',
+ *     target: 'advisoryDb' | 'dist' | 'distro' | 'wordpressPlugins' | 'wordpressThemes',
  *     path: string,
  *     bytes: number | null,
  *     fileBytes?: number | null,
@@ -189,11 +190,15 @@ export function checkSizes(options = {}) {
     ? path.resolve(options.distDir)
     : path.join(REPO_ROOT, 'dist');
   const distWpPath = path.join(distDir, 'data', 'wordpress-plugins.json');
+  const distWpThemesPath = path.join(distDir, 'data', 'wordpress-themes.json');
   const wordpressDataPath = options.wordpressDataPath
     ? path.resolve(options.wordpressDataPath)
     : distWpPath;
+  const wordpressThemesPath = options.wordpressThemesPath
+    ? path.resolve(options.wordpressThemesPath)
+    : distWpThemesPath;
 
-  /** @type {Array<{ target: 'advisoryDb' | 'dist' | 'distro' | 'wordpressPlugins', path: string, bytes: number | null, fileBytes?: number | null, limit: number, level: 'ok' | 'warn' | 'fail' }>} */
+  /** @type {Array<{ target: 'advisoryDb' | 'dist' | 'distro' | 'wordpressPlugins' | 'wordpressThemes', path: string, bytes: number | null, fileBytes?: number | null, limit: number, level: 'ok' | 'warn' | 'fail' }>} */
   const results = [];
 
   // 1. 同梱 DB のサイズ検査
@@ -245,11 +250,14 @@ export function checkSizes(options = {}) {
     });
   }
 
-  // 2. dist ディレクトリのサイズ検査（dist 内の data/wordpress-plugins.json は別枠で判定するため除く）
+  // 2. dist ディレクトリのサイズ検査（dist 内の data/wordpress-plugins.json と data/wordpress-themes.json は別枠で判定するため除く）
   if (fs.existsSync(distDir) && fs.statSync(distDir).isDirectory()) {
     let bytes = measureDirBytes(distDir);
     if (fs.existsSync(distWpPath) && fs.statSync(distWpPath).isFile()) {
       bytes -= fs.statSync(distWpPath).size;
+    }
+    if (fs.existsSync(distWpThemesPath) && fs.statSync(distWpThemesPath).isFile()) {
+      bytes -= fs.statSync(distWpThemesPath).size;
     }
     const level = classifySize(bytes, SIZE_LIMITS.dist);
     results.push({
@@ -281,6 +289,18 @@ export function checkSizes(options = {}) {
     });
   }
 
+  // 4. WordPress テーマ脆弱性データのサイズ検査（T02 では存在する場合のみ判定）
+  if (fs.existsSync(wordpressThemesPath) && fs.statSync(wordpressThemesPath).isFile()) {
+    const wpThemeBytes = fs.statSync(wordpressThemesPath).size;
+    results.push({
+      target: 'wordpressThemes',
+      path: wordpressThemesPath,
+      bytes: wpThemeBytes,
+      limit: SIZE_LIMITS.wordpressThemes,
+      level: classifySize(wpThemeBytes, SIZE_LIMITS.wordpressThemes),
+    });
+  }
+
   const ok = results.every((r) => r.level !== 'fail');
   return { ok, results };
 }
@@ -288,7 +308,7 @@ export function checkSizes(options = {}) {
 /**
  * CLI コマンドライン引数をパースする
  * @param {string[]} args
- * @returns {{ advisoryDbPath?: string, distDir?: string, baseDbPath?: string, mdPath?: string, wordpressDataPath?: string }}
+ * @returns {{ advisoryDbPath?: string, distDir?: string, baseDbPath?: string, mdPath?: string, wordpressDataPath?: string, wordpressThemesPath?: string }}
  */
 function parseArgs(args) {
   const options = {};
@@ -303,6 +323,8 @@ function parseArgs(args) {
       options.mdPath = path.resolve(args[++i]);
     } else if (args[i] === '--wp' && i + 1 < args.length) {
       options.wordpressDataPath = path.resolve(args[++i]);
+    } else if (args[i] === '--wp-themes' && i + 1 < args.length) {
+      options.wordpressThemesPath = path.resolve(args[++i]);
     }
   }
   return options;
@@ -351,6 +373,9 @@ function main() {
 
   if (!report.results.some((r) => r.target === 'wordpressPlugins')) {
     console.log('[wordpressPlugins] WordPress 用のデータがありません（大きさの判定はしません）');
+  }
+  if (!report.results.some((r) => r.target === 'wordpressThemes')) {
+    console.log('[wordpressThemes] WordPress テーマ用のデータがありません（大きさの判定はしません）');
   }
 
   if (options.mdPath) {

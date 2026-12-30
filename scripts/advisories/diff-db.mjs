@@ -26,7 +26,13 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { diffWordPressData, mergeClassification, renderWordPressDiffMarkdown } from './diff-wordpress.mjs';
+import {
+  diffWordPressData,
+  diffWordPressThemeData,
+  mergeClassification,
+  renderWordPressDiffMarkdown,
+  renderWordPressThemeDiffMarkdown,
+} from './diff-wordpress.mjs';
 import { PATHS } from './lib/util.mjs';
 
 function indexDb(db) {
@@ -194,24 +200,48 @@ function main() {
     args['wp-base'] !== undefined ||
     args['wp-head'] !== undefined ||
     args['wp-fetch-failed'] !== undefined;
+  const hasWpThemeArgs =
+    args['wp-theme-base'] !== undefined ||
+    args['wp-theme-head'] !== undefined;
 
   let classification = d.classification;
-  let md = renderMarkdown(d);
-  let jsonOut = d;
+  const fetchFailed = args['wp-fetch-failed'] === 'true';
+  let wpDiff = null;
+  let wpThemeDiff = null;
 
   if (hasWpArgs) {
     const wpBase = readOptionalWp(args['wp-base']);
     const wpHead = readOptionalWp(args['wp-head']);
-    const fetchFailed = args['wp-fetch-failed'] === 'true';
-    const wpDiff = diffWordPressData(wpBase.data, wpHead.data, {
+    wpDiff = diffWordPressData(wpBase.data, wpHead.data, {
       baseBytes: wpBase.bytes,
       headBytes: wpHead.bytes,
       fetchFailed,
     });
-    classification = mergeClassification(d.classification, wpDiff.classification);
-    md = `${renderMarkdown({ ...d, classification })}\n${renderWordPressDiffMarkdown(wpDiff)}`;
-    jsonOut = { ...d, classification, wordpress: wpDiff };
+    classification = mergeClassification(classification, wpDiff.classification);
   }
+
+  if (hasWpThemeArgs) {
+    const wpThemeBase = readOptionalWp(args['wp-theme-base']);
+    const wpThemeHead = readOptionalWp(args['wp-theme-head']);
+    wpThemeDiff = diffWordPressThemeData(wpThemeBase.data, wpThemeHead.data, {
+      baseBytes: wpThemeBase.bytes,
+      headBytes: wpThemeHead.bytes,
+      fetchFailed,
+    });
+    classification = mergeClassification(classification, wpThemeDiff.classification);
+  }
+
+  const mdSections = [renderMarkdown({ ...d, classification })];
+  if (wpDiff) mdSections.push(renderWordPressDiffMarkdown(wpDiff));
+  if (wpThemeDiff) mdSections.push(renderWordPressThemeDiffMarkdown(wpThemeDiff));
+  const md = mdSections.join('\n');
+
+  const jsonOut = {
+    ...d,
+    classification,
+    ...(wpDiff ? { wordpress: wpDiff } : {}),
+    ...(wpThemeDiff ? { wordpressThemes: wpThemeDiff } : {}),
+  };
 
   if (args.md) fs.writeFileSync(args.md, md, 'utf-8');
   if (args.json) fs.writeFileSync(args.json, `${JSON.stringify(jsonOut, null, 2)}\n`, 'utf-8');

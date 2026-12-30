@@ -75,3 +75,16 @@
   - advisory-db-update.yml の diff-db の引数のテストを、バックスラッシュの折り返しをつないだ論理行で見る形にした（1 行に収める決まりは仕様に無い）
   - テーマのデータが無いときのビルドで、警告が 1 件以上出ることを確かめるようにした
   - 確かめたこと: `npx tsc --noEmit` はエラー 0。テーマの 3 ファイルの失敗は 91 件（機能が無いことによる）。`tests/wordpress-plugins-ci.test.ts` と `tests/test-hygiene.test.ts` はすべて合格
+
+## T02 実装  (2026-12-31 01:28)
+- 変更ファイル: scripts/advisories/wordpress-plugins.mjs, scripts/advisories/diff-wordpress.mjs, scripts/advisories/diff-db.mjs, scripts/ci/check-size.mjs, scripts/ci/check-db-chunks.mjs, scripts/ci/check-data-sources.mjs, vite.config.ts, .github/workflows/advisory-db-update.yml, src/shared/data-sources.ts, THIRD_PARTY_NOTICES.md
+- 判断したこと:
+  - `scripts/advisories/wordpress-plugins.mjs` でプラグインとテーマの生成・検証・直列化を共通化し、`buildWordPressThemeData`・`checkWordPressThemeDataText`・`serializeWordPressThemeData`・`DEFAULT_THEMES_OUTPUT` を追加した。H8 の並べ替え（`*` 先頭、数値部分の数としての比較、範囲は `from` → `to` → `JSON.stringify` の昇順）は生成時に重複排除後へ適用し、`--check` では既存 `plugins.json` 互換のため範囲・修正版の並び順検査を行わない設計とした
+  - `--themes-output` を追加し、`--output` のみ指定時はテーマを読み書きしない。両方扱う場合は生成・検証・80% チェックを両方完了してから一時ファイル経由で原子的に書き込み、失敗時は両ファイルを一切変更せずロールバック・一時ファイル削除を行う。失敗時の終了コードはプラグインの前回ファイル有無のみで判定する（2 または 1）
+  - `scripts/advisories/diff-wordpress.mjs` に `diffWordPressThemeData`・`renderWordPressThemeDiffMarkdown` を追加し、`diff-db.mjs` に `--wp-theme-base`・`--wp-theme-head` を追加（`--json` に `wordpressThemes` を出力。テーマ指定のみ時はプラグイン差分を計算しない）
+  - `scripts/ci/check-size.mjs` に `wordpressThemes`（上限 1 MiB、80% 警告）を追加して `dist` から除外、`scripts/ci/check-db-chunks.mjs` で `themes` 由来の印抽出と混入検知を追加、`scripts/ci/check-data-sources.mjs` に `wordpressThemesData` および `--wordpress-themes-data` 照合を追加。T02 時点の未存在時はそれぞれスキップ・警告で継続するよう分岐を明示した
+  - `vite.config.ts` に `WORDPRESS_THEMES_DATA`（既定 `data/advisories/wordpress/themes.json`）から `dist/data/wordpress-themes.json` を出力するプラグインを追加し、未存在時は `this.warn` で継続するようにした
+  - `.github/workflows/advisory-db-update.yml` の差分ステップで `origin/main` の `themes.json` を取得して `diff-db.mjs` へ渡すようにした。`src/shared/data-sources.ts` と `THIRD_PARTY_NOTICES.md` の Wordfence 項目にテーマの記述を追加した
+  - 実行確認: `./node_modules/.bin/tsc --noEmit` がエラー 0 で通過した（Vitest 全件実行および実データ生成はスクリプト側で実行）
+- 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T02.md`）の「外部の事実」の表にある値のみを使用（Wordfence Intelligence API v3 — 2026-12-31 確認、および 2026-12-30 の人の確認による `type: "theme"` と `copyrights` の形）
+- 未解決: なし

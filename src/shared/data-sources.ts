@@ -181,9 +181,9 @@ export const WORDPRESS_DATA_SOURCES: readonly WordPressDataSource[] = [
     copyright: WORDPRESS_DATA_NOTICE.defiant.notice,
     licenseText: WORDPRESS_DATA_NOTICE.defiant.license,
     termsUrl: WORDPRESS_DATA_NOTICE.defiant.licenseUrl,
-    contents: 'WordPress のプラグインの脆弱性の記録の ID・CVE・CVSS・影響する版の範囲・修正版（data/wordpress-plugins.json）',
+    contents: 'WordPress のプラグイン・テーマの脆弱性の記録の ID・CVE・CVSS・影響する版の範囲・修正版（data/wordpress-plugins.json、data/wordpress-themes.json）',
     modification:
-      'Wordfence Intelligence の脆弱性データフィードから、プラグインの記録だけを選び、記録の ID・CVE・CVSS・影響する版の範囲・修正版を抜き出して加工しています。記録の文章（題名・説明など）は使っていません。加工した内容は Defiant が提供したものではなく、Defiant による承認・推奨を受けたものでもありません',
+      'Wordfence Intelligence の脆弱性データフィードから、プラグインとテーマの記録だけを選び、記録の ID・CVE・CVSS・影響する版の範囲・修正版を抜き出して加工しています。記録の文章（題名・説明など）は使っていません。加工した内容は Defiant が提供したものではなく、Defiant による承認・推奨を受けたものでもありません',
   },
   {
     id: 'mitre',

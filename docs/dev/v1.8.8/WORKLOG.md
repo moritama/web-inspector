@@ -128,3 +128,8 @@
   - サンドボックス制約により `npx tsc --noEmit` は終了コード 255 で実行不可、全テスト（`npm test`）およびビルドは夜間スクリプト実行となるため、差分の静的な目視確認を実施した
 - 外部の事実: 新しく頼る外部の事実は無し（設計メモ `docs/dev/v1.8.8/design/T03.md` のとおり、T02 のデータ形式・v1.8.6 の照合規則およびローダー仕様に基づく）
 - 未解決: サンドボックス内での型検査・Vitest 実行は未実施（後続スクリプトの実行待ち）。表示・指摘 `SEC-WP-THEME-CVE`・書き出し・履歴縮小は T04 で対応
+
+## T04 停止（夜間スクリプトによる自動記録）  (2026-12-31 02:31)
+- 理由: 設計の後に、設計で変えていない既存のテストが落ちる（L1）: 設計で変えていない既存のテストが落ちている: tests/release-docs-privacy-notices.test.ts — tests/release-docs-privacy-notices.test.ts > T05: リンク検査 > scripts/check-links.mjs（npm run test:links）が成功すること — AssertionError: [check-links] ドキュメント内の相対リンクを検証中... tests/test-server-wp-themes-display.test.ts > T04 test-server /wp-themes: 要確認の内訳と「親テーマ」 > ポップアップの詳細・ダッシュボード・Markdown に、要確認 1 件（style.css の版と照合）と記録へのリンクが出る — AssertionError: ポップアップの詳細: expected '基本情報確信度スコア:100(HIGH)代表バージョン:6.8.1[取得元…' to match /要確認1件（style\.cssの版[0-9.]+と照合）/ tests/test-server-wp-themes-display.test.ts > T04 test-server /wp-themes: 要確認の内訳と「親テーマ」 > ポップアップの詳細・ダッシュボード・Markdown に、子テーマの「（親テーマ: astra）」と、テーマの収録なしの文が出る — AssertionError: ポップアップの詳細: expected '基本情報確信度スコア:100(HIGH)代表バージョン:6.8.1[取得元…' to contain '（親テーマ:astra）' tests/test-server-wp-themes-display.test.ts > T04 test-server /wp-themes: 要確認の内訳と「親テーマ」 > SEC-WP-THEME-CVE が 1 件（low）、SEC-WP-PLUGIN-CVE は無い — AssertionError: expected +0 to be 1 // Object.is equality tests/wp-theme-display.test.ts > 共有の表示の関数: formatWpThemeAssessmentSummary（§5.2。プラグインと同じ形で「テーマ」） > needs-review（推定した版） の文面 
+- 変更の退避先: git stash の「v1.8.8 T04 stop 20261231-021126」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
+- 人間に判断してほしいこと: 退避した変更の設計メモとテストを読み、壊れる既存テストの扱い（期待値を変えるか、設計を変えるか）を決める。人がテストを直して Phase: design でコミットし、RETRY_STOPPED=1 で再実行

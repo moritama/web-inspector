@@ -51,3 +51,20 @@
   - 実行確認: `./node_modules/.bin/tsc --noEmit` がエラー 0 で通過した（Vitest 全件実行と E2E はスクリプト・人が実行）
 - 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T01.md`）の「外部の事実」の表にある値のみを使用（`get_file_data`・`WP_Theme`・`get_body_class`・Fetch 仕様の `only-if-cached` — いずれも 2026-12-31 確認）
 - 未解決: なし
+
+## T02 設計  (2026-12-31 01:08)
+- 変更ファイル: docs/dev/v1.8.8/design/T02.md, tests/wordpress-themes-data.test.ts, tests/wordpress-themes-diff.test.ts, tests/wordpress-themes-ci.test.ts, tests/helpers/wp-theme-data.ts
+- 判断したこと:
+  - テーマの生成・検証の export は `buildWordPressThemeData`・`checkWordPressThemeDataText`（指示書の固定の名前）。CLI は `--themes-output` を足し、`--output` だけのときはテーマを読み書きしない。既定（出力先の指定なし）は plugins.json と themes.json の両方
+  - 片方の生成・検証・80% の判定に失敗したら、両方とも書かない（終了コードは前回の plugins.json の有無で 2 か 1。themes.json の有無では変えない）
+  - H8 の並べ方: `*` が最初、数字の続きは数として、それ以外は文字コードで比べ、同じなら文字列全体で比べる。範囲は from → to → 範囲の JSON の順。総合チェック C59 の期待（`["*","2.0","10.0"]`・`["2.0","2.11","10.3"]`）と一致
+  - `--check` には範囲・修正版の並び順の検査を入れない（T02 の時点の plugins.json は並べ替える前のため）。themes.json が無ければ警告で合格（T02）
+  - 差分は `diffWordPressThemeData`・`renderWordPressThemeDiffMarkdown` と、diff-db の `--wp-theme-base`・`--wp-theme-head`。前の themes.json が無いときはプラグインと同じく minor。テーマの指定だけのときはプラグインの差を計算しない
+  - check-size はテーマ用 1 MiB（80% で警告）で、dist から除く。check-db-chunks・check-data-sources・ビルドは themes.json（dist の写し）が無ければ T02 では飛ばす（ビルドは警告）
+  - `classify-release.mjs` は変えない（`data/advisories/**` は DB だけとすでに扱う。テストで確認）
+  - 既定の出力先のテストは、`scripts/advisories/` を一時フォルダに写して実行する（リポジトリの data/ に触れない）
+- 外部の事実:
+  - Wordfence Intelligence API v3（production の URL・Bearer 認証・`software[]` の `affected_versions`・`patched_versions` の形）— https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/ （2026-12-31、検索結果の要約で確認。本文の取得は空の応答）
+  - `type` の値 `theme` と copyrights の形は、指示書 §7.1 の人の確認（2026-12-30）に従う
+- 確かめたこと: 新しい 3 つのテストは実装の前に 111 件中 90 件が機能の無いことで失敗し、21 件（今の動きを変えない陰性・前提）が通る。`npx tsc --noEmit` はエラー 0。`tests/test-hygiene.test.ts` と既存の WordPress・CI の関係のテスト（6 ファイル 223 件）は通る。既存テストの期待値は変えていない
+- 未解決: v3 の文書で `type: "theme"` の文字列は確認できていない（文書の例は plugin だけ）。人の確認（§7.1）を根拠にした

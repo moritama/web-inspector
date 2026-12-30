@@ -37,3 +37,6 @@
   - only-if-cached（無ければネットワークエラー、same-origin のときだけ）— https://fetch.spec.whatwg.org/ （2026-12-31）。MDN は 504 と書く — https://developer.mozilla.org/en-US/docs/Web/API/Request/cache （2026-12-31）
 - 確かめたこと: 新しいテストは実装の前に、モジュールと関数が無いことで失敗する（陰性のケースの一部は今でも通る）。作業用の参照の実装（コミットしない）では新しいテストが全件通り、既存の WordPress 関係のテストも通った。`tests/test-hygiene.test.ts` は通る
 - 未解決: `_cleanup_header_comment` の本文は要約での確認（逐語では未確認）。値は get_file_data の参照ページの説明と合う
+- テストレビューへの対応（工程 3）: 採用 2 件・却下 0 件
+  - C58 の静的検査を、コードの形 `cache: 'only-if-cached'` のあるファイルのうち 1 つ以上に指定がそろっていればよい形にした（コメントだけのファイル・読み取りを別のファイルに分ける構成を落とさない）
+  - 偽のページの文脈に `performance` を足した（`performance.now()` で時間を測る実装も動く）

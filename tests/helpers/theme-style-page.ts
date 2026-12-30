@@ -131,6 +131,8 @@ export async function withFakeThemePage<T>(
     structuredClone,
     queueMicrotask,
     console,
+    // ISOLATED world でも使える。経過時間を performance.now() で測る実装も動くようにする
+    performance,
     location: { origin: origin.origin, href: `${origin.origin}/`, protocol: origin.protocol, host: origin.host, hostname: origin.hostname },
   };
   sandbox.window = sandbox;

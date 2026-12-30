@@ -200,3 +200,19 @@
 - 未解決:
   - 履歴の差分（`src/storage/diff.ts`）は指摘を名前で比べるので、版 1.8.8 より前のレポートと比べると、4 件以上の指摘が「新しい問題」と「解消」に 1 回だけ出ることがある。T05 で変えてよい場所に無いので変えない（人の判断）
   - 幅 450px のはみ出しの実測は E2E（設計メモの「実装の方針」7。人が実行）
+
+## T05 実装  (2026-12-31 08:45)
+- 担当: 実装の担当
+- 変更ファイル: `src/shared/types.ts`, `src/shared/advisory-display.ts`, `src/background/service-worker.ts`, `src/export/markdown.ts`, `src/popup/render.ts`, `scripts/test-e2e-smoke.mjs`
+- 判断したこと:
+  - `src/shared/advisory-display.ts` に `formatAdvisoryIdListForName` を追加し、1〜3 件は全件、4 件以上は先頭 3 件＋「ほか n 件」へ整形した
+  - `src/background/service-worker.ts` で `cveName` の作成に `formatAdvisoryIdListForName` を使いつつ、短縮前の名前を `legacyCheckNames`（`Map<SecurityCheckResult, string>`）に保持し、6.1 の `matchFindingException` の `checkContext.name` に渡すことで旧形式（v1.6.6 以前）の許容が外れないようにした。`cveFindingId`・KEV 列挙・`description`・`recommendation` は変更していない
+  - `DetectedTechnology`（`src/shared/types.ts`）に任意の `advisoryFindingNote?: string` を追加し、該当した CVE 指摘の生成時に `productPolicy?.findingNote` があれば付与するようにした。該当が無い場合や保存済みの古いレポートには付かない
+  - `src/export/markdown.ts` の `buildRoadmapSectionBody` で、`checkId` が `SEC-CVE-` で始まる指摘のみ推奨対応の全文（改行は空白置換して 1 行）を出力し、それ以外は従来どおり 1 文目を出力するようにした。また §6 の表の後に `report.technologies` 順で製品ごとの注記（同じ技術名・同じ文は 1 回）を `> [!NOTE]` として出力した
+  - `src/popup/render.ts` の `renderAdvisoryItemHtml` で `String(adv.summary ?? '').trim() !== String(adv.title ?? '').trim()` のときだけ要約の `div` を出力し、同じ場合は改行ごと省いて保存済み出力（`cve-mixed.popup.html`）と一致させた
+  - `scripts/test-e2e-smoke.mjs` の検証 15（`/js-libraries`）に、`#securityList` の横はみ出し確認、既知脆弱性指摘名での 4 件以上並び禁止確認、Axios・jQuery UI 詳細モーダルの `.advisory-card` 内重複 `div` 確認および `#modalBody` の横はみ出し確認を追加した
+  - 実行確認: `./node_modules/.bin/tsc --noEmit` および `node --check scripts/test-e2e-smoke.mjs` がエラー 0 で通過した（Vitest 全件実行と E2E はスクリプト・人が実行）
+- 外部の事実: なし（設計メモ `docs/dev/v1.8.8/design/T05.md` のとおり、`src/detection/advisory-product-policy.ts` の既存の `findingNote` 値のみを使用）
+- 未解決:
+  - 履歴の差分（`src/storage/diff.ts`）は名前比較のため、版 1.8.8 より前のレポートとの差分で 4 件以上の指摘が新規・解消に 1 回出ることがある（T05 の変更許可範囲外のため未変更）
+  - 幅 450px での実ブラウザ E2E 検証は人による実行待ち

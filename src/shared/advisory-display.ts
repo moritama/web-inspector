@@ -371,3 +371,12 @@ export function formatAdvisoryCvssLabel(adv: {
   const label = ADVISORY_SEVERITY_LABELS[sevKey] ?? '不明';
   return `CVSS なし（重大度 ${label}）`;
 }
+
+/**
+ * 既知の脆弱性の指摘名のかっこの中を整形する (v1.8.8 T05)
+ * 1〜3 件は全件をそのまま並べ、4 件以上は先頭 3 件と「ほか n 件」にする。
+ */
+export function formatAdvisoryIdListForName(ids: readonly string[]): string {
+  if (ids.length <= 3) return ids.join(', ');
+  return `${ids.slice(0, 3).join(', ')} ほか ${ids.length - 3} 件`;
+}

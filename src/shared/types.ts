@@ -448,6 +448,8 @@ export interface DetectedTechnology {
   upstreamAdvisoriesCount?: number;
   /** ユーザー向け脆弱性照合ステータス表示ラベル (v1.7.0 T04 / SPEC-03) */
   advisoryStatusLabel?: string;
+  /** 既知の脆弱性に該当したときの、製品ごとの注記（axios・Next.js。advisory-product-policy.ts の findingNote）(v1.8.8 T05) */
+  advisoryFindingNote?: string;
 
   /** 技術の概要 */
   description?: string;

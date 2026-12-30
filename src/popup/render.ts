@@ -262,6 +262,11 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
           ? `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`
           : ''
         : `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`;
+    // 題名と要約が前後の空白を除いて同じなら要約の行を出さない (v1.8.8 T05)
+    const showSummary = String(adv.summary ?? '').trim() !== String(adv.title ?? '').trim();
+    const summaryHtml = showSummary
+      ? `\n            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(adv.summary)}</div>`
+      : '';
     return `
           <div class="${cardClass}">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -272,8 +277,7 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
                 ${cvssBadgeHtml}
               </div>
             </div>
-            <div style="font-weight:600;margin-top:2px;">${escapeHtml(adv.title)}</div>
-            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(adv.summary)}</div>
+            <div style="font-weight:600;margin-top:2px;">${escapeHtml(adv.title)}</div>${summaryHtml}
             <div style="font-size:11px;margin-top:4px;">
               <span>影響範囲: <code>${escapeHtml(adv.affectedRange)}</code></span>
               ${adv.fixedVersion ? `<span style="margin-left:8px;color:var(--success-color);">修正版: <strong>v${escapeHtml(adv.fixedVersion)}</strong></span>` : ''}

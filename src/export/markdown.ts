@@ -310,8 +310,12 @@ function buildRoadmapSectionBody(securityChecks: readonly SecurityCheckResult[])
   return groups
     .map((group, idx) => {
       const lines = group.items.map((c) => {
-        const firstSentence = extractFirstRecommendationSentence(c.recommendation);
-        return `   - **${escapeMarkdownTableCell(c.name)}**: ${escapeMarkdownTableCell(firstSentence)}`;
+        // SEC-CVE- の指摘は推奨対応を全文（改行は空白で 1 行）で出し、それ以外は 1 文目のみとする (v1.8.8 T05)
+        const recommendationText = c.checkId.startsWith('SEC-CVE-')
+          ? (c.recommendation || '').replace(/\r\n|\n|\r/g, ' ').trim() ||
+            '設定および構成の見直しを検討してください。'
+          : extractFirstRecommendationSentence(c.recommendation);
+        return `   - **${escapeMarkdownTableCell(c.name)}**: ${escapeMarkdownTableCell(recommendationText)}`;
       });
       return `${idx + 1}. **${group.title}:**\n${lines.join('\n')}`;
     })
@@ -536,6 +540,22 @@ ${report.securityChecks.length > 0 ? report.securityChecks.map((c) => {
 `);
 
   // 6. EOL・既知脆弱性情報 (IMP-06 / SPEC-13)
+  const advisoryFindingNotes: string[] = [];
+  const seenAdvisoryNoteKeys = new Set<string>();
+  for (const t of report.technologies || []) {
+    if (!t.advisoryFindingNote) continue;
+    const noteKey = `${t.technology}\u0000${t.advisoryFindingNote}`;
+    if (seenAdvisoryNoteKeys.has(noteKey)) continue;
+    seenAdvisoryNoteKeys.add(noteKey);
+    advisoryFindingNotes.push(
+      `> - **${escapeMarkdownTableCell(t.technology)}**: ${escapeMarkdownTableCell(t.advisoryFindingNote)}`
+    );
+  }
+  const advisoryNotesSection =
+    advisoryFindingNotes.length > 0
+      ? `\n\n> [!NOTE]\n> **製品ごとの注記:**\n${advisoryFindingNotes.join('\n')}`
+      : '';
+
   sections.push(`## 6. EOL・既知脆弱性情報 (ライブラリセキュリティ)
 
 > [!IMPORTANT]
@@ -601,7 +621,7 @@ ${expandedTechnologies.length > 0 ? expandedTechnologies.map((t) => {
     : '現状維持';
   const rec = escapeMarkdownTableCell(recRaw);
   return `| **${escapeMarkdownTableCell(t.technology)}** | ${formatMarkdownCodeSpan(t.version || '不明', { inTable: true })} | ${distro} | ${eol} | ${matchStatus} | ${cveList} | ${fixStatusCol} | ${kevCol} | ${rec} |`;
-}).join('\n') : '| なし | - | - | - | - | - | - | - | - |'}
+}).join('\n') : '| なし | - | - | - | - | - | - | - | - |'}${advisoryNotesSection}
 `);
 
   // 7. Cookie属性診断 (IMP-01 / IMP-04)

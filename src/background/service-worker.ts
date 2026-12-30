@@ -26,6 +26,7 @@ import {
   deleteFindingException,
   matchFindingException,
 } from '../storage/exceptions';
+import { formatAdvisoryIdListForName } from '../shared/advisory-display';
 import { formatDistroReleaseWithConfidence } from '../shared/distro-display';
 import { generateFindingIdFromCheck } from '../shared/identity';
 import { summarizeSecurityChecks } from '../shared/security-status';
@@ -1246,6 +1247,8 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
 
   // 6. ライブラリセキュリティ診断項目の生成 (EOL, CVE, バージョン不一致) (v1.7.0 T08 / SPEC-10: インスタンス単位)
   const librarySecurityChecks: SecurityCheckResult[] = [];
+  // 旧形式 (v1.6.6 以前) の許容照合用に、指摘名を短くする前の名前を保持する (v1.8.8 T05)
+  const legacyCheckNames = new Map<SecurityCheckResult, string>();
   let eolCount = 0;
   let vulnerableLibraryCount = 0;
   let mismatchCount = 0;
@@ -1397,10 +1400,21 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
             : `SEC-CVE-${tech.technology.toUpperCase()}-${instVersion || techCveCheckIdx + 1}`;
         techCveCheckIdx++;
 
+        if (productPolicy?.findingNote) {
+          tech.advisoryFindingNote = productPolicy.findingNote;
+        }
+
+        const advisoryIds = instAdvisories.map((a) => a.id);
+        const fullIdsText = advisoryIds.join(', ');
+        const displayIdsText = formatAdvisoryIdListForName(advisoryIds);
+        const legacyCveName =
+          instances.length > 1 && instVersion
+            ? `${tech.technology} (${instVersion}) 既知脆弱性 (${fullIdsText})`
+            : `${tech.technology} 既知脆弱性 (${fullIdsText})`;
         const cveName =
           instances.length > 1 && instVersion
-            ? `${tech.technology} (${instVersion}) 既知脆弱性 (${instAdvisories.map((a) => a.id).join(', ')})`
-            : `${tech.technology} 既知脆弱性 (${instAdvisories.map((a) => a.id).join(', ')})`;
+            ? `${tech.technology} (${instVersion}) 既知脆弱性 (${displayIdsText})`
+            : `${tech.technology} 既知脆弱性 (${displayIdsText})`;
         const cveFindingId = `${generateFindingIdFromCheck(
           cveCheckId,
           url,
@@ -1411,7 +1425,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
           ? `バージョン ${instVersion} に該当する記録 ${instAdvisories.length} 件（要確認。記録の最大の重大度: ${recordSeverity.toUpperCase()}${kevNote}）`
           : `バージョン ${instVersion} に該当する既知脆弱性 ${instAdvisories.length} 件 (重大度: ${severity.toUpperCase()}${kevNote})`;
 
-        librarySecurityChecks.push({
+        const cveCheck: SecurityCheckResult = {
           checkId: cveCheckId,
           category: 'library-security',
           name: cveName,
@@ -1423,7 +1437,9 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
           referenceUrls: topAdvisory.referenceUrls,
           scope: url,
           findingId: cveFindingId,
-        });
+        };
+        legacyCheckNames.set(cveCheck, legacyCveName);
+        librarySecurityChecks.push(cveCheck);
       }
     }
 
@@ -1575,7 +1591,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     }
     const exMatch = matchFindingException(c.findingId, url, exceptions, {
       checkId: c.checkId,
-      name: c.name,
+      name: legacyCheckNames.get(c) ?? c.name,
     });
     c.exceptionStatus = exMatch.status;
     if (exMatch.exception) {

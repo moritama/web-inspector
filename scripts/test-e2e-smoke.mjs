@@ -1633,6 +1633,29 @@ export async function runSmokeTest() {
         return { ok: false, error: '技術一覧に jQuery UI の行が見つかりません' };
       }
 
+      const checkModalCardsAndOverflow = (label) => {
+        if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+          return `${label} 詳細モーダルで #modalBody が横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})`;
+        }
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+          return `${label} 詳細モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})`;
+        }
+        // 各 .advisory-card 内で、前後の空白を除いて同じ文を持つ div が 2 つ以上ないことを確かめる (v1.8.8 T05)
+        for (const card of Array.from(modalBody.querySelectorAll('.advisory-card'))) {
+          const seenTexts = new Set();
+          for (const div of Array.from(card.querySelectorAll('div'))) {
+            if (div.querySelector('div')) continue;
+            const text = (div.textContent || '').trim();
+            if (!text) continue;
+            if (seenTexts.has(text)) {
+              return `${label} 詳細モーダルの .advisory-card 内に同じ文の div が重複しています: ${text}`;
+            }
+            seenTexts.add(text);
+          }
+        }
+        return null;
+      };
+
       // Axios の詳細モーダルを確認
       axiosRow.click();
       const modalBody = document.getElementById('modalBody');
@@ -1642,11 +1665,9 @@ export async function runSmokeTest() {
       if (!(modalBody.textContent || '').includes('要確認')) {
         return { ok: false, error: 'Axios の詳細モーダルに「要確認」が見つかりません' };
       }
-      if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
-        return { ok: false, error: `Axios 詳細モーダルで #modalBody が横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
-      }
-      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
-        return { ok: false, error: `Axios 詳細モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      const axiosModalErr = checkModalCardsAndOverflow('Axios');
+      if (axiosModalErr) {
+        return { ok: false, error: axiosModalErr };
       }
       document.getElementById('closeModalBtn')?.click();
 
@@ -1654,6 +1675,10 @@ export async function runSmokeTest() {
       jquiRow.click();
       if (!/(CVE|GHSA)-/.test(modalBody.textContent || '')) {
         return { ok: false, error: 'jQuery UI の詳細モーダルに既知の脆弱性 ID (CVE / GHSA) が見つかりません' };
+      }
+      const jquiModalErr = checkModalCardsAndOverflow('jQuery UI');
+      if (jquiModalErr) {
+        return { ok: false, error: jquiModalErr };
       }
       document.getElementById('closeModalBtn')?.click();
 
@@ -1669,7 +1694,25 @@ export async function runSmokeTest() {
     await jsLibsPopupPage.waitForSelector('#securityList .item-row', { timeout: 10000 });
 
     const jsLibsSecEval = await jsLibsPopupPage.evaluate(() => {
+      const securityList = document.getElementById('securityList');
+      if (!securityList) {
+        return { ok: false, error: '#securityList が見つかりません' };
+      }
+      if (securityList.scrollWidth > securityList.clientWidth + 1) {
+        return { ok: false, error: `#securityList が横にはみ出しています (scrollWidth: ${securityList.scrollWidth}, clientWidth: ${securityList.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `セキュリティ一覧表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+
       const rows = Array.from(document.querySelectorAll('#securityList .item-row'));
+      // 既知脆弱性の指摘名でかっこの中の ID が 4 件以上並ばないことを確かめる (v1.8.8 T05)
+      for (const r of rows) {
+        const nameText = (r.querySelector('.item-name')?.textContent || '').trim();
+        if (nameText.includes('既知脆弱性') && /(?:(?:CVE|GHSA)-[^,)]+, ){3}(?:CVE|GHSA)-/.test(nameText)) {
+          return { ok: false, error: `既知脆弱性の指摘名に ID が 4 件以上並んでいます: ${nameText}` };
+        }
+      }
       const axiosCheckRow = rows.find((r) => {
         const nameText = r.querySelector('.item-name')?.textContent || '';
         return nameText.includes('Axios') && nameText.includes('既知脆弱性');

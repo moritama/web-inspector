@@ -1,7 +1,7 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
-**対象バージョン：** v1.8.7  
-**最終更新日：** 2026年12月30日  
+**対象バージョン：** v1.8.8  
+**最終更新日：** 2026年12月31日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
 ---
@@ -377,9 +377,12 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 | **Apache / Tomcat / Nginx** | `Server` ヘッダーの `Apache/2.4.52`、`Apache Tomcat/9.0.x`、`nginx/1.24.0` から抽出。`Apache-Coyote/*` や `Apache Tomcat*` は Tomcat（＋Java連動）とし、Apache httpd と混同しない | `ServerTokens Prod` や `Apache-Coyote/1.1`（コネクタプロトコル版のみ）の場合 |
 | **PHP** | `X-Powered-By: PHP/8.2.1` 等から抽出 | `expose_php = Off` によりヘッダーが非表示化されている場合 |
 | **ASP.NET / Classic ASP** | `X-AspNet-Version` の値を CLR の版として扱い、`.NET Framework 4.x（CLR 4.0.30319）` / `.NET Framework 2.0〜3.5（CLR 2.0.50727）` と表示。`ASPSESSIONID*` があり `ASP.NET_SessionId` も `X-AspNet-Version` もない場合は `Classic ASP` と識別 | ヘッダーが非表示で Cookie・拡張子のみの場合はバージョン不明 |
-| **WordPress** | `<meta name="generator">` および `wp-includes/` 配下のコアアセットの `?ver=` パラメータ（クエリ除去前に抽出、jQuery 等の同梱ライブラリは除外）から特定。`wp-content/plugins/<名前>/` と `wp-content/themes/<名前>/` からプラグイン・テーマ名と `ver` を詳細一覧に表示（プラグインは 6.7 節の規則で版を推定し、同梱の Wordfence のデータと照合。テーマは照合しません） | テーマやCDN最適化で `ver` パラメータや `generator` が除去されている場合 |
+| **WordPress** | `<meta name="generator">` および `wp-includes/` 配下のコアアセットの `?ver=` パラメータ（クエリ除去前に抽出、jQuery 等の同梱ライブラリは除外）から特定。`wp-content/plugins/<名前>/` と `wp-content/themes/<名前>/` からプラグイン・テーマ名と `ver` を詳細一覧に表示（プラグインは 6.7 節の規則で版を推定し、同梱の Wordfence のデータと照合。テーマは 6.7 節の規則で style.css か `?ver=` から版を決め、同じく照合） | テーマやCDN最適化で `ver` パラメータや `generator` が除去されている場合 |
 | **Bootstrap / Tailwind CSS** | `window.bootstrap.*.VERSION`（実行時）や URL パス（`/bootstrap-4.3.1/`, `/docs/6.0/`, `bootstrap@5.3.3` 等）から特定。Bootstrap 6 の `lg:d-none` 等のレスポンシブクラスは Tailwind CSS の根拠から除外 | バージョンを含まないファイル名（`bootstrap.min.css` 等）のみの場合はバージョン不明かつ確信度 `medium` 上限 |
 | **Angular** | DOM の `ng-version="22.2.5+sha-..."` 属性から SemVer 部分を抽出（属性剥離時は `_nghost-*` / `_ngcontent-*` / `[ng-server-context]` で技術のみ検出） | 本番ビルド時に `ng-version` 属性が剥離されている場合 |
+
+- **外部 CSS の中身（DOC-06）**: 外部の CSS の中身（コメントなど）は読みません。ブラウザの CSSOM はコメントを保持しないため、CSS のライブラリの版は `link` の URL から取ります。
+- **例外（v1.8.8）**: WordPress のテーマの style.css だけは、先頭をブラウザのキャッシュからだけ読みます（6.7 節。通信は行いません）。
 
 ### 6.2 複数バージョン同居時のインスタンス保持 (`instances` / SPEC-10)
 - 同一ページ内で同じ技術の複数バージョン（例: レガシープラグインが読み込む `jQuery 1.12.4` とテーマ本体が読み込む `jQuery 3.7.1`）が同時に観測された場合、先に見つかった1件や最新バージョンだけで上書きせず、観測された各バージョンを SemVer 昇順で `DetectedTechnology.instances`（`TechnologyVersionInstance[]`）に保持します。
@@ -472,7 +475,7 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 - **CSRF トークン値の非保持**: EC-CUBE の `meta[name='eccube-csrf-token']` は `dom` シグナルとして要素の有無のみを確認し、`content` 属性に含まれる CSRF トークンの値は検出根拠・調査履歴・エクスポートに一切残しません。
 - **ホステッド EC の検出表現**: カラーミーショップ・MakeShop・futureshop・BASE・STORES の説明は「このページで〇〇の利用を検出」というページ単位の観測表現とし、サイト全体が該当サービスであると断定しません。他サイトからショップへ張られた `<a href>` だけでは検出せず、親ドメインスコープの Cookie のみが根拠となった場合は既存の Cookie スコープ規則（8.4 節）に従い確信度を下げます。
 
-### 6.7 WordPress のプラグインの版の推定と照合（v1.8.6）
+### 6.7 WordPress のプラグイン・テーマの版の推定と照合（v1.8.6・v1.8.8）
 
 #### 版の推定の規則（`extractWordPressExtensions`）
 - **対象収集と slug の正規化**: ページが読み込んだアセット URL のうち `/wp-content/plugins/<slug>/` および `/wp-content/themes/<slug>/` に含まれるすべての `?ver=` パラメータを集めます。同じプラグイン・テーマは `slug` を小文字にそろえて 1 つにまとめます。
@@ -484,7 +487,22 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 - **同梱ライブラリの版の除外（規則 5）**: `<slug>/` より後ろかつファイル名を除くフォルダ名に、次の 9 つの同梱ライブラリ置き場が含まれる URL の値を除きます（ただし同じ値がそれ以外の URL からも見つかった場合は残します）。
   `lib`・`libs`・`library`・`libraries`・`vendor`・`vendors`・`node_modules`・`third-party`・`bower_components`
 - **本体の版が不明なときの共通値除外（規則 6）**: 本体の版が 1 つも分からないときだけ、プラグインとテーマを合わせて 2 つ以上の slug が共通して持つ値を除きます。
-- **推定結果の決定とテーマの扱い**: 残った値の重複を除いた数が 1 種類ならその値を推定版（`estimated`）とし、2 種類以上か 0 種類なら「版不明」（`unknown`）とします。2 種類以上のときは候補を最大 5 つまで保持し、多数決や最大値では版を決めません。テーマにも同じ推定規則を使い、テーマは名前と推定した版を表示するだけで、照合しません。
+- **推定結果の決定とテーマの扱い**: 残った値の重複を除いた数が 1 種類ならその値を推定版（`estimated`）とし、2 種類以上か 0 種類なら「版不明」（`unknown`）とします。2 種類以上のときは候補を最大 5 つまで保持し、多数決や最大値では版を決めません。テーマも `?ver=` の推定規則を使い、下の「テーマの版の決め方」で style.css の版を優先して決めたうえで照合します。
+
+#### テーマの版の決め方（`parseThemeStyleHeader` / `resolveWordPressThemes`、v1.8.8）
+- **版の優先順**: テーマの版の優先順は style.css → `?ver=` の推定 → 版不明 です。style.css の版も `versionStatus` は `estimated` のままで、版の出どころを `versionSource`（`style-css`・`asset-ver`）に、子テーマの親の slug を `parentTheme` に入れます。
+- **読む対象**: WordPress を検出し、ページの `link` のうち rel に stylesheet を含み、ページと同じオリジンで、パスが `/wp-content/themes/<slug>/style.css` で終わるもの（下の階層は対象外。重複を除いて最大 5 つ）だけを、検出の後に読みます。差し替えは `InspectionDependencies.fetchThemeStyleHeaders` です。
+- **読み方**: service worker が `chrome.scripting.executeScript`（ISOLATED world）でページのオリジンから、`cache: 'only-if-cached'`・`mode: 'same-origin'`・`headers: { accept: 'text/css,*/*;q=0.1' }`（`credentials` は `same-origin`、URL は link の href のまま）の fetch で読みます。ブラウザのキャッシュに無ければ読まず、このための通信は行いません。
+- **量と時間**: 本文は先頭の 8,192 バイトだけを読み、1 つ 1 秒・全体で 2 秒で打ち切ります。失敗（キャッシュに無い・no-store・別オリジン・時間切れ・例外）は「読めなかった」とだけ扱い、`cache` を変えた再試行や service worker からの fetch で取り直しません。
+- **ヘッダーの読み方**: `parseThemeStyleHeader` が WordPress の `get_file_data` に合わせて読みます。使うのは `Version`（最初の空白より前。先頭の `v` を許す数字の形で 32 文字以下）と `Template`（slug の形で 64 文字以下）の 2 つだけです。style.css の本文はレポート・履歴・書き出しに残しません。
+- **親子**: `Template:` があればそれで、無ければ body の class（`wp-theme-<親>` と `wp-child-theme-<子>`。WordPress 6.8 以降）で親子を決めます。親と分かったテーマが一覧に無ければ版不明で足します。
+- **規則 4**: style.css の版が無く `?ver=` の推定しか無いとき、親と分かっていて推定した版が子の版と同じか子の版が分からないとき、または親子が分からず 2 つ以上のテーマが同じ版を持つときは、親テーマ（後者は全部）を版不明にします（候補も出しません）。多くの親テーマは有効なテーマ（子テーマ）の版を `?ver=` に使うためです。
+- **注意**: class の無い古い WordPress で親テーマのアセットだけが見えるときは、親子を見分けられません（画面の注意文に書きます）。
+
+#### テーマの照合（`assessWordPressThemes`、v1.8.8）
+- テーマの照合の決まりはプラグインと同じです（5 つの照合状態・全版が対象の記録・informational・上位 10 件と総数）。データはテーマが 1 つ以上あるときだけ `chrome.runtime.getURL('data/wordpress-themes.json')` から読みます（`data/advisories/wordpress/themes.json` を写したもの。差し替えは `InspectionDependencies.loadWordPressThemeData`）。プラグインとテーマのどちらかが読めなくても、もう片方の照合は続けます。
+- 親テーマと子テーマのそれぞれで照合します。同じ slug のプラグインとテーマは別のデータで照合します。
+- テーマの照合結果は WordPress 本体の `advisories`・`maxCvss`・CVE の件数に足しません。
 
 #### バージョン比較と照合（`compareWordPressVersions` / `assessWordPressPlugins`）
 - **版の比較規則**: `compareWordPressVersions`（`src/detection/wordpress-version.ts`）は PHP の `version_compare` に合わせ、小文字正規化と前方一致の特別な語を次の順序で比較します：`それ以外の文字列 < dev < alpha = a < beta = b < RC = rc < # < pl = p`（数字は `#` として扱います）。ただし PHP の `version_compare` と異なり、末尾の `.0` は同じ版とみなします（例: `1.2` と `1.2.0` は同じ）。範囲の `*` はそれだけのときにすべての版に一致します。
@@ -497,8 +515,10 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
   - `unavailable`: データを読み込めなかったため照合できない。
 - **収録件数・表示件数・本体への非加算**: `informational`（配列末尾が `1`）の記録は収録件数（`recordedCount`）にも該当にも入れません。該当記録は CVSS の高い順・CVE の新しい順・ID 順に並べて上位 10 件と総数を保持します。照合結果はすべてプラグイン側の表示に留め、WordPress 本体の `advisories`・`maxCvss`・CVE の件数には足しません。推定にもとづく照合のため、結果欄に「安全です」「該当なし」「脆弱性があります」といった断定的な表現は使いません。
 
-#### 診断項目の出力（`SEC-WP-PLUGIN-CVE`）
+#### 診断項目の出力（`SEC-WP-PLUGIN-CVE` / `SEC-WP-THEME-CVE`）
 - `SEC-WP-PLUGIN-CVE` (`warning` / `low`): 該当が 1 件以上のプラグインが 1 つ以上あるとき、サイトで 1 件だけ要確認の指摘として出力します（`category` は `library-security`）。`observed` には該当のあるプラグイン数・該当総数・プラグインごとの版と件数（最大 5 つ）を示し、アセットの URL から推定した版による判定のため断定できない旨と管理画面で版を確認して修正版以上に更新する推奨案内を記載します。例外設定の `findingId` は該当プラグインの `slug`（小文字）と版の組の集合から生成するため、配列の並び順には左右されません。
+- `SEC-WP-THEME-CVE` (`warning` / `low`): 該当が 1 件以上のテーマが 1 つ以上あるとき、サイトで 1 件だけ要確認の指摘として出力します（`category` は `library-security`）。文面・並び・`findingId` の作り方は `SEC-WP-PLUGIN-CVE` と同じ形です。
+- `SEC-WP-PLUGIN-CVE` の文面と `findingId` の作り方は変えません（利用者が登録した許容・除外を外さないため）。
 
 ### 6.8 JS ライブラリの版の取得と CKEditor 4・5 の区別（v1.8.7）
 

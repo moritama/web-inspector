@@ -243,3 +243,18 @@
 - 変更ファイル: `tests/advisory-pipeline.test.mjs`（合成の値を、拡張機能の版と重ならない `99.0.0` に変えた。期待値の major は変えない）、`docs/dev/v1.8.8/design/T06.md`（「期待値を変えた既存テスト」に 1 行追加）
 - 確かめたこと: package.json の版から計算した次の 3 つのパッチ版で、リポジトリのテストの current-version-literal が 0 件（一時的な確認用のテストで実行し、確認後に削除した）。`tests/advisory-pipeline.test.mjs`（59 件）と `tests/test-hygiene.test.ts`（30 件）が通る
 - 未解決: なし（前回の節の未解決はそのまま）
+
+## T06 実装  (2026-12-31 09:05)
+- 担当: 実装の担当
+- 変更ファイル: `package.json`, `package-lock.json`, `public/manifest.json`, `popup.html`, `dashboard.html`, `src/detection/rules/index.ts`, `src/background/service-worker.ts`, `src/popup/popup.ts`, `src/dashboard/dashboard.ts`, `src/export/markdown.ts`, `src/export/csv.ts`, `src/shared/types.ts`, `README.md`, `docs/DETECTION_SPECIFICATION.md`, `docs/MAINTENANCE_GUIDE.md`, `docs/CHROME_WEB_STORE_GUIDE.md`, `PRIVACY_POLICY.md`
+- 判断したこと:
+  - 版上げ（`1.8.7` / manifest `1.8.7.1` → `1.8.8`）では `package.json`・`package-lock.json`（2 か所のみ）・`public/manifest.json`（4 つ目の数字なし、権限変更なし）・HTML バッジ・`RULES_VERSION`・`src/` の予備の文字列・`README.md` のバッジ/目次/見出し・`docs/DETECTION_SPECIFICATION.md` の対象バージョンをすべてそろえて更新した（コード中の `v1.8.7` 履歴コメントや技術の版は維持）
+  - `src/shared/types.ts` の `wpPlugins`・`wpThemes` の直前コメントを 1 行の JSDoc のまま更新し、古い「脆弱性DBとは照合しない」を除去した
+  - `README.md` の F03 行と WordPress 照合節（`###` 見出し、Wordfence・プラグインの語を維持）を更新し、style.css のキャッシュ読み取り・通信なし・テーマ照合（要確認、`SEC-WP-THEME-CVE`）・「版不明」の扱いを追記して旧「テーマは…照合しません」を削除した
+  - `docs/DETECTION_SPECIFICATION.md` の 6.1 表を更新し、6.1 表の直後に DOC-06（外部 CSS の中身は読まないこととテーマの style.css の例外）を追記した。6.7 節では「テーマも照合しない」の旧記述を改め、`####` としてテーマの版の決め方（`parseThemeStyleHeader` / `resolveWordPressThemes`）・照合（`assessWordPressThemes`）・`SEC-WP-THEME-CVE`（`warning` / `low`、`SEC-WP-PLUGIN-CVE` は変えない）を追記した
+  - `docs/MAINTENANCE_GUIDE.md` に 2.13 節（`themes.json` の生成・H8 並べ替えの共通化・1 MiB 上限）を追加し、5.3 節のサイズ上限一覧にもテーマデータ 1 MiB と `dist/` 3 MiB 判定からの除外を追記した（既存の 2.11〜3.x 見出しや 8 MiB / 2 MB / 3 MB は維持）
+  - `docs/CHROME_WEB_STORE_GUIDE.md` に v1.8.8 の WordPress テーマ照合追記案（「プラグイン」を含めず、断定を避けた「要確認」「場合があります」表現）を追加した
+  - `PRIVACY_POLICY.md` 第 2 章の英語・日本語それぞれの箇条書き末尾（v1.8.7 項の直後）に、テーマの `style.css` 先頭 8 KB をキャッシュからのみ読み版と親テーマ名だけを使うこと・通信/保存/送信しないことを 1 行ずつ追記した（第 1 章と第 4 章の権限表は未変更）
+  - 実行確認: `./node_modules/.bin/tsc --noEmit` がエラー 0 で通過した（`npm test`・`npm run spec:generate`・`npm run reports:lint` はスクリプトが実行）
+- 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T06.md`）の「外部の事実」の表にある値のみを使用（`get_file_data`・`WP_Theme` ヘッダー項目名・WordPress 6.8 `get_body_class()`・Fetch `only-if-cached` — いずれも 2026-12-31 確認）
+- 未解決: `PRIVACY_POLICY.md` の新規追加項目の文面は人の承認待ち。`npm test`・`npm run build`・総合チェックおよび実機目視確認は後続スクリプト・人の実行待ち

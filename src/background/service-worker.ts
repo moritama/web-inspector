@@ -76,7 +76,7 @@ import {
   createWordPressThemeDataLoader,
 } from '../detection/wordpress-data-loader';
 
-const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.7';
+const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.8';
 
 /** 同梱の WordPress プラグイン脆弱性データローダー（生成時にはグローバルへ触れない） */
 const loadBundledWordPressPluginData = createWordPressPluginDataLoader();

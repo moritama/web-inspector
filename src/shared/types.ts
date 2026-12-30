@@ -397,9 +397,9 @@ export interface DetectedTechnology {
   evidence: Evidence[];
   /** 同一技術のバージョン別インスタンス一覧（最大5件、古いバージョン順） (v1.7.0 T08 / SPEC-10) */
   instances?: TechnologyInstance[];
-  /** WordPress プラグイン一覧（WordPress 検出時のみ。脆弱性DBとは照合しない） (v1.7.1 T09 / K) */
+  /** WordPress プラグイン一覧（WordPress 検出時のみ。同梱の Wordfence のデータと照合した結果を assessment に持つ。v1.8.6〜） (v1.7.1 T09 / K) */
   wpPlugins?: WpExtensionInfo[];
-  /** WordPress テーマ一覧（WordPress 検出時のみ。脆弱性DBとは照合しない） (v1.7.1 T09 / K) */
+  /** WordPress テーマ一覧（WordPress 検出時のみ。v1.8.8 から同梱のテーマの脆弱性データと照合した結果を assessment に持つ） (v1.7.1 T09 / K) */
   wpThemes?: WpExtensionInfo[];
   /** WordPress プラグイン脆弱性データの著作権表記と取得日時（v1.8.6 T03。読み込めたときだけ持つ） */
   wpAdvisoryData?: WpAdvisoryDataInfo;

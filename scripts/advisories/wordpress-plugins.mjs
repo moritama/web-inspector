@@ -935,17 +935,11 @@ export async function runWordPressPlugins(argv, deps = {}) {
 
     if (handleThemes) {
       try {
-        // T02: themes.json がまだ存在しない場合は警告を出して合格扱いとする（T03 で必須化）
-        const allowMissingThemesInCheck = true;
         if (!fs.existsSync(themesOutputPath)) {
-          if (allowMissingThemesInCheck) {
-            logInfo(`[wp-themes][check] 警告: テーマ脆弱性データ (themes.json) がまだ存在しないためスキップします: ${themesOutputPath}`);
-          } else {
-            logError(`検証対象のテーマファイルが存在しません: ${themesOutputPath}`);
-            hasError = true;
-          }
+          logError(`検証対象のテーマファイル (themes.json) が存在しません: ${themesOutputPath}`);
+          hasError = true;
         } else if (!fs.statSync(themesOutputPath).isFile()) {
-          logError(`検証対象のテーマファイルが通常ファイルではありません: ${themesOutputPath}`);
+          logError(`検証対象のテーマファイル (themes.json) が通常ファイルではありません: ${themesOutputPath}`);
           hasError = true;
         } else {
           const themeText = fs.readFileSync(themesOutputPath, 'utf-8');

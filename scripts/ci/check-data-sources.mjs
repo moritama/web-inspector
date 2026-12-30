@@ -169,7 +169,6 @@ function parseArgs(argv) {
   let hasNoticesArg = false;
   let wordpressDataPath = null;
   let wordpressThemesDataPath = null;
-  let explicitThemesDataArg = false;
   let displayedNoticePath = null;
 
   for (let i = 2; i < argv.length; i++) {
@@ -183,7 +182,6 @@ function parseArgs(argv) {
       wordpressDataPath = path.resolve(argv[++i]);
     } else if (argv[i] === '--wordpress-themes-data' && argv[i + 1]) {
       wordpressThemesDataPath = path.resolve(argv[++i]);
-      explicitThemesDataArg = true;
     } else if (argv[i] === '--displayed-notice' && argv[i + 1]) {
       displayedNoticePath = path.resolve(argv[++i]);
     }
@@ -213,7 +211,6 @@ function parseArgs(argv) {
     noticesPath,
     wordpressDataPath,
     wordpressThemesDataPath,
-    explicitThemesDataArg,
     displayedNoticePath,
   };
 }
@@ -245,7 +242,6 @@ function main() {
     noticesPath,
     wordpressDataPath,
     wordpressThemesDataPath,
-    explicitThemesDataArg,
     displayedNoticePath,
   } = parseArgs(process.argv);
   const db = readJsonFileOrExit(dbPath, 'DB ファイル');
@@ -262,13 +258,7 @@ function main() {
     wordpressData = readJsonFileOrExit(wordpressDataPath, 'WordPress プラグインデータファイル');
   }
   if (wordpressThemesDataPath !== null) {
-    // T02: 引数なし時の既定 themes.json は、まだ存在しない場合は警告を出してスキップする（--wordpress-themes-data 指定時は必須）
-    const allowMissingThemes = !explicitThemesDataArg;
-    if (!fs.existsSync(wordpressThemesDataPath) && allowMissingThemes) {
-      console.warn(`[check-data-sources] [warn] WordPress テーマデータファイル (themes.json) がまだ存在しないため照合をスキップします: ${wordpressThemesDataPath}`);
-    } else {
-      wordpressThemesData = readJsonFileOrExit(wordpressThemesDataPath, 'WordPress テーマデータファイル');
-    }
+    wordpressThemesData = readJsonFileOrExit(wordpressThemesDataPath, 'WordPress テーマデータファイル (themes.json)');
   }
   if ((wordpressData !== undefined || wordpressThemesData !== undefined) && displayedNoticePath !== null) {
     displayedWordPressNotice = readJsonFileOrExit(displayedNoticePath, 'WordPress 画面表示用著作権ファイル');

@@ -57,7 +57,12 @@ import {
   formatAdvisoryRecommendation,
   getAdvisoryProductPolicy,
 } from '../detection/advisory';
-import { assessWordPressPlugins, isWordPressPluginData } from '../detection/wordpress-advisory';
+import {
+  assessWordPressPlugins,
+  assessWordPressThemes,
+  isWordPressPluginData,
+  isWordPressThemeData,
+} from '../detection/wordpress-advisory';
 import {
   extractThemeSlugFromStyleUrl,
   parseThemeStyleHeader,
@@ -65,12 +70,17 @@ import {
   selectThemeStyleUrls,
   ThemeStyleHeader,
 } from '../detection/wordpress-theme';
-import { createWordPressPluginDataLoader } from '../detection/wordpress-data-loader';
+import {
+  createWordPressPluginDataLoader,
+  createWordPressThemeDataLoader,
+} from '../detection/wordpress-data-loader';
 
 const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.7';
 
 /** 同梱の WordPress プラグイン脆弱性データローダー（生成時にはグローバルへ触れない） */
 const loadBundledWordPressPluginData = createWordPressPluginDataLoader();
+/** 同梱の WordPress テーマ脆弱性データローダー（生成時にはグローバルへ触れない） */
+const loadBundledWordPressThemeData = createWordPressThemeDataLoader();
 
 /**
  * キャッシュに保持するヘッダーエントリ構造
@@ -950,6 +960,8 @@ export interface InspectionDependencies {
   hasWebRequestPermission?: boolean;
   /** WordPress プラグインの脆弱性データの読み込み（渡さなければ照合しない） */
   loadWordPressPluginData?: () => Promise<unknown>;
+  /** WordPress テーマの脆弱性データの読み込み（渡さなければ照合しない） */
+  loadWordPressThemeData?: () => Promise<unknown>;
   /** WordPress テーマの style.css をキャッシュだけから読む（渡さなければ読まない） */
   fetchThemeStyleHeaders?: (tabId: number, urls: string[]) => Promise<ThemeStyleHeader[]>;
 }
@@ -1147,6 +1159,24 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
         if (data) {
           t.wpAdvisoryData = { fetchedAt: data.fetchedAt, notice: data.notice };
         }
+      }
+    }
+  }
+
+  // 4.2 WordPress のテーマと同梱データの照合（v1.8.8 T03 / H6・§5.1。style.css 解決・親子解決の後に実行）
+  if (deps.loadWordPressThemeData && wpThemeTechs.length > 0) {
+    let rawTheme: unknown = null;
+    try {
+      rawTheme = await deps.loadWordPressThemeData();
+    } catch {
+      rawTheme = null; // 読み込めなくても調査は続ける（すべて unavailable）
+    }
+    const themeData = isWordPressThemeData(rawTheme) ? rawTheme : null;
+    for (const t of wpThemeTechs) {
+      t.wpThemes = assessWordPressThemes(t.wpThemes ?? [], themeData);
+      // プラグインのデータが読めていればそちらの wpAdvisoryData を優先し、無いときだけテーマの値を設定する
+      if (themeData && !t.wpAdvisoryData) {
+        t.wpAdvisoryData = { fetchedAt: themeData.fetchedAt, notice: themeData.notice };
       }
     }
   }
@@ -1667,6 +1697,7 @@ async function runInspection(tabId?: number): Promise<InspectionReport> {
     },
     hasWebRequestPermission: typeof chrome !== 'undefined' && Boolean(chrome.webRequest),
     loadWordPressPluginData: loadBundledWordPressPluginData,
+    loadWordPressThemeData: loadBundledWordPressThemeData,
     fetchThemeStyleHeaders,
   });
 }

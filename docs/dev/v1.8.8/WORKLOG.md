@@ -110,3 +110,21 @@
 - 理由: 実装の担当が、テストの期待値の変更が必要と判断した: tests/wordpress-data-sources.test.ts の makeRepoLayout() が data/advisories/wordpress/themes.json を配置しておらず、引数なし check-data-sources.mjs 実行で 2 件失敗します。一方、T03 の tests/wordpress-themes-ci.test.ts は同一条件（引数なし・themes.json なし）で終了コード非 0 を期待しているため、実装だけで両方のテストを満たすことは不可能です。tests/wordpress-data-sources.test.ts の makeRepoLayout() に合成の data/advisories/wordpress/themes.json を追加する必要があります。
 - 変更の退避先: git stash の「v1.8.8 T03 stop 20261231-014730」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
 - 人間に判断してほしいこと: 設計メモとテストを読み、期待値を変えるべきか判断する。変えるなら人がテストを直してコミットし、RETRY_STOPPED=1 で再実行
+
+## T03 実装  (2026-12-31 02:14)
+- 担当: 実装の担当
+- 変更ファイル:
+  - `src/detection/wordpress-advisory.ts`: `WordPressThemeData`・`isWordPressThemeData`・`assessWordPressThemes` を追加し、単体照合ロジックを共通化（`assessWordPressPlugins` の出力と既存仕様は維持）
+  - `src/detection/wordpress-data-loader.ts`: `WORDPRESS_THEME_DATA_PATH`（`data/wordpress-themes.json`）と `createWordPressThemeDataLoader` を追加し、同梱 JSON ローダーを共通化
+  - `src/shared/types.ts`: `WpExtensionInfo.assessment` のコメントにテーマ照合を追記
+  - `src/background/service-worker.ts`: `InspectionDependencies.loadWordPressThemeData` を追加し、`executeInspection` で `resolveWordPressThemes` の後にテーマを照合・`wpAdvisoryData` を補完（プラグイン側データがある場合はプラグイン優先）、`runInspection` で同梱テーマデータローダーを注入
+  - `scripts/advisories/wordpress-plugins.mjs`: `--check` 時に `themes.json` が無ければ終了コード 1 で失敗するよう切り替え
+  - `scripts/ci/check-db-chunks.mjs`: `dist/data/wordpress-themes.json` が無ければ不合格とするよう切り替え
+  - `scripts/ci/check-data-sources.mjs`: 引数なし実行時も `themes.json` が無ければ失敗するよう切り替え
+  - `vite.config.ts`: `wordpressThemesDataPlugin` で元のテーマデータが無ければビルドエラーにするよう切り替え
+- 判断したこと:
+  - `wpAdvisoryData` は設計メモ T03 の方針に従い、プラグインのデータが読めた場合はプラグインの値を維持し、プラグインのデータが無い（プラグイン 0 件または読み込み失敗・無効形式）場合のみテーマのデータの `{ fetchedAt, notice }` を設定した
+  - 既存の `assessWordPressPlugins` と `createWordPressPluginDataLoader` の引数・戻り値・挙動を変えないため、内部ヘルパー（`assessSingleExtension` / `hasValidWordPressAdvisoryHeader` / `cloneExtensionWithAssessment` / `markAllUnavailable` / `createBundledJsonLoader`）のみを抽出した
+  - サンドボックス制約により `npx tsc --noEmit` は終了コード 255 で実行不可、全テスト（`npm test`）およびビルドは夜間スクリプト実行となるため、差分の静的な目視確認を実施した
+- 外部の事実: 新しく頼る外部の事実は無し（設計メモ `docs/dev/v1.8.8/design/T03.md` のとおり、T02 のデータ形式・v1.8.6 の照合規則およびローダー仕様に基づく）
+- 未解決: サンドボックス内での型検査・Vitest 実行は未実施（後続スクリプトの実行待ち）。表示・指摘 `SEC-WP-THEME-CVE`・書き出し・履歴縮小は T04 で対応

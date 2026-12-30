@@ -72,11 +72,10 @@ function wordpressPluginsDataPlugin(): Plugin {
   };
 }
 
-/** WordPress テーマ脆弱性データを dist/data/wordpress-themes.json にそのまま出力する（T02 では未存在なら警告で継続） */
+/** WordPress テーマ脆弱性データを dist/data/wordpress-themes.json にそのまま出力する */
 function wordpressThemesDataPlugin(): Plugin {
   let rootDir = __dirname;
   let sourcePath = '';
-  let hasSource = false;
   return {
     name: 'web-inspector-wordpress-themes-data',
     apply: 'build',
@@ -88,20 +87,13 @@ function wordpressThemesDataPlugin(): Plugin {
       sourcePath = override
         ? resolve(rootDir, override)
         : resolve(rootDir, 'data', 'advisories', 'wordpress', 'themes.json');
-      // T02: themes.json がまだ存在しない場合は警告を出してビルドを継続する（T03 で必須化）
-      const allowMissingThemes = true;
-      hasSource = existsSync(sourcePath);
-      if (!hasSource) {
-        const message = `WordPress テーマ脆弱性データ (themes.json) が見つかりません: ${sourcePath} (環境変数 WORDPRESS_THEMES_DATA で代替ファイルを指定できます)`;
-        if (allowMissingThemes) {
-          this.warn(message);
-        } else {
-          this.error(message);
-        }
+      if (!existsSync(sourcePath)) {
+        this.error(
+          `WordPress テーマ脆弱性データ (themes.json) が見つかりません: ${sourcePath} (環境変数 WORDPRESS_THEMES_DATA で代替ファイルを指定できます)`
+        );
       }
     },
     generateBundle() {
-      if (!hasSource) return;
       this.emitFile({
         type: 'asset',
         fileName: 'data/wordpress-themes.json',

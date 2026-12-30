@@ -310,17 +310,13 @@ export function checkDbChunks(options = {}) {
     };
   }
 
-  // T02: themes 用ファイルは存在しない場合はスキップする（存在する場合は解析・印抽出を必須とする）
-  const allowMissingThemes = true;
   let wpThemesMarkers = [];
   if (!fs.existsSync(wpThemesDataPath) || !fs.statSync(wpThemesDataPath).isFile()) {
-    if (!allowMissingThemes) {
-      return {
-        ok: false,
-        reason: `WordPress テーマ用データファイル (wordpress-themes.json) が存在しません: ${wpThemesDataPath}`,
-        entries: [],
-      };
-    }
+    return {
+      ok: false,
+      reason: `WordPress テーマ用データファイル (wordpress-themes.json) が存在しません: ${wpThemesDataPath}`,
+      entries: [],
+    };
   } else {
     let wpThemesJson;
     try {

@@ -369,7 +369,7 @@ export interface WpExtensionInfo {
   versionSource?: 'style-css' | 'asset-ver';
   /** 子テーマの場合の親テーマスラッグ */
   parentTheme?: string;
-  /** 同梱プラグイン脆弱性データとの照合結果（v1.8.6 T03。保存済みの履歴は持たない） */
+  /** 同梱プラグインまたはテーマ脆弱性データとの照合結果（v1.8.6 T03、v1.8.8 T03。保存済みの履歴は持たない） */
   assessment?: WpPluginAssessment;
 }
 

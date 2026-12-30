@@ -129,3 +129,15 @@
   - `scripts/test-e2e-smoke.mjs` に `/js-libraries` のポップアップ表示・モーダル・セキュリティ一覧（Axios の low バッジ）・横はみ出し検証（`scrollWidth > clientWidth + 1`）を追加した
 - 外部の事実: 設計メモ T04 の記載を引用 — CKEditor 4 の LTS 版表記（https://raw.githubusercontent.com/ckeditor/ckeditor4/refs/heads/master/CHANGES.md 2026-12-30）
 - 未解決: なし（`./node_modules/.bin/tsc --noEmit` および `node --check scripts/test-e2e-smoke.mjs` は通過。`npm test`・`npm run build`・`npm run reports:lint`・E2E 実機実行は後続スクリプト・確認工程で実施）
+
+## T05 設計  (2026-12-30 13:38)
+- 変更ファイル: docs/dev/v1.8.7/design/T05.md（新規）、tests/evidence-url-version-suffix.test.ts（新規。24 件）、tests/wordpress-auth-cookie.test.ts（新規。30 件）、tests/shopify-own-domain-detection.test.ts（新規。43 件）、tests/test-server-shopify-own-domain.test.ts（新規。7 件）、tests/hosted-ec-detection.test.ts（Shopify のルールの全体一致を、元の 3 つのシグナルが残ることに変えた）、tests/fixtures/display-outputs/wordpress-legacy-ga.json・wordpress-legacy-ga.csv（根拠 2 件の `%20(v6.4.3)` を ` (v6.4.3)` に）、tests/display-output-golden.test.ts（先頭のコメントに記録を足しただけ）
+- 判断したこと:
+  - H10 の原因は `src/storage/history.ts` の `maskUrlsInText` が「URL で始まる文字列」全体を `new URL()` に通すこと。クエリが無いと空白が `%20` になり、クエリがあると「 (v版)」ごと消える。最初の空白の前までを URL として扱い、後ろは残す仕様にした。JSON・CSV の書き出しも `sanitizeReportUrls` を通るので、保存済みの出力 wordpress-legacy-ga の json・csv が変わる（ポップアップ・ダッシュボード・Markdown はもとから「URL (v6.4.3)」）。期待値を変えた既存テストとして記録した
+  - 「保存済みの履歴は書き換えない」は、読み込み時に直して書き戻す移行をしないことと解釈した。読むだけでは storage に書かない、新しく保存しても前からある履歴の `%20(v…)` は前のまま、をテストする（直した後の仕様では空白の無い文字列は変わらないので自然に満たす）
+  - WordPress の Cookie は本体の `wp_cookie_constants()` で名前の規則を確かめ、`^wordpress_(?:logged_in_|sec_)?[0-9a-f]{32}$` を authentication にする。`wordpress_rec_`・`wordpressuser_`・`wordpresspass_` は指示書に無いので範囲の外（変えない）。陰性の 4 つは今 general で、テストで確かめた
+  - Shopify の「自サイトの /cdn/shop/」は、ルールの正規表現でページのホストと比べられないため「URL のパスの先頭が /cdn/shop/」と解釈した（Shopify の文書「ページを返したドメインの /cdn のパス」）。重みはカラーミーショップにそろえた（script 85・link 80・Cookie 75。単独で 50% 以上）
+  - 画面の新しい文言は無い。E2E は足さない。450px の見え方は目視確認に入れた
+  - expectRed: 新しい 4 ファイルは 48 件失敗・58 件成功（失敗は機能が無いこと。成功は陰性と今の動きの固定）。display-output-golden の wordpress-legacy-ga の json・csv の 4 件も実装の前は落ちる。hosted-ec-detection（153 件）・test-hygiene・report-lint・cookies・wp-plugin-display・wp-plugin-history は通る。`tsc --noEmit` は通る
+- 外部の事実: WordPress の Cookie の名前の規則（https://raw.githubusercontent.com/WordPress/WordPress/master/wp-includes/default-constants.php 2026-12-30）、PHP の md5 の返り値（https://www.php.net/manual/en/function.md5.php 2026-12-30）、WordPress の Cookie の説明（https://developer.wordpress.org/advanced-administration/wordpress/cookies/ 2026-12-30）、Shopify の Cookie `_shopify_essential`（https://www.shopify.com/legal/cookies 2026-12-30）、Shopify のアセットの `/cdn` のパス（https://shopify.dev/docs/storefronts/themes/best-practices/performance/platform 、https://shopify.dev/docs/api/liquid/filters/asset_url 2026-12-30）
+- 未解決: なし（ほかのホストの `/cdn/shop/` を読み込むページも Shopify と出るが、それも Shopify の店のアセットなので誤検知としない。テストでは決めていない）

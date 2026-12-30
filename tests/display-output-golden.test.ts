@@ -18,6 +18,9 @@
  *   - v1.8.7 T04（H5「版が取れないときは『該当なし』と書かない」）: cve-mixed.csv の PHP（バージョン不明）の行の
  *     「該当CVE/GHSA識別子」の列を「収録 DB 上は該当なし」から、同じ行の「脆弱性照合状態」の列と同じ文面
  *     （要確認（バージョン未特定・…））に変えた。ほかの行・ほかの出力は変えていない。
+ *   - v1.8.7 T05（H10「根拠の URL の %20 を直す」）: wordpress-legacy-ga.json と wordpress-legacy-ga.csv の WordPress の根拠
+ *     2 件（wp-embed.min.js・style.min.css）を「URL%20(v6.4.3)」から「URL (v6.4.3)」に変えた（書き出しの前の sanitizeReportUrls が
+ *     空白を %20 にしていた。ポップアップ・ダッシュボード・Markdown はもとから「URL (v6.4.3)」）。ほかの行・ほかの出力は変えていない。
  */
 import { describe, expect, it } from 'vitest';
 import * as fs from 'fs';

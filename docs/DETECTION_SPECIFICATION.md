@@ -1,7 +1,7 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
 **対象バージョン：** v1.8.7  
-**最終更新日：** 2026年12月24日  
+**最終更新日：** 2026年12月30日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
 ---
@@ -523,7 +523,7 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 - **対象の URL パターン**: `src/detection/rules/frontend.json` の `versionRegex` は、次の決まった形の配布元 URL だけから版を抽出します（自サイトの任意のディレクトリ名や `?ver=` からは原則として取りません）。
   - cdnjs: `/ajax/libs/<名前>/<版>/`
   - jsDelivr・unpkg: `<名前>@<版>`
-  - ファイル名形式: `<名前>-<版>.js`（および `.css`）
+  - ファイル名形式: `<名前>-<版>.js`（jQuery UI・jQuery Migrate だけ。CSS からは版を取らない）
   - 公式配布元: `code.jquery.com/ui/<版>/`、`cdn.datatables.net/<版>/`、`cdn.ckeditor.com/<版>/`
 - **メジャーだけ・マイナーだけの除外**: `swiper@11` や `chart.js@4.4` のようにメジャーだけ、またはメジャーとマイナーだけの指定（範囲指定）は、実際に配られる版が分からないため版にしません。
 - **名前の境界の保護**: `jquery.validate.unobtrusive.js`、`underscore.string.js`、`chartjs-plugin-*` などの関連パッケージやプラグイン名から誤って本体の版を取らないよう、パッケージ名の境界を限定しています。

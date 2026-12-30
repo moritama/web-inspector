@@ -258,6 +258,24 @@ describe.skipIf(!gitAvailable)('T06: CLI（Git で管理している *.md をす
     return dir;
   }
 
+  /** root の下の *.md を集める（依存とビルドの出力は除く） */
+  function collectMarkdown(root: string): Array<{ rel: string; text: string; tracked: boolean }> {
+    const skip = new Set(['.git', 'node_modules', 'dist', 'reports']);
+    const out: Array<{ rel: string; text: string; tracked: boolean }> = [];
+    const walk = (dir: string): void => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (skip.has(e.name)) continue;
+        const abs = path.join(dir, e.name);
+        if (e.isDirectory()) walk(abs);
+        else if (e.isFile() && e.name.endsWith('.md')) {
+          out.push({ rel: path.relative(root, abs), text: fs.readFileSync(abs, 'utf-8'), tracked: true });
+        }
+      }
+    };
+    walk(root);
+    return out;
+  }
+
   function runCli(cwd: string) {
     const r = spawnSync(process.execPath, [SCRIPT_PATH], { cwd, encoding: 'utf-8', timeout: 120_000 });
     return { status: r.status, out: `${r.stdout ?? ''}\n${r.stderr ?? ''}` };
@@ -337,8 +355,13 @@ describe.skipIf(!gitAvailable)('T06: CLI（Git で管理している *.md をす
 
   it('リポジトリの管理下の Markdown の図は、すべて検査を通ること（ci.yml で失敗しない）', () => {
     expect(fs.existsSync(SCRIPT_PATH), 'scripts/ci/check-mermaid.mjs がありません').toBe(true);
-    const r = runCli(REPO_ROOT);
+    // DB だけのリリースの予行（rehearse-db-release.mjs）は .git の無いコピーでテストを動かす。
+    // そのときは同じ *.md を一時の Git リポジトリに入れて検査する（検査を飛ばさない）
+    const target = fs.existsSync(path.join(REPO_ROOT, '.git')) ? REPO_ROOT : makeRepo(collectMarkdown(REPO_ROOT));
+    const r = runCli(target);
     expect(r.status, r.out).toBe(0);
+    // 0 図のまま合格しないこと
+    expect(Number(r.out.match(/・(\d+) 図を検査/)?.[1])).toBeGreaterThan(0);
   }, 120_000);
 });
 

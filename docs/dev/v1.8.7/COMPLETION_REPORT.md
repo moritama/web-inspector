@@ -5,7 +5,7 @@
 - 作業期間: 2026-12-30 05:12 〜 2026-12-30 14:16（T00 準備コミット `79f0741` 以降。夜間キットの稼働: 2026-12-30 06:32 〜 14:16）
 - ブランチ / 最終コミット: `feature/v1.8.7` / `b69ed4a`（T07 完了時点・本報告書コミット前）（起点は main の `3969f1c`、準備コミット `79f0741`）
 - 結果: 完了 7 件 / 一部完了 0 件 / 停止・未完了 0 件（夜間キットのタスク 7 件。T00 は人の作業）
-- 総合チェック（`node scripts/dev/check-v1.8.7.mjs`。報告書を作る前の値。C14 の FAIL を含む）: PASS 59 件 / FAIL 2 件（C04: DB だけのリリースの予行で `tests/ci-mermaid-check.test.ts` が 1 件失敗、C14: 完了報告書が未作成） / WARN 1 件（C24: 完了報告書が未作成）。C14 は本報告書の作成で解消（スクリプトが再チェック）。C24 も §8 の画面確認項目すべてに URL を記載したことで解消。C04 の原因・対処は §4・§7・§10 に記載。
+- 総合チェック（`node scripts/dev/check-v1.8.7.mjs`。報告書を作る前の値。C14 の FAIL を含む）: PASS 59 件 / FAIL 2 件（C04: DB だけのリリースの予行で `tests/ci-mermaid-check.test.ts` が 1 件失敗、C14: 完了報告書が未作成） / WARN 1 件（C24: 完了報告書が未作成）。C14 は本報告書の作成で解消（スクリプトが再チェック）。C24 も §8 の画面確認項目すべてに URL を記載したことで解消。**C04 は、報告書の作成の後に人がテストを直して解消した**（§7）。
 - 実施体制: 夜間（無人）モードで実施。設計とテスト・差分のレビューと、実装を、別々の AI コーディングエージェントが担当。変更範囲の確認・テスト・コミットは夜間スクリプトが実行（エージェントは外部データを取得しない。脆弱性のデータは準備のコミットで人が取得し、advisory-db.json は T01 でスクリプトが作り直した）。
 - 一言で: CVSS の値が無い GHSA 脆弱性記録を点数を推測・作成せず重大度のみで収録・表示し（T01）、JS ライブラリの版を 11 個の実行時変数および配布元の決まった形の URL から取得できるようにしたうえで（T02）、JS ライブラリ 8 技術の検出追加と CKEditor 4・5・不明の分離（T03）、13 製品の照合・CKEditor 4 の `-lts` 比較・axios の要確認（low）扱い・Next.js 注記・版不明の非照合表示（T04）、根拠 URL の `%20` 修正・WordPress 認証 Cookie 分類・Shopify 自サイト検出（T05）、週次ジョブの `verify-nvd` 組み込みと CI の Mermaid 構文検査（T06）、バージョン 1.8.7 への引き上げと関連ドキュメント更新（T07）を実施した。
 
@@ -42,7 +42,7 @@
 | `npm run build` | 合格 | content-script: 12.14 KB、service-worker: 1127.51 KB、dist 合計: 5182.9 KB（`REPORT_DATA.json`。`dist/data/wordpress-plugins.json` を含む）。popup が読み込むチャンク（4 件）合計: 82.65 KB、dashboard が読み込むチャンク（4 件）合計: 154.22 KB（重複を除いた popup・dashboard 合計 6 件: 187.81 KB、いずれも DB・WordPress 用データを含まないことを C25・C46 で確認） |
 | 同梱 DB（advisory-db.json） | 合格 | T00 準備コミット（`79f0741`）で 13 製品データを取得して作成後、T01 でスクリプトが手元のスナップショットから再生成（CVSS なし記録増）。スキーマ 2.4、dataVersion `20261229`、minExtensionVersion `1.7.0`、totalAdvisories 708 件（fixed 584 / none 13 / partial 15 / unknown 96）、CVSS の値が無い記録（`REPORT_DATA.json` の `advisoryDb.unscored`）: 49 件、distro 22 リリース・74 エントリ・10 脆弱性リリース（310.98 KB）。前からある記録がすべて変わっていないこと（C13: PASS）、`build-db --check` 合格（C13b: PASS）。空白なしの大きさ（`scripts/ci/check-size.mjs` 出力）: `[advisoryDb] OK: 830085 bytes（空白なし。整形済み 1359927 bytes / REPORT_DATA.json sizeKB: 1328.05 KB） (上限: 2097152 bytes)`、`[distro] OK: 318446 bytes (上限: 819200 bytes)`、`[dist] OK: 1404811 bytes (上限: 3145728 bytes)`、`[wordpressPlugins] OK: 3902474 bytes (上限: 8388608 bytes)`（WordPress 用データ: schemaVersion 1・取得日 `2026-12-28T00:00:30.444Z`・slug 数 16834・記録数 46512・3811.01 KB） |
 | `npm run advisories:verify-nvd` | 合格 | 終了コード 0・合計件数 24 件（一致: 19, 既知の逸脱: 5, 要確認差異: 0 件）（`check-result.json` C42b: PASS、C42: PASS） |
-| DB だけのリリースの予行（`scripts/ci/rehearse-db-release.mjs`） | 不合格（FAIL） | `Tests 1 failed \| 6819 passed (6820)`（予行失敗: 終了コード 1、`check-result.json` C04: FAIL）。`tests/ci-mermaid-check.test.ts:341`（`runCli(REPO_ROOT)`）において、`rehearse-db-release.mjs` が `.git` を除外して一時ディレクトリに作業ツリーをコピーしてテストを実行するため、`.git` が無いディレクトリで `git ls-files` が失敗し終了コード 2 を返した |
+| DB だけのリリースの予行（`scripts/ci/rehearse-db-release.mjs`） | 報告書の作成時は不合格（FAIL）→ 修正後は合格（§7） | `Tests 1 failed \| 6819 passed (6820)`（予行失敗: 終了コード 1、`check-result.json` C04: FAIL）。`tests/ci-mermaid-check.test.ts:341`（`runCli(REPO_ROOT)`）において、`rehearse-db-release.mjs` が `.git` を除外して一時ディレクトリに作業ツリーをコピーしてテストを実行するため、`.git` が無いディレクトリで `git ls-files` が失敗し終了コード 2 を返した |
 | `npm run test:e2e` | 未実行（夜間モード。人間が確認） | |
 | `node scripts/dev/check-v1.8.7.mjs`（報告書を作る前の値） | 報告書作成前: PASS 59 / FAIL 2 / WARN 1 | C14（完了報告書が未作成）は本報告書の作成で解消（スクリプトが再チェック）。WARN（C24: 完了報告書が未作成）も本報告書 §8 の画面確認項目すべてに URL を記載したことで解消。C04（DB だけのリリースの予行）は上記理由により FAIL。その他 C01〜C03b、C05〜C13b、C15、C18、C20〜C23、C25〜C56、K01、R01〜R04 はすべて PASS |
 
@@ -129,7 +129,7 @@ flowchart TD
 ## 7. 未解決の問題・既知の制限
 
 - **停止・未完了のタスク**: なし（夜間キットの全 7 タスク T01〜T07 が `result: "done"` で完了。退避した変更なし）。
-- **総合チェック C04（`scripts/ci/rehearse-db-release.mjs`）の FAIL**: `Tests 1 failed | 6819 passed (6820)`（`tests/ci-mermaid-check.test.ts:341`）。`rehearse-db-release.mjs` は `.git` を除外して一時ディレクトリに作業ツリーをコピーして `npm test` を実行するため、`.git` の無いコピー先で `scripts/ci/check-mermaid.mjs` が `git ls-files` に失敗し終了コード `2` を返している。通常のリポジトリ上での `npm test`（6820 passed）および `node scripts/ci/check-mermaid.mjs`（35 図すべて通過）は合格しているが、DB リリース予行および今後の週次テストでの CI 動作に影響するため、マージ・リリース前に人の判断・修正が必要。
+- **（解消済み）総合チェック C04（`scripts/ci/rehearse-db-release.mjs`）の FAIL**: 報告書の作成の後に、人が `tests/ci-mermaid-check.test.ts` を直した。`.git` が無いときは、同じ `*.md` を一時の Git リポジトリに入れて検査する（検査は飛ばさない）。以下は作成時の記録。 `Tests 1 failed | 6819 passed (6820)`（`tests/ci-mermaid-check.test.ts:341`）。`rehearse-db-release.mjs` は `.git` を除外して一時ディレクトリに作業ツリーをコピーして `npm test` を実行するため、`.git` の無いコピー先で `scripts/ci/check-mermaid.mjs` が `git ls-files` に失敗し終了コード `2` を返している。通常のリポジトリ上での `npm test`（6820 passed）および `node scripts/ci/check-mermaid.mjs`（35 図すべて通過）は合格しているが、DB リリース予行および今後の週次テストでの CI 動作に影響するため、マージ・リリース前に人の判断・修正が必要。
 - **T04 テストレビューの `consideredPoints` 詳細記録**: T04 はテストレビュー指摘 0 件（`lock` 工程省略）となったが、`.agy-out/review.json` が後続タスクにより上書きされリポジトリ内に詳細が残っていないため、必要時はリポジトリ外の夜間ログで確認する。
 - **DataTables の一次資料文字確認（T02）**: 設計時に公式ドキュメントページが 404 であったため、版変数および公式配布元 URL 形は指示書 §4.1・§4.2 の確認値に依拠した。
 - **`PRIVACY_POLICY.md` 追加項の承認待ち（T07）**: 第 2 章の日英各 1 項について、人間による文面承認が必要（§8）。
@@ -140,7 +140,7 @@ flowchart TD
 > 画面を見る項目は、確認する URL と、そこで何が見えるべきかを記載しています。
 
 - [ ] E2E（`KIT_SRC=~/patches/v1.8.7-kit node scripts/dev/check-v1.8.7.mjs --e2e`）の実行
-- [ ] C04 失敗の対処確認: `scripts/ci/rehearse-db-release.mjs` 実行時に `.git` 無しの一時ディレクトリで `tests/ci-mermaid-check.test.ts:341`（`runCli(REPO_ROOT)`）が終了コード 2 で失敗する問題の修正方針の決定（§7・§10）
+- [x] （解消済み。§7）C04 失敗の対処確認: `scripts/ci/rehearse-db-release.mjs` 実行時に `.git` 無しの一時ディレクトリで `tests/ci-mermaid-check.test.ts:341`（`runCli(REPO_ROOT)`）が終了コード 2 で失敗する問題の修正方針の決定（§7・§10）
 - [ ] T03: `http://localhost:3000/js-libraries` で、ポップアップの技術一覧に Next.js 15.1.8・Axios 1.6.0・TinyMCE 5.10.0・CKEditor 4 4.16.0・DataTables 1.13.6・Chart.js 4.4.1・jQuery 3.7.1・jQuery UI 1.12.1・jQuery Migrate 3.4.1・jQuery Validation 1.19.3・Handlebars 4.7.7・DOMPurify 2.0.17・Underscore.js 1.12.0・Select2 4.0.13・Swiper 6.8.4 がそれぞれの版で出て、CKEditor 5 も版なしで出ること、「CKEditor」（4 か 5 か不明）と Lodash が出ないこと。ポップアップ（幅 450px）で「jQuery Validation」「Underscore.js」などが横にはみ出さないこと
 - [ ] T03 / T04: `http://localhost:3000/js-libraries-unknown` で、14 技術（Next.js・Axios・TinyMCE・CKEditor・DataTables・Chart.js・jQuery UI・jQuery Migrate・jQuery Validation・Handlebars・DOMPurify・Underscore.js・Select2・Swiper）が出て、どれにも版が出ず（「版不明」「Needs Review (Unknown Version)」の表示）、CKEditor 4・5 が出ず、どの技術にも既知の脆弱性・CVE バッジが出ず、「該当なし」「安全」と書かれていないこと。またダッシュボード（`chrome-extension://<拡張機能の ID>/dashboard.html`）から CSV を書き出しても、これらの技術の行に「収録 DB 上は該当なし」と出ないこと
 - [ ] T04: `http://localhost:3000/js-libraries` で、jQuery UI 1.12.1 に既知の脆弱性（CVE バッジと詳細内訳）、Axios 1.6.0 の詳細に「要確認 n 件」（「既知脆弱性あり」は出ない）・セキュリティ一覧の指摘は LOW（ポップアップは「注意」、ダッシュボードは LOW）・指摘詳細に「Node.js で動くときだけ影響するもの」の注記が出ること。点数の無い記録が「CVSS なし（重大度 …）」と出て「CVSS null」「CVSS 0」が出ないこと。Next.js 15.1.8 の詳細に上位 5 件と「ほか n 件を表示」、指摘詳細に「設定やホスティング側の対策によっては影響しないもの」の注記が出ること。ポップアップ（幅 450px）で技術一覧・Axios の詳細・Axios の指摘の詳細が横にはみ出さないこと
@@ -277,5 +277,5 @@ flowchart TD
 - 週次の更新（指示書の要点: verify-nvd が失敗しても PR は作り、ジョブを失敗にする）の保守:
   - 週次の自動更新（`.github/workflows/advisory-db-update.yml`）では、`npm run advisories:verify-nvd` が失敗した場合も PR を作成して `db:tests-failing` ラベルを付け、ジョブを失敗終了させる。人が `$RUNNER_TEMP/test-output.log`（PR 本文に出力されたログ）を確認し、どの記録が NVD と食い違っているかを確かめて対処する（エージェントの作業ではなく人の運用作業）。
 - 作業中に気づいた改善点・リスク（夜間キットの改善点も含む）:
-  - **DB リリース予行（C04）の FAIL 解消（要対応）**: `scripts/ci/rehearse-db-release.mjs` が `.git` を除外して一時ディレクトリに作業ツリーをコピーして `npm test` を実行するため、`.git` が無いディレクトリで `tests/ci-mermaid-check.test.ts:341`（`runCli(REPO_ROOT)`）を実行すると `git ls-files` が失敗し終了コード 2 で落ちる。T06 テスト側の前提条件（`.git` 無し環境時の扱い）または `rehearse-db-release.mjs` 側の対処について、人が修正方針を決めて解消する必要がある。
+  - **DB リリース予行（C04）の FAIL（解消済み。§7）**: 新しいテストを足すときは、`.git` の無いコピーでも通ることを確かめる。以下は作成時の記録。 `scripts/ci/rehearse-db-release.mjs` が `.git` を除外して一時ディレクトリに作業ツリーをコピーして `npm test` を実行するため、`.git` が無いディレクトリで `tests/ci-mermaid-check.test.ts:341`（`runCli(REPO_ROOT)`）を実行すると `git ls-files` が失敗し終了コード 2 で落ちる。T06 テスト側の前提条件（`.git` 無し環境時の扱い）または `rehearse-db-release.mjs` 側の対処について、人が修正方針を決めて解消する必要がある。
   - **テストレビュー指摘 0 件時のログ保持（夜間キット）**: T04 のテストレビューは指摘 0 件で `lock` 工程が省略されたが、`.agy-out/review.json` が後続タスクにより上書きされるため、完了報告書作成時点で `consideredPoints` の要約をリポジトリ内の材料から転記できなかった。`kit-summary.json` 等にタスクごとのレビュー要約（`consideredPoints`）が残ると報告書への転記がより確実になる。

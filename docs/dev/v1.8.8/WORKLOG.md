@@ -88,3 +88,20 @@
   - 実行確認: `./node_modules/.bin/tsc --noEmit` がエラー 0 で通過した（Vitest 全件実行および実データ生成はスクリプト側で実行）
 - 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T02.md`）の「外部の事実」の表にある値のみを使用（Wordfence Intelligence API v3 — 2026-12-31 確認、および 2026-12-30 の人の確認による `type: "theme"` と `copyrights` の形）
 - 未解決: なし
+
+## T03 設計  (2026-12-31 01:56)
+- 変更ファイル: docs/dev/v1.8.8/design/T03.md, tests/wordpress-theme-assessment.test.ts（新）, tests/wordpress-theme-assessment-inspection.test.ts（新）, tests/wordpress-themes-data.test.ts, tests/wordpress-themes-ci.test.ts, tests/wordpress-plugins-ci.test.ts, tests/ci-db-chunks.test.ts
+- 判断したこと:
+  - 照合は `assessWordPressThemes(themes, data)`（指示書の固定の名前）。中身は `assessWordPressPlugins` と共通にし、同じ記録をプラグインのデータに置いたときと結果が一致することで「決まりはプラグインと同じ」を確かめる。`data` は `themes` を持つ形だけを受け、`plugins.json` の形は unavailable
+  - 読み込みは `InspectionDependencies.loadWordPressThemeData?: () => Promise<unknown>`（固定）と `createWordPressThemeDataLoader`（`data/wordpress-themes.json`）。WordPress でテーマが 1 つ以上のときだけ 1 回読む（プラグインが 0 でも読む）
+  - 照合は `resolveWordPressThemes` の後（§5.1 の順番）。規則 4 の 3 通りで版不明になった親が古い版の記録に当たらないことを、関数の組み合わせと executeInspection の両方で確かめる
+  - `wpAdvisoryData` は、プラグインのデータが読めればその値（今のまま）、読めなければテーマの値、両方読めなければ付けない（プラグインの結果を変えないため）
+  - §4「T03 で失敗にする」に従い、`--check`・check-db-chunks・check-data-sources・ビルドを「themes.json が無ければ失敗」に切り替える。check-size は、プラグインと同じく有無を見ない（有無は check-db-chunks とビルドが見る）ので変えない
+  - 指摘 `SEC-WP-THEME-CVE`・表示・書き出し・履歴の縮小は T04。T03 ではテーマの該当を `SEC-WP-PLUGIN-CVE` に数えないことだけを確かめる
+- 期待値を変えた既存テスト（理由は設計メモ「期待値を変えた既存テスト」）:
+  - `tests/wordpress-themes-data.test.ts` の 2 件（themes.json が無いときの `--check` を 0 → 1）
+  - `tests/wordpress-themes-ci.test.ts` の 3 件（check-db-chunks・check-data-sources・ビルドを「無ければ失敗」に。check-db-chunks の CLI の 1 件を足した）と冒頭のコメント
+  - `tests/wordpress-plugins-ci.test.ts`・`tests/ci-db-chunks.test.ts` の合格する形の偽の dist に、合成のテーマのデータを足した（各ケースの期待値は変えていない）
+- 外部の事実: 新しく頼るものは無い（データの形は T02 と指示書 §4、同じ slug が 20 個あることは指示書 §7.1 の人の確認 2026-12-30）
+- 確かめたこと: 新しい 2 ファイルは実装の前に 77 件中 68 件が機能の無いことで失敗し、9 件（読まない条件・本体に足さないなどの陰性・前提）が通る。`vi.mock` で参照の実装を差し込んだ一時のテスト（確認の後に消した）で、静的な確認の 3 件のほかの 74 件が通ることを確かめた。既存を変えた 4 ファイルと既存の WordPress の照合・テーマのテスト・`tests/test-hygiene.test.ts`（9 ファイル 329 件）では、失敗は切り替えの 6 件だけ。`npx tsc --noEmit` はエラー 0
+- 未解決: T03 の後・T04 の前は、JSON の書き出しと履歴にテーマの `assessment` がそのまま入る（表示用の項目なし・縮小なし）。T04 で直す（設計メモ「同じ値を出す画面の場所」）

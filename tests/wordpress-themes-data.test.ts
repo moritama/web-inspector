@@ -672,11 +672,12 @@ describe('T02 §4: --check で 2 つのファイルを見る', () => {
     expect(r.value, r.output).toBe(1);
   });
 
-  it('T02: themes.json がまだ無いときは、警告を出して合格にすること（警告の文に themes.json かテーマの語がある）', async () => {
+  // v1.8.8 T03（§4「T03 で失敗にする」）: T02 では警告で合格だったものを、失敗（1）に切り替えた。設計メモ T03「期待値を変えた既存テスト」
+  it('T03: themes.json が無いときは不合格（1）にし、理由に themes.json かテーマの語があること', async () => {
     const { mod, out, themesOut } = await files();
     fs.rmSync(themesOut);
     const r = await quietly(() => mod.runWordPressPlugins(['--check', '--output', out, '--themes-output', themesOut], { env: {} }));
-    expect(r.value, r.output).toBe(0);
+    expect(r.value, r.output).toBe(1);
     expect(r.output).toMatch(/themes\.json|テーマ/);
   });
 
@@ -865,13 +866,14 @@ describe('T02 §4: 既定の出力先（data/advisories/wordpress/plugins.json �
     expect(fs.readdirSync(path.dirname(out))).toEqual(['plugins.json']);
   });
 
-  it('T02: --check（引数なし）は、plugins.json が正しく themes.json がまだ無ければ合格（警告）。themes.json が壊れていれば不合格', () => {
+  // v1.8.8 T03（§4「T03 で失敗にする」）: themes.json が無いときを、T02 の合格（警告）から不合格（1）に切り替えた
+  it('T03: --check（引数なし）は、plugins.json が正しくても themes.json が無ければ不合格（1）。themes.json が壊れていても不合格', () => {
     const { root, script, pluginsPath, themesPath } = makeLayout();
     const input = writeJson(root, 'feed.json', mixedFeed());
     expect(run(script, root, ['--input', input, '--fetched-at', FETCHED_AT]).status).toBe(0);
     fs.rmSync(themesPath);
     const missing = run(script, root, ['--check']);
-    expect(missing.status, missing.output).toBe(0);
+    expect(missing.status, missing.output).toBe(1);
     expect(missing.output).toMatch(/themes\.json|テーマ/);
     fs.writeFileSync(themesPath, '{');
     const broken = run(script, root, ['--check']);

@@ -2,11 +2,11 @@
  * v1.8.8 T02（§4）: テーマのデータの大きさ・ビルド・同梱の検査・出典・CI
  *
  * - scripts/ci/check-size.mjs: テーマ用のファイル（既定は <dist>/data/wordpress-themes.json、--wp-themes で変えられる）を
- *   1 MiB で判定し（80% で警告）、dist の 3 MiB はこのファイルを除いて測る。無ければ判定しない（T02）
- * - scripts/ci/check-db-chunks.mjs: どの JS にもテーマのデータが入っていないこと。dist/data/wordpress-themes.json が無ければ飛ばす（T02）
- * - scripts/ci/check-data-sources.mjs: テーマのデータの notice も THIRD_PARTY_NOTICES.md・画面の文と照らし合わせる。themes.json が無ければ飛ばす（T02）
+ *   1 MiB で判定し（80% で警告）、dist の 3 MiB はこのファイルを除いて測る。無ければ判定しない（プラグインと同じ。有無は check-db-chunks とビルドが見る）
+ * - scripts/ci/check-db-chunks.mjs: どの JS にもテーマのデータが入っていないこと。dist/data/wordpress-themes.json が無ければ不合格（T03 で切り替え）
+ * - scripts/ci/check-data-sources.mjs: テーマのデータの notice も THIRD_PARTY_NOTICES.md・画面の文と照らし合わせる。themes.json が無ければ不合格（T03 で切り替え）
  * - vite.config.ts: data/advisories/wordpress/themes.json（環境変数 WORDPRESS_THEMES_DATA で差し替え）を dist/data/wordpress-themes.json に写す。
- *   無ければ警告を出して続ける（T02）
+ *   無ければビルドを失敗させる（T03 で切り替え。T02 では警告を出して続けた）
  * - ci.yml: wordpress-plugins.mjs --check を既定の出力先（2 つのファイル）で実行する
  * - src/shared/data-sources.ts・THIRD_PARTY_NOTICES.md: Wordfence の同梱内容にテーマのデータを書く
  * テーマのデータは合成（tests/helpers/wp-theme-data.ts）で作り、同梱の data/advisories/wordpress/ には頼らない。
@@ -255,12 +255,24 @@ describe('T02 §4: check-db-chunks.mjs — どの JS にもテーマのデータ
     expect(r.reason).toContain('service-worker');
   });
 
-  it('T02: dist/data/wordpress-themes.json が無ければ、テーマの検査を飛ばして合格（プラグインの検査は今までどおり）', async () => {
+  // v1.8.8 T03（§4「T02 では飛ばす」→ T03 で必須）: T02 の「飛ばして合格」から「不合格」に切り替えた。設計メモ T03「期待値を変えた既存テスト」
+  it('T03: dist/data/wordpress-themes.json が無ければ不合格で、理由にファイル名が出ること（プラグインの検査は今までどおり）', async () => {
     const { checkDbChunks } = await loadChunks();
     const d = makeChunksDist({ 'data/wordpress-themes.json': null });
-    expect(checkDbChunks({ distDir: d.distDir, dbPath: d.dbPath }).ok).toBe(true);
+    const r = checkDbChunks({ distDir: d.distDir, dbPath: d.dbPath });
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain('wordpress-themes.json');
     const noPlugins = makeChunksDist({ 'data/wordpress-themes.json': null, 'data/wordpress-plugins.json': null });
     expect(checkDbChunks({ distDir: noPlugins.distDir, dbPath: noPlugins.dbPath }).ok).toBe(false);
+    // 陽性の対照: 両方あれば合格
+    expect(checkDbChunks({ distDir: makeChunksDist().distDir, dbPath: d.dbPath }).ok).toBe(true);
+  });
+
+  it('T03: CLI でも、dist/data/wordpress-themes.json が無ければ 0 以外', () => {
+    const d = makeChunksDist({ 'data/wordpress-themes.json': null });
+    const r = spawnSync(process.execPath, [fs.realpathSync(CHECK_CHUNKS), '--dist', d.distDir, '--db', d.dbPath], { cwd: REPO_ROOT, encoding: 'utf-8' });
+    expect(r.status).not.toBe(0);
+    expect(r.status).not.toBeNull();
   });
 
   it('dist/data/wordpress-themes.json が JSON として読めなければ不合格', async () => {
@@ -389,10 +401,13 @@ describe('T02 §4: check-data-sources.mjs — テーマのデータの notice �
     expect(r.status).not.toBeNull();
   });
 
-  it('T02: 引数なしで、themes.json がまだ無ければ飛ばして 0', () => {
+  // v1.8.8 T03（§4「T02 では飛ばす」→ T03 で必須）: T02 の「飛ばして 0」から「0 以外」に切り替えた
+  it('T03: 引数なしで、themes.json が無ければ 0 以外で、出力に themes.json かテーマの語があること', () => {
     const { dir, script } = makeRepoLayout(null);
     const r = runIn(dir, script);
-    expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+    expect(r.status, `${r.stdout}\n${r.stderr}`).not.toBe(0);
+    expect(r.status).not.toBeNull();
+    expect(`${r.stdout}\n${r.stderr}`).toMatch(/themes\.json|テーマ/);
   });
 });
 
@@ -447,45 +462,25 @@ describe('T02 §4: ビルドで dist/data/wordpress-themes.json に写す', () =
     expect(resultOf(report, 'dist')?.bytes).toBe(total - themeBytes - fs.statSync(WP_FIXTURE).size);
   });
 
-  it('T02: 元のテーマのデータが無くても、ビルドは成功し（警告）、dist/data/wordpress-themes.json を作らないこと', async () => {
+  // v1.8.8 T03（§4・設計メモ T02「T03 で失敗にする」）: T02 の「警告を出して続ける」から「ビルドを失敗させる」に切り替えた。
+  // プラグインのデータと同じ扱い（tests/wordpress-plugins-ci.test.ts「元のデータが無ければビルドが失敗すること」）。設計メモ T03「期待値を変えた既存テスト」
+  it('T03: 元のテーマのデータが無ければ、ビルドが失敗し、エラーの文に themes.json・テーマ・WORDPRESS_THEMES_DATA のどれかがあること', async () => {
     setEnv(THEMES_ENV, path.join(makeTemp('wp-theme-build-missing-'), 'no-such-themes.json'));
     const out2 = path.join(makeTemp('wp-theme-build-nodata-'), 'dist');
-    // 警告を集める（テストレビューの指摘 5）。プラグインの this.warn は Vite の logger.warn に渡るので customLogger で受ける。
-    // console.warn で出す実装も受け入れる（仕様は「警告を出して続ける」で、出し方は決めていない）
-    const warnings: string[] = [];
-    const toText = (m: unknown): string => (typeof m === 'string' ? m : m instanceof Error ? m.message : String(m));
-    const loggedErrors: string[] = [];
-    const customLogger = {
-      hasWarned: false,
-      info: () => {},
-      warn: (msg: string) => {
-        customLogger.hasWarned = true;
-        warnings.push(toText(msg));
-      },
-      warnOnce: (msg: string) => {
-        customLogger.hasWarned = true;
-        warnings.push(toText(msg));
-      },
-      error: (msg: string) => {
-        loggedErrors.push(toText(msg));
-      },
-      clearScreen: () => {},
-      hasErrorLogged: () => false,
-    };
-    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation((...args: unknown[]) => {
-      warnings.push(args.map(toText).join(' '));
-    });
+    let caught: unknown = null;
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
-      await build({ configFile: path.join(REPO_ROOT, 'vite.config.ts'), root: REPO_ROOT, logLevel: 'silent', customLogger, build: { outDir: out2, emptyOutDir: true } });
+      await build({ configFile: path.join(REPO_ROOT, 'vite.config.ts'), root: REPO_ROOT, logLevel: 'silent', build: { outDir: out2, emptyOutDir: true } });
+    } catch (e) {
+      caught = e;
     } finally {
       consoleWarn.mockRestore();
       setEnv(THEMES_ENV, themesSrc);
     }
-    expect(fs.existsSync(path.join(out2, 'data', 'wordpress-plugins.json'))).toBe(true);
+    expect(caught, 'テーマのデータが無いのにビルドが成功しました').not.toBeNull();
+    const message = caught instanceof Error ? caught.message : String(caught);
+    expect(message).toMatch(/themes\.json|テーマ|WORDPRESS_THEMES_DATA/);
     expect(fs.existsSync(path.join(out2, 'data', 'wordpress-themes.json'))).toBe(false);
-    // 黙って飛ばさず、テーマのデータが無いと分かる警告を 1 件以上出すこと
-    const themeWarnings = warnings.filter((w) => /themes\.json|テーマ|WORDPRESS_THEMES_DATA/.test(w));
-    expect(themeWarnings.length, `テーマのデータが無いことの警告がありません（警告: ${JSON.stringify(warnings)}・エラー: ${JSON.stringify(loggedErrors)}）`).toBeGreaterThan(0);
   }, 300_000);
 });
 

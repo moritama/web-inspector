@@ -549,10 +549,13 @@ describe('§5.2: テーマの内訳の各件に CVE・CVSS・修正版と、Word
   });
 
   it('該当の無い状態（no-match・not-covered・unavailable・全版対象の該当なし）には内訳のリンクを出さない（陰性）', () => {
+    // JSON は wpAdvisoryData をそのまま残し、その notice.recordUrl が記録の URL のひな型（…/id/{id}）を含むので、除いて見る
+    const withoutNotice = (name: string, text: string): string =>
+      name === 'json' ? JSON.stringify(JSON.parse(text, (k, v) => (k === 'wpAdvisoryData' ? undefined : v))) : text;
     const o = outputs(reportWith({ themes: [THEMES.noMatchStyle(), THEMES.unknownNone(), THEMES.notCovered()] }));
-    for (const name of OUTPUT_NAMES) expect(o[name], name).not.toContain(RECORD_URL_PREFIX);
+    for (const name of OUTPUT_NAMES) expect(withoutNotice(name, o[name]), name).not.toContain(RECORD_URL_PREFIX);
     const u = outputs(reportWith({ themes: [THEMES.unavailable()] }, null));
-    for (const name of OUTPUT_NAMES) expect(u[name], name).not.toContain(RECORD_URL_PREFIX);
+    for (const name of OUTPUT_NAMES) expect(withoutNotice(name, u[name]), name).not.toContain(RECORD_URL_PREFIX);
   });
 });
 

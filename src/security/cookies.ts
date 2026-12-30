@@ -123,6 +123,14 @@ const KNOWN_COOKIE_PREFIXES: ReadonlyArray<{ prefix: string; category: CookieCat
 ];
 
 /**
+ * 既知Cookie名の正規表現対応表（小文字化したCookie名に対して完全一致で高信頼度分類）(v1.8.7 T05)
+ */
+const KNOWN_COOKIE_NAME_PATTERNS: ReadonlyArray<{ pattern: RegExp; category: CookieCategory }> = [
+  // WordPress 認証 Cookie（AUTH_COOKIE / SECURE_AUTH_COOKIE / LOGGED_IN_COOKIE、COOKIEHASH は 32 桁の 16 進数）
+  { pattern: /^wordpress_(?:logged_in_|sec_)?[0-9a-f]{32}$/, category: 'authentication' },
+];
+
+/**
  * Chrome API の SameSiteStatus を内部正規化表現に変換する (IMP-04 / 3.2)
  *
  * @param value Chrome API または生SameSite文字列
@@ -180,6 +188,20 @@ export function classifyCookieAdvanced(name: string): CookieClassification {
   for (const entry of KNOWN_COOKIE_PREFIXES) {
     if (lower.startsWith(entry.prefix)) {
       matchedRules.push(`known-prefix:${entry.category}`);
+      return {
+        category: entry.category,
+        confidence: 'high',
+        matchedRules,
+        ambiguous: false,
+        overridden: false,
+      };
+    }
+  }
+
+  // 2.5. 既知Cookie名の正規表現対応表への一致（一般パターンより優先）
+  for (const entry of KNOWN_COOKIE_NAME_PATTERNS) {
+    if (entry.pattern.test(lower)) {
+      matchedRules.push(`known-pattern:${entry.category}`);
       return {
         category: entry.category,
         confidence: 'high',

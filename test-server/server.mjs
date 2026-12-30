@@ -114,6 +114,7 @@ export const TEST_PAGES = [
   { path: '/wp-plugins', label: 'WordPress プラグインの版の推定（ハッシュ・時刻・同梱ライブラリを版にしない）' },
   { path: '/js-libraries', label: 'JS ライブラリの版（実行時の変数と配布元の URL）' },
   { path: '/js-libraries-unknown', label: 'JS ライブラリの版不明だけ（陰性）' },
+  { path: '/cms-shopify-own-domain', label: 'Shopify（自サイトの /cdn/shop/ と Cookie _shopify_essential）' },
 ];
 
 /** 起動時に console.log する行。TEST_PAGES の全ページについて http://localhost:${port}${path} を含む行を返す */
@@ -528,6 +529,30 @@ export function createRequestHandler(options) {
 
     // --- ホステッド EC 確認ページ (v1.8.5 T03) ---
     // 外部ホストへの通信を防ぐため、script は type="text/plain" で配置し、外部の link/img/iframe 等は置かない
+    if (pathname === '/cms-shopify-own-domain') {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader(
+        'Set-Cookie',
+        '_shopify_essential=mock_shopify_essential_01; Path=/cms-shopify-own-domain; HttpOnly; SameSite=Lax'
+      );
+      res.writeHead(200);
+      return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopify 自サイト手がかり検証 (/cms-shopify-own-domain)</title>
+  <link rel="stylesheet" href="/cdn/shop/t/1/assets/base.css">
+</head>
+<body>
+  <main>
+    <h1>Shopify 自サイト手がかり検証 (/cms-shopify-own-domain)</h1>
+    <p>自サイトの /cdn/shop/ の script・link と host-only の Cookie（_shopify_essential、Path=/cms-shopify-own-domain）を配置した確認ページです。</p>
+  </main>
+  <script type="text/plain" src="/cdn/shop/t/1/assets/theme.js"></script>
+</body>
+</html>`);
+    }
+
     if (pathname === '/ec-colorme') {
       res.setHeader('Content-Type', 'text/html; charset=UTF-8');
       res.setHeader('Set-Cookie', 'colorme_session=mock_colorme_session_01; Path=/ec-colorme; HttpOnly; SameSite=Lax');

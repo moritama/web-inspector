@@ -117,7 +117,7 @@ Google Chrome および Microsoft Edge に対応した、Webサイトの使用�
 |  | Movable Type (`movable-type`) | ✅ | - | - | dom (form[action*='mt-search.cgi']), meta (generator), script (src), link (href) |
 |  | baserCMS (`basercms`) | - | - | - | meta (generator), cookie (BASERCMS) |
 |  | a-blog cms (`a-blog-cms`) | - | - | - | meta (generator), link (href), script (src) |
-|  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href) |
+|  | Shopify (`shopify`) | - | - | - | header (server), script (src), link (href), cookie (_shopify_essential) |
 |  | カラーミーショップ (`colorme-shop`) | - | - | - | script (src), link (href), cookie (colorme_) |
 |  | MakeShop (`makeshop`) | - | - | - | script (src), link (href), cookie (_mssvti), cookie (tempid) |
 |  | futureshop (`futureshop`) | - | - | - | script (src), cookie (__fs_u_t), cookie (cma-shopkey) |

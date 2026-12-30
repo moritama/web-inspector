@@ -329,6 +329,27 @@
         "target": "href",
         "pattern": "cdn\\.shopify\\.com",
         "weight": 85
+      },
+      {
+        "type": "script",
+        "target": "src",
+        "pattern": "^https?://[^/?#]+/cdn/shop/",
+        "weight": 85,
+        "detail": "ページのドメインの /cdn/shop/ から読み込まれた Shopify のストアのスクリプトを検出"
+      },
+      {
+        "type": "link",
+        "target": "href",
+        "pattern": "^https?://[^/?#]+/cdn/shop/",
+        "weight": 80,
+        "detail": "ページのドメインの /cdn/shop/ の Shopify のストアのアセットを検出"
+      },
+      {
+        "type": "cookie",
+        "target": "_shopify_essential",
+        "pattern": "^_shopify_essential$",
+        "weight": 75,
+        "detail": "Shopify のストアの Cookie（_shopify_essential）の存在を検出"
       }
     ]
   },

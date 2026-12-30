@@ -169,3 +169,14 @@
   - 採用: 検査のスクリプトがブラウザ・ネットワークを使わず happy-dom と動的な import('mermaid') を使うことの静的なテスト（3 件）／自己確認で globalThis に置いた値を afterAll で戻し、checkMermaidSources の前に戻っていることを確かめる前提のテスト／CLI の誤りの終了コードを 1 で確かめる（2 件）／図の無い Markdown だけのリポジトリで CLI が 0 で終わるテスト／HTML の script src・public/ の確認と、os.tmpdir() への実際の Vite ビルドの出力に mermaid の目印が無いことのテスト（目印の自己確認つき）／verify-nvd に --online を付けないテスト（偽のコマンドも --online 付きなら失敗する）
   - 上の「dist の中身はテストでは見ない」の判断は、os.tmpdir() に作ったビルドの出力を見ることで改めた（古い dist は見ない）
   - expectRed（対応の後）: ci-mermaid-check は 22 件失敗・11 件成功、advisory-db-update-verify-nvd は 8 件失敗・11 件成功。test-hygiene は通る。`tsc --noEmit` は通る
+
+## T06 実装  (2026-12-30 14:06)
+- 変更ファイル: scripts/ci/check-mermaid.mjs（新規）, package.json, .github/workflows/ci.yml, .github/workflows/advisory-db-update.yml
+- 判断したこと:
+  - `scripts/ci/check-mermaid.mjs` に `extractMermaidBlocks`（CommonMark 0.31.2 のコードフェンス規則に準拠し、別言語フェンス内の記述を除外、字下げ・BOM・CRLF を処理）と `checkMermaidSources`（初回のみ `happy-dom` の `Window` / `Document` 等を `globalThis` に設定して `import('mermaid')` を動的に読み込み、`mermaid.parse()` を実行）を実装した。図が 0 件のときは `happy-dom` / `mermaid` を読み込まずに空配列を返すようにした
+  - CLI では `git ls-files -z -- '*.md'` で日本語パスを含む管理下の Markdown のみを対象とし、構文エラーがあれば `<file>:<line>: <message>` を標準エラーに出して終了コード 1（`git` 失敗時は 2）、誤り無しなら 0 とし、終了時に `activeWindow?.happyDOM?.close?.()` で後始末するようにした
+  - `package.json` の `scripts` に `"test:mermaid": "node scripts/ci/check-mermaid.mjs"` を追加し、`mermaid` は `devDependencies` のまま・`src/` 等からは読み込まない構成を維持した
+  - `.github/workflows/ci.yml` の `verify` ジョブにおいて `Check bundled data sources and licenses` の後・`CI-01 Guard` の前に `Check Mermaid diagrams in Markdown` ステップを追加した（`continue-on-error` や `|| true` なし、`db-release-rehearsal` には追加せず、`permissions` も不変）
+  - `.github/workflows/advisory-db-update.yml` の `Test & build` ステップ内で `npm test` の後・`npm run build` の前に `npm run advisories:verify-nvd`（`--online` なし）をパイプを使わず独立実行し、出力を `$RUNNER_TEMP/test-output.log` に追記、3 つとも 0 のときだけ `tests_passed=true`（それ以外は `tests_passed=false`）を `$GITHUB_OUTPUT` に 1 回出力するようにした
+- 外部の事実: 設計メモ T06 の記載を引用 — GitHub Actions の既定シェル `bash -e {0}`（https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax 2026-12-30）／`$GITHUB_OUTPUT` の書式（https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands 2026-12-30）／`mermaid.parse()` の戻り値と例外（https://mermaid.js.org/config/usage.html 2026-12-30）／`happy-dom` の `Window`（https://github.com/capricorn86/happy-dom/wiki/Window 2026-12-30）／CommonMark コードフェンス規則（https://spec.commonmark.org/0.31.2/#fenced-code-blocks 2026-12-30）／`git ls-files -z` と pathspec（https://git-scm.com/docs/git-ls-files 、https://git-scm.com/docs/gitglossary 2026-12-30）
+- 未解決: なし（`./node_modules/.bin/tsc --noEmit`、`node --check scripts/ci/check-mermaid.mjs`、`actionlint .github/workflows/ci.yml .github/workflows/advisory-db-update.yml`、および対象ファイル群に対する `checkMermaidSources`（35 図すべて通過）は確認済み。CLI の `git ls-files` はサンドボックス内の制約で `EPERM` となるため、`vitest` 全体実行は後続スクリプトが実施）

@@ -146,16 +146,20 @@ jobs:
           npm test > "$RUNNER_TEMP/test-output.log" 2>&1
           test_code=$?
           cat "$RUNNER_TEMP/test-output.log"
+          npm run advisories:verify-nvd > "$RUNNER_TEMP/verify-nvd-output.log" 2>&1
+          verify_code=$?
+          cat "$RUNNER_TEMP/verify-nvd-output.log"
+          cat "$RUNNER_TEMP/verify-nvd-output.log" >> "$RUNNER_TEMP/test-output.log"
           npm run build > "$RUNNER_TEMP/build-output.log" 2>&1
           build_code=$?
           cat "$RUNNER_TEMP/build-output.log"
           cat "$RUNNER_TEMP/build-output.log" >> "$RUNNER_TEMP/test-output.log"
           set -e
-          if [ "$test_code" -eq 0 ] && [ "$build_code" -eq 0 ]; then
+          if [ "$test_code" -eq 0 ] && [ "$verify_code" -eq 0 ] && [ "$build_code" -eq 0 ]; then
             echo "tests_passed=true" >> "$GITHUB_OUTPUT"
           else
             echo "tests_passed=false" >> "$GITHUB_OUTPUT"
-            echo "::error::npm test または npm run build が失敗しました。db:tests-failing ラベル付きで PR を作成します"
+            echo "::error::npm test・verify-nvd・npm run build のどれかが失敗しました。db:tests-failing ラベル付きで PR を作成します"
           fi
 
       - name: Plan pull request

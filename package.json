@@ -16,6 +16,7 @@
     "test": "npm run typecheck && npm run test:links && vitest run",
     "test:watch": "vitest",
     "test:links": "node scripts/check-links.mjs",
+    "test:mermaid": "node scripts/ci/check-mermaid.mjs",
     "test:e2e": "npm run build && node scripts/test-e2e-smoke.mjs",
     "test-server": "node test-server/server.mjs",
     "reports:collect": "node scripts/collect-reports.mjs",

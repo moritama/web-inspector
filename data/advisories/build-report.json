@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "products": {
     "jquery": {
       "curated": 4,
@@ -398,12 +398,12 @@
     "advisories": 30,
     "advisoryEntries": 2406,
     "skipped": {
-      "no-cve": 43
+      "no-cve": 44
     },
     "warnings": []
   },
   "distroMapDrift": {
-    "checkedAt": "2026-12-28T00:00:31.105Z",
+    "checkedAt": "2026-12-30T07:03:38.251Z",
     "status": "none",
     "counts": {
       "drift": 0,
@@ -608,7 +608,7 @@
         ],
         "status": "none",
         "publishedVersions": [
-          "8.1.2-1ubuntu2.31",
+          "8.1.2-1ubuntu2.32",
           "8.1.2-1ubuntu2"
         ],
         "unlistedUpstreamVersions": [],
@@ -1172,7 +1172,7 @@
     ]
   },
   "permissionsPolicyFeaturesDrift": {
-    "checkedAt": "2026-12-28T00:01:18.576Z",
+    "checkedAt": "2026-12-30T07:03:52.920Z",
     "status": "none",
     "sourceUrl": "https://raw.githubusercontent.com/w3c/webappsec-permissions-policy/main/features.md",
     "localCheckedAt": "2026-11-24",

@@ -1,6 +1,6 @@
 {
   "target": "nginx:nginx",
-  "fetchedAt": "2026-12-27T23:59:34.701Z",
+  "fetchedAt": "2026-12-30T07:02:35.975Z",
   "cves": [
     {
       "id": "CVE-2009-3896",

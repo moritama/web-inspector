@@ -3,7 +3,7 @@
     "ecosystem": "npm",
     "name": "bootstrap"
   },
-  "fetchedAt": "2026-12-27T23:59:34.701Z",
+  "fetchedAt": "2026-12-30T07:02:35.975Z",
   "vulns": [
     {
       "id": "GHSA-3mgp-fx93-9xv5",

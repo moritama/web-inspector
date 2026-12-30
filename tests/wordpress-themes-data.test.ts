@@ -206,6 +206,12 @@ const pluginOnlyFeed = () => feedOf([rec(1, [sw('plugin', 'alpha-forms', [['*', 
 /** theme だけのフィード */
 const themeOnlyFeed = () => feedOf([rec(2, [sw('theme', 'delta-theme', [['*', true, '1.0.0', true]], ['1.0.1'])])]);
 
+/**
+ * 失敗させる実行で使う、前回と違う取得日時（前回の FETCHED_AT の 1 日後）。
+ * 成功する側のファイルを先に書き換えてから失敗する実装では、取得日時が変わるので必ずバイト列が前回と食い違う（テストレビューの指摘 1）。
+ */
+const FETCHED_AT_NEXT = new Date(Date.parse(FETCHED_AT) + 24 * 60 * 60 * 1000).toISOString();
+
 /** プラグインの記録 nPlugins 件と、テーマの記録 nThemes 件だけを持つフィード（前回の 80% の検証用） */
 function countFeed(nPlugins: number, nThemes: number): Record<string, Record<string, unknown>> {
   const recs: Array<Record<string, unknown>> = [];
@@ -566,7 +572,8 @@ describe('T02 §4: 片方の生成・検証の失敗で、両方のファイル�
   it.each(cases)('%s → 終了コード 2、両方とも前のファイルのまま、一時ファイルが残らない', async (_label, makeInput) => {
     const { mod, dir, out, themesOut, pBefore, tBefore } = await withPrevious();
     const input = writeJson(dir, 'feed.json', makeInput());
-    const r = await quietly(() => mod.runWordPressPlugins(['--input', input, '--fetched-at', FETCHED_AT, '--output', out, '--themes-output', themesOut], { env: {} }));
+    // 前回と違う取得日時で実行する（成功する側を先に書き換えたら、必ずバイト列が食い違う）
+    const r = await quietly(() => mod.runWordPressPlugins(['--input', input, '--fetched-at', FETCHED_AT_NEXT, '--output', out, '--themes-output', themesOut], { env: {} }));
     expect(r.value, r.output).toBe(2);
     expect(fs.readFileSync(out).equals(pBefore), 'plugins.json が変わりました').toBe(true);
     expect(fs.readFileSync(themesOut).equals(tBefore), 'themes.json が変わりました').toBe(true);
@@ -612,8 +619,9 @@ describe('T02 §4: 片方の生成・検証の失敗で、両方のファイル�
     const prev = writeJson(dir, 'prev.json', countFeed(10, 0));
     expect((await quietly(() => mod.runWordPressPlugins(['--input', prev, '--fetched-at', FETCHED_AT, '--output', out], { env: {} }))).value).toBe(0);
     const before = fs.readFileSync(out);
-    const input = writeJson(dir, 'feed.json', countFeed(10, 0));
-    const r = await quietly(() => mod.runWordPressPlugins(['--input', input, '--fetched-at', FETCHED_AT, '--output', out, '--themes-output', themesOut], { env: {} }));
+    // プラグインの件数も変え（10 → 11）、取得日時も前回と違えて、plugins.json を先に書き換えたら必ず食い違うようにする
+    const input = writeJson(dir, 'feed.json', countFeed(11, 0));
+    const r = await quietly(() => mod.runWordPressPlugins(['--input', input, '--fetched-at', FETCHED_AT_NEXT, '--output', out, '--themes-output', themesOut], { env: {} }));
     expect(r.value, r.output).toBe(2);
     expect(fs.readFileSync(out).equals(before)).toBe(true);
     expect(fs.existsSync(themesOut)).toBe(false);
@@ -741,7 +749,8 @@ describe('T02 §4・K3: --fetch でテーマも作る。通信は 1 回、API �
         env: { WORDFENCE_API_KEY: KEY_MARKER },
         fetchImpl,
         sleep: noSleep,
-        now: () => new Date(FETCHED_AT),
+        // 前回と違う取得の時刻（plugins.json を先に書き換えたら、必ずバイト列が食い違う）
+        now: () => new Date(FETCHED_AT_NEXT),
       })
     );
     expect(r.value).toBe(2);
@@ -783,6 +792,7 @@ describe('T02 §4・K3: --fetch でテーマも作る。通信は 1 回、API �
     const themesOut = path.join(dir, 'themes.json');
     fs.writeFileSync(out, mod.buildWordPressPluginData(mixedFeed(), { fetchedAt: FETCHED_AT }).text);
     fs.writeFileSync(themesOut, mod.buildWordPressThemeData(mixedFeed(), { fetchedAt: FETCHED_AT }).text);
+    const pBefore = fs.readFileSync(out);
     const tBefore = fs.readFileSync(themesOut);
     const fetchImpl = vi.fn(async () => {
       throw new Error(`connect failed (Authorization: Bearer ${KEY_MARKER})`);
@@ -804,6 +814,7 @@ describe('T02 §4・K3: --fetch でテーマも作る。通信は 1 回、API �
     expect(thrown).toBeNull();
     expect(r?.value).toBe(2);
     expect(r?.output ?? '').not.toContain(KEY_MARKER);
+    expect(fs.readFileSync(out).equals(pBefore)).toBe(true);
     expect(fs.readFileSync(themesOut).equals(tBefore)).toBe(true);
   });
 });
@@ -874,8 +885,9 @@ describe('T02 §4: 既定の出力先（data/advisories/wordpress/plugins.json �
     expect(run(script, root, ['--input', good, '--fetched-at', FETCHED_AT]).status).toBe(0);
     const pBefore = fs.readFileSync(pluginsPath);
     const tBefore = fs.readFileSync(themesPath);
+    // テーマだけが 80% 未満で失敗する。取得日時を前回と違えて、plugins.json を先に書き換えたら必ず食い違うようにする
     const bad = writeJson(root, 'bad.json', countFeed(10, 7));
-    const r = run(script, root, ['--input', bad, '--fetched-at', FETCHED_AT]);
+    const r = run(script, root, ['--input', bad, '--fetched-at', FETCHED_AT_NEXT]);
     expect(r.status, r.output).toBe(2);
     expect(fs.readFileSync(pluginsPath).equals(pBefore)).toBe(true);
     expect(fs.readFileSync(themesPath).equals(tBefore)).toBe(true);

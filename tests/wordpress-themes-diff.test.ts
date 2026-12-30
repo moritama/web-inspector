@@ -329,7 +329,9 @@ describe('T02 §4: advisory-db-update.yml（週次の更新でテーマも扱う
   });
 
   it('diff-db に --wp-theme-base と、今回の themes.json（--wp-theme-head）を渡すこと', () => {
-    const diffLine = lines.find((l) => /node\s+scripts\/advisories\/diff-db\.mjs\b/.test(l)) ?? '';
+    // コマンドを 1 行に収める決まりは仕様に無いので、行末のバックスラッシュでの折り返しをつないだ「論理行」で見る（テストレビューの指摘 4）
+    const logical = lines.join('\n').replace(/\\[ \t]*\n[ \t]*/g, ' ').split('\n');
+    const diffLine = logical.find((l) => /node\s+scripts\/advisories\/diff-db\.mjs\b/.test(l)) ?? '';
     expect(diffLine).toMatch(/--wp-theme-base\s+\S+/);
     expect(diffLine).toMatch(/--wp-theme-head\s+['"]?data\/advisories\/wordpress\/themes\.json/);
     // プラグインの指定は残す

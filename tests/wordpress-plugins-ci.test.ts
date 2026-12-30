@@ -317,7 +317,11 @@ describe('T02 H4・§4.4: ビルドで dist/data/wordpress-plugins.json に写�
       }
     };
     walk(outDir);
-    expect(dist?.bytes).toBe(total - fs.statSync(WP_FIXTURE).size);
+    // v1.8.8 T02: テーマ用のファイル（dist/data/wordpress-themes.json）も dist から除かれる。
+    // T02 のデータのコミット（themes.json）の後は、このビルドでも既定の themes.json が写されるので、あればその分も引く
+    const themesInDist = path.join(outDir, 'data', 'wordpress-themes.json');
+    const themesBytes = fs.existsSync(themesInDist) ? fs.statSync(themesInDist).size : 0;
+    expect(dist?.bytes).toBe(total - fs.statSync(WP_FIXTURE).size - themesBytes);
   });
 
   it('元のデータが無ければビルドが失敗すること（陰性: データの無い拡張機能を作らない）', async () => {

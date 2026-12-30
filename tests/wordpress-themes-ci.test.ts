@@ -11,7 +11,7 @@
  * - src/shared/data-sources.ts・THIRD_PARTY_NOTICES.md: Wordfence の同梱内容にテーマのデータを書く
  * テーマのデータは合成（tests/helpers/wp-theme-data.ts）で作り、同梱の data/advisories/wordpress/ には頼らない。
  */
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
@@ -450,15 +450,66 @@ describe('T02 §4: ビルドで dist/data/wordpress-themes.json に写す', () =
   it('T02: 元のテーマのデータが無くても、ビルドは成功し（警告）、dist/data/wordpress-themes.json を作らないこと', async () => {
     setEnv(THEMES_ENV, path.join(makeTemp('wp-theme-build-missing-'), 'no-such-themes.json'));
     const out2 = path.join(makeTemp('wp-theme-build-nodata-'), 'dist');
+    // 警告を集める（テストレビューの指摘 5）。プラグインの this.warn は Vite の logger.warn に渡るので customLogger で受ける。
+    // console.warn で出す実装も受け入れる（仕様は「警告を出して続ける」で、出し方は決めていない）
+    const warnings: string[] = [];
+    const toText = (m: unknown): string => (typeof m === 'string' ? m : m instanceof Error ? m.message : String(m));
+    const loggedErrors: string[] = [];
+    const customLogger = {
+      hasWarned: false,
+      info: () => {},
+      warn: (msg: string) => {
+        customLogger.hasWarned = true;
+        warnings.push(toText(msg));
+      },
+      warnOnce: (msg: string) => {
+        customLogger.hasWarned = true;
+        warnings.push(toText(msg));
+      },
+      error: (msg: string) => {
+        loggedErrors.push(toText(msg));
+      },
+      clearScreen: () => {},
+      hasErrorLogged: () => false,
+    };
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation((...args: unknown[]) => {
+      warnings.push(args.map(toText).join(' '));
+    });
     try {
-      await build({ configFile: path.join(REPO_ROOT, 'vite.config.ts'), root: REPO_ROOT, logLevel: 'silent', build: { outDir: out2, emptyOutDir: true } });
+      await build({ configFile: path.join(REPO_ROOT, 'vite.config.ts'), root: REPO_ROOT, logLevel: 'silent', customLogger, build: { outDir: out2, emptyOutDir: true } });
     } finally {
+      consoleWarn.mockRestore();
       setEnv(THEMES_ENV, themesSrc);
     }
     expect(fs.existsSync(path.join(out2, 'data', 'wordpress-plugins.json'))).toBe(true);
     expect(fs.existsSync(path.join(out2, 'data', 'wordpress-themes.json'))).toBe(false);
+    // 黙って飛ばさず、テーマのデータが無いと分かる警告を 1 件以上出すこと
+    const themeWarnings = warnings.filter((w) => /themes\.json|テーマ|WORDPRESS_THEMES_DATA/.test(w));
+    expect(themeWarnings.length, `テーマのデータが無いことの警告がありません（警告: ${JSON.stringify(warnings)}・エラー: ${JSON.stringify(loggedErrors)}）`).toBeGreaterThan(0);
   }, 300_000);
 });
+
+/** permissions: の各ブロックの中身（キー: 値 の行。1 行で書いたときはその値） */
+function permissionBlocks(lines: string[]): string[][] {
+  const out: string[][] = [];
+  lines.forEach((line, i) => {
+    const m = line.match(/^(\s*)permissions:\s*(.*)$/);
+    if (!m) return;
+    if (m[2].trim()) {
+      out.push([m[2].trim()]);
+      return;
+    }
+    const indent = m[1].length;
+    const block: string[] = [];
+    for (const l of lines.slice(i + 1)) {
+      if (l.trim() === '') continue;
+      if (l.search(/\S/) <= indent) break;
+      block.push(l.replace(/\s#\s.*$/, '').trim());
+    }
+    out.push(block);
+  });
+  return out;
+}
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -496,8 +547,10 @@ describe('T02 §4: ci.yml — 同じ検査をテーマにも', () => {
   });
 
   it('権限（permissions）は読み取りだけのまま', () => {
-    const perms = lines.filter((l) => /^\s*permissions:/.test(l) || /^\s+contents:\s*\w+/.test(l));
-    expect(perms.join('\n')).not.toMatch(/write/);
+    // permissions: の下のすべてのスコープを見る（contents 以外の write の追加も見逃さない。テストレビューの指摘 3）
+    const blocks = permissionBlocks(lines);
+    expect(blocks).toEqual([['contents: read']]);
+    for (const b of blocks) expect(b.join('\n')).not.toMatch(/write|write-all/);
   });
 });
 

@@ -208,31 +208,35 @@ export function enforceReportStorageLimits(
     ...(ev.detail ? { detail: ev.detail.slice(0, 160) } : {}),
   });
 
-  // WordPress プラグイン照合結果の内訳件数を縮小する（総数・状態・収録件数・著作権表示は残す）
-  const limitWpPluginMatches = (tech: DetectedTechnology, max: number): DetectedTechnology => {
-    if (!tech.wpPlugins) {
+  // WordPress プラグイン・テーマ照合結果の内訳件数を縮小する（総数・状態・収録件数・著作権表示は残す）
+  const shrinkMatches = (list: DetectedTechnology['wpPlugins'], max: number) =>
+    list?.map((item) =>
+      item.assessment
+        ? {
+            ...item,
+            assessment: {
+              ...item.assessment,
+              matched: item.assessment.matched.slice(0, max),
+            },
+          }
+        : item
+    );
+
+  const limitWpExtensionMatches = (tech: DetectedTechnology, max: number): DetectedTechnology => {
+    if (!tech.wpPlugins && !tech.wpThemes) {
       return tech;
     }
     return {
       ...tech,
-      wpPlugins: tech.wpPlugins.map((plugin) =>
-        plugin.assessment
-          ? {
-              ...plugin,
-              assessment: {
-                ...plugin.assessment,
-                matched: plugin.assessment.matched.slice(0, max),
-              },
-            }
-          : plugin
-      ),
+      ...(tech.wpPlugins ? { wpPlugins: shrinkMatches(tech.wpPlugins, max) } : {}),
+      ...(tech.wpThemes ? { wpThemes: shrinkMatches(tech.wpThemes, max) } : {}),
     };
   };
 
   candidate = {
     ...candidate,
     technologies: candidate.technologies.map((tech) =>
-      limitWpPluginMatches(
+      limitWpExtensionMatches(
         {
           ...tech,
           evidence: tech.evidence.slice(0, 5).map(compactEvidence),
@@ -268,11 +272,11 @@ export function enforceReportStorageLimits(
     return candidate;
   }
 
-  // それでも超える場合は最小限の evidence (1件) およびプラグイン内訳 (0件) に切り詰める
+  // それでも超える場合は最小限の evidence (1件) およびプラグイン・テーマ内訳 (0件) に切り詰める
   return {
     ...candidate,
     technologies: candidate.technologies.map((tech) =>
-      limitWpPluginMatches(
+      limitWpExtensionMatches(
         {
           ...tech,
           evidence: tech.evidence.slice(0, 1).map(compactEvidence),

@@ -4,12 +4,43 @@
  */
 
 import { resolveTechAdvisoryDisplayInfo } from '../shared/advisory-display';
-import { InspectionReport } from '../shared/types';
+import { InspectionReport, WpExtensionInfo } from '../shared/types';
 import { sanitizeReportUrls } from '../storage/history';
 import {
   buildWordfenceRecordUrl,
   formatWpPluginAssessmentSummary,
+  formatWpThemeAssessmentSummary,
 } from '../shared/wp-plugin-display';
+
+/**
+ * WordPress プラグイン・テーマの照合結果に statusLabel と各件の記録 URL を補完する。
+ * assessment を持たない要素（保存済み履歴など）には項目を追加しない。
+ */
+function enrichWpExtensions(
+  extensions: WpExtensionInfo[] | undefined,
+  formatSummary: (ext: WpExtensionInfo) => string | null
+): Array<Record<string, unknown> | WpExtensionInfo> | undefined {
+  if (!extensions) {
+    return undefined;
+  }
+  return extensions.map((ext) => {
+    if (!ext.assessment) {
+      return ext;
+    }
+    const statusLabel = formatSummary(ext);
+    return {
+      ...ext,
+      assessment: {
+        ...ext.assessment,
+        ...(statusLabel !== null ? { statusLabel } : {}),
+        matched: (ext.assessment.matched || []).map((m) => ({
+          ...m,
+          url: buildWordfenceRecordUrl(m.id),
+        })),
+      },
+    };
+  });
+}
 
 /**
  * 調査レポートをJSON文字列としてエクスポートする (v1.7.0 T04 / SPEC-03 / T10 IMPL-07)
@@ -30,30 +61,14 @@ export function exportReportToJson(report: InspectionReport): string {
         ? '収録 DB 上は該当なし (No Match)'
         : tech.offlineMatchStatus;
 
-    const enrichedWpPlugins = tech.wpPlugins
-      ? tech.wpPlugins.map((plugin) => {
-          if (!plugin.assessment) {
-            return plugin;
-          }
-          const statusLabel = formatWpPluginAssessmentSummary(plugin);
-          return {
-            ...plugin,
-            assessment: {
-              ...plugin.assessment,
-              ...(statusLabel !== null ? { statusLabel } : {}),
-              matched: (plugin.assessment.matched || []).map((m) => ({
-                ...m,
-                url: buildWordfenceRecordUrl(m.id),
-              })),
-            },
-          };
-        })
-      : undefined;
+    const enrichedWpPlugins = enrichWpExtensions(tech.wpPlugins, formatWpPluginAssessmentSummary);
+    const enrichedWpThemes = enrichWpExtensions(tech.wpThemes, formatWpThemeAssessmentSummary);
 
     return {
       ...tech,
       ...(tech.instances ? { instances: tech.instances } : {}),
       ...(enrichedWpPlugins !== undefined ? { wpPlugins: enrichedWpPlugins } : {}),
+      ...(enrichedWpThemes !== undefined ? { wpThemes: enrichedWpThemes } : {}),
       advisoryMatchStatus: exportMatchStatus,
       ...(exportOfflineStatus ? { offlineMatchStatus: exportOfflineStatus } : {}),
       // 古い形式の履歴では照合件数が未取得のため 0 ではなく null を出力する (v1.8.5 H9)

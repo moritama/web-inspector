@@ -16,13 +16,36 @@ import {
   resolveTechAdvisoryDisplayInfo,
 } from '../shared/advisory-display';
 import { formatCookieCategory, normalizeCookieCategory } from '../security/cookies';
-import { DetectedTechnology, InspectionReport } from '../shared/types';
+import { DetectedTechnology, InspectionReport, WpPluginAssessment } from '../shared/types';
 import { sanitizeReportUrls } from '../storage/history';
 import {
   buildWordfenceRecordUrl,
   formatWpPluginAssessmentSummary,
   formatWpPluginMatchText,
+  formatWpThemeAssessmentSummary,
 } from '../shared/wp-plugin-display';
+
+/**
+ * WordPress プラグイン・テーマの CSV 出力用「内訳」「記録へのリンク」列を整形する。
+ */
+function formatWpAssessmentCsvColumns(assessment: WpPluginAssessment): {
+  details: string;
+  links: string;
+} {
+  const matched = Array.isArray(assessment.matched) ? assessment.matched : [];
+  const matchParts = matched.map((m) => formatWpPluginMatchText(m));
+  if (assessment.matchedCount > matched.length) {
+    matchParts.push(`ほか ${assessment.matchedCount - matched.length} 件`);
+  }
+  const links = matched
+    .map((m) => buildWordfenceRecordUrl(m.id))
+    .filter((u): u is string => Boolean(u))
+    .join(' | ');
+  return {
+    details: matchParts.join('; '),
+    links,
+  };
+}
 
 /**
  * 複数バージョンインスタンスを持つ技術をインスタンス単位の配列に展開する (v1.7.0 T08 / SPEC-10)
@@ -278,15 +301,7 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
     for (const plugin of assessedPlugins) {
       const assessment = plugin.assessment!;
       const summary = formatWpPluginAssessmentSummary(plugin) || '';
-      const matched = Array.isArray(assessment.matched) ? assessment.matched : [];
-      const matchParts = matched.map((m) => formatWpPluginMatchText(m));
-      if (assessment.matchedCount > matched.length) {
-        matchParts.push(`ほか ${assessment.matchedCount - matched.length} 件`);
-      }
-      const links = matched
-        .map((m) => buildWordfenceRecordUrl(m.id))
-        .filter((u): u is string => Boolean(u))
-        .join(' | ');
+      const { details, links } = formatWpAssessmentCsvColumns(assessment);
       rows.push(
         [
           plugin.name,
@@ -294,7 +309,49 @@ export function exportReportToCsv(rawReport: InspectionReport): string {
           summary,
           assessment.recordedCount,
           assessment.matchedCount,
-          matchParts.join('; '),
+          details,
+          links,
+        ]
+          .map(escapeCsv)
+          .join(',')
+      );
+    }
+    rows.push('');
+  }
+
+  const assessedThemes = report.technologies.flatMap((t) =>
+    (t.wpThemes || []).filter((th) => Boolean(th.assessment))
+  );
+  if (assessedThemes.length > 0) {
+    rows.push(
+      ['--- WordPress テーマの照合（要確認。版は style.css かアセットの URL から） ---']
+        .map(escapeCsv)
+        .join(',')
+    );
+    rows.push(
+      ['テーマ', '親テーマ', '版', '版の出どころ', '照合の状態', '収録件数', '該当件数', '内訳', '記録へのリンク']
+        .map(escapeCsv)
+        .join(',')
+    );
+    for (const theme of assessedThemes) {
+      const assessment = theme.assessment!;
+      const summary = formatWpThemeAssessmentSummary(theme) || '';
+      const versionOrigin = theme.version
+        ? theme.versionSource === 'style-css'
+          ? 'style.css'
+          : 'アセットの URL からの推定'
+        : '';
+      const { details, links } = formatWpAssessmentCsvColumns(assessment);
+      rows.push(
+        [
+          theme.name,
+          theme.parentTheme || '',
+          theme.version || '版不明',
+          versionOrigin,
+          summary,
+          assessment.recordedCount,
+          assessment.matchedCount,
+          details,
           links,
         ]
           .map(escapeCsv)

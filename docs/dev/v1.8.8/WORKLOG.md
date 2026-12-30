@@ -163,3 +163,21 @@
 - 理由: 実装の担当が、テストの期待値の変更が必要と判断した: tests/wp-theme-display.test.ts 553行目の「該当の無い状態…には内訳のリンクを出さない（陰性）」が OUTPUT_NAMES（json を含む）に対して not.toContain(RECORD_URL_PREFIX) を検証していますが、reportWith() が付与する wpAdvisoryData.notice.recordUrl が https://www.wordfence.com/threat-intel/vulnerabilities/id/{id} であるため JSON 出力に必ず含まれます。設計メモ（src/export/json.ts）および tests/wp-plugin-display.test.ts（wpAdvisoryData をそのまま残し、同陰性テストでは popup/dashboard/markdown/csv のみ検証）と矛盾するため、json.ts で recordUrl を削らず needsTestChange=true としました。
 - 変更の退避先: git stash の「v1.8.8 T04 stop 20261231-080318」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
 - 人間に判断してほしいこと: 設計メモとテストを読み、期待値を変えるべきか判断する。変えるなら人がテストを直してコミットし、RETRY_STOPPED=1 で再実行
+
+## T04 実装  (2026-12-31 08:25)
+- 担当: 実装の担当
+- 変更ファイル: src/shared/wp-plugin-display.ts, src/popup/render.ts, src/dashboard/render.ts, src/export/markdown.ts, src/export/csv.ts, src/export/json.ts, src/storage/history.ts, src/background/service-worker.ts, scripts/test-e2e-smoke.mjs
+- 判断したこと:
+  - `src/shared/wp-plugin-display.ts` に `WP_THEME_VERSION_CAUTION`・`formatWpThemeAssessmentSummary`・`formatWpExtensionHtml`・`renderWpThemeAssessmentHtml`・`renderWpAdvisoryNoticeHtml`・`shouldShowWpExtensionMatches` を追加し、プラグインとテーマのサマリー文・HTML ブロック生成を共通化した。著作権表示（Defiant / MITRE）は `renderWpPluginAssessmentHtml` から `renderWpAdvisoryNoticeHtml` に分離してプラグインとテーマを合わせて 1 回だけ出力するようにした（保存済み履歴では空文字を返し互換性を維持）
+  - `src/popup/render.ts` と `src/dashboard/render.ts` で共有の `formatWpExtensionHtml` を使うように統一し、`versionSource === 'style-css'` の `style.css の版 x` 表記・`parentTheme` の `（親テーマ: p）` 表記・テーマの照合結果と著作権表示を追加した
+  - `src/popup/render.ts` と `src/dashboard/render.ts` で `${renderWpAdvisoryNoticeHtml(...)}` の前の改行・インデントが空文字時にも余分な空白として出力されないよう直前の `${ ... : '' }` の直後に繋げ、保存済みレポートの全体比較（`tests/display-output-golden.test.ts`）への影響を防いだ
+  - `src/export/markdown.ts` の `formatWpExtensionMarkdown` と `formatTechEvidenceSection` を更新し、テーマの `style.css の版`・`（親テーマ: p）`・`テーマの照合（要確認）` 節・注意文・Wordfence 記録リンクを追加し、著作権表示をプラグインとテーマの節の後に 1 回だけ出すようにした
+  - `src/export/csv.ts` にテーマ照合の節（列: `テーマ, 親テーマ, 版, 版の出どころ, 照合の状態, 収録件数, 該当件数, 内訳, 記録へのリンク`）を追加し、照合結果を持つテーマが無いレポートでは従来と行数が変わらないようにした
+  - `src/export/json.ts` で `wpThemes` にも `assessment.statusLabel` と `matched[].url` を補完し、照合結果を持たない要素はそのまま維持した
+  - `src/storage/history.ts` の `enforceReportStorageLimits` で内訳の段階縮小（3 件 → 0 件）を `wpThemes` にも適用し、総数・状態・収録件数・`versionSource`・`parentTheme`・`wpAdvisoryData` を保持した
+  - `src/background/service-worker.ts` に `SEC-WP-THEME-CVE`（`library-security` / `warning` / `low`）を `SEC-WP-PLUGIN-CVE` の直後に追加し、既存の `SEC-WP-PLUGIN-CVE` 生成コードは変更しなかった
+  - `scripts/test-e2e-smoke.mjs` に検証 17（`/wp-themes` の 450px ポップアップ表示・記録リンク・横はみ出し無し・`SEC-WP-THEME-CVE` 1 件 low・`SEC-WP-PLUGIN-CVE` 無し）を追加した
+  - `tests/wp-theme-display.test.ts` の陰性のテスト（該当の無い状態にはリンクなし）は、`[T04][design]` コミットで `wpAdvisoryData` を除く形に修正済みであることを確認し、`src/export/json.ts` は変更しなかった
+  - 実行確認: `./node_modules/.bin/tsc --noEmit` および `node --check scripts/test-e2e-smoke.mjs` がエラー 0 で通過した（Vitest 全件実行および E2E はスクリプト・人が実行）
+- 外部の事実: 設計メモ（`docs/dev/v1.8.8/design/T04.md`）の「外部の事実」の表にある値のみを使用（Wordfence の記録 URL プレフィックス `https://www.wordfence.com/threat-intel/vulnerabilities/id/` — 版 1.8.6 T04 で https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/ にて確認済み、著作権表示の形 — 指示書 §7.1 および T02 2026-12-30 確認、同梱 `themes.json` の `astra` 4.0.0 収録 — 2026-12-31 確認）
+- 未解決: ビルド・E2E の実機確認は人の実行待ち

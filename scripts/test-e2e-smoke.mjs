@@ -1761,6 +1761,122 @@ export async function runSmokeTest() {
     }
     console.log('  ✓ WordPress テーマの style.css キャッシュ読み取り (/wp-themes, /wp-themes-nostore) 合格 (追加通信 0 回・親子解決・no-store 版不明)');
 
+    // -------------------------------------------------------------
+    // 検証 17: WordPress テーマ照合の 450px 表示検証 (v1.8.8 T04)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [17] WordPress テーマ照合 (/wp-themes) 450px 表示検証 (v1.8.8 T04) を検証中...');
+    const wpThemeDisplayReport = await inspectUrl('http://localhost:3000/wp-themes');
+    const wpThemeDisplayTech = wpThemeDisplayReport?.technologies?.find((t) => t.technology === 'WordPress');
+    const astraDisplay = wpThemeDisplayTech?.wpThemes?.find((th) => th.name.toLowerCase() === 'astra');
+    const childDisplay = wpThemeDisplayTech?.wpThemes?.find((th) => th.name.toLowerCase() === 'wpi-child-theme');
+    if (!astraDisplay || astraDisplay.assessment?.status !== 'needs-review') {
+      throw new Error(`/wp-themes: astra の assessment.status が needs-review ではありません (実際: ${JSON.stringify(astraDisplay)})`);
+    }
+    if (!childDisplay || childDisplay.parentTheme !== 'astra') {
+      throw new Error(`/wp-themes: wpi-child-theme の parentTheme が astra ではありません (実際: ${JSON.stringify(childDisplay)})`);
+    }
+    const wpThemeChecks = (wpThemeDisplayReport.securityChecks || []).filter((c) => c.checkId === 'SEC-WP-THEME-CVE');
+    const wpThemePluginChecks = (wpThemeDisplayReport.securityChecks || []).filter((c) => c.checkId === 'SEC-WP-PLUGIN-CVE');
+    if (wpThemeChecks.length !== 1 || wpThemeChecks[0].severity !== 'low') {
+      throw new Error(
+        `/wp-themes: SEC-WP-THEME-CVE がちょうど 1 件 (low) ではありません (実際: ${JSON.stringify(wpThemeChecks)})`
+      );
+    }
+    if (wpThemePluginChecks.length !== 0) {
+      throw new Error(`/wp-themes: SEC-WP-PLUGIN-CVE が存在しています (実際: ${JSON.stringify(wpThemePluginChecks)})`);
+    }
+
+    const wpThemeTabId = await serviceWorker.evaluate(async () => {
+      const tabs = await chrome.tabs.query({ url: '*://localhost/*' });
+      return tabs.length > 0 ? tabs[0].id : null;
+    });
+
+    const wpThemePopupPage = await context.newPage();
+    await wpThemePopupPage.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'networkidle' });
+    await wpThemePopupPage.evaluate((tId) => {
+      const origSendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
+      chrome.runtime.sendMessage = function (message, ...args) {
+        if (message && message.type === 'INSPECT_CURRENT_TAB' && message.tabId === undefined) {
+          message.tabId = tId;
+        }
+        return origSendMessage(message, ...args);
+      };
+    }, wpThemeTabId);
+
+    await wpThemePopupPage.click('#rescanBtn');
+    await wpThemePopupPage.waitForSelector('#techsList .item-row', { timeout: 10000 });
+
+    const wpThemeModalEval = await wpThemePopupPage.evaluate(() => {
+      const bodyWidth = document.body.getBoundingClientRect().width;
+      if (Math.abs(bodyWidth - 450) > 1) {
+        return { ok: false, error: `body幅が450pxではありません (実測: ${bodyWidth})` };
+      }
+      const rows = Array.from(document.querySelectorAll('#techsList .item-row'));
+      const wpRow = rows.find((r) => (r.querySelector('.item-name')?.textContent || '').trim() === 'WordPress');
+      if (!wpRow) {
+        return { ok: false, error: '技術一覧に WordPress の行が見つかりません' };
+      }
+      wpRow.click();
+
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) {
+        return { ok: false, error: '#modalBody が見つかりません' };
+      }
+      const text = (modalBody.textContent || '').replace(/\s+/g, '');
+      for (const phrase of ['要確認', 'style.cssの版', '親テーマ']) {
+        if (!text.includes(phrase)) {
+          return { ok: false, error: `#modalBody に「${phrase}」が見つかりません` };
+        }
+      }
+      const recordLinks = Array.from(modalBody.querySelectorAll('a[href]')).filter((a) =>
+        (a.getAttribute('href') || '').startsWith('https://www.wordfence.com/threat-intel/vulnerabilities/id/')
+      );
+      if (recordLinks.length === 0) {
+        return { ok: false, error: '#modalBody に Wordfence の記録へのリンクが見つかりません' };
+      }
+      if (!recordLinks.every((a) => a.getAttribute('target') === '_blank')) {
+        return { ok: false, error: 'Wordfence の記録へのリンクに target="_blank" が付いていません' };
+      }
+      if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+        return { ok: false, error: `#modalBody で横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+      return { ok: true };
+    });
+
+    if (!wpThemeModalEval.ok) {
+      await wpThemePopupPage.close();
+      throw new Error(`[WordPress テーマ照合 450px 検証エラー] ${wpThemeModalEval.error}`);
+    }
+
+    await wpThemePopupPage.click('#closeModalBtn');
+    await wpThemePopupPage.click('[data-tab="securityTab"]');
+    await wpThemePopupPage.waitForSelector('#securityList .item-row', { timeout: 10000 });
+
+    const wpThemeSecEval = await wpThemePopupPage.evaluate(() => {
+      const rows = Array.from(document.querySelectorAll('#securityList .item-row'));
+      const matched = rows.filter((r) =>
+        (r.querySelector('.item-name')?.textContent || '').includes('WordPress テーマの既知の脆弱性（要確認）')
+      );
+      if (matched.length !== 1) {
+        return { ok: false, error: `セキュリティ一覧の「WordPress テーマの既知の脆弱性（要確認）」が 1 件ではありません (実測: ${matched.length})` };
+      }
+      if (!matched[0].querySelector('.badge.sev-low')) {
+        return { ok: false, error: '指摘の重大度バッジが low (.sev-low) ではありません' };
+      }
+      return { ok: true };
+    });
+
+    if (!wpThemeSecEval.ok) {
+      await wpThemePopupPage.close();
+      throw new Error(`[WordPress テーマ照合セキュリティ一覧検証エラー] ${wpThemeSecEval.error}`);
+    }
+
+    await wpThemePopupPage.close();
+    console.log('  ✓ WordPress テーマ照合 (/wp-themes) 450px 表示検証合格 (詳細モーダル・記録リンク・横はみ出しなし・SEC-WP-THEME-CVE 1件 low)');
+
     console.log('[e2e-smoke] ✅ 包括的スモークE2Eテスト完全合格！全検証（肯定/否定/エッジケース/CVE文言assert/エクスポート保存/Canary保護）が実機で確認されました。');
   } finally {
     if (context) {

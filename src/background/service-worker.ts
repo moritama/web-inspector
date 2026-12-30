@@ -1521,6 +1521,50 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     });
   }
 
+  // 6.0.2 WordPress テーマ照合の指摘（§5.3・H7。該当のあるテーマが 1 つ以上あればサイトで 1 件）
+  const matchedWpThemes = technologies
+    .flatMap((t) => t.wpThemes || [])
+    .filter((th) => th.assessment && th.assessment.matchedCount > 0);
+  if (matchedWpThemes.length > 0) {
+    matchedWpThemes.sort((a, b) => {
+      const aLower = a.name.toLowerCase();
+      const bLower = b.name.toLowerCase();
+      return aLower < bLower ? -1 : aLower > bLower ? 1 : 0;
+    });
+    const themeCount = matchedWpThemes.length;
+    const totalMatches = matchedWpThemes.reduce(
+      (sum, th) => sum + (th.assessment?.matchedCount ?? 0),
+      0
+    );
+    const listedItems = matchedWpThemes
+      .slice(0, 5)
+      .map((th) => `${th.name} ${th.version || '版不明'}（${th.assessment?.matchedCount ?? 0} 件）`);
+    const extraSuffix = themeCount > 5 ? `、ほか ${themeCount - 5} 個` : '';
+    const resourceKey = Array.from(
+      new Set(
+        matchedWpThemes.map((th) => `${th.name.toLowerCase()}@${th.version ?? 'unknown'}`)
+      )
+    )
+      .sort()
+      .join(',');
+
+    librarySecurityChecks.push({
+      checkId: 'SEC-WP-THEME-CVE',
+      category: 'library-security',
+      name: 'WordPress テーマの既知の脆弱性（要確認）',
+      status: 'warning',
+      severity: 'low',
+      observed: `style.css かアセットの URL から取った版と同梱データの照合: 該当のあるテーマ ${themeCount} 個・該当の総数 ${totalMatches} 件（${listedItems.join('、')}${extraSuffix}）`,
+      description:
+        'テーマの版は、読み込み済みの style.css かアセットの URL から取ったもので、推定にもとづく判定であり Needs Review です。この結果だけでは脆弱性の有無を断定できません。',
+      recommendation:
+        'WordPress の管理画面でテーマの版を確かめ、該当する場合は修正版以上に更新してください。内訳と Wordfence の記録へのリンクは、WordPress の技術の詳細にあります。',
+      referenceUrls: [],
+      scope: url,
+      findingId: generateFindingIdFromCheck('SEC-WP-THEME-CVE', url, resourceKey),
+    });
+  }
+
   const allSecurityChecks = [...librarySecurityChecks, ...baseSecurityChecks];
 
   // 6.1 安定ID (FindingId) の付与と許容・除外設定 (FindingException) の照合 (Rev.2.1 IMP-10 / v1.7.0 T10 IMPL-09)

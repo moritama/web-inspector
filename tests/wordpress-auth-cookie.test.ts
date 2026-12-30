@@ -91,6 +91,10 @@ describe('T05 H11: 認証でない WordPress の Cookie と、規則に合わな
     `my_wordpress_${HASH}`, // 前に余分な文字
     'wordpress_logged_in_', // ハッシュなし
     'wordpress_sec_', // ハッシュなし
+    'wordpress_', // ハッシュなし（接頭辞だけ）
+    `wordpress_foo_${HASH}`, // 認証の 3 種類以外の接頭辞＋32 桁
+    `wordpress_other_${HASH}`, // 認証の 3 種類以外の接頭辞＋32 桁
+    `wordpress_test_cookie_${HASH}`, // 認証の 3 種類以外の接頭辞＋32 桁
   ];
 
   it.each(nearMisses)('%s は authentication にしない', (name) => {

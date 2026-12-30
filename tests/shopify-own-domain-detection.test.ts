@@ -93,7 +93,8 @@ describe('T05 H11: 自サイトの /cdn/shop/ の script・link で Shopify を�
     '/cdn/shop/t/12/assets/global.js?v=1234567890',
     'https://shop.example.test/cdn/shop/t/1/assets/theme.js',
     '//shop.example.test/cdn/shop/t/1/assets/theme.js',
-    'https://example-test.myshopify.com/cdn/shop/t/4/assets/cart.js?v=1',
+    // Liquid の asset_url の形（/cdn/shop/t/<テーマ>/assets/…?v=…）。ページと同じホスト（ほかのホストはテストで決めない）
+    'https://shop.example.test/cdn/shop/t/4/assets/cart.js?v=1',
   ];
 
   it.each(scriptCases)('script %s だけ → Shopify（50% 以上）', (src) => {

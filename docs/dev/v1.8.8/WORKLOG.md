@@ -216,3 +216,30 @@
 - 未解決:
   - 履歴の差分（`src/storage/diff.ts`）は名前比較のため、版 1.8.8 より前のレポートとの差分で 4 件以上の指摘が新規・解消に 1 回出ることがある（T05 の変更許可範囲外のため未変更）
   - 幅 450px での実ブラウザ E2E 検証は人による実行待ち
+
+## T06 設計  (2026-12-31 08:55)
+- 担当: 設計とテストの担当
+- 変更ファイル: `docs/dev/v1.8.8/design/T06.md`（新）、`tests/release-docs-wordpress-themes.test.ts`（新、61 件）、`tests/release-docs-wordpress.test.ts`（2 件の期待値と先頭のコメント）
+- 判断したこと:
+  - 「衛生チェックが 1.8.8 で通る」は、版 1.8.7 の T07 と同じく、package.json の版と次のパッチ版の両方で違反 0 件と言い直した。版の一致は既存の `tests/spec-integrity.test.ts`・`tests/release-docs.test.ts`・`tests/release-version.test.ts` が見る（今の manifest は 4 つ目の数字つきなので、全部そろえて上げる必要がある）。test:links と Mermaid は既存のテストに任せた
+  - 「DOC-06 の説明」は、版 1.7.0 の DOC-06（外部 CSS のコメントからは版を取らない）に、テーマの style.css だけはキャッシュから先頭を読むという例外を書き足すこと、と読んだ。仕様書には今 DOC-06 の記述が無いので、`DOC-06` を含む節を足す形にした
+  - 旧い書き方「テーマは照合しません」「テーマは…表示するだけで、照合しません」は、README と仕様書の 6.1・6.7 の 3 か所にある。陰性はこの 2 つの形だけを見る（「版不明のテーマは照合できません」は H6 の正しい説明なので拾わない）
+  - README の照合の節は `###` の節だけを見る。`##` の機能一覧の F03 の行が「Wordfence」「プラグイン」を含むため、節ごと拾うと今の文書でもテストが通ってしまった（弱いテストを直した）
+  - `src/shared/types.ts` の「脆弱性DBとは照合しない」は、プラグインのコメントにもある（v1.8.6 から照合している）ので、2 か所とも直す対象にした
+  - PRIVACY_POLICY は、今の書き方に合わせて日本語と英語の 1 行ずつとし、版の注記（v1.8.8 以降）はテストしない（テストに版を書けない）。文面は人が承認する
+  - 権限は、manifest の 5 つの権限と `<all_urls>`、任意の権限が無いことで確かめる
+- 期待値を変えた既存テスト（全件）:
+  - `tests/release-docs-wordpress.test.ts` の README「テーマは照合しないことが書かれていること（H3）」→「テーマも照合することが書かれていること」。理由: v1.8.6 の H3 が v1.8.8 の H6・H7 で変わり、指示書 T06 が README の「テーマは…照合しません」の行を直すよう求めている
+  - 同じファイルの仕様書「テーマの版の表示にも同じ推定を使い、テーマは照合しないことが書かれていること（H3）」→「テーマの版にも ?ver= の推定を使い、テーマも照合することが書かれていること」。理由: 同上（指示書 T06 の 6.7）
+- 外部の事実: 新しく確かめた値は無い（T01 の設計メモの `get_file_data`・`WP_Theme` のヘッダー・body の class・Fetch の `only-if-cached` と、リポジトリのコードだけを文書に書く）
+- 確かめたこと: 新しいテストの 61 件のうち 46 件が文書・コメントがまだ無いことで落ち、15 件（前提・陰性・権限・衛生・既存の案）が通る。期待値を変えた既存テスト 2 件も実装の前は落ちる。`tests/test-hygiene.test.ts`・`tests/release-docs-privacy-notices.test.ts`（リンク検査）・`tests/ci-mermaid-check.test.ts`・`tests/spec-integrity.test.ts`・`tests/release-docs.test.ts`・`tests/release-version.test.ts`・`tests/release-docs-js-libraries.test.ts` は通る。`npx tsc --noEmit` はエラー 0
+- 未解決:
+  - PRIVACY_POLICY の新しい項の文面は人が承認する（完了報告書の人の確認）
+  - manifest に 4 つ目の数字が無いことは総合チェック（C12）が見る（テストでは確かめない）
+
+## T06 設計（やり直し）  (2026-12-31 08:58)
+- 担当: 設計とテストの担当
+- 原因: 前回の設計の後、新しい版を前提にした test-hygiene の検査で、`tests/advisory-pipeline.test.mjs` の T16 (D4) の `minExtensionVersion` の合成の値が次のパッチ版と同じ文字列で、current-version-literal に掛かった
+- 変更ファイル: `tests/advisory-pipeline.test.mjs`（合成の値を、拡張機能の版と重ならない `99.0.0` に変えた。期待値の major は変えない）、`docs/dev/v1.8.8/design/T06.md`（「期待値を変えた既存テスト」に 1 行追加）
+- 確かめたこと: package.json の版から計算した次の 3 つのパッチ版で、リポジトリのテストの current-version-literal が 0 件（一時的な確認用のテストで実行し、確認後に削除した）。`tests/advisory-pipeline.test.mjs`（59 件）と `tests/test-hygiene.test.ts`（30 件）が通る
+- 未解決: なし（前回の節の未解決はそのまま）

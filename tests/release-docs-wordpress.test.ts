@@ -1,7 +1,7 @@
 /**
  * T06（版上げ・文書）の受け入れテスト（指示書 §6 T06・§3.1・§4・§5・H1〜H12）
  *
- * - README に、WordPress のプラグインの照合（要確認として出すこと・版は推定であること・テーマは照合しないこと・データの出典）があり、
+ * - README に、WordPress のプラグインの照合（要確認として出すこと・版は推定であること・テーマも照合すること（v1.8.8 T06 で変更）・データの出典）があり、
  *   CSV に入れない著作権表示（Defiant・MITRE）の扱いが書かれていること（T04 からの申し送り）
  * - DETECTION_SPECIFICATION の生成部分（§3）の外に、版の推定の規則（§3.1）・照合（§5）・SEC-WP-PLUGIN-CVE（warning / low）があること
  * - MAINTENANCE_GUIDE に、データの更新・WORDFENCE_API_KEY・取得に失敗したとき・notice の文が変わったとき・大きさの上限・
@@ -81,10 +81,16 @@ describe('T06: README（WordPress のプラグインの照合）', () => {
     expect(wp).toMatch(/\?ver=|URL/);
   });
 
-  it('テーマは照合しないことが書かれていること（H3）', () => {
-    expect(linesOf(wp).some((l) => /テーマ/.test(l) && /照合(しません|しない|せず|の対象外|を行いません|は行いません)/.test(l))).toBe(
-      true
-    );
+  // v1.8.8 T06 で期待値を変えた: v1.8.8 からテーマも照合するので、「テーマは照合しない」から「テーマも照合する（否定しない）」へ
+  it('テーマも照合することが書かれていること（v1.8.6 の H3 を v1.8.8 の H6 で変更）', () => {
+    // 機能一覧（`##`）の F03 の行ではなく、`###` の照合の節の中で見る
+    const sub = wp
+      .split(/\n(?=#{1,3}\s)/)
+      .filter((p) => /^###\s/.test(p))
+      .join('\n');
+    expect(
+      linesOf(sub).some((l) => /テーマ/.test(l) && /照合/.test(l) && !/照合(しません|しない|せず|の対象外|を行いません|は行いません)/.test(l))
+    ).toBe(true);
   });
 
   it('データの出典（Wordfence Intelligence・Defiant・MITRE の CVE）と THIRD_PARTY_NOTICES.md への案内があること（§4.3）', () => {
@@ -175,10 +181,14 @@ describe('T06: DETECTION_SPECIFICATION（版の推定の規則・照合・SEC-WP
       }
     });
 
-    it('テーマの版の表示にも同じ推定を使い、テーマは照合しないことが書かれていること（H3）', () => {
-      expect(linesOf(wpSections).some((l) => /テーマ/.test(l) && /照合(しません|しない|せず|の対象外|を行いません|は行いません)/.test(l))).toBe(
-        true
-      );
+    // v1.8.8 T06 で期待値を変えた: v1.8.8 からテーマも照合するので、「テーマは照合しない」から「テーマも照合する（否定しない）」へ
+    it('テーマの版にも ?ver= の推定を使い、テーマも照合することが書かれていること（v1.8.6 の H3 を v1.8.8 の H6 で変更）', () => {
+      expect(linesOf(wpSections).some((l) => /テーマ/.test(l) && /推定/.test(l))).toBe(true);
+      expect(
+        linesOf(wpSections).some(
+          (l) => /テーマ/.test(l) && /照合/.test(l) && !/照合(しません|しない|せず|の対象外|を行いません|は行いません)/.test(l)
+        )
+      ).toBe(true);
     });
 
     it('陰性: WordPress の行の古い記述「脆弱性DB照合は対象外」（プラグインも照合しないと読める）が残っていないこと', () => {

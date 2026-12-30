@@ -105,3 +105,8 @@
 - 外部の事実: 新しく頼るものは無い（データの形は T02 と指示書 §4、同じ slug が 20 個あることは指示書 §7.1 の人の確認 2026-12-30）
 - 確かめたこと: 新しい 2 ファイルは実装の前に 77 件中 68 件が機能の無いことで失敗し、9 件（読まない条件・本体に足さないなどの陰性・前提）が通る。`vi.mock` で参照の実装を差し込んだ一時のテスト（確認の後に消した）で、静的な確認の 3 件のほかの 74 件が通ることを確かめた。既存を変えた 4 ファイルと既存の WordPress の照合・テーマのテスト・`tests/test-hygiene.test.ts`（9 ファイル 329 件）では、失敗は切り替えの 6 件だけ。`npx tsc --noEmit` はエラー 0
 - 未解決: T03 の後・T04 の前は、JSON の書き出しと履歴にテーマの `assessment` がそのまま入る（表示用の項目なし・縮小なし）。T04 で直す（設計メモ「同じ値を出す画面の場所」）
+
+## T03 停止（夜間スクリプトによる自動記録）  (2026-12-31 02:05)
+- 理由: 実装の担当が、テストの期待値の変更が必要と判断した: tests/wordpress-data-sources.test.ts の makeRepoLayout() が data/advisories/wordpress/themes.json を配置しておらず、引数なし check-data-sources.mjs 実行で 2 件失敗します。一方、T03 の tests/wordpress-themes-ci.test.ts は同一条件（引数なし・themes.json なし）で終了コード非 0 を期待しているため、実装だけで両方のテストを満たすことは不可能です。tests/wordpress-data-sources.test.ts の makeRepoLayout() に合成の data/advisories/wordpress/themes.json を追加する必要があります。
+- 変更の退避先: git stash の「v1.8.8 T03 stop 20261231-014730」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある
+- 人間に判断してほしいこと: 設計メモとテストを読み、期待値を変えるべきか判断する。変えるなら人がテストを直してコミットし、RETRY_STOPPED=1 で再実行

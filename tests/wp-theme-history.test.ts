@@ -223,7 +223,8 @@ describe('§5.3: 512 KiB の上限とテーマの内訳の段階的な縮小（1
 
 describe('§6 T04: 合成の大きいレポート（テーマの内訳が大きい）で、保存する形が 512 KiB 以内', () => {
   it('テーマの内訳を 3 件にすれば収まるレポート: 結果は 512 KiB 以内で、内訳は 3 件以下・総数は残る', () => {
-    const r = bigThemeReport(400);
+    // テーマ 300 個（テストレビューの指摘で 400 個から変更。400 個では内訳を 3 件に縮めても上限を超えるため）
+    const r = bigThemeReport(300);
     // 前提: テーマの内訳を縮めないと上限を超え、3 件に縮めれば収まる
     expect(estimateJsonByteSize(r)).toBeGreaterThan(MAX_SINGLE_REPORT_BYTES);
     expect(estimateJsonByteSize(withThemeMatchesCut(r, 3))).toBeLessThanOrEqual(MAX_SINGLE_REPORT_BYTES);
@@ -231,7 +232,7 @@ describe('§6 T04: 合成の大きいレポート（テーマの内訳が大き�
     const out = enforceReportStorageLimits(r);
     expect(estimateJsonByteSize(out)).toBeLessThanOrEqual(MAX_SINGLE_REPORT_BYTES);
     const list = wpOf(out).wpThemes ?? [];
-    expect(list.length).toBe(400);
+    expect(list.length).toBe(300);
     for (const th of list) {
       expect(th.assessment?.matched.length, th.name).toBeLessThanOrEqual(3);
       expect(th.assessment?.matchedCount, th.name).toBe(20);

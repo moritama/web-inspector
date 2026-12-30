@@ -347,6 +347,41 @@ describe('§5.3 SEC-WP-THEME-CVE: 中身（SEC-WP-PLUGIN-CVE と同じ形）', (
     expect(nospace(o)).toMatch(/7件/);
   });
 
+  // テストレビューの指摘で追加: observed のテーマの並びは、プラグインと同じ「名前の小文字の昇順」（設計メモ「仕様の解釈 3」）
+  it('observed: テーマは名前の小文字の昇順に並ぶ（all-ver-theme が old-parent より先。読み込みの順を逆にしても同じ）', async () => {
+    for (const dom of [themeOnlyDom(), themeOnlyReversed()]) {
+      const o = onlyTheme((await run(dom, { themes: loadThemeData })).report).observed;
+      expect(o.indexOf('all-ver-theme')).toBeGreaterThanOrEqual(0);
+      expect(o.indexOf('all-ver-theme')).toBeLessThan(o.indexOf('old-parent'));
+    }
+  });
+
+  it('observed: 読み込みの順が逆でも、昇順の先頭 5 つ（wpi-t1〜wpi-t5）を昇順に並べ、wpi-t6・wpi-t7 は並べない', async () => {
+    const reversed = wpDom([...SEVEN_THEMES].reverse().map((s) => T(s, 'js/a.js')));
+    const o = onlyTheme((await run(reversed, { themes: loadThemeData })).report).observed;
+    const shown = SEVEN_THEMES.slice(0, 5);
+    const positions = shown.map((s) => o.indexOf(s));
+    for (const [i, p] of positions.entries()) expect(p, shown[i]).toBeGreaterThanOrEqual(0);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    expect(o).not.toContain('wpi-t6');
+    expect(o).not.toContain('wpi-t7');
+    expect(nospace(o)).toContain('ほか2個');
+  });
+
+  it('observed: 大文字を含む名前も小文字で比べて並べる（Zeta-Theme より alpha-forms が先）', async () => {
+    const dom = wpDom([T('Zeta-Theme', 'js/z.js'), T('alpha-forms', 'js/a.js?ver=1.2.0')]);
+    const data = mkThemeData({ ...THEME_ROWS, 'zeta-theme': [R(40, 5, [ALL])] });
+    const { report } = await run(dom, { themes: async () => data });
+    const themes = report.technologies.find((x) => x.technology === 'WordPress')?.wpThemes ?? [];
+    // 前提: 2 つとも該当がある（照合は T03 の実装。slug の大文字小文字の扱いが違えば前提の行で落ちる）
+    const matched = themes.filter((t) => (t.assessment?.matchedCount ?? 0) > 0).map((t) => t.name.toLowerCase());
+    expect(matched.sort()).toEqual(['alpha-forms', 'zeta-theme']);
+    const o = onlyTheme(report).observed;
+    const zeta = o.toLowerCase().indexOf('zeta-theme');
+    expect(o.indexOf('alpha-forms')).toBeGreaterThanOrEqual(0);
+    expect(zeta).toBeGreaterThan(o.indexOf('alpha-forms'));
+  });
+
   it('テーマが 5 つ以下なら「ほか」を出さない（陰性）', async () => {
     const { report } = await run(themeOnlyDom(), { themes: loadThemeData });
     expect(nospace(onlyTheme(report).observed)).not.toMatch(/ほか\d+個/);

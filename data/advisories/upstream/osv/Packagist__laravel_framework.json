@@ -3,7 +3,7 @@
     "ecosystem": "Packagist",
     "name": "laravel/framework"
   },
-  "fetchedAt": "2026-12-27T23:59:34.701Z",
+  "fetchedAt": "2026-12-30T07:02:35.975Z",
   "vulns": [
     {
       "id": "GHSA-3p32-j457-pg5x",

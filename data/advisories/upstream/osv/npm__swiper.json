@@ -3,7 +3,7 @@
     "ecosystem": "npm",
     "name": "swiper"
   },
-  "fetchedAt": "2026-12-29T19:46:08.262Z",
+  "fetchedAt": "2026-12-30T07:02:35.975Z",
   "vulns": [
     {
       "id": "GHSA-hmx5-qpq5-p643",

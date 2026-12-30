@@ -1,0 +1,45 @@
+{
+  "_comment": "v1.8.8 T04 の設計の時点（テーマの指摘を足す前。プラグインの指摘は版 1.8.7 と同じ作り方）の SEC-WP-PLUGIN-CVE を記録したもの。tests/wp-theme-finding.test.ts が使う。手で編集しない",
+  "pageUrl": "https://wp-theme-finding.example.test/",
+  "pluginUrls": [
+    "https://wp-theme-finding.example.test/wp-content/plugins/Alpha-Forms/js/form.js?ver=1.2.0",
+    "https://wp-theme-finding.example.test/wp-content/plugins/gamma-seo/js/seo.js",
+    "https://wp-theme-finding.example.test/wp-content/plugins/omega-unlisted/js/x.js?ver=1.0.0",
+    "https://wp-theme-finding.example.test/wp-content/plugins/beta-gallery/js/g.js?ver=2.0.5"
+  ],
+  "sevenSlugs": [
+    "wpi-p1",
+    "wpi-p2",
+    "wpi-p3",
+    "wpi-p4",
+    "wpi-p5",
+    "wpi-p6",
+    "wpi-p7"
+  ],
+  "fourPlugins": {
+    "checkId": "SEC-WP-PLUGIN-CVE",
+    "category": "library-security",
+    "name": "WordPress プラグインの既知の脆弱性（要確認）",
+    "status": "warning",
+    "severity": "low",
+    "observed": "アセットの URL から推定した版と同梱データの照合: 該当のあるプラグイン 3 個・該当の総数 4 件（Alpha-Forms 1.2.0（2 件）、beta-gallery 2.0.5（1 件）、gamma-seo 版不明（1 件））",
+    "description": "プラグインの版はアセットの URL から推定したもので、推定にもとづく判定であり Needs Review です。この結果だけでは脆弱性の有無を断定できません。",
+    "recommendation": "WordPress の管理画面でプラグインの版を確かめ、該当する場合は修正版以上に更新してください。内訳と Wordfence の記録へのリンクは、WordPress の技術の詳細にあります。",
+    "referenceUrls": [],
+    "scope": "https://wp-theme-finding.example.test/",
+    "findingId": "find_9dcd7f300ce3ed28"
+  },
+  "sevenPlugins": {
+    "checkId": "SEC-WP-PLUGIN-CVE",
+    "category": "library-security",
+    "name": "WordPress プラグインの既知の脆弱性（要確認）",
+    "status": "warning",
+    "severity": "low",
+    "observed": "アセットの URL から推定した版と同梱データの照合: 該当のあるプラグイン 7 個・該当の総数 7 件（wpi-p1 版不明（1 件）、wpi-p2 版不明（1 件）、wpi-p3 版不明（1 件）、wpi-p4 版不明（1 件）、wpi-p5 版不明（1 件）、ほか 2 個）",
+    "description": "プラグインの版はアセットの URL から推定したもので、推定にもとづく判定であり Needs Review です。この結果だけでは脆弱性の有無を断定できません。",
+    "recommendation": "WordPress の管理画面でプラグインの版を確かめ、該当する場合は修正版以上に更新してください。内訳と Wordfence の記録へのリンクは、WordPress の技術の詳細にあります。",
+    "referenceUrls": [],
+    "scope": "https://wp-theme-finding.example.test/",
+    "findingId": "find_5bf0079112e5d4d1"
+  }
+}

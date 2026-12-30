@@ -129,6 +129,27 @@
 - 外部の事実: 新しく頼る外部の事実は無し（設計メモ `docs/dev/v1.8.8/design/T03.md` のとおり、T02 のデータ形式・v1.8.6 の照合規則およびローダー仕様に基づく）
 - 未解決: サンドボックス内での型検査・Vitest 実行は未実施（後続スクリプトの実行待ち）。表示・指摘 `SEC-WP-THEME-CVE`・書き出し・履歴縮小は T04 で対応
 
+## T04 設計  (2026-12-31 02:30)
+- 変更ファイル: docs/dev/v1.8.8/design/T04.md（新）, tests/wp-theme-display.test.ts（新）, tests/wp-theme-finding.test.ts（新）, tests/wp-theme-history.test.ts（新）, tests/test-server-wp-themes-display.test.ts（新）, tests/fixtures/wordpress/plugin-finding-baseline.json（新）
+- 判断したこと:
+  - テーマの状態ごとの文は新しい共有の関数 `formatWpThemeAssessmentSummary`（`src/shared/wp-plugin-display.ts`）で作り、5 つの出力で同じ文を使う。プラグインの文の「プラグイン」を「テーマ」にし、style.css の版は「style.css の版 x」、それ以外は今までどおり「推定した版 x」。テーマ用の注意文 `WP_THEME_VERSION_CAUTION` は §5.2 の趣旨の文をそのまま定数にした
+  - 子テーマには「（親テーマ: p）」をポップアップ・ダッシュボード・Markdown に出し、CSV は「親テーマ」の列、JSON は `parentTheme` をそのまま残す。照合の結果が無くても、一覧で style.css の版と親テーマを出す（T01 で T04 に回した表示）
+  - 著作権表示はプラグインとテーマを合わせて WordPress の節で 1 回。CSV には v1.8.6 の設計どおり入れない（テストは「1 回以下」だけ）
+  - 指摘 `SEC-WP-THEME-CVE` はプラグインの指摘と同じ作り（observed の並び・最大 5 つ・findingId の式）で、指摘の一覧ではプラグインの指摘のすぐ後。プラグインの指摘のコードは変えない
+  - 「プラグインだけのサイトで `SEC-WP-PLUGIN-CVE` の文面と findingId が 1.8.7 と同じ」を確かめるため、T04 の設計の時点（テーマの指摘を足す前）の実装で 2 通りの指摘を `tests/fixtures/wordpress/plugin-finding-baseline.json` に記録し、テストで一字一句比べる（記録に使った一時のテストファイルは記録の後に消した）
+  - 履歴の縮小はプラグインと同じ（段階 1 で 3 件、最後の段階で 0 件）。合成の大きいレポートの大きさは式で決めず、テストの中で前提を測る
+  - test-server は変えない（T01 の `/wp-themes` に親 `astra`（style.css の版 4.0.0）がある）。目視の土台として、test-server のハンドラーと合成のデータで表示を確かめるテストを足し、E2E に足すケースの仕様を設計メモに書いた
+- 期待値を変えた既存テスト: なし（影響を探した 9 ファイル 333 件が変えずに通ることを確かめた。設計メモ「期待値を変えた既存テスト」）
+- 外部の事実: 新しく頼るものは無い。Wordfence の記録の URL の接頭辞は今のコードの定数（版 1.8.6 で確認済み。2026-12-31 に文書を読もうとしたが空の応答で再確認できず）。著作権表示の形は指示書 §7.1 と T02。同梱の `themes.json` に `astra` 4.0.0 に当たる記録があることは、目視の期待の根拠としてリポジトリの中のデータで確かめた（テストは頼らない）
+- 確かめたこと: 新しい 4 ファイル 225 件のうち 139 件が機能の無いことで失敗し、86 件（陰性・前提・保存済みの履歴・今も満たすエスケープなど）が通る。`tests/test-hygiene.test.ts` は通る。`npx tsc --noEmit` はエラー 0
+- 未解決: 幅 450px のはみ出しの実測は E2E（人が実行）。`docs/DETECTION_SPECIFICATION.md` の `SEC-WP-THEME-CVE` の説明は T06
+
+## T04 設計（やり直し 1）  (2026-12-31 02:31)
+- 原因: 設計メモの中のコードの書式の `[Wordfence の記録](https://…)` と `](https://…)` を、リンク検査（`scripts/check-links.mjs`）が相対リンク `URL` とみなし、`tests/release-docs-privacy-notices.test.ts` のリンク検査のテストが落ちた。リンク検査はコードの書式の中も見る
+- 直したこと: 設計メモの 3 か所の置き場の文字を `https://…` に変えた（リンク検査は `https:` で始まる先を調べない）。設計の中身とテストは変えていない
+- 確かめたこと: `npx vitest run tests/release-docs-privacy-notices.test.ts` は 31 件すべて通る。`tests/test-hygiene.test.ts` も通る。ほかの失敗は T04 の新しいテスト（機能がまだ無いため。expectRed どおり）だけ
+- 期待値を変えた既存テスト: なし
+
 ## T04 停止（夜間スクリプトによる自動記録）  (2026-12-31 02:31)
 - 理由: 設計の後に、設計で変えていない既存のテストが落ちる（L1）: 設計で変えていない既存のテストが落ちている: tests/release-docs-privacy-notices.test.ts — tests/release-docs-privacy-notices.test.ts > T05: リンク検査 > scripts/check-links.mjs（npm run test:links）が成功すること — AssertionError: [check-links] ドキュメント内の相対リンクを検証中... tests/test-server-wp-themes-display.test.ts > T04 test-server /wp-themes: 要確認の内訳と「親テーマ」 > ポップアップの詳細・ダッシュボード・Markdown に、要確認 1 件（style.css の版と照合）と記録へのリンクが出る — AssertionError: ポップアップの詳細: expected '基本情報確信度スコア:100(HIGH)代表バージョン:6.8.1[取得元…' to match /要確認1件（style\.cssの版[0-9.]+と照合）/ tests/test-server-wp-themes-display.test.ts > T04 test-server /wp-themes: 要確認の内訳と「親テーマ」 > ポップアップの詳細・ダッシュボード・Markdown に、子テーマの「（親テーマ: astra）」と、テーマの収録なしの文が出る — AssertionError: ポップアップの詳細: expected '基本情報確信度スコア:100(HIGH)代表バージョン:6.8.1[取得元…' to contain '（親テーマ:astra）' tests/test-server-wp-themes-display.test.ts > T04 test-server /wp-themes: 要確認の内訳と「親テーマ」 > SEC-WP-THEME-CVE が 1 件（low）、SEC-WP-PLUGIN-CVE は無い — AssertionError: expected +0 to be 1 // Object.is equality tests/wp-theme-display.test.ts > 共有の表示の関数: formatWpThemeAssessmentSummary（§5.2。プラグインと同じ形で「テーマ」） > needs-review（推定した版） の文面 
 - 変更の退避先: git stash の「v1.8.8 T04 stop 20261231-021126」（記録時点で stash@{0}。番号はずれるので git stash list で名前を確認）。夜間ログのフォルダにパッチもある

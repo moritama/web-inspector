@@ -26,7 +26,12 @@ const CI_YML_PATH = path.join(REPO_ROOT, '.github', 'workflows', 'ci.yml');
 /** 指示書の NG の例（引用符なし）と OK の例（引用符あり） */
 const NG_DIAGRAM = ['flowchart LR', '    ActiveTab -->|HTTP通信 (webRequest)| SW'].join('\n');
 const OK_DIAGRAM = ['flowchart LR', '    ActiveTab -->|"HTTP通信 (webRequest)"| SW'].join('\n');
-const OK_SEQUENCE = ['sequenceDiagram', '    participant P as Popup', '    participant S as SW', '    P->>S: 調査の開始'].join('\n');
+/**
+ * mermaid のコードが入っていることを示す目印（mermaid の配布物 node_modules/mermaid/dist/chunks にある文字列。
+ * 下の自己確認で、目印が今の mermaid にあることを確かめる）
+ */
+const MERMAID_CODE_RE = /flowchart-v2|Syntax error in text|@mermaid-js\//;
+const OK_SEQUENCE =['sequenceDiagram', '    participant P as Popup', '    participant S as SW', '    P->>S: 調査の開始'].join('\n');
 
 interface MermaidBlock {
   line: number;
@@ -65,13 +70,20 @@ function fenceRange(markdown: string, nth = 0): [number, number] {
 // 外部の事実の自己確認: happy-dom の上で mermaid.parse が NG を拒み、OK を受け入れる
 // （実装の前から通る。mermaid の版が変わって前提が崩れたら、ここで分かる）
 // ---------------------------------------------------------------------------
+/** 自己確認で globalThis に置く名前（afterAll で元に戻す。後の checkMermaidSources が自分で用意することを確かめるため） */
+const DOM_GLOBALS = ['window', 'document', 'DOMParser', 'Element', 'HTMLElement', 'Node'] as const;
+
 describe('T06 自己確認: happy-dom の上の mermaid.parse（外部の事実）', () => {
   let parse: (code: string) => Promise<unknown>;
+  const saved = new Map<string, PropertyDescriptor | undefined>();
+  let closeWindow: (() => unknown) | undefined;
 
   beforeAll(async () => {
     const { Window } = await import('happy-dom');
     const win = new Window();
+    closeWindow = () => (win as unknown as { happyDOM?: { close?: () => unknown } }).happyDOM?.close?.();
     const g = globalThis as Record<string, unknown>;
+    for (const k of DOM_GLOBALS) saved.set(k, Object.getOwnPropertyDescriptor(globalThis, k));
     g.window = win;
     g.document = win.document;
     g.DOMParser = win.DOMParser;
@@ -81,6 +93,17 @@ describe('T06 自己確認: happy-dom の上の mermaid.parse（外部の事実�
     const mod = (await import('mermaid')) as { default: { parse: (code: string) => Promise<unknown> } };
     parse = (code) => mod.default.parse(code);
   }, 60_000);
+
+  // 置いた大域の値を元に戻す（後のテストが、この自己確認の用意に頼って通らないように）
+  afterAll(async () => {
+    const g = globalThis as Record<string, unknown>;
+    for (const k of DOM_GLOBALS) {
+      const d = saved.get(k);
+      if (d) Object.defineProperty(globalThis, k, d);
+      else delete g[k];
+    }
+    await closeWindow?.();
+  });
 
   it('引用符の無い `-->|HTTP通信 (webRequest)|` は構文の誤り（mermaid.parse が拒む）', async () => {
     await expect(parse(NG_DIAGRAM)).rejects.toBeTruthy();
@@ -144,6 +167,14 @@ describe('T06: extractMermaidBlocks（Markdown から図を取り出す）', () 
 // 解析（checkMermaidSources）
 // ---------------------------------------------------------------------------
 describe('T06: checkMermaidSources（図の構文の検査）', () => {
+  // この describe の最初に置く（checkMermaidSources を呼ぶ前に確かめる）
+  it('前提: 自己確認の大域の値は元に戻っている（checkMermaidSources は自分で happy-dom を用意する）', () => {
+    // vitest の環境は node（vite.config.ts の test に environment の指定が無い）。window・document は無いはず
+    const g = globalThis as Record<string, unknown>;
+    expect(typeof g.window).toBe('undefined');
+    expect(typeof g.document).toBe('undefined');
+  });
+
   it('陽性: 引用符の無い `-->|HTTP通信 (webRequest)|` の図は誤りとして、ファイルと行を返す', async () => {
     const { checkMermaidSources } = await loadModule();
     const md = fence(NG_DIAGRAM, ['# 構成', '']);
@@ -232,7 +263,7 @@ describe.skipIf(!gitAvailable)('T06: CLI（Git で管理している *.md をす
     return { status: r.status, out: `${r.stdout ?? ''}\n${r.stderr ?? ''}` };
   }
 
-  it('陽性: 管理下の Markdown に誤りの図があれば失敗し（0 以外で終わる）、ファイルと行を出す', () => {
+  it('陽性: 管理下の Markdown に誤りの図があれば失敗し（終了コード 1）、ファイルと行を出す', () => {
     expect(fs.existsSync(SCRIPT_PATH), 'scripts/ci/check-mermaid.mjs がありません').toBe(true);
     const bad = fence(NG_DIAGRAM, ['# 構成', '', '説明。', '']);
     const dir = makeRepo([
@@ -240,8 +271,8 @@ describe.skipIf(!gitAvailable)('T06: CLI（Git で管理している *.md をす
       { rel: 'docs/設計/bad.md', text: bad, tracked: true },
     ]);
     const r = runCli(dir);
-    expect(r.status, r.out).not.toBe(0);
-    expect(r.status, r.out).not.toBeNull();
+    // 構文の誤りは 1（git の失敗の 2 と分ける。設計メモ「実装の方針」）
+    expect(r.status, r.out).toBe(1);
     const m = r.out.match(/docs\/設計\/bad\.md:(\d+)/);
     expect(m, `ファイル:行 の形で出ていません\n${r.out}`).not.toBeNull();
     const [open, close] = fenceRange(bad);
@@ -261,14 +292,24 @@ describe.skipIf(!gitAvailable)('T06: CLI（Git で管理している *.md をす
     expect(r.status, r.out).toBe(0);
   }, 120_000);
 
-  it('複数: 誤りのあるファイルが 2 つあれば、両方のファイルと行を出す', () => {
+  it('陰性: 図の無い Markdown だけのリポジトリでも成功する（0 で終わる）', () => {
+    expect(fs.existsSync(SCRIPT_PATH), 'scripts/ci/check-mermaid.mjs がありません').toBe(true);
+    const dir = makeRepo([
+      { rel: 'README.md', text: '# 見出しだけ\n\n本文。\n', tracked: true },
+      { rel: 'docs/code.md', text: ['# コード', '', '```js', 'const a = 1;', '```', ''].join('\n'), tracked: true },
+    ]);
+    const r = runCli(dir);
+    expect(r.status, r.out).toBe(0);
+  }, 120_000);
+
+  it('複数: 誤りのあるファイルが 2 つあれば、両方のファイルと行を出す（終了コード 1）', () => {
     expect(fs.existsSync(SCRIPT_PATH), 'scripts/ci/check-mermaid.mjs がありません').toBe(true);
     const dir = makeRepo([
       { rel: 'docs/a.md', text: fence(NG_DIAGRAM), tracked: true },
       { rel: 'docs/b.md', text: [fence(OK_DIAGRAM), fence(NG_DIAGRAM)].join('\n'), tracked: true },
     ]);
     const r = runCli(dir);
-    expect(r.status, r.out).not.toBe(0);
+    expect(r.status, r.out).toBe(1);
     expect(r.out).toMatch(/docs\/a\.md:\d+/);
     expect(r.out).toMatch(/docs\/b\.md:\d+/);
   }, 120_000);
@@ -299,6 +340,54 @@ describe.skipIf(!gitAvailable)('T06: CLI（Git で管理している *.md をす
     const r = runCli(REPO_ROOT);
     expect(r.status, r.out).toBe(0);
   }, 120_000);
+});
+
+// ---------------------------------------------------------------------------
+// 検査のスクリプト自身: ブラウザもネットワークも使わず、happy-dom の上で mermaid を動かす（静的な確認）
+// ---------------------------------------------------------------------------
+describe('T06: check-mermaid.mjs はブラウザ・ネットワークを使わない', () => {
+  const read = (): string => {
+    expect(fs.existsSync(SCRIPT_PATH), 'scripts/ci/check-mermaid.mjs がありません').toBe(true);
+    // コメントを除いて見る（説明の文に「ブラウザ」「fetch」などと書くのは構わない）
+    return fs
+      .readFileSync(SCRIPT_PATH, 'utf-8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+  };
+  const spec = (name: string) =>
+    new RegExp(`(?:from\\s+|import\\s*\\(\\s*|require\\s*\\(\\s*|import\\s+)['"]${name}['"]`);
+
+  it('happy-dom を読み込み、mermaid は動的に読み込む（静的な import にしない）', () => {
+    const src = read();
+    expect(src).toMatch(spec('happy-dom'));
+    expect(src).toMatch(/import\s*\(\s*['"]mermaid['"]\s*\)/);
+    expect(src).not.toMatch(/^\s*import\s+[^('"]*?\bfrom\s+['"]mermaid['"]/m);
+    expect(src).not.toMatch(/^\s*import\s+['"]mermaid['"]/m);
+  });
+
+  it('陰性: ブラウザ（Playwright・Puppeteer・mermaid の CLI）・別の DOM（jsdom・global-registrator）を使わない', () => {
+    const src = read();
+    for (const name of [
+      'playwright[^\'"]*',
+      '@playwright\\/[^\'"]+',
+      'puppeteer[^\'"]*',
+      '@mermaid-js\\/mermaid-cli',
+      'jsdom',
+      '@happy-dom\\/global-registrator',
+    ]) {
+      expect(src, name).not.toMatch(spec(name));
+    }
+    expect(src).not.toMatch(/\bchromium\b|\blaunch\s*\(\s*\{?\s*headless/i);
+  });
+
+  it('陰性: ネットワークのモジュール（http・https・net・tls・dgram・undici など）と fetch・WebSocket を使わない', () => {
+    const src = read();
+    for (const name of ['(?:node:)?(?:http|https|http2|net|tls|dgram|dns)', 'undici', 'ws']) {
+      expect(src, name).not.toMatch(spec(name));
+    }
+    expect(src).not.toMatch(/\bfetch\s*\(/);
+    expect(src).not.toMatch(/\bWebSocket\b|\bXMLHttpRequest\b/);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -335,6 +424,90 @@ describe('T06: mermaid は開発用の依存のまま、拡張機能に入らな
     const importRe = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)['"](?:mermaid|@mermaid-js\/[^'"]+)(?:\/[^'"]*)?['"]/;
     const offenders = files.filter((f) => fs.existsSync(f) && importRe.test(fs.readFileSync(f, 'utf-8')));
     expect(offenders.map((f) => path.relative(REPO_ROOT, f))).toEqual([]);
+  });
+
+  it('HTML の <script src> と public/（dist にそのまま写る）に mermaid が無い', () => {
+    for (const f of ['popup.html', 'dashboard.html']) {
+      const p = path.join(REPO_ROOT, f);
+      if (!fs.existsSync(p)) continue;
+      expect(fs.readFileSync(p, 'utf-8'), f).not.toMatch(/<script\b[^>]*\bsrc\s*=\s*['"][^'"]*mermaid/i);
+    }
+    const pub = path.join(REPO_ROOT, 'public');
+    const offenders: string[] = [];
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/mermaid/i.test(e.name)) offenders.push(p);
+        else if (/\.(?:[cm]?js|json|html)$/.test(e.name) && MERMAID_CODE_RE.test(fs.readFileSync(p, 'utf-8'))) offenders.push(p);
+      }
+    };
+    if (fs.existsSync(pub)) walk(pub);
+    expect(offenders.map((f) => path.relative(REPO_ROOT, f))).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 実際のビルドの出力（os.tmpdir() に作る。リポジトリの dist は古いことがあるので見ない）
+// ---------------------------------------------------------------------------
+describe('T06: ビルドの出力（dist）に mermaid が入らない', () => {
+  const WP_ENV = 'WORDPRESS_PLUGINS_DATA';
+  const WP_FIXTURE = path.join(REPO_ROOT, 'tests', 'fixtures', 'wordpress', 'plugins.fixture.json');
+  let saved: string | undefined;
+  let tmp = '';
+  let outDir = '';
+
+  beforeAll(async () => {
+    saved = process.env[WP_ENV];
+    process.env[WP_ENV] = WP_FIXTURE;
+    tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'wi-mermaid-build-')));
+    outDir = path.join(tmp, 'dist');
+    const { build } = await import('vite');
+    await build({
+      configFile: path.join(REPO_ROOT, 'vite.config.ts'),
+      root: REPO_ROOT,
+      logLevel: 'silent',
+      build: { outDir, emptyOutDir: true },
+    });
+  }, 300_000);
+
+  afterAll(() => {
+    if (saved === undefined) delete process.env[WP_ENV];
+    else process.env[WP_ENV] = saved;
+    if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  it('dist のファイル名にも、JS・HTML の中身にも mermaid のコードが無い（配布の zip は dist だけから作る）', () => {
+    const files: string[] = [];
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) walk(p);
+        else files.push(p);
+      }
+    };
+    walk(outDir);
+    expect(files.length).toBeGreaterThan(0);
+    const byName = files.filter((f) => /mermaid/i.test(path.basename(f)));
+    const byCode = files.filter((f) => /\.(?:[cm]?js|html)$/.test(f) && MERMAID_CODE_RE.test(fs.readFileSync(f, 'utf-8')));
+    expect(byName.map((f) => path.relative(outDir, f))).toEqual([]);
+    expect(byCode.map((f) => path.relative(outDir, f))).toEqual([]);
+  });
+
+  it('自己確認: 目印の文字列は mermaid の配布物に実際にある（目印が古くなって検査が空回りしないように）', () => {
+    const chunks = path.join(REPO_ROOT, 'node_modules', 'mermaid', 'dist', 'chunks');
+    expect(fs.existsSync(chunks)).toBe(true);
+    let found = false;
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        if (found) return;
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.mjs$/.test(e.name) && MERMAID_CODE_RE.test(fs.readFileSync(p, 'utf-8'))) found = true;
+      }
+    };
+    walk(chunks);
+    expect(found).toBe(true);
   });
 });
 

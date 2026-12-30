@@ -100,6 +100,14 @@ describe('T06: advisory-db-update.yml の「Test & build」（定義）', () => 
     expect(SCRIPT ?? '').toMatch(VERIFY_RE);
   });
 
+  it('陰性: verify-nvd に --online を付けない（同梱の data/nvd-snapshot.json と照合し、ネットワークに出ない）', () => {
+    const calls = (SCRIPT ?? '').split('\n').filter((l) => !/^\s*#/.test(l) && VERIFY_RE.test(l));
+    expect(calls.length).toBeGreaterThan(0);
+    for (const l of calls) expect(l).not.toMatch(/--online\b/);
+    // 環境変数などで渡す書き方も無いこと
+    expect(SCRIPT ?? '').not.toMatch(/--online\b/);
+  });
+
   it('verify-nvd は「Test & build」の中だけで実行し、別のステップにしない（失敗で PR の作成が止まらないように）', () => {
     const stepsWithVerify = RAW.split(/\r?\n/).filter((l) => !/^\s*#/.test(l) && VERIFY_RE.test(l));
     const inStep = (SCRIPT ?? '').split('\n').filter((l) => !/^\s*#/.test(l) && VERIFY_RE.test(l));
@@ -143,6 +151,7 @@ const bashAvailable = process.platform !== 'win32' && spawnSync('bash', ['--vers
 const FAKE_DISPATCH = `
 case "$*" in
   *advisories:verify-nvd*|*verify-advisories-nvd*)
+    case "$*" in *--online*) echo "FAKE_VERIFY_NVD_ONLINE_NOT_ALLOWED" >&2; exit 97 ;; esac
     echo "FAKE_VERIFY_NVD_STDOUT"
     echo "FAKE_VERIFY_NVD_STDERR" >&2
     exit "\${FAKE_VERIFY_CODE:-0}" ;;

@@ -1,6 +1,6 @@
 # Web Technology & Security Inspector 技術検出仕様および判定基準書
 
-**対象バージョン：** v1.8.6  
+**対象バージョン：** v1.8.7  
 **最終更新日：** 2026年12月24日  
 **対象コンポーネント：** `src/detection/` (ルール定義・判定エンジン・推論エンジン・オフライン脆弱性照合), `src/security/` (セキュリティ診断・CSP解析・Cookie診断・PSLドメイン分析・バージョン比較), `src/shared/` (ステータス・要確認件数集計・完全性評価)
 
@@ -499,6 +499,45 @@ Web Inspector では、受動的調査の原則に従ってバージョンを抽
 
 #### 診断項目の出力（`SEC-WP-PLUGIN-CVE`）
 - `SEC-WP-PLUGIN-CVE` (`warning` / `low`): 該当が 1 件以上のプラグインが 1 つ以上あるとき、サイトで 1 件だけ要確認の指摘として出力します（`category` は `library-security`）。`observed` には該当のあるプラグイン数・該当総数・プラグインごとの版と件数（最大 5 つ）を示し、アセットの URL から推定した版による判定のため断定できない旨と管理画面で版を確認して修正版以上に更新する推奨案内を記載します。例外設定の `findingId` は該当プラグインの `slug`（小文字）と版の組の集合から生成するため、配列の並び順には左右されません。
+
+### 6.8 JS ライブラリの版の取得と CKEditor 4・5 の区別（v1.8.7）
+
+#### 実行時の変数からの版取得（`fetchRuntimeVersions`）
+- **読み取り方式と保護**: Service Worker の `fetchRuntimeVersions`（`src/background/service-worker.ts`）が `chrome.scripting.executeScript`（MAIN world）で 1 つの関数として実行し、既存の 6 技術に加えて次の 11 技術（合計 17 キー）の版の文字列だけを読み取ります。各読み取りは個別に `try` で囲んで例外を捕捉するため、1 つの変数読み取りや getter が例外を投げてもほかの版は取得できます。ページの関数を呼び出さず、ページ側の値を書き換えません。
+- **検証規則**: MAIN world から返る値は `typeof v === 'string'` の文字列だけを返し、Service Worker 側で文字列であること、長さ 1〜32 文字であること、版の形（`/^\d+(\.\d+){0,3}([-+.][0-9A-Za-z.-]{1,16})?$/`）を満たすことを検証します。変数から版が取れた場合は強い根拠（重み 100・確信度 `high`）として扱います。
+- **取得対象の変数一覧**:
+  - Next.js (`nextjs`): `next.version`
+  - Axios (`axios`): `axios.VERSION`
+  - TinyMCE (`tinymce`): `tinymce.majorVersion` と `tinymce.minorVersion`（両方が文字列のとき `<major>.<minor>` として連結）
+  - CKEditor 4 (`ckeditor4`): `CKEDITOR.version`（例: `"4.16.0 (Standard)"` は最初の空白より前だけを切り出して使う）
+  - DataTables (`datatables`): `DataTable.version`、無ければ `jQuery.fn.dataTable.version`
+  - Chart.js (`chartjs`): `Chart.version`
+  - jQuery UI (`jquery-ui`): `jQuery.ui.version`
+  - jQuery Migrate (`jquery-migrate`): `jQuery.migrateVersion`
+  - Handlebars (`handlebars`): `Handlebars.VERSION`
+  - DOMPurify (`dompurify`): `DOMPurify.version`
+  - Underscore.js (`underscore`): `_.VERSION`（`_.cloneDeep` が関数でないときだけ Underscore とみなし、関数なら Lodash と判定して区別する）
+  - （なお、jQuery Validation・Select2・Swiper には実行時の版の変数が無いため URL だけから版を取ります）
+
+#### 配布元の URL からの版取得と複数版・版不明の扱い
+- **対象の URL パターン**: `src/detection/rules/frontend.json` の `versionRegex` は、次の決まった形の配布元 URL だけから版を抽出します（自サイトの任意のディレクトリ名や `?ver=` からは原則として取りません）。
+  - cdnjs: `/ajax/libs/<名前>/<版>/`
+  - jsDelivr・unpkg: `<名前>@<版>`
+  - ファイル名形式: `<名前>-<版>.js`（および `.css`）
+  - 公式配布元: `code.jquery.com/ui/<版>/`、`cdn.datatables.net/<版>/`、`cdn.ckeditor.com/<版>/`
+- **メジャーだけ・マイナーだけの除外**: `swiper@11` や `chart.js@4.4` のようにメジャーだけ、またはメジャーとマイナーだけの指定（範囲指定）は、実際に配られる版が分からないため版にしません。
+- **名前の境界の保護**: `jquery.validate.unobtrusive.js`、`underscore.string.js`、`chartjs-plugin-*` などの関連パッケージやプラグイン名から誤って本体の版を取らないよう、パッケージ名の境界を限定しています。
+- **`?ver=` と `/wp-includes/js/` の例外**: クエリ `?ver=` は一般のライブラリ URL では使いません。例外として `/wp-includes/js/` の下にある jQuery UI・jQuery Migrate・Underscore のアセットだけは `?ver=` を参照しますが、同じページで検出された WordPress 本体の版と同じ値であれば使いません（WordPress が付与した本体の版と区別するため）。
+- **複数の版（`instances`）と「版不明」**: 実行時の変数と配布元の URL で異なる版が観測された場合は、どちらも捨てずに 6.2 節の `instances` として複数の版を保持して照合します。変数と URL のどちらからも版が取れない場合は「版不明」とし、照合しません（「安全」「該当なし」といった断定的な表示も行いません）。
+
+#### CKEditor 4 と CKEditor 5 の区別
+- **判別の手がかり**: 共通のファイル名 `ckeditor.js` は 4 と 5 の両方に存在するため、それだけでは版を分けません。URL に 4 系の版（`ckeditor4`）または実行時変数 `CKEDITOR` があれば `ckeditor4`（CKEditor 4）、DOM の `.ck-editor` または CDN パス `/ckeditor5/` があれば `ckeditor5`（CKEditor 5）として区別します。
+- **判別不能時の `ckeditor`**: 4 と 5 のどちらの手がかりも無い場合（例: 自サイト配下の `ckeditor.js` のみ）は技術 ID `ckeditor`（表示名「CKEditor」）とし、版不明のまま照合しません（過去に保存された履歴との互換性を保つため `ckeditor` の表示名は書き換えません）。
+- **CKEditor 5 の非照合**: CKEditor 5（`ckeditor5`）は検出だけを行い、脆弱性・EOL の照合は行いません（CKEditor 4 のデータで CKEditor 5 を照合しないよう分離しています）。また、`ckeditor4` と `ckeditor5` のいずれかが検出された場合、汎用の「CKEditor」は出力しません。
+
+#### CKEditor 4 の `-lts` 版の比較（`advisory-product-policy.ts`）
+- **末尾 `-lts` の除去**: GitHub Advisory Database の CKEditor 4 には `< 4.24.0-lts` と `< 4.25.0` の両方の範囲表記が存在します。CKEditor 4 だけ、比較のときに範囲側（`catalog.json` の `rangeVersionSuffix` と `build-db.mjs`）と検出した版側（`src/detection/advisory-product-policy.ts` の `detectedVersionSuffix` と `matchOfflineAdvisories`）の両方から末尾の `-lts` を除いて比較します。
+- **他製品への非影響と表示の維持**: ほかの製品の比較規則は変えません。また、画面やレポートに表示する版は元の表記（例: `4.25.1-lts`）のまま維持します。
 
 ---
 

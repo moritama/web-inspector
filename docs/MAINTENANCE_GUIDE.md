@@ -131,6 +131,12 @@ Primary 評価と Secondary（CISA-ADP 等）評価の間で重大度レベル�
 #### ④ 適用条件のある脆弱性の扱い
 特定環境・特定モジュール（例: Windows上のPHP-CGI、Apacheのmod_lua、Node.jsの実験的パーミッションモデルなど）が有効化されている場合のみ成立する脆弱性は、バージョン単体で断定せず、データ側の文面（要約・根拠）に `該当の可能性あり (条件: ○○)` を必ず明記します。
 
+#### ⑤ CVSS の値が無い記録の扱い（v1.8.7）
+- **採用順と対象**: スコア採用の優先順位は「NVD → CVSS v3 ベクター → 重大度だけ」の順とし、NVD・CVSS v3 のいずれも得られない場合に限り、OSV の `database_specific.severity`（上流スナップショットの `databaseSeverity`）を参照して重大度だけで収録します。
+- **記録形式と重大度の対応**: CVSS 値が無い記録は `cvssScore: null`、`scoreSource: "GHSA severity (no CVSS v3)"` とし、重大度は `CRITICAL` → `critical`、`HIGH` → `high`、`MODERATE` → `medium`、`LOW` → `low` の 4 段階に対応付けます。いずれにも該当しない場合は従来どおり `unscored` として計上し、収録しません。
+- **点数の非生成と CVSS v4・MAL- の扱い**: 値の無い CVSS 点数は作りません（推測や固定値で埋めません）。また、CVSS v4 のベクターから点数を計算しません。OSV ID またはエイリアスが `MAL-` で始まる記録（悪意あるパッケージ）は収録対象から除外し、`malware` として計上します。
+- **検証と表示**: `scripts/validate-advisories.mjs` は `cvssScore === null` の記録について重大度 4 段階と `scoreSource` のみ検証し、ポップアップ表示では「CVSS なし（重大度 高）」のように重大度のみを示します。
+
 ---
 
 ### 2.3 脆弱性DBおよびPublic Suffix List (PSL) の更新手順（ステップ・バイ・ステップ）
@@ -375,6 +381,20 @@ WordPress プラグインの照合に使用する同梱データ `data/advisorie
 
 ---
 
+### 2.12 照合する製品の足し方（v1.8.7）
+
+JS ライブラリ等の照合対象製品を追加する手順は次のとおりです（v1.8.7 で追加した 13 製品の実績に基づく）。
+
+1. **カタログ登録 (`data/advisories/catalog.json`)**: `products` に製品のキーを追加し、`aliases`（検出ルール側の表示名の小文字）と `osv`（エコシステムとパッケージ名）を設定します。脆弱性範囲の末尾に特定文字列が付く製品（例: CKEditor 4 の `-lts`）は `rangeVersionSuffix` を設定します。
+2. **検出ルールの整備 (`src/detection/rules/*.json`)**: 検出ルールの `id` を `catalog.json` の製品キーと同じ値にそろえます。配布元の URL から版を取る場合は、`script` / `link` シグナルに `versionRegex` を設定します。
+3. **実行時の版取得の追加**: ページの実行時変数から版を取る場合は、`src/background/service-worker.ts` の `fetchRuntimeVersions`（返却キーはルールの `id` と同じにする）と、`src/detection/engine.ts` の `RUNTIME_VERSION_SPECS` を更新します。
+4. **カバレッジ表生成一覧の更新**: `scripts/generate-spec-catalog.mjs` の `RUNTIME_VERSION_TECH_IDS` に実行時変数対応の製品 ID を追加し、`npm run spec:generate` を実行して `README.md` のカバレッジ表と仕様書 §3 を再生成します。
+5. **DB の作り直し**: `npm run advisories:sync`（週次の自動更新またはネットワーク取得を伴う場合）、または手元のスナップショットから `npm run advisories:build`（`build-db`）を実行し、`src/detection/advisory-db.json` を再生成して `npm run advisories:validate` で検証します。
+6. **製品ごとの照合ポリシー**: 要確認（Needs Review）扱い・指摘注記・検出した版の末尾印（`detectedVersionSuffix`）など製品固有の扱いが必要な場合は、`src/detection/advisory-product-policy.ts` に定義を追加します。
+7. **対象外の判定**: 版が取得できない製品や OSV / NVD に照合対象の記録が無い製品（例: jQuery Migrate）は `catalog.json` に追加せず、検出・表示のみにとどめます。
+
+---
+
 
 ## 3. Chrome Web Store 申請・リリースフロー
 
@@ -558,6 +578,10 @@ sequenceDiagram
 
 DB 更新の PR の作成者が `github-actions[bot]` のときは、GitHub App（`BOT_APP_CLIENT_ID` / `BOT_APP_PRIVATE_KEY`）が未設定です。3.5 の「自動化を有効にするための初期設定」の手順で設定してください。その PR の CI は 3.8 の手順（閉じて開き直す）で起動します。
 
+### 3.9 週次 DB 更新で `verify-nvd` が失敗したとき（v1.8.7）
+
+週次の `advisory-db-update.yml` ワークフローの「Test & build」ステップでは、`npm test`・`npm run build` と独立して `npm run advisories:verify-nvd` を実行します。いずれかのコマンドが失敗した場合でもステップ自体は継続して PR を作成し、`db:tests-failing` ラベルを付与したうえでワークフロージョブを失敗させます。`verify-nvd` の標準出力・標準エラーは PR 本文の生成に使うログ（`$RUNNER_TEMP/test-output.log`）に追記されるため、担当者は作成された PR の本文や実行ログを確認し、NVD と照合が合わない記録の原因を調査してください。
+
 ---
 
 ## 4. 診断レポートの一括取得と整合性チェッカーの運用
@@ -707,5 +731,12 @@ build の後に `dist/content/content-script.js` の先頭がトップレベル�
 
 同梱 DB の `sources` と `distro._source` のすべてに `license` か `licenseNote` があること、`THIRD_PARTY_NOTICES.md` に DB の出典がすべて載っていることを CI で確かめる。
 出典を足す・変えるときは、`scripts/advisories/lib/sources.mjs`（DB の `sources` の定義）、`src/shared/data-sources.ts`（画面と Markdown の出典の一覧）、`THIRD_PARTY_NOTICES.md` を一緒に直し、`npm run advisories:build` で DB を作り直してから `npm run advisories:validate` と `npm test` で確かめる。`advisory-db.json` は手で編集しない。
+
+### 5.6 Mermaid の図の構文の検査 (`scripts/ci/check-mermaid.mjs`)
+
+リポジトリで管理しているすべての `*.md` ファイル内の Mermaid 図について、構文エラーがないかを検証するスクリプトです。ブラウザを起動せず `happy-dom` 上で `mermaid.parse` を実行して検査します（`mermaid` は `devDependencies` にのみ含み、拡張機能のビルド成果物には含めません）。
+
+- **実行タイミングとコマンド**: `ci.yml` の `verify` ジョブで自動実行されます。手元で実行する場合は `npm run test:mermaid` を使用してください。
+- **失敗時の出力と直し方**: 構文エラーが見つかった場合は該当するファイル名と行番号を標準エラーに出力して終了コード 1 で失敗します。矢印ラベルなどに括弧を含む場合（例: `-->|HTTP通信 (webRequest)|`）は、ラベル全体を二重引用符で囲んでください（例: `-->|"HTTP通信 (webRequest)"|`）。
 
 

@@ -193,3 +193,16 @@
   - 設計の時点の実行: 新しいファイルは 116 件失敗・30 件成功（失敗は文書と生成の一覧がまだ無いこと）。spec-integrity はカバレッジ表の 1 件が失敗。release-docs 系・release-version・test-hygiene の 293 件は通る。`npx tsc --noEmit` は通る
 - 外部の事実: 新しく確かめた外部の値は無い。文書に書く値は T01〜T06 の設計メモの表（GitHub の重大度と `database_specific.severity`、OSV の `MAL`、11 の変数、jsDelivr・unpkg の範囲、CKEditor 4 の `-lts`、CKEditor 5 の class と CDN、mermaid.parse）とリポジトリのコードから取る
 - 未解決: PRIVACY_POLICY に足す 1 項の文面は人の承認が要る（完了報告書の人の確認に書く）
+
+## T07 実装  (2026-12-30 14:25)
+- 変更ファイル: package.json, package-lock.json, public/manifest.json, popup.html, dashboard.html, src/detection/rules/index.ts, src/background/service-worker.ts, src/popup/popup.ts, src/dashboard/dashboard.ts, src/export/markdown.ts, src/export/csv.ts, scripts/generate-spec-catalog.mjs, README.md, docs/DETECTION_SPECIFICATION.md, docs/MAINTENANCE_GUIDE.md, PRIVACY_POLICY.md, docs/CHROME_WEB_STORE_GUIDE.md
+- 判断したこと:
+  - 拡張機能の版を `1.8.7` に統一した（`package.json`、`package-lock.json` の 2 箇所、`public/manifest.json` は 4 つ目の数字なしの `1.8.7`、`RULES_VERSION`、各フォールバック文字列、HTML バッジ、README のバッジ・目次・見出し、仕様書の対象バージョン。コメントの `v1.8.6` や AngularJS の版 `1.8.3` は変更していない）
+  - `scripts/generate-spec-catalog.mjs` の `RUNTIME_VERSION_TECH_IDS` に実行時変数対応の 11 技術（`nextjs`, `axios`, `tinymce`, `ckeditor4`, `datatables`, `chartjs`, `jquery-ui`, `jquery-migrate`, `handlebars`, `dompurify`, `underscore`）を追加し、コメントを `src/background/service-worker.ts` の `fetchRuntimeVersions` に合わせた（生成部分の表は後続スクリプトの `npm run spec:generate` で再生成するため手編集していない）
+  - `README.md` の「セキュリティ・プライバシー設計」配下に「JS ライブラリの版の取得と照合（v1.8.7）」の節を追加し、照合 13 製品、変数・URL からの取得、版不明・CKEditor 5・jQuery Migrate の非照合、Axios の要確認（low）と Node.js 関連の理由、「CVSS なし（重大度 …）」で点数を作らない方針を記載した（断定する語と仮の CVSS 表記は「」で囲み、地の文での断定を避けた）
+  - `docs/DETECTION_SPECIFICATION.md` の §6.8 として、11 技術の実行時変数と例外捕捉・検証規則（1〜32 文字・文字列・非呼び出し・非書き換え）、`CKEDITOR.version` の空白前切り出し、`_.cloneDeep` による Underscore/Lodash 区別、配布元 URL パターン・メジャー指定除外・名前境界・`?ver=` と `/wp-includes/js/` 例外、複数版と版不明、CKEditor 4/5 の区別と `-lts` 末尾除去比較を追記した
+  - `docs/MAINTENANCE_GUIDE.md` に 2.2 ⑤（CVSS なし記録の採用順・4 段階変換・CVSS v4 非計算・`MAL-` 除外）、2.12（照合する製品の足し方）、3.9（週次ジョブの `verify-nvd` 失敗時の PR 作成とログ・`db:tests-failing`）、5.6（`scripts/ci/check-mermaid.mjs` と `test:mermaid`・引用符による修正例）を追記した
+  - `PRIVACY_POLICY.md` 第 2 章の日英それぞれに、調査実行時にページの変数から既知の JS ライブラリの版の文字列だけを読み取り、関数呼び出し・値書き換え・外部送信を行わない旨の 1 項を追加した（第 4 章の権限の表は変更していない）
+  - `docs/CHROME_WEB_STORE_GUIDE.md` に、JS ライブラリの照合について断定を避けた説明文追記案（1 文）を追加した
+- 外部の事実: 設計メモ T07 および T01〜T06 の記載を引用 — GitHub Advisory Database OSV `database_specific.severity`（https://github.com/github/advisory-database 2026-12-30）／4 段階の重大度（https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database 2026-12-30）／OSV スキーマ `MAL-`（https://ossf.github.io/osv-schema/ 2026-12-30）／各ライブラリの実行時変数・CDN URL・CKEditor 4 `-lts`・CKEditor 5 class・`mermaid.parse` の仕様（各 URL は設計メモ T07「外部の事実」の表 2026-12-30）
+- 未解決: `PRIVACY_POLICY.md` に追記した 1 項の文面は人の承認が必要（`npm run spec:generate`・全体テスト・`reports:lint` は後続スクリプトが実行）

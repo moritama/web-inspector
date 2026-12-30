@@ -206,7 +206,11 @@ export function renderOverviewLibrarySecHtml(techs: DetectedTechnology[]): strin
     .map((t) => {
       const issues: string[] = [];
       if (t.supportStatus === 'EOL') issues.push(`EOL (${t.eolDate || 'サポート終了'})`);
-      if (t.advisories && t.advisories.length > 0) issues.push(`CVE ${t.advisories.length}件`);
+      const isNeedsReviewMatch =
+        t.advisoryMatchStatus === 'Needs Review' && (t.advisories?.length ?? 0) > 0;
+      if (t.advisories && t.advisories.length > 0) {
+        issues.push(isNeedsReviewMatch ? `要確認 ${t.advisories.length} 件` : `CVE ${t.advisories.length}件`);
+      }
       const hasKev = t.advisories?.some((a) => a.kev === true) ?? false;
       if (hasKev) issues.push('悪用確認済み（CISA KEV）');
       if (t.versionIntegrity?.status === 'mismatch') issues.push('CSS/JS不一致');
@@ -221,7 +225,7 @@ export function renderOverviewLibrarySecHtml(techs: DetectedTechnology[]): strin
           </div>
           <div style="display:flex;gap:4px;align-items:center;">
             ${hasKev ? '<span class="badge badge-kev">悪用確認済み（CISA KEV）</span>' : ''}
-            <span class="badge ${t.supportStatus === 'EOL' ? 'badge-eol' : 'badge-cve'}">要確認</span>
+            <span class="badge ${t.supportStatus === 'EOL' ? 'badge-eol' : isNeedsReviewMatch ? 'badge-medium' : 'badge-cve'}">要確認</span>
           </div>
         </div>
       `;

@@ -694,7 +694,12 @@ export function renderTechRowHtml(tech: DetectedTechnology): string {
   if (tech.advisories && tech.advisories.length > 0) {
     const hasKev = tech.advisories.some((a) => a.kev === true);
     const kevBadge = hasKev ? '<span class="badge badge-kev">悪用確認済み（CISA KEV）</span>' : '';
-    cveBadgeHtml = `${kevBadge}<span class="badge badge-cve">CVE ${tech.maxCvss ? `CVSS ${tech.maxCvss}` : `${tech.advisories.length}件`}</span>`;
+    // 要確認の製品（axios）は、一覧でも詳細と同じ「要確認 n 件」にする (v1.8.7 H8)
+    const matchBadge =
+      tech.advisoryMatchStatus === 'Needs Review'
+        ? `<span class="badge badge-medium">要確認 ${tech.advisories.length} 件</span>`
+        : `<span class="badge badge-cve">CVE ${tech.maxCvss ? `CVSS ${tech.maxCvss}` : `${tech.advisories.length}件`}</span>`;
+    cveBadgeHtml = `${kevBadge}${matchBadge}`;
   }
 
   // 不一致バッジ

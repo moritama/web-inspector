@@ -26,7 +26,11 @@ import { AdvisoryDatabase, matchOfflineAdvisories, setTestAdvisoryDatabase } fro
 import { satisfiesVersionRange } from '../src/security/version-matcher';
 import { resolveTechAdvisoryDisplayInfo } from '../src/shared/advisory-display';
 import { renderTechModalHtml, renderTechRowHtml } from '../src/popup/render';
-import { renderFullTechnologiesHtml, renderLibrarySecurityTableHtml } from '../src/dashboard/render';
+import {
+  renderFullTechnologiesHtml,
+  renderLibrarySecurityTableHtml,
+  renderOverviewLibrarySecHtml,
+} from '../src/dashboard/render';
 import { estimateJsonByteSize, MAX_SINGLE_REPORT_BYTES } from '../src/storage/history';
 import type { DetectedTechnology, InspectionReport, SecurityCheckResult } from '../src/shared/types';
 // @ts-expect-error scripts/advisories/build-db.mjs は型定義を持たない .mjs モジュール
@@ -476,6 +480,28 @@ describe('T04 §5.3 axios の表示: 「要確認 n 件」、内訳の重大度�
     expect(modal).toContain('CVSS なし（重大度 緊急）');
     const md = buildDisplayOutputs(report).md;
     expect(md).toMatch(/要確認\s*2\s*件/);
+  });
+
+  it('ポップアップの一覧の行とダッシュボードの概要: Axios は「要確認 3 件」で、CVE のバッジと CVSS を出さない', async () => {
+    const { report } = await inspect({ runtime: { axios: '1.6.0' } }, axiosDb([AX_HIGH, AX_UNSCORED_CRITICAL, AX_KEV]));
+    const tech = techOf(report, 'Axios');
+    for (const html of [renderTechRowHtml(tech), renderOverviewLibrarySecHtml([tech])]) {
+      expect(html).toContain('要確認 3 件');
+      expect(html).toContain('badge-medium');
+      expect(html).toContain('悪用確認済み（CISA KEV）');
+      expect(html).not.toMatch(/badge-cve|CVE\s*\d+\s*件|CVSS/);
+    }
+  });
+
+  it('陰性: jQuery UI の一覧の行とダッシュボードの概要は、今までどおり CVE のバッジ', async () => {
+    const db = makeDb({ 'jquery-ui': [{ id: 'CVE-2099-74601', range: '< 1.13.0', severity: 'high', cvss: 7.1 }] });
+    const { report } = await inspect({ runtime: { 'jquery-ui': '1.12.1' } }, db);
+    const tech = techOf(report, 'jQuery UI');
+    expect(renderTechRowHtml(tech)).toMatch(/badge-cve">CVE CVSS/);
+    const overview = renderOverviewLibrarySecHtml([tech]);
+    expect(overview).toContain('CVE 1件');
+    expect(overview).toContain('badge-cve');
+    expect(overview).not.toContain('要確認 1 件');
   });
 
   it('ダッシュボード（ライブラリのセキュリティの表）: Axios の行に「要確認」が出て、「該当なし」「安全」と出ない', async () => {

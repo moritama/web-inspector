@@ -16,3 +16,24 @@
 ```
 
 ---
+
+## T01 設計  (2026-12-31 00:45)
+- 変更ファイル: docs/dev/v1.8.8/design/T01.md, tests/wordpress-theme-style-header.test.ts, tests/wordpress-theme-resolve.test.ts, tests/wordpress-theme-style-reader.test.ts, tests/wordpress-theme-inspection.test.ts, tests/test-server-wp-themes.test.ts, tests/helpers/theme-style-page.ts
+- 判断したこと:
+  - 規則 4c の「全部」は、style.css の版の無いテーマだけ。推定だけのテーマの版が、ほかのテーマの style.css の版と同じなら、推定だけのほうを版不明にする（断定しない側）
+  - `wp-theme-*` か `wp-child-theme-*` の class が 2 種類以上あれば、class から親子を決めない。`wp-theme-*` だけ（子テーマでないサイトにも付く）では決めない・足さない
+  - style.css の読み取りで同じ slug の版が食い違えば、style.css の版を使わない
+  - テーマが 0 件なら class があっても足さない（テーマの検出を広げない）
+  - 200〜299 でない応答（MDN の 504 など）は読めなかったものとする
+  - 本物の読み取り `fetchThemeStyleHeaders` は `service-worker.ts` から export し、ページの関数は URL と同じ順の「先頭の文字列か null」の配列だけを返す。解釈は service worker の側
+  - test-server は親 `astra`（style.css 4.0.0）・子 `wpi-child-theme`（1.2.0、Template astra）。`?ver=` は両方とも子の版。E2E 用に style.css への通信の回数を返す `/__wp-themes/style-requests` を足す
+  - 表示の文言は変えない（T04）
+- 外部の事実:
+  - get_file_data（8 KB・CR の置き換え・行の正規表現・最初の 1 つ）— https://developer.wordpress.org/reference/functions/get_file_data/ （2026-12-31）
+  - _cleanup_header_comment — https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/functions.php （2026-12-31、要約での確認）
+  - テーマのヘッダーの項目名 Version・Template — https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/class-wp-theme.php （2026-12-31）
+  - body の class（`wp-theme-` は無条件、`wp-child-theme-` は子テーマのときだけ。6.7 には無い）— https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/post-template.php （2026-12-31）
+  - sanitize_html_class（小文字にしない）— https://developer.wordpress.org/reference/functions/sanitize_html_class/ （2026-12-31）
+  - only-if-cached（無ければネットワークエラー、same-origin のときだけ）— https://fetch.spec.whatwg.org/ （2026-12-31）。MDN は 504 と書く — https://developer.mozilla.org/en-US/docs/Web/API/Request/cache （2026-12-31）
+- 確かめたこと: 新しいテストは実装の前に、モジュールと関数が無いことで失敗する（陰性のケースの一部は今でも通る）。作業用の参照の実装（コミットしない）では新しいテストが全件通り、既存の WordPress 関係のテストも通った。`tests/test-hygiene.test.ts` は通る
+- 未解決: `_cleanup_header_comment` の本文は要約での確認（逐語では未確認）。値は get_file_data の参照ページの説明と合う

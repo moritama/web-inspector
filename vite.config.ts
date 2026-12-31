@@ -72,8 +72,39 @@ function wordpressPluginsDataPlugin(): Plugin {
   };
 }
 
+/** WordPress テーマ脆弱性データを dist/data/wordpress-themes.json にそのまま出力する */
+function wordpressThemesDataPlugin(): Plugin {
+  let rootDir = __dirname;
+  let sourcePath = '';
+  return {
+    name: 'web-inspector-wordpress-themes-data',
+    apply: 'build',
+    configResolved(config) {
+      rootDir = config.root;
+    },
+    buildStart() {
+      const override = process.env.WORDPRESS_THEMES_DATA;
+      sourcePath = override
+        ? resolve(rootDir, override)
+        : resolve(rootDir, 'data', 'advisories', 'wordpress', 'themes.json');
+      if (!existsSync(sourcePath)) {
+        this.error(
+          `WordPress テーマ脆弱性データ (themes.json) が見つかりません: ${sourcePath} (環境変数 WORDPRESS_THEMES_DATA で代替ファイルを指定できます)`
+        );
+      }
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'data/wordpress-themes.json',
+        source: readFileSync(sourcePath),
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [contentScriptIifePlugin(), wordpressPluginsDataPlugin()],
+  plugins: [contentScriptIifePlugin(), wordpressPluginsDataPlugin(), wordpressThemesDataPlugin()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

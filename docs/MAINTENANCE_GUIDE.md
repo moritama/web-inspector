@@ -395,6 +395,15 @@ JS ライブラリ等の照合対象製品を追加する手順は次のとお�
 
 ---
 
+### 2.13 WordPress のテーマの脆弱性データ（`themes.json`）の更新 (v1.8.8)
+
+- **取得と生成**: `data/advisories/wordpress/themes.json` は、`node scripts/advisories/wordpress-plugins.mjs` がプラグインと同じフィードから `plugins.json` と一緒に作ります（週次の `advisory-db-update.yml` でも同じ）。テーマの出力先は `--themes-output <ファイル>` で変えられます。`--output` だけを指定したときはテーマを読み書きしません。`--check` は 2 つのファイルを検証します。
+- **失敗時と 80% 基準**: どちらかの生成・検証に失敗したら、両方とも前のファイルを残します。前回の 80% 未満なら中止する決まりは、それぞれの件数で見ます。
+- **並べ替えの共通化 (H8)**: 生成のとき、記録の範囲と修正版を版の昇順（数字の部分は数として比べ、`*` は最初、同じなら文字列の順）に並べ替えます。プラグインとテーマの両方に同じ並べ替えを使い、入力の順番を入れ替えても出力は 1 バイトも変わりません。
+- **大きさの上限**: テーマのデータ（`data/advisories/wordpress/themes.json` / `dist/data/wordpress-themes.json`）は 1 MiB（80% で警告）です。`check-size.mjs` は `dist/` の 3 MiB の判定から `dist/data/wordpress-themes.json` を除いて測ります。
+
+---
+
 
 ## 3. Chrome Web Store 申請・リリースフロー
 
@@ -719,6 +728,8 @@ node scripts/ci/check-size.mjs
   - サイズの判定は整形前の `JSON.stringify` の出力（空白なし）のバイト数で行います。整形済みのファイルサイズは記録のみ行われます。
 - **WordPress プラグイン脆弱性データ (`data/advisories/wordpress/plugins.json` / `dist/data/wordpress-plugins.json`)**: 上限 **8 MiB**
   - 各上限の 80% を超過した場合に警告（WARN）を出力します。`dist/` ディレクトリの 3 MB 上限の合計サイズ判定からは、この WordPress 用データ（`dist/data/wordpress-plugins.json`）を除きます。
+- **WordPress テーマ脆弱性データ (`data/advisories/wordpress/themes.json` / `dist/data/wordpress-themes.json`)**: 上限 **1 MiB**
+  - 各上限の 80% を超過した場合に警告（WARN）を出力します。`dist/` ディレクトリの 3 MB 上限の合計サイズ判定からは、このテーマ用データ（`dist/data/wordpress-themes.json`）を除きます。
 - **ビルド成果物合計 (`dist/` ディレクトリ全体)**: 上限 **3 MB**（3 MiB、WordPress 用データを除く）
 - **早期警告**: 各上限の 80% を超過した場合、警告（WARN）が出力されます。
 - **前回との比較**: `--base-db`（前回の DB）と `--md`（Markdown 形式の差分出力）オプションを使用することで、DB 更新の PR 本文に前回とのサイズ差分を出力できます（前回の DB が指定されない、または取得できない場合は「不明」として出力）。

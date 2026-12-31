@@ -43,7 +43,7 @@ export function extractDbMarkers(db) {
 }
 
 /**
- * WordPress プラグイン脆弱性データ（JSON を読んだ値）からチャンク混入検知用の印を返す。
+ * WordPress プラグインまたはテーマの脆弱性データ（JSON を読んだ値）からチャンク混入検知用の印を返す。
  * digest（64 桁の 16 進）および先頭・末尾 slug の先頭レコード id（22 文字）を抽出する。
  * @param {unknown} data
  * @returns {string[]}
@@ -55,11 +55,17 @@ export function extractWordPressDataMarkers(data) {
   if (typeof obj.digest === 'string' && HEX64_RE.test(obj.digest)) {
     markers.push(obj.digest);
   }
-  if (obj.plugins && typeof obj.plugins === 'object' && !Array.isArray(obj.plugins)) {
-    const plugins = /** @type {Record<string, unknown>} */ (obj.plugins);
-    const slugs = Object.keys(plugins);
+  const mapCandidate =
+    obj.plugins && typeof obj.plugins === 'object' && !Array.isArray(obj.plugins)
+      ? obj.plugins
+      : obj.themes && typeof obj.themes === 'object' && !Array.isArray(obj.themes)
+        ? obj.themes
+        : null;
+  if (mapCandidate) {
+    const map = /** @type {Record<string, unknown>} */ (mapCandidate);
+    const slugs = Object.keys(map);
     const pickFirstId = (slug) => {
-      const recs = plugins[slug];
+      const recs = map[slug];
       if (Array.isArray(recs) && recs.length > 0 && Array.isArray(recs[0])) {
         const id = recs[0][0];
         if (typeof id === 'string' && ID22_RE.test(id)) {
@@ -207,6 +213,7 @@ export function collectReachableChunks(distDir, entry) {
  * @property {string[]} chunks
  * @property {string[]} dbChunks
  * @property {string[]} wpChunks
+ * @property {string[]} wpThemesChunks
  * @property {boolean} ok
  * @property {string} reason
  */
@@ -220,8 +227,9 @@ export function collectReachableChunks(distDir, entry) {
 
 /**
  * options.distDir 既定は <repo>/dist、options.dbPath 既定は <repo>/src/detection/advisory-db.json、
- * options.wpDataPath 既定は <distDir>/data/wordpress-plugins.json。
- * @param {{ distDir?: string, dbPath?: string, wpDataPath?: string }} [options]
+ * options.wpDataPath 既定は <distDir>/data/wordpress-plugins.json、
+ * options.wpThemesDataPath 既定は <distDir>/data/wordpress-themes.json。
+ * @param {{ distDir?: string, dbPath?: string, wpDataPath?: string, wpThemesDataPath?: string }} [options]
  * @returns {CheckResult}
  */
 export function checkDbChunks(options = {}) {
@@ -234,6 +242,9 @@ export function checkDbChunks(options = {}) {
   const wpDataPath = options?.wpDataPath
     ? path.resolve(options.wpDataPath)
     : path.join(distDir, 'data', 'wordpress-plugins.json');
+  const wpThemesDataPath = options?.wpThemesDataPath
+    ? path.resolve(options.wpThemesDataPath)
+    : path.join(distDir, 'data', 'wordpress-themes.json');
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     return {
@@ -299,6 +310,34 @@ export function checkDbChunks(options = {}) {
     };
   }
 
+  let wpThemesMarkers = [];
+  if (!fs.existsSync(wpThemesDataPath) || !fs.statSync(wpThemesDataPath).isFile()) {
+    return {
+      ok: false,
+      reason: `WordPress テーマ用データファイル (wordpress-themes.json) が存在しません: ${wpThemesDataPath}`,
+      entries: [],
+    };
+  } else {
+    let wpThemesJson;
+    try {
+      wpThemesJson = JSON.parse(fs.readFileSync(wpThemesDataPath, 'utf-8'));
+    } catch {
+      return {
+        ok: false,
+        reason: `WordPress テーマ用データファイル (wordpress-themes.json) を JSON として解析できませんでした: ${wpThemesDataPath}`,
+        entries: [],
+      };
+    }
+    wpThemesMarkers = extractWordPressDataMarkers(wpThemesJson);
+    if (wpThemesMarkers.length === 0) {
+      return {
+        ok: false,
+        reason: `WordPress テーマ用データファイル (wordpress-themes.json) から印が取得できませんでした: ${wpThemesDataPath}`,
+        entries: [],
+      };
+    }
+  }
+
   const entryConfigs = [
     { entry: 'popup.html', expectDb: false },
     { entry: 'dashboard.html', expectDb: false },
@@ -317,6 +356,7 @@ export function checkDbChunks(options = {}) {
         chunks: [],
         dbChunks: [],
         wpChunks: [],
+        wpThemesChunks: [],
         ok: false,
         reason: `入口ファイルが存在しません: ${cfg.entry}`,
       });
@@ -331,6 +371,7 @@ export function checkDbChunks(options = {}) {
         chunks,
         dbChunks: [],
         wpChunks: [],
+        wpThemesChunks: [],
         ok: false,
         reason: `${cfg.entry} から参照されているチャンクが存在しません: ${missing.join(', ')}`,
       });
@@ -339,6 +380,7 @@ export function checkDbChunks(options = {}) {
 
     const dbChunks = [];
     const wpChunks = [];
+    const wpThemesChunks = [];
     for (const chunkRel of chunks) {
       const chunkAbs = path.resolve(distDir, ...chunkRel.split('/'));
       try {
@@ -348,6 +390,9 @@ export function checkDbChunks(options = {}) {
         }
         if (wpMarkers.some((m) => content.includes(m))) {
           wpChunks.push(chunkRel);
+        }
+        if (wpThemesMarkers.length > 0 && wpThemesMarkers.some((m) => content.includes(m))) {
+          wpThemesChunks.push(chunkRel);
         }
       } catch (err) {
         // read error
@@ -367,6 +412,9 @@ export function checkDbChunks(options = {}) {
     if (wpChunks.length > 0) {
       reasons.push(`${cfg.entry} からたどったチャンクに WordPress 用のデータがあります: ${wpChunks.join(', ')}`);
     }
+    if (wpThemesChunks.length > 0) {
+      reasons.push(`${cfg.entry} からたどったチャンクに WordPress テーマ用のデータがあります: ${wpThemesChunks.join(', ')}`);
+    }
 
     const ok = reasons.length === 0;
     const reason = reasons.join('; ');
@@ -377,6 +425,7 @@ export function checkDbChunks(options = {}) {
       chunks,
       dbChunks,
       wpChunks,
+      wpThemesChunks,
       ok,
       reason,
     });
@@ -407,6 +456,8 @@ function parseArgs(args) {
       options.dbPath = path.resolve(args[++i]);
     } else if (args[i] === '--wp' && i + 1 < args.length) {
       options.wpDataPath = path.resolve(args[++i]);
+    } else if (args[i] === '--wp-themes' && i + 1 < args.length) {
+      options.wpThemesDataPath = path.resolve(args[++i]);
     }
   }
   return options;

@@ -29,35 +29,16 @@ import {
   InterstitialInfo,
   InspectionCoverage,
   InspectionReport,
-  WpExtensionInfo,
 } from '../shared/types';
 import { HEADER_UNOBSERVED_PRESCAN_REASON } from '../shared/coverage';
-import { renderWpPluginAssessmentHtml } from '../shared/wp-plugin-display';
+import {
+  formatWpExtensionHtml,
+  renderWpAdvisoryNoticeHtml,
+  renderWpPluginAssessmentHtml,
+  renderWpThemeAssessmentHtml,
+} from '../shared/wp-plugin-display';
 
 export { escapeHtml, renderSafeExternalLink, safeHref };
-
-/**
- * WordPress プラグイン・テーマ 1 件の HTML 表示を生成する (v1.8.6 T01)
- * versionStatus を持たない保存済み履歴は従来の表記を維持する
- */
-function formatWpExtensionHtml(ext: WpExtensionInfo): string {
-  const nameHtml = `<code>${escapeHtml(ext.name)}</code>`;
-  if (ext.versionStatus === 'estimated') {
-    if (ext.version) {
-      return `${nameHtml} (推定 <code>${escapeHtml(ext.version)}</code>)`;
-    }
-    return `${nameHtml} (版不明)`;
-  }
-  if (ext.versionStatus === 'unknown') {
-    const candidates = Array.isArray(ext.versionCandidates) ? ext.versionCandidates.filter(Boolean) : [];
-    if (candidates.length > 0) {
-      const candHtml = candidates.map((c) => `<code>${escapeHtml(c)}</code>`).join('・');
-      return `${nameHtml} (版不明・候補 ${candHtml})`;
-    }
-    return `${nameHtml} (版不明)`;
-  }
-  return ext.version ? `${nameHtml} (ver: <code>${escapeHtml(ext.version)}</code>)` : nameHtml;
-}
 
 export function formatCategory(cat: string): string {
   const map: Record<string, string> = {
@@ -281,6 +262,11 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
           ? `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`
           : ''
         : `<span class="badge ${sevClass}">${escapeHtml(formatAdvisoryCvssLabel(adv))}</span>`;
+    // 題名と要約が前後の空白を除いて同じなら要約の行を出さない (v1.8.8 T05)
+    const showSummary = String(adv.summary ?? '').trim() !== String(adv.title ?? '').trim();
+    const summaryHtml = showSummary
+      ? `\n            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(adv.summary)}</div>`
+      : '';
     return `
           <div class="${cardClass}">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -291,8 +277,7 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
                 ${cvssBadgeHtml}
               </div>
             </div>
-            <div style="font-weight:600;margin-top:2px;">${escapeHtml(adv.title)}</div>
-            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(adv.summary)}</div>
+            <div style="font-weight:600;margin-top:2px;">${escapeHtml(adv.title)}</div>${summaryHtml}
             <div style="font-size:11px;margin-top:4px;">
               <span>影響範囲: <code>${escapeHtml(adv.affectedRange)}</code></span>
               ${adv.fixedVersion ? `<span style="margin-left:8px;color:var(--success-color);">修正版: <strong>v${escapeHtml(adv.fixedVersion)}</strong></span>` : ''}
@@ -454,9 +439,9 @@ export function renderTechModalHtml(tech: DetectedTechnology): string {
                 tech.wpThemes.some((th) => th.versionStatus !== undefined) ? 'overflow-wrap:anywhere;' : ''
               }"><strong>テーマ:</strong> ${tech.wpThemes
                 .map((th) => formatWpExtensionHtml(th))
-                .join(', ')}</div>`
+                .join(', ')}</div>${renderWpThemeAssessmentHtml(tech)}`
             : ''
-        }
+        }${renderWpAdvisoryNoticeHtml(tech)}
       </div>
     `
       : '';

@@ -22,30 +22,32 @@ export function mergeClassification(a, b) {
 }
 
 /**
- * plugins マップ内の総記録数を数える。
+ * 指定マップ（plugins または themes）内の総記録数を数える。
  * @param {any} data
+ * @param {'plugins' | 'themes'} mapKey
  * @returns {number}
  */
-function countRecords(data) {
-  const plugins = data?.plugins;
-  if (!plugins || typeof plugins !== 'object' || Array.isArray(plugins)) return 0;
+function countRecords(data, mapKey) {
+  const mapObj = data?.[mapKey];
+  if (!mapObj || typeof mapObj !== 'object' || Array.isArray(mapObj)) return 0;
   let total = 0;
-  for (const recs of Object.values(plugins)) {
+  for (const recs of Object.values(mapObj)) {
     if (Array.isArray(recs)) total += recs.length;
   }
   return total;
 }
 
 /**
- * plugins マップを `${slug}\u0000${id22}` キーの Map に索引化する。
+ * 指定マップ（plugins または themes）を `${slug}\u0000${id22}` キーの Map に索引化する。
  * @param {any} data
+ * @param {'plugins' | 'themes'} mapKey
  * @returns {Map<string, any>}
  */
-function indexRecords(data) {
+function indexRecords(data, mapKey) {
   const map = new Map();
-  const plugins = data?.plugins;
-  if (!plugins || typeof plugins !== 'object' || Array.isArray(plugins)) return map;
-  for (const [slug, recs] of Object.entries(plugins)) {
+  const mapObj = data?.[mapKey];
+  if (!mapObj || typeof mapObj !== 'object' || Array.isArray(mapObj)) return map;
+  for (const [slug, recs] of Object.entries(mapObj)) {
     if (!Array.isArray(recs)) continue;
     for (const rec of recs) {
       if (Array.isArray(rec) && typeof rec[0] === 'string') {
@@ -57,12 +59,14 @@ function indexRecords(data) {
 }
 
 /**
- * WordPress プラグイン脆弱性データの前後差分を計算し、none / minor / major を判定する。
+ * WordPress プラグインまたはテーマの脆弱性データの前後差分を計算し、none / minor / major を判定する。
  * @param {any} base
  * @param {any} head
- * @param {{ baseBytes?: number, headBytes?: number, fetchFailed?: boolean }} [options]
+ * @param {{ baseBytes?: number, headBytes?: number, fetchFailed?: boolean }} options
+ * @param {{ mapKey: 'plugins' | 'themes', label: string }} config
  */
-export function diffWordPressData(base, head, options = {}) {
+function diffWordPressDataByKind(base, head, options, config) {
+  const { mapKey, label } = config;
   const { baseBytes, headBytes, fetchFailed = false } = options;
   /** @type {string[]} */
   const reasonsMajor = [];
@@ -73,10 +77,10 @@ export function diffWordPressData(base, head, options = {}) {
   };
 
   if (!base) {
-    const headSlugs = head?.plugins && typeof head.plugins === 'object' ? Object.keys(head.plugins).length : 0;
-    const headRecords = countRecords(head);
+    const headSlugs = head?.[mapKey] && typeof head[mapKey] === 'object' && !Array.isArray(head[mapKey]) ? Object.keys(head[mapKey]).length : 0;
+    const headRecords = countRecords(head, mapKey);
     if (!head) {
-      reasonsMajor.push('WordPress 用のデータがありません');
+      reasonsMajor.push(`${label}がありません`);
     }
     if (fetchFailed) {
       reasonsMajor.push('Wordfence のデータの取得に失敗しました（前回のデータを使っています）');
@@ -95,10 +99,10 @@ export function diffWordPressData(base, head, options = {}) {
     };
   }
 
-  const basePlugins = base.plugins && typeof base.plugins === 'object' ? base.plugins : {};
-  const headPlugins = head?.plugins && typeof head.plugins === 'object' ? head.plugins : {};
-  const baseSlugSet = new Set(Object.keys(basePlugins));
-  const headSlugSet = new Set(Object.keys(headPlugins));
+  const baseMapObj = base[mapKey] && typeof base[mapKey] === 'object' && !Array.isArray(base[mapKey]) ? base[mapKey] : {};
+  const headMapObj = head?.[mapKey] && typeof head[mapKey] === 'object' && !Array.isArray(head[mapKey]) ? head[mapKey] : {};
+  const baseSlugSet = new Set(Object.keys(baseMapObj));
+  const headSlugSet = new Set(Object.keys(headMapObj));
 
   let slugsAdded = 0;
   let slugsRemoved = 0;
@@ -109,8 +113,8 @@ export function diffWordPressData(base, head, options = {}) {
     if (!headSlugSet.has(s)) slugsRemoved++;
   }
 
-  const baseMap = indexRecords(base);
-  const headMap = indexRecords(head);
+  const baseMap = indexRecords(base, mapKey);
+  const headMap = indexRecords(head, mapKey);
 
   let recordsAdded = 0;
   let recordsRemoved = 0;
@@ -136,11 +140,11 @@ export function diffWordPressData(base, head, options = {}) {
     }
   }
 
-  const baseCount = countRecords(base);
-  const headCount = countRecords(head);
+  const baseCount = countRecords(base, mapKey);
+  const headCount = countRecords(head, mapKey);
 
   if (!head) {
-    reasonsMajor.push('WordPress 用のデータがありません');
+    reasonsMajor.push(`${label}がありません`);
   } else {
     if (baseCount > 0 && headCount < baseCount * 0.95) {
       reasonsMajor.push(`記録数が 5% を超えて減少しました (${baseCount} → ${headCount} 件)`);
@@ -152,7 +156,7 @@ export function diffWordPressData(base, head, options = {}) {
       reasonsMajor.push(`schemaVersion が変更されました (${base.schemaVersion ?? '(未定義)'} → ${head.schemaVersion ?? '(未定義)'})`);
     }
     if (JSON.stringify(base.notice) !== JSON.stringify(head.notice)) {
-      reasonsMajor.push('WordPress 用のデータの notice（著作権表示・許諾文）が変わりました。規約の変更の知らせなので、規約を読み直してください');
+      reasonsMajor.push(`${label}の notice（著作権表示・許諾文）が変わりました。規約の変更の知らせなので、規約を読み直してください`);
     }
   }
 
@@ -176,26 +180,79 @@ export function diffWordPressData(base, head, options = {}) {
 }
 
 /**
- * WordPress プラグイン脆弱性データの差分を PR 本文向けの Markdown に整形する。
+ * WordPress プラグイン脆弱性データの前後差分を計算し、none / minor / major を判定する。
+ * @param {any} base
+ * @param {any} head
+ * @param {{ baseBytes?: number, headBytes?: number, fetchFailed?: boolean }} [options]
+ */
+export function diffWordPressData(base, head, options = {}) {
+  return diffWordPressDataByKind(base, head, options, {
+    mapKey: 'plugins',
+    label: 'WordPress 用のデータ',
+  });
+}
+
+/**
+ * WordPress テーマ脆弱性データの前後差分を計算し、none / minor / major を判定する。
+ * @param {any} base
+ * @param {any} head
+ * @param {{ baseBytes?: number, headBytes?: number, fetchFailed?: boolean }} [options]
+ */
+export function diffWordPressThemeData(base, head, options = {}) {
+  return diffWordPressDataByKind(base, head, options, {
+    mapKey: 'themes',
+    label: 'WordPress テーマのデータ',
+  });
+}
+
+/**
+ * WordPress プラグインまたはテーマ脆弱性データの差分を PR 本文向けの Markdown に整形する。
  * @param {ReturnType<typeof diffWordPressData>} diff
+ * @param {{ heading: string, slugLabel: string, reviewHeading: string }} labels
  * @returns {string}
  */
-export function renderWordPressDiffMarkdown(diff) {
+function renderWordPressDiffMarkdownWithLabels(diff, labels) {
   const esc = (v) => String(v).replace(/\|/g, '\\|');
   const fmtBytes = (v) => (typeof v === 'number' ? `${v} bytes` : '不明');
   const lines = [
-    '### WordPress プラグインの脆弱性データ（Wordfence）',
+    labels.heading,
     '',
     `- 分類: **${esc(diff.classification)}**`,
-    `- プラグイン slug: 追加 ${diff.slugs.added} / 削除 ${diff.slugs.removed}`,
+    `- ${labels.slugLabel}: 追加 ${diff.slugs.added} / 削除 ${diff.slugs.removed}`,
     `- 脆弱性記録: 追加 ${diff.records.added} / 削除 ${diff.records.removed} / 変更 ${diff.records.changed}（うち修正版の変更 ${diff.patchedChanged}）`,
     `- サイズ: ${esc(fmtBytes(diff.size?.before))} → ${esc(fmtBytes(diff.size?.after))}`,
   ];
   if (diff.reasonsMajor.length > 0) {
-    lines.push('', '#### ⚠️ 要レビュー理由（WordPress）');
+    lines.push('', labels.reviewHeading);
     for (const reason of diff.reasonsMajor) {
       lines.push(`- ${reason}`);
     }
   }
   return `${lines.join('\n')}\n`;
+}
+
+/**
+ * WordPress プラグイン脆弱性データの差分を PR 本文向けの Markdown に整形する。
+ * @param {ReturnType<typeof diffWordPressData>} diff
+ * @returns {string}
+ */
+export function renderWordPressDiffMarkdown(diff) {
+  return renderWordPressDiffMarkdownWithLabels(diff, {
+    heading: '### WordPress プラグインの脆弱性データ（Wordfence）',
+    slugLabel: 'プラグイン slug',
+    reviewHeading: '#### ⚠️ 要レビュー理由（WordPress）',
+  });
+}
+
+/**
+ * WordPress テーマ脆弱性データの差分を PR 本文向けの Markdown に整形する。
+ * @param {ReturnType<typeof diffWordPressThemeData>} diff
+ * @returns {string}
+ */
+export function renderWordPressThemeDiffMarkdown(diff) {
+  return renderWordPressDiffMarkdownWithLabels(diff, {
+    heading: '### WordPress テーマの脆弱性データ（Wordfence）',
+    slugLabel: 'テーマ slug',
+    reviewHeading: '#### ⚠️ 要レビュー理由（WordPress テーマ）',
+  });
 }

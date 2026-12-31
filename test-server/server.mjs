@@ -112,6 +112,8 @@ export const TEST_PAGES = [
   { path: '/ec-links-only', label: 'ホステッドEC 店へのリンクだけ（陰性）' },
   { path: '/ec-lookalike', label: 'ホステッドEC 似たドメインだけ（陰性）' },
   { path: '/wp-plugins', label: 'WordPress プラグインの版の推定（ハッシュ・時刻・同梱ライブラリを版にしない）' },
+  { path: '/wp-themes', label: 'WordPress 親子テーマの style.css（キャッシュあり）' },
+  { path: '/wp-themes-nostore', label: 'WordPress 親子テーマの style.css（no-store）' },
   { path: '/js-libraries', label: 'JS ライブラリの版（実行時の変数と配布元の URL）' },
   { path: '/js-libraries-unknown', label: 'JS ライブラリの版不明だけ（陰性）' },
   { path: '/cms-shopify-own-domain', label: 'Shopify（自サイトの /cdn/shop/ と Cookie _shopify_essential）' },
@@ -280,6 +282,7 @@ export function createRequestHandler(options) {
     }
   }
   const distroVals = getDistroValues(distroMap);
+  let wpThemeStyleRequestCount = 0;
 
   return function requestHandler(req, res) {
     const host = (req.headers && req.headers.host) || 'localhost:3000';
@@ -1753,6 +1756,73 @@ export function createRequestHandler(options) {
 </body>
 </html>`);
   }
+  // --- /wp-themes, /wp-themes-nostore (WordPress 親子テーマの style.css 読み取り検証) ---
+  if (pathname === '/__wp-themes/style-requests') {
+    res.setHeader('Content-Type', 'application/json; charset=UTF-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.writeHead(200);
+    return res.end(JSON.stringify({ count: wpThemeStyleRequestCount }));
+  }
+
+  if (pathname === '/wp-themes' || pathname === '/wp-themes-nostore') {
+    const isNoStore = pathname === '/wp-themes-nostore';
+    const querySuffix = isNoStore ? '?ver=1.2.0&nostore=1' : '?ver=1.2.0';
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.writeHead(200);
+    return res.end(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>WordPress 親子テーマ (${pathname})</title>
+  <meta name="generator" content="WordPress 6.8.1">
+  <link rel="stylesheet" href="/wp-content/themes/astra/style.css${querySuffix}">
+  <link rel="stylesheet" href="/wp-content/themes/wpi-child-theme/style.css${querySuffix}">
+</head>
+<body class="home wp-theme-astra wp-child-theme-wpi-child-theme">
+  <main>
+    <h1>WordPress 親子テーマ (${pathname})</h1>
+    <p>親テーマ astra と子テーマ wpi-child-theme の検証ページです。</p>
+  </main>
+  <script src="/wp-includes/js/wp-embed.min.js?ver=6.8.1"></script>
+</body>
+</html>`);
+  }
+
+  if (
+    pathname === '/wp-content/themes/astra/style.css' ||
+    pathname === '/wp-content/themes/wpi-child-theme/style.css'
+  ) {
+    wpThemeStyleRequestCount += 1;
+    const isNoStore = url.searchParams.get('nostore') === '1';
+    const isChild = pathname === '/wp-content/themes/wpi-child-theme/style.css';
+    res.setHeader('Content-Type', 'text/css; charset=UTF-8');
+    if (isNoStore) {
+      res.setHeader('Cache-Control', 'no-store');
+    } else {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      if (isChild) {
+        res.setHeader('Vary', 'Accept');
+      }
+    }
+    res.writeHead(200);
+    if (isChild) {
+      return res.end(`/*
+Theme Name: WPI Child Theme
+Template: astra
+Version: 1.2.0
+*/
+body { color: #333; }
+`);
+    }
+    return res.end(`/*
+Theme Name: Astra
+Description: WPI-THEME-STYLE-BODY-MARKER
+Version: 4.0.0
+*/
+body { margin: 0; }
+`);
+  }
+
   if (pathname.startsWith('/wp-content/') || pathname.startsWith('/wp-includes/')) {
     const isCss = pathname.endsWith('.css');
     res.setHeader('Content-Type', isCss ? 'text/css; charset=UTF-8' : 'text/javascript; charset=UTF-8');

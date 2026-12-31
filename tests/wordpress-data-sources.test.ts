@@ -21,6 +21,7 @@ import path from 'node:path';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as dataSources from '../src/shared/data-sources';
 import * as dashboardRender from '../src/dashboard/render';
+import { mkThemeData, tuple } from './helpers/wp-theme-data';
 
 const ROOT = fs.realpathSync(path.resolve(__dirname, '..'));
 const read = (rel: string): string => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
@@ -615,6 +616,8 @@ describe('T05: 検査スクリプトの CLI', () => {
     put(`src/detection/${DB_FILE_NAME}`, JSON.stringify(SYNTH_DB));
     put('THIRD_PARTY_NOTICES.md', noticesFor(data.notice));
     put('data/advisories/wordpress/plugins.json', JSON.stringify(data));
+    // v1.8.8 T03: 引数なしの検査は themes.json も必須なので、同じ notice の合成のテーマのデータを置く
+    put('data/advisories/wordpress/themes.json', JSON.stringify(mkThemeData({ 'synthetic-theme': [tuple(952)] }, { notice: data.notice })));
     put(NOTICE_JSON_REL, JSON.stringify(displayedFrom(data)));
     return { dir, script: fs.realpathSync(path.join(dir, 'scripts', 'ci', 'check-data-sources.mjs')), data };
   }

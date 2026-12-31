@@ -44,30 +44,87 @@ import {
   buildWordfenceRecordUrl,
   formatWpPluginAssessmentSummary,
   formatWpPluginMatchText,
+  formatWpThemeAssessmentSummary,
+  shouldShowWpExtensionMatches,
   WP_PLUGIN_VERSION_CAUTION,
+  WP_THEME_VERSION_CAUTION,
 } from '../shared/wp-plugin-display';
 
 /**
- * WordPress プラグイン・テーマ 1 件の Markdown 表示を生成する (v1.8.6 T01)
+ * WordPress プラグイン・テーマ 1 件の Markdown 表示を生成する (v1.8.6 T01 / v1.8.8 T04)
  * versionStatus を持たない保存済み履歴は従来の表記を維持する
  */
 function formatWpExtensionMarkdown(ext: WpExtensionInfo): string {
   const nameMd = formatMarkdownCodeSpan(ext.name);
+  const parentMd = ext.parentTheme ? `（親テーマ: ${formatMarkdownCodeSpan(ext.parentTheme)}）` : '';
   if (ext.versionStatus === 'estimated') {
     if (ext.version) {
-      return `${nameMd} (推定 ${formatMarkdownCodeSpan(ext.version)})`;
+      const versionLabel = ext.versionSource === 'style-css' ? 'style.css の版' : '推定';
+      return `${nameMd} (${versionLabel} ${formatMarkdownCodeSpan(ext.version)})${parentMd}`;
     }
-    return `${nameMd} (版不明)`;
+    return `${nameMd} (版不明)${parentMd}`;
   }
   if (ext.versionStatus === 'unknown') {
     const candidates = Array.isArray(ext.versionCandidates) ? ext.versionCandidates.filter(Boolean) : [];
     if (candidates.length > 0) {
       const candMd = candidates.map((c) => formatMarkdownCodeSpan(c)).join('・');
-      return `${nameMd} (版不明・候補 ${candMd})`;
+      return `${nameMd} (版不明・候補 ${candMd})${parentMd}`;
     }
-    return `${nameMd} (版不明)`;
+    return `${nameMd} (版不明)${parentMd}`;
   }
-  return ext.version ? `${nameMd} (ver: ${formatMarkdownCodeSpan(ext.version)})` : nameMd;
+  const baseMd = ext.version ? `${nameMd} (ver: ${formatMarkdownCodeSpan(ext.version)})` : nameMd;
+  return `${baseMd}${parentMd}`;
+}
+
+/**
+ * プラグイン・テーマ共通の照合結果を Markdown の証拠行リストへ追記し、表示された内訳と CVE の有無を返す。
+ */
+function appendWpAssessmentMarkdown(
+  evidenceLines: string[],
+  extensions: WpExtensionInfo[],
+  heading: string,
+  formatSummary: (ext: WpExtensionInfo) => string | null,
+  cautionText: string,
+  includeParentTheme: boolean
+): { hasAnyShownMatch: boolean; hasAnyCve: boolean } {
+  const assessed = extensions.filter((ext) => Boolean(ext.assessment));
+  if (assessed.length === 0) {
+    return { hasAnyShownMatch: false, hasAnyCve: false };
+  }
+
+  evidenceLines.push(`- **${heading}:**`);
+  let hasAnyShownMatch = false;
+  let hasAnyCve = false;
+
+  for (const ext of assessed) {
+    const summary = formatSummary(ext);
+    if (!summary || !ext.assessment) continue;
+    const parentMd =
+      includeParentTheme && ext.parentTheme
+        ? `（親テーマ: ${formatMarkdownCodeSpan(ext.parentTheme)}）`
+        : '';
+    evidenceLines.push(`  - ${formatMarkdownCodeSpan(ext.name)}${parentMd}: ${escapeMarkdown(summary)}`);
+    const matched = Array.isArray(ext.assessment.matched) ? ext.assessment.matched : [];
+    if (shouldShowWpExtensionMatches(ext)) {
+      hasAnyShownMatch = true;
+      for (const m of matched) {
+        if (m.cve) {
+          hasAnyCve = true;
+        }
+        const matchText = escapeMarkdown(formatWpPluginMatchText(m));
+        const url = buildWordfenceRecordUrl(m.id);
+        const safeUrl = url ? safeHref(url) : null;
+        const linkPart = safeUrl ? ` — [Wordfence の記録](${safeUrl})` : '';
+        evidenceLines.push(`    - ${matchText}${linkPart}`);
+      }
+      if (ext.assessment.matchedCount > matched.length) {
+        evidenceLines.push(`    - ほか ${ext.assessment.matchedCount - matched.length} 件`);
+      }
+    }
+  }
+
+  evidenceLines.push(`- ※ ${escapeMarkdown(cautionText)}`);
+  return { hasAnyShownMatch, hasAnyCve };
 }
 
 /**
@@ -253,8 +310,12 @@ function buildRoadmapSectionBody(securityChecks: readonly SecurityCheckResult[])
   return groups
     .map((group, idx) => {
       const lines = group.items.map((c) => {
-        const firstSentence = extractFirstRecommendationSentence(c.recommendation);
-        return `   - **${escapeMarkdownTableCell(c.name)}**: ${escapeMarkdownTableCell(firstSentence)}`;
+        // SEC-CVE- の指摘は推奨対応を全文（改行は空白で 1 行）で出し、それ以外は 1 文目のみとする (v1.8.8 T05)
+        const recommendationText = c.checkId.startsWith('SEC-CVE-')
+          ? (c.recommendation || '').replace(/\r\n|\n|\r/g, ' ').trim() ||
+            '設定および構成の見直しを検討してください。'
+          : extractFirstRecommendationSentence(c.recommendation);
+        return `   - **${escapeMarkdownTableCell(c.name)}**: ${escapeMarkdownTableCell(recommendationText)}`;
       });
       return `${idx + 1}. **${group.title}:**\n${lines.join('\n')}`;
     })
@@ -277,7 +338,7 @@ export function generateMarkdownReport(
   const sanitizedUrl = sanitizeUrlForReport(report.url);
   const hostname = report.hostname;
   const inspectedDate = new Date(report.inspectedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-  const extVer = report.extensionVersion || '1.8.7';
+  const extVer = report.extensionVersion || '1.8.8';
   const advDbVer = formatAdvisoryDbVersion(report.advisoryDatabaseVersion);
 
   // 差分分析の計算
@@ -479,6 +540,22 @@ ${report.securityChecks.length > 0 ? report.securityChecks.map((c) => {
 `);
 
   // 6. EOL・既知脆弱性情報 (IMP-06 / SPEC-13)
+  const advisoryFindingNotes: string[] = [];
+  const seenAdvisoryNoteKeys = new Set<string>();
+  for (const t of report.technologies || []) {
+    if (!t.advisoryFindingNote) continue;
+    const noteKey = `${t.technology}\u0000${t.advisoryFindingNote}`;
+    if (seenAdvisoryNoteKeys.has(noteKey)) continue;
+    seenAdvisoryNoteKeys.add(noteKey);
+    advisoryFindingNotes.push(
+      `> - **${escapeMarkdownTableCell(t.technology)}**: ${escapeMarkdownTableCell(t.advisoryFindingNote)}`
+    );
+  }
+  const advisoryNotesSection =
+    advisoryFindingNotes.length > 0
+      ? `\n\n> [!NOTE]\n> **製品ごとの注記:**\n${advisoryFindingNotes.join('\n')}`
+      : '';
+
   sections.push(`## 6. EOL・既知脆弱性情報 (ライブラリセキュリティ)
 
 > [!IMPORTANT]
@@ -544,7 +621,7 @@ ${expandedTechnologies.length > 0 ? expandedTechnologies.map((t) => {
     : '現状維持';
   const rec = escapeMarkdownTableCell(recRaw);
   return `| **${escapeMarkdownTableCell(t.technology)}** | ${formatMarkdownCodeSpan(t.version || '不明', { inTable: true })} | ${distro} | ${eol} | ${matchStatus} | ${cveList} | ${fixStatusCol} | ${kevCol} | ${rec} |`;
-}).join('\n') : '| なし | - | - | - | - | - | - | - | - |'}
+}).join('\n') : '| なし | - | - | - | - | - | - | - | - |'}${advisoryNotesSection}
 `);
 
   // 7. Cookie属性診断 (IMP-01 / IMP-04)
@@ -683,61 +760,51 @@ ${buildRoadmapSectionBody(report.securityChecks)}
       evidenceLines.push(`- 他 ${remainingCount} 件`);
     }
 
+    let hasAnyShownWpMatch = false;
+    let hasAnyWpCve = false;
+
     if (t.wpPlugins && t.wpPlugins.length > 0) {
       const pluginList = t.wpPlugins.map((p) => formatWpExtensionMarkdown(p)).join(', ');
       evidenceLines.push(`- **検出されたプラグイン:** ${pluginList}`);
-
-      const assessedPlugins = t.wpPlugins.filter((p) => Boolean(p.assessment));
-      if (assessedPlugins.length > 0) {
-        evidenceLines.push('- **プラグインの照合（要確認）:**');
-        let hasAnyShownMatch = false;
-        let hasAnyCve = false;
-        for (const plugin of assessedPlugins) {
-          const summary = formatWpPluginAssessmentSummary(plugin);
-          if (!summary || !plugin.assessment) continue;
-          evidenceLines.push(`  - ${formatMarkdownCodeSpan(plugin.name)}: ${escapeMarkdown(summary)}`);
-          const matched = Array.isArray(plugin.assessment.matched) ? plugin.assessment.matched : [];
-          const shouldShowMatches =
-            matched.length > 0 &&
-            (plugin.assessment.status === 'needs-review' ||
-              (plugin.assessment.status === 'version-unknown' && plugin.assessment.matchedCount > 0));
-          if (shouldShowMatches) {
-            hasAnyShownMatch = true;
-            for (const m of matched) {
-              if (m.cve) {
-                hasAnyCve = true;
-              }
-              const matchText = escapeMarkdown(formatWpPluginMatchText(m));
-              const url = buildWordfenceRecordUrl(m.id);
-              const safeUrl = url ? safeHref(url) : null;
-              const linkPart = safeUrl ? ` — [Wordfence の記録](${safeUrl})` : '';
-              evidenceLines.push(`    - ${matchText}${linkPart}`);
-            }
-            if (plugin.assessment.matchedCount > matched.length) {
-              evidenceLines.push(`    - ほか ${plugin.assessment.matchedCount - matched.length} 件`);
-            }
-          }
-        }
-        evidenceLines.push(`- ※ ${escapeMarkdown(WP_PLUGIN_VERSION_CAUTION)}`);
-        const notice = t.wpAdvisoryData?.notice;
-        if (hasAnyShownMatch && notice) {
-          const formatNoticeLine = (entry: { notice: string; license: string; licenseUrl: string }): string => {
-            const safeUrl = safeHref(entry.licenseUrl);
-            return `- ※ ${escapeMarkdown(entry.notice)} ${escapeMarkdown(entry.license)}${safeUrl ? ` ([利用条件](${safeUrl}))` : ''}`;
-          };
-          if (notice.defiant) {
-            evidenceLines.push(formatNoticeLine(notice.defiant));
-          }
-          if (hasAnyCve && notice.mitre) {
-            evidenceLines.push(formatNoticeLine(notice.mitre));
-          }
-        }
-      }
+      const pluginStats = appendWpAssessmentMarkdown(
+        evidenceLines,
+        t.wpPlugins,
+        'プラグインの照合（要確認）',
+        formatWpPluginAssessmentSummary,
+        WP_PLUGIN_VERSION_CAUTION,
+        false
+      );
+      hasAnyShownWpMatch ||= pluginStats.hasAnyShownMatch;
+      hasAnyWpCve ||= pluginStats.hasAnyCve;
     }
 
     if (t.wpThemes && t.wpThemes.length > 0) {
       const themeList = t.wpThemes.map((th) => formatWpExtensionMarkdown(th)).join(', ');
       evidenceLines.push(`- **検出されたテーマ:** ${themeList}`);
+      const themeStats = appendWpAssessmentMarkdown(
+        evidenceLines,
+        t.wpThemes,
+        'テーマの照合（要確認）',
+        formatWpThemeAssessmentSummary,
+        WP_THEME_VERSION_CAUTION,
+        true
+      );
+      hasAnyShownWpMatch ||= themeStats.hasAnyShownMatch;
+      hasAnyWpCve ||= themeStats.hasAnyCve;
+    }
+
+    const notice = t.wpAdvisoryData?.notice;
+    if (hasAnyShownWpMatch && notice) {
+      const formatNoticeLine = (entry: { notice: string; license: string; licenseUrl: string }): string => {
+        const safeUrl = safeHref(entry.licenseUrl);
+        return `- ※ ${escapeMarkdown(entry.notice)} ${escapeMarkdown(entry.license)}${safeUrl ? ` ([利用条件](${safeUrl}))` : ''}`;
+      };
+      if (notice.defiant) {
+        evidenceLines.push(formatNoticeLine(notice.defiant));
+      }
+      if (hasAnyWpCve && notice.mitre) {
+        evidenceLines.push(formatNoticeLine(notice.mitre));
+      }
     }
 
     const scopeNote = formatCookieScopeNote(t, report.cookies);

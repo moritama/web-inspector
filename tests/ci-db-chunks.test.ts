@@ -21,6 +21,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { build } from 'vite';
 import { REPO_ROOT } from './helpers/release-version';
+import { canonicalThemeText, mkThemeData, tuple } from './helpers/wp-theme-data';
 
 const SCRIPT = path.join(REPO_ROOT, 'scripts', 'ci', 'check-db-chunks.mjs');
 const CI_YML_PATH = path.join(REPO_ROOT, '.github', 'workflows', 'ci.yml');
@@ -141,6 +142,8 @@ function makeDist(files: Record<string, string | ((m: { digest: string; distroDi
     'background/service-worker.js': 'import{D as d}from"../assets/db-c.js";import{s as x}from"../assets/shared-b.js";x(d);\n',
     // v1.8.6 T02: check-db-chunks は dist/data/wordpress-plugins.json があることも確かめる（合格する形に足す）
     'data/wordpress-plugins.json': fs.readFileSync(WP_FIXTURE, 'utf-8'),
+    // v1.8.8 T03: check-db-chunks は dist/data/wordpress-themes.json があることも確かめる（合格する形に、合成のテーマのデータを足す）
+    'data/wordpress-themes.json': canonicalThemeText(mkThemeData({ 'synthetic-theme': [tuple(951)] })),
   };
   const all = { ...defaults, ...files };
   for (const [rel, content] of Object.entries(all)) {

@@ -467,7 +467,8 @@ describe('DB 差分分類 (diff-db)', () => {
     expect(dSchema.reasonsMajor.join('\n')).toContain('schemaVersion');
 
     // 2. minExtensionVersion の変更 -> major
-    const headMinExt = { ...structuredClone(db), minExtensionVersion: '1.8.9' };
+    // 拡張機能の版と重ならない合成の値にする（版上げで test-hygiene に掛からないように）
+    const headMinExt = { ...structuredClone(db), minExtensionVersion: '99.0.0' };
     const dMinExt = diffDatabases(db, headMinExt);
     expect(dMinExt.classification).toBe('major');
     expect(dMinExt.reasonsMajor.join('\n')).toContain('minExtensionVersion');

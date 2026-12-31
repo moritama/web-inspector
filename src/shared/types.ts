@@ -365,7 +365,11 @@ export interface WpExtensionInfo {
   versionStatus?: 'estimated' | 'unknown';
   /** 版不明で 2 種類以上残ったときの候補（見つかった順に最大 5） */
   versionCandidates?: string[];
-  /** 同梱プラグイン脆弱性データとの照合結果（v1.8.6 T03。保存済みの履歴は持たない） */
+  /** 版の取得元（テーマ用）。'style-css' は style.css ヘッダー、'asset-ver' は ?ver= 推定 */
+  versionSource?: 'style-css' | 'asset-ver';
+  /** 子テーマの場合の親テーマスラッグ */
+  parentTheme?: string;
+  /** 同梱プラグインまたはテーマ脆弱性データとの照合結果（v1.8.6 T03、v1.8.8 T03。保存済みの履歴は持たない） */
   assessment?: WpPluginAssessment;
 }
 
@@ -393,9 +397,9 @@ export interface DetectedTechnology {
   evidence: Evidence[];
   /** 同一技術のバージョン別インスタンス一覧（最大5件、古いバージョン順） (v1.7.0 T08 / SPEC-10) */
   instances?: TechnologyInstance[];
-  /** WordPress プラグイン一覧（WordPress 検出時のみ。脆弱性DBとは照合しない） (v1.7.1 T09 / K) */
+  /** WordPress プラグイン一覧（WordPress 検出時のみ。同梱の Wordfence のデータと照合した結果を assessment に持つ。v1.8.6〜） (v1.7.1 T09 / K) */
   wpPlugins?: WpExtensionInfo[];
-  /** WordPress テーマ一覧（WordPress 検出時のみ。脆弱性DBとは照合しない） (v1.7.1 T09 / K) */
+  /** WordPress テーマ一覧（WordPress 検出時のみ。v1.8.8 から同梱のテーマの脆弱性データと照合した結果を assessment に持つ） (v1.7.1 T09 / K) */
   wpThemes?: WpExtensionInfo[];
   /** WordPress プラグイン脆弱性データの著作権表記と取得日時（v1.8.6 T03。読み込めたときだけ持つ） */
   wpAdvisoryData?: WpAdvisoryDataInfo;
@@ -444,6 +448,8 @@ export interface DetectedTechnology {
   upstreamAdvisoriesCount?: number;
   /** ユーザー向け脆弱性照合ステータス表示ラベル (v1.7.0 T04 / SPEC-03) */
   advisoryStatusLabel?: string;
+  /** 既知の脆弱性に該当したときの、製品ごとの注記（axios・Next.js。advisory-product-policy.ts の findingNote）(v1.8.8 T05) */
+  advisoryFindingNote?: string;
 
   /** 技術の概要 */
   description?: string;

@@ -21,6 +21,10 @@
  *   - v1.8.7 T05（H10「根拠の URL の %20 を直す」）: wordpress-legacy-ga.json と wordpress-legacy-ga.csv の WordPress の根拠
  *     2 件（wp-embed.min.js・style.min.css）を「URL%20(v6.4.3)」から「URL (v6.4.3)」に変えた（書き出しの前の sanitizeReportUrls が
  *     空白を %20 にしていた。ポップアップ・ダッシュボード・Markdown はもとから「URL (v6.4.3)」）。ほかの行・ほかの出力は変えていない。
+ *   - T05（今回の版。H9「題名と要約が同じなら 1 回だけ出す」）: cve-mixed.popup.html の CVE のカードのうち、
+ *     題名と要約が同じ 21 枚（26 枚のうち、要約が題名と違う 5 枚を除く）から、要約の行
+ *     （`<div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">…</div>` の 1 行。改行ごと）を除いた。
+ *     題名の行・ほかの行・ほかの出力（ダッシュボード・CSV・JSON・Markdown）は変えていない。
  */
 import { describe, expect, it } from 'vitest';
 import * as fs from 'fs';

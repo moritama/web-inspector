@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupVersionBadge(): void {
   const versionEl = document.getElementById('brandVersion');
   if (versionEl) {
-    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.7';
+    const ver = chrome.runtime?.getManifest?.()?.version || '1.8.8';
     versionEl.textContent = `v${ver}`;
   }
 }

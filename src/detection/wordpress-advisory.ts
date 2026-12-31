@@ -1,9 +1,9 @@
 /**
  * Web Technology & Security Inspector
- * WordPress プラグインの脆弱性データ照合 (src/detection/wordpress-advisory.ts)
+ * WordPress プラグイン・テーマの脆弱性データ照合 (src/detection/wordpress-advisory.ts)
  *
- * 検出済みの WordPress プラグイン配列を同梱データの記録と突き合わせ、
- * 各プラグインの照合状態（要確認・未該当・版不明・対象外・利用不可）を付与する（v1.8.6 T03 / §5.2）。
+ * 検出済みの WordPress プラグイン・テーマ配列を同梱データの記録と突き合わせ、
+ * 各項目の照合状態（要確認・未該当・版不明・対象外・利用不可）を付与する（v1.8.6 T03 / §5.2、v1.8.8 T03 / §5.1）。
  * 通信・ブラウザ拡張 API・動的インポートは行わない。
  */
 
@@ -39,6 +39,17 @@ export interface WordPressPluginData {
   plugins: Record<string, WordPressPluginRecord[]>;
 }
 
+/** 同梱する WordPress テーマ脆弱性データの構造（plugins.json と同じ形。pluginCount → themeCount、plugins → themes） */
+export interface WordPressThemeData {
+  schemaVersion: number;
+  fetchedAt: string;
+  themeCount: number;
+  recordCount: number;
+  digest: string;
+  notice: WpAdvisoryNotice;
+  themes: Record<string, WordPressPluginRecord[]>;
+}
+
 export const WORDPRESS_PLUGIN_DATA_SCHEMA_VERSION = 1;
 export const WP_PLUGIN_MATCHED_LIMIT = 10;
 
@@ -64,17 +75,34 @@ function id22ToUuid(id22: string): string {
 }
 
 /**
- * 値が WordPress プラグイン脆弱性データの有効な構造かを検証する。
+ * 同梱 WordPress 脆弱性データ（プラグイン・テーマ共通）のヘッダ部・著作権表示が有効な構造かを検証する。
  */
-export function isWordPressPluginData(value: unknown): value is WordPressPluginData {
+function hasValidWordPressAdvisoryHeader(value: unknown): value is Record<string, unknown> {
   if (!isPlainObject(value)) return false;
   if (value.schemaVersion !== WORDPRESS_PLUGIN_DATA_SCHEMA_VERSION) return false;
   if (typeof value.fetchedAt !== 'string') return false;
-  if (!isPlainObject(value.plugins)) return false;
   if (!isPlainObject(value.notice)) return false;
   if (typeof value.notice.recordUrl !== 'string') return false;
   if (!isPlainObject(value.notice.defiant)) return false;
   if (!isPlainObject(value.notice.mitre)) return false;
+  return true;
+}
+
+/**
+ * 値が WordPress プラグイン脆弱性データの有効な構造かを検証する。
+ */
+export function isWordPressPluginData(value: unknown): value is WordPressPluginData {
+  if (!hasValidWordPressAdvisoryHeader(value)) return false;
+  if (!isPlainObject(value.plugins)) return false;
+  return true;
+}
+
+/**
+ * 値が WordPress テーマ脆弱性データの有効な構造かを検証する。
+ */
+export function isWordPressThemeData(value: unknown): value is WordPressThemeData {
+  if (!hasValidWordPressAdvisoryHeader(value)) return false;
+  if (!isPlainObject(value.themes)) return false;
   return true;
 }
 
@@ -148,15 +176,15 @@ function compareMatchedRecords(a: WpPluginAdvisoryMatch, b: WpPluginAdvisoryMatc
 }
 
 /**
- * 1 件のプラグインに対して照合結果を算出する。
+ * 1 件の WordPress 拡張機能（プラグインまたはテーマ）に対して照合結果を算出する。
  */
-function assessSinglePlugin(
-  plugin: WpExtensionInfo,
-  data: WordPressPluginData
+function assessSingleExtension(
+  ext: WpExtensionInfo,
+  records: Record<string, WordPressPluginRecord[]>
 ): WpPluginAssessment {
-  const slug = plugin.name.toLowerCase();
-  const rawList = Object.prototype.hasOwnProperty.call(data.plugins, slug)
-    ? data.plugins[slug]
+  const slug = ext.name.toLowerCase();
+  const rawList = Object.prototype.hasOwnProperty.call(records, slug)
+    ? records[slug]
     : undefined;
 
   if (!Array.isArray(rawList)) {
@@ -193,16 +221,16 @@ function assessSinglePlugin(
 
   const recordedCount = validRecords.length;
   const hasEstimatedVersion =
-    plugin.versionStatus === 'estimated' &&
-    typeof plugin.version === 'string' &&
-    plugin.version.trim() !== '';
+    ext.versionStatus === 'estimated' &&
+    typeof ext.version === 'string' &&
+    ext.version.trim() !== '';
 
   const matchedAll: WpPluginAdvisoryMatch[] = [];
 
   for (const rec of validRecords) {
     const allVersions = rec.ranges.some((r) => r[0] === '*' && r[2] === '*');
     const isHit = hasEstimatedVersion
-      ? rec.ranges.some((r) => isVersionInRange(plugin.version as string, r))
+      ? rec.ranges.some((r) => isVersionInRange(ext.version as string, r))
       : allVersions;
 
     if (!isHit) continue;
@@ -237,17 +265,31 @@ function assessSinglePlugin(
 }
 
 /**
- * プラグイン情報を変更せず、照合結果を付与した新しい配列を返す。
+ * 拡張機能情報を変更せず、照合結果を付与した新しいオブジェクトを返す。
  */
-function clonePluginWithAssessment(
-  plugin: WpExtensionInfo,
+function cloneExtensionWithAssessment(
+  ext: WpExtensionInfo,
   assessment: WpPluginAssessment
 ): WpExtensionInfo {
-  const cloned: WpExtensionInfo = { ...plugin, assessment };
-  if (Array.isArray(plugin.versionCandidates)) {
-    cloned.versionCandidates = [...plugin.versionCandidates];
+  const cloned: WpExtensionInfo = { ...ext, assessment };
+  if (Array.isArray(ext.versionCandidates)) {
+    cloned.versionCandidates = [...ext.versionCandidates];
   }
   return cloned;
+}
+
+/**
+ * 利用不可（unavailable）状態の照合結果を各要素へ付与する。
+ */
+function markAllUnavailable(items: readonly WpExtensionInfo[]): WpExtensionInfo[] {
+  return items.map((item) =>
+    cloneExtensionWithAssessment(item, {
+      status: 'unavailable',
+      recordedCount: 0,
+      matchedCount: 0,
+      matched: [],
+    })
+  );
 }
 
 /**
@@ -263,17 +305,32 @@ export function assessWordPressPlugins(
   data: WordPressPluginData | null
 ): WpExtensionInfo[] {
   if (!isWordPressPluginData(data)) {
-    return plugins.map((plugin) =>
-      clonePluginWithAssessment(plugin, {
-        status: 'unavailable',
-        recordedCount: 0,
-        matchedCount: 0,
-        matched: [],
-      })
-    );
+    return markAllUnavailable(plugins);
   }
 
   return plugins.map((plugin) =>
-    clonePluginWithAssessment(plugin, assessSinglePlugin(plugin, data))
+    cloneExtensionWithAssessment(plugin, assessSingleExtension(plugin, data.plugins))
+  );
+}
+
+/**
+ * WordPress テーマの一覧を同梱のテーマ脆弱性データと照合し、assessment を付与して返す。
+ * 入力配列および各要素オブジェクト、data は書き換えない。
+ * data が isWordPressThemeData でなければ（null・plugins.json の形を含む）、すべて unavailable とする。
+ *
+ * @param themes 検出された WordPress テーマの配列
+ * @param data 読み込んだ WordPress テーマ脆弱性データ（未取得・無効時は unavailable）
+ * @returns assessment を付与した新しいテーマ情報の配列
+ */
+export function assessWordPressThemes(
+  themes: readonly WpExtensionInfo[],
+  data: unknown
+): WpExtensionInfo[] {
+  if (!isWordPressThemeData(data)) {
+    return markAllUnavailable(themes);
+  }
+
+  return themes.map((theme) =>
+    cloneExtensionWithAssessment(theme, assessSingleExtension(theme, data.themes))
   );
 }

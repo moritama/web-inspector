@@ -83,10 +83,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - 出典URL: https://www.wordfence.com/threat-intel/vulnerabilities
 - ライセンス: Defiant の許諾（記録へのリンク・著作権表示・許諾文を含めることが条件）
 - 利用規約URL: https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/
-- 同梱内容: WordPress のプラグインの脆弱性の記録の ID・CVE・CVSS・影響する版の範囲・修正版（data/wordpress-plugins.json）
-- 加工の有無: Wordfence Intelligence の脆弱性データフィードから、プラグインの記録だけを選び、記録の ID・CVE・CVSS・影響する版の範囲・修正版を抜き出して加工しています。記録の文章（題名・説明など）は使っていません。加工した内容は Defiant が提供したものではなく、Defiant による承認・推奨を受けたものでもありません。
-- 記録へのリンク: プラグインの照合の内訳に、各記録へのリンク（https://www.wordfence.com/threat-intel/vulnerabilities/id/<記録の ID>）を表示しています。
-- 置き場所: data/advisories/wordpress/plugins.json（拡張機能の中では data/wordpress-plugins.json）。週次で更新しています。
+- 同梱内容: WordPress のプラグイン・テーマの脆弱性の記録の ID・CVE・CVSS・影響する版の範囲・修正版（data/wordpress-plugins.json、data/wordpress-themes.json）
+- 加工の有無: Wordfence Intelligence の脆弱性データフィードから、プラグインとテーマの記録だけを選び、記録の ID・CVE・CVSS・影響する版の範囲・修正版を抜き出して加工しています。記録の文章（題名・説明など）は使っていません。加工した内容は Defiant が提供したものではなく、Defiant による承認・推奨を受けたものでもありません。
+- 記録へのリンク: プラグイン・テーマの照合の内訳に、各記録へのリンク（https://www.wordfence.com/threat-intel/vulnerabilities/id/<記録の ID>）を表示しています。
+- 置き場所: data/advisories/wordpress/plugins.json・data/advisories/wordpress/themes.json（拡張機能の中では data/wordpress-plugins.json・data/wordpress-themes.json）。週次で更新しています。
 - 著作権表示:
   > Copyright 2012-2026 Defiant Inc.
 - 許諾文:

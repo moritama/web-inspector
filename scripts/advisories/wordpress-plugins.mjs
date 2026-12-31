@@ -20,6 +20,7 @@ export const WORDFENCE_PRODUCTION_URL = 'https://www.wordfence.com/api/intellige
 export const RECORD_URL_TEMPLATE = 'https://www.wordfence.com/threat-intel/vulnerabilities/id/{id}';
 export const SCHEMA_VERSION = 1;
 export const DEFAULT_OUTPUT = path.join(REPO_ROOT, 'data', 'advisories', 'wordpress', 'plugins.json');
+export const DEFAULT_THEMES_OUTPUT = path.join(REPO_ROOT, 'data', 'advisories', 'wordpress', 'themes.json');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ID22_RE = /^[A-Za-z0-9_-]{22}$/;
@@ -29,6 +30,60 @@ const CVE_RE = /^CVE-(.+)$/i;
 const CVE_BODY_RE = /^\d{4}-\d+$/;
 
 const TOP_LEVEL_KEYS = ['schemaVersion', 'fetchedAt', 'pluginCount', 'recordCount', 'digest', 'notice', 'plugins'];
+const THEME_TOP_LEVEL_KEYS = ['schemaVersion', 'fetchedAt', 'themeCount', 'recordCount', 'digest', 'notice', 'themes'];
+
+/**
+ * 2 つのバージョン文字列を H8 の昇順規則で比較する。
+ * '*' はほかのどの文字列よりも前に置き、数値部分は数値として比較し、同値時は文字コード順で決定する。
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+function compareVersionForSort(a, b) {
+  if (a === b) return 0;
+  if (a === '*') return -1;
+  if (b === '*') return 1;
+
+  const partsA = String(a).match(/\d+|\D+/g) ?? [];
+  const partsB = String(b).match(/\d+|\D+/g) ?? [];
+  const len = Math.min(partsA.length, partsB.length);
+
+  for (let i = 0; i < len; i++) {
+    const pa = partsA[i];
+    const pb = partsB[i];
+    const isNumA = /^\d+$/.test(pa);
+    const isNumB = /^\d+$/.test(pb);
+    if (isNumA && isNumB) {
+      const normA = pa.replace(/^0+/, '') || '0';
+      const normB = pb.replace(/^0+/, '') || '0';
+      if (normA.length !== normB.length) return normA.length - normB.length;
+      if (normA !== normB) return normA < normB ? -1 : 1;
+    } else if (pa !== pb) {
+      return pa < pb ? -1 : 1;
+    }
+  }
+
+  if (partsA.length !== partsB.length) {
+    return partsA.length - partsB.length;
+  }
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/**
+ * 2 つの影響範囲タプル [from, fromInclusive, to, toInclusive] を H8 の昇順規則で比較する。
+ * @param {[string, number, string, number]} a
+ * @param {[string, number, string, number]} b
+ * @returns {number}
+ */
+function compareRangeForSort(a, b) {
+  const cmpFrom = compareVersionForSort(a[0], b[0]);
+  if (cmpFrom !== 0) return cmpFrom;
+  const cmpTo = compareVersionForSort(a[2], b[2]);
+  if (cmpTo !== 0) return cmpTo;
+  const ja = JSON.stringify(a);
+  const jb = JSON.stringify(b);
+  return ja < jb ? -1 : ja > jb ? 1 : 0;
+}
 
 /**
  * 文字列の UTF-8 SHA-256 を 16 進 64 文字で返す。
@@ -121,11 +176,14 @@ function isSameCopyrightEntry(a, b) {
 }
 
 /**
- * WordPress プラグイン脆弱性データを「1 slug 1 行」の決定的書式でシリアライズする。
+ * WordPress プラグインまたはテーマの脆弱性データを「1 slug 1 行」の決定的書式でシリアライズする。
  * @param {any} data
+ * @param {'plugin' | 'theme'} kind
  * @returns {string}
  */
-export function serializeWordPressPluginData(data) {
+function serializeWordPressData(data, kind) {
+  const countKey = kind === 'theme' ? 'themeCount' : 'pluginCount';
+  const mapKey = kind === 'theme' ? 'themes' : 'plugins';
   const notice = {
     recordUrl: data.notice?.recordUrl,
     defiant: {
@@ -139,17 +197,18 @@ export function serializeWordPressPluginData(data) {
       licenseUrl: data.notice?.mitre?.licenseUrl,
     },
   };
-  const slugs = Object.keys(data.plugins || {});
+  const map = data[mapKey] || {};
+  const slugs = Object.keys(map);
   const lines = [
     '{',
     `"schemaVersion": ${JSON.stringify(data.schemaVersion)},`,
     `"fetchedAt": ${JSON.stringify(data.fetchedAt)},`,
-    `"pluginCount": ${JSON.stringify(data.pluginCount)},`,
+    `"${countKey}": ${JSON.stringify(data[countKey])},`,
     `"recordCount": ${JSON.stringify(data.recordCount)},`,
     `"digest": ${JSON.stringify(data.digest)},`,
     `"notice": ${JSON.stringify(notice)},`,
-    '"plugins": {',
-    ...slugs.map((slug, index) => `${JSON.stringify(slug)}: ${JSON.stringify(data.plugins[slug])}${index < slugs.length - 1 ? ',' : ''}`),
+    `"${mapKey}": {`,
+    ...slugs.map((slug, index) => `${JSON.stringify(slug)}: ${JSON.stringify(map[slug])}${index < slugs.length - 1 ? ',' : ''}`),
     '}',
     '}',
   ];
@@ -157,16 +216,35 @@ export function serializeWordPressPluginData(data) {
 }
 
 /**
- * Wordfence フィードから WordPress プラグイン脆弱性データを構築・検証する。
+ * WordPress プラグイン脆弱性データを「1 slug 1 行」の決定的書式でシリアライズする。
+ * @param {any} data
+ * @returns {string}
+ */
+export function serializeWordPressPluginData(data) {
+  return serializeWordPressData(data, 'plugin');
+}
+
+/**
+ * WordPress テーマ脆弱性データを「1 slug 1 行」の決定的書式でシリアライズする。
+ * @param {any} data
+ * @returns {string}
+ */
+export function serializeWordPressThemeData(data) {
+  return serializeWordPressData(data, 'theme');
+}
+
+/**
+ * Wordfence フィードから WordPress プラグインまたはテーマの脆弱性データを構築・検証する。
  * @param {unknown} feed
  * @param {{ fetchedAt: string }} options
+ * @param {'plugin' | 'theme'} kind
  * @returns {{
  *   data: any,
  *   text: string,
- *   stats: { excludedSlugCount: number, pluginCount: number, recordCount: number }
+ *   stats: { excludedSlugCount: number, recordCount: number } & Record<string, number>
  * }}
  */
-export function buildWordPressPluginData(feed, options) {
+function buildWordPressData(feed, options, kind) {
   const fetchedAt = normalizeFetchedAt(options?.fetchedAt);
 
   if (!feed || typeof feed !== 'object') {
@@ -209,7 +287,7 @@ export function buildWordPressPluginData(feed, options) {
   }
 
   /** @type {Map<string, Map<string, any>>} */
-  const pluginMap = new Map();
+  const slugMap = new Map();
   /** @type {Set<string>} */
   const excludedSlugs = new Set();
 
@@ -218,10 +296,10 @@ export function buildWordPressPluginData(feed, options) {
     const rec = /** @type {Record<string, unknown>} */ (r);
     if (!Array.isArray(rec.software)) continue;
 
-    const pluginSoftware = rec.software.filter(
-      (s) => s && typeof s === 'object' && !Array.isArray(s) && /** @type {Record<string, unknown>} */ (s).type === 'plugin'
+    const targetSoftware = rec.software.filter(
+      (s) => s && typeof s === 'object' && !Array.isArray(s) && /** @type {Record<string, unknown>} */ (s).type === kind
     );
-    if (pluginSoftware.length === 0) continue;
+    if (targetSoftware.length === 0) continue;
 
     const id22 = uuidToId22(/** @type {string} */ (rec.id));
 
@@ -254,7 +332,7 @@ export function buildWordPressPluginData(feed, options) {
 
     const informational = rec.informational === true ? 1 : 0;
 
-    for (const s of pluginSoftware) {
+    for (const s of targetSoftware) {
       const sw = /** @type {Record<string, unknown>} */ (s);
       const rawSlug = String(sw.slug ?? '');
       const slug = rawSlug.toLowerCase();
@@ -280,10 +358,10 @@ export function buildWordPressPluginData(feed, options) {
 
       const patched = Array.isArray(sw.patched_versions) ? sw.patched_versions.map(String) : [];
 
-      let slugRecords = pluginMap.get(slug);
+      let slugRecords = slugMap.get(slug);
       if (!slugRecords) {
         slugRecords = new Map();
-        pluginMap.set(slug, slugRecords);
+        slugMap.set(slug, slugRecords);
       }
 
       const existing = slugRecords.get(id22);
@@ -300,32 +378,51 @@ export function buildWordPressPluginData(feed, options) {
           }
         }
       } else {
-        slugRecords.set(id22, [id22, cve, cvss, ranges, patched, informational]);
+        // 単一要素内でも重複があれば除いておく
+        /** @type {any[]} */
+        const uniqRanges = [];
+        const seenRanges = new Set();
+        for (const rng of ranges) {
+          const serializedRng = JSON.stringify(rng);
+          if (!seenRanges.has(serializedRng)) {
+            seenRanges.add(serializedRng);
+            uniqRanges.push(rng);
+          }
+        }
+        const uniqPatched = Array.from(new Set(patched));
+        slugRecords.set(id22, [id22, cve, cvss, uniqRanges, uniqPatched, informational]);
       }
     }
   }
 
-  const sortedSlugs = Array.from(pluginMap.keys()).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const sortedSlugs = Array.from(slugMap.keys()).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   /** @type {Record<string, any[]>} */
-  const plugins = {};
+  const items = {};
   let recordCount = 0;
 
   for (const slug of sortedSlugs) {
-    const recs = Array.from(pluginMap.get(slug).values()).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-    plugins[slug] = recs;
+    const recs = Array.from(slugMap.get(slug).values()).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    for (const rec of recs) {
+      rec[3].sort(compareRangeForSort);
+      rec[4].sort(compareVersionForSort);
+    }
+    items[slug] = recs;
     recordCount += recs.length;
   }
 
-  const pluginCount = sortedSlugs.length;
+  const itemCount = sortedSlugs.length;
   if (recordCount === 0) {
-    throw new Error('有効なプラグイン脆弱性記録が 0 件です');
+    const label = kind === 'theme' ? 'テーマ' : 'プラグイン';
+    throw new Error(`有効な${label}脆弱性記録が 0 件です`);
   }
 
-  const digest = sha256Hex(JSON.stringify(plugins));
+  const digest = sha256Hex(JSON.stringify(items));
+  const countKey = kind === 'theme' ? 'themeCount' : 'pluginCount';
+  const mapKey = kind === 'theme' ? 'themes' : 'plugins';
   const data = {
     schemaVersion: SCHEMA_VERSION,
     fetchedAt,
-    pluginCount,
+    [countKey]: itemCount,
     recordCount,
     digest,
     notice: {
@@ -333,27 +430,61 @@ export function buildWordPressPluginData(feed, options) {
       defiant: defiantNotice,
       mitre: mitreNotice,
     },
-    plugins,
+    [mapKey]: items,
   };
 
-  const text = serializeWordPressPluginData(data);
+  const text = serializeWordPressData(data, kind);
   return {
     data,
     text,
     stats: {
       excludedSlugCount: excludedSlugs.size,
-      pluginCount,
+      [countKey]: itemCount,
       recordCount,
     },
   };
 }
 
 /**
- * plugins.json のテキストの形式・整合性・並び順・著作権表示・1 slug 1 行書式を検証する。
+ * Wordfence フィードから WordPress プラグイン脆弱性データを構築・検証する。
+ * @param {unknown} feed
+ * @param {{ fetchedAt: string }} options
+ * @returns {{
+ *   data: any,
+ *   text: string,
+ *   stats: { excludedSlugCount: number, pluginCount: number, recordCount: number }
+ * }}
+ */
+export function buildWordPressPluginData(feed, options) {
+  return /** @type {any} */ (buildWordPressData(feed, options, 'plugin'));
+}
+
+/**
+ * Wordfence フィードから WordPress テーマ脆弱性データを構築・検証する。
+ * @param {unknown} feed
+ * @param {{ fetchedAt: string }} options
+ * @returns {{
+ *   data: any,
+ *   text: string,
+ *   stats: { excludedSlugCount: number, themeCount: number, recordCount: number }
+ * }}
+ */
+export function buildWordPressThemeData(feed, options) {
+  return /** @type {any} */ (buildWordPressData(feed, options, 'theme'));
+}
+
+/**
+ * plugins.json または themes.json のテキストの形式・整合性・並び順・著作権表示・1 slug 1 行書式を検証する。
+ * 範囲・修正版の並び順は検証しない（T02 時点の既存データとの互換性のため）。
  * @param {string} text
+ * @param {'plugin' | 'theme'} kind
  * @returns {{ ok: boolean, errors: string[] }}
  */
-export function checkWordPressPluginDataText(text) {
+function checkWordPressDataText(text, kind) {
+  const expectedKeys = kind === 'theme' ? THEME_TOP_LEVEL_KEYS : TOP_LEVEL_KEYS;
+  const countKey = kind === 'theme' ? 'themeCount' : 'pluginCount';
+  const mapKey = kind === 'theme' ? 'themes' : 'plugins';
+
   /** @type {string[]} */
   const errors = [];
   if (typeof text !== 'string') {
@@ -372,7 +503,7 @@ export function checkWordPressPluginDataText(text) {
   }
 
   const topKeys = Object.keys(parsed);
-  if (topKeys.length !== TOP_LEVEL_KEYS.length || !topKeys.every((k, i) => k === TOP_LEVEL_KEYS[i])) {
+  if (topKeys.length !== expectedKeys.length || !topKeys.every((k, i) => k === expectedKeys[i])) {
     errors.push('上位キーの構成または並び順が仕様と一致しません');
   }
 
@@ -409,16 +540,17 @@ export function checkWordPressPluginDataText(text) {
     }
   }
 
-  let actualPluginCount = 0;
+  let actualItemCount = 0;
   let actualRecordCount = 0;
+  const items = parsed[mapKey];
 
-  if (!parsed.plugins || typeof parsed.plugins !== 'object' || Array.isArray(parsed.plugins)) {
-    errors.push('plugins がオブジェクトではありません');
+  if (!items || typeof items !== 'object' || Array.isArray(items)) {
+    errors.push(`${mapKey} がオブジェクトではありません`);
   } else {
-    const slugs = Object.keys(parsed.plugins);
-    actualPluginCount = slugs.length;
+    const slugs = Object.keys(items);
+    actualItemCount = slugs.length;
     if (slugs.length === 0) {
-      errors.push('plugins が空です');
+      errors.push(`${mapKey} が空です`);
     }
 
     let prevSlug = null;
@@ -431,7 +563,7 @@ export function checkWordPressPluginDataText(text) {
       }
       prevSlug = slug;
 
-      const recs = parsed.plugins[slug];
+      const recs = items[slug];
       if (!Array.isArray(recs) || recs.length === 0) {
         errors.push(`slug "${slug}" の記録配列が空または配列ではありません`);
         continue;
@@ -492,26 +624,44 @@ export function checkWordPressPluginDataText(text) {
       }
     }
 
-    if (parsed.pluginCount !== actualPluginCount) {
-      errors.push(`pluginCount (${parsed.pluginCount}) が実数 (${actualPluginCount}) と一致しません`);
+    if (parsed[countKey] !== actualItemCount) {
+      errors.push(`${countKey} (${parsed[countKey]}) が実数 (${actualItemCount}) と一致しません`);
     }
     if (parsed.recordCount !== actualRecordCount) {
       errors.push(`recordCount (${parsed.recordCount}) が実数 (${actualRecordCount}) と一致しません`);
     }
-    const expectedDigest = sha256Hex(JSON.stringify(parsed.plugins));
+    const expectedDigest = sha256Hex(JSON.stringify(items));
     if (parsed.digest !== expectedDigest) {
-      errors.push('digest が plugins の SHA-256 と一致しません');
+      errors.push(`digest が ${mapKey} の SHA-256 と一致しません`);
     }
   }
 
   if (errors.length === 0) {
-    const canonical = serializeWordPressPluginData(parsed);
+    const canonical = serializeWordPressData(parsed, kind);
     if (text !== canonical) {
       errors.push('1 slug 1 行の標準書式とバイト列が一致しません');
     }
   }
 
   return { ok: errors.length === 0, errors };
+}
+
+/**
+ * plugins.json のテキストの形式・整合性・並び順・著作権表示・1 slug 1 行書式を検証する。
+ * @param {string} text
+ * @returns {{ ok: boolean, errors: string[] }}
+ */
+export function checkWordPressPluginDataText(text) {
+  return checkWordPressDataText(text, 'plugin');
+}
+
+/**
+ * themes.json のテキストの形式・整合性・並び順・著作権表示・1 slug 1 行書式を検証する。
+ * @param {string} text
+ * @returns {{ ok: boolean, errors: string[] }}
+ */
+export function checkWordPressThemeDataText(text) {
+  return checkWordPressDataText(text, 'theme');
 }
 
 /**
@@ -621,7 +771,7 @@ export async function fetchWordfenceFeed({
  * @param {string[]} argv
  */
 function parseArgs(argv) {
-  /** @type {{ input?: string, fetchedAt?: string, fetch: boolean, check: boolean, output?: string, unknown: boolean }} */
+  /** @type {{ input?: string, fetchedAt?: string, fetch: boolean, check: boolean, output?: string, themesOutput?: string, unknown: boolean }} */
   const opts = { fetch: false, check: false, unknown: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -631,6 +781,8 @@ function parseArgs(argv) {
       opts.fetchedAt = argv[++i];
     } else if (arg === '--output' && i + 1 < argv.length) {
       opts.output = argv[++i];
+    } else if (arg === '--themes-output' && i + 1 < argv.length) {
+      opts.themesOutput = argv[++i];
     } else if (arg === '--fetch') {
       opts.fetch = true;
     } else if (arg === '--check') {
@@ -645,16 +797,18 @@ function parseArgs(argv) {
 /**
  * 既存ファイルから前回の記録数を読み取る（取得できない場合は null）。
  * @param {string} outputPath
+ * @param {'plugins' | 'themes'} [mapKey]
  * @returns {number | null}
  */
-function readPreviousRecordCount(outputPath) {
+function readPreviousRecordCount(outputPath, mapKey = 'plugins') {
   try {
     const raw = fs.readFileSync(outputPath, 'utf-8');
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
-    if (parsed.plugins && typeof parsed.plugins === 'object' && !Array.isArray(parsed.plugins)) {
+    const map = parsed[mapKey];
+    if (map && typeof map === 'object' && !Array.isArray(map)) {
       let sum = 0;
-      for (const recs of Object.values(parsed.plugins)) {
+      for (const recs of Object.values(map)) {
         if (Array.isArray(recs)) sum += recs.length;
       }
       return sum;
@@ -669,7 +823,58 @@ function readPreviousRecordCount(outputPath) {
 }
 
 /**
- * WordPress プラグイン脆弱性データ CLI の実行本体。例外を外に投げず終了コードを返す。
+ * 複数の出力ファイルを一時ファイル経由で原子的に書き込み、途中失敗時は元の状態に巻き戻す。
+ * @param {Array<{ outputPath: string, text: string }>} targets
+ */
+function writeOutputsAtomically(targets) {
+  const backups = targets.map((t) => {
+    let prevBuffer = null;
+    if (fs.existsSync(t.outputPath) && fs.statSync(t.outputPath).isFile()) {
+      prevBuffer = fs.readFileSync(t.outputPath);
+    }
+    const outDir = path.dirname(t.outputPath);
+    fs.mkdirSync(outDir, { recursive: true });
+    const tmpPath = path.join(outDir, `.${path.basename(t.outputPath)}.tmp-${process.pid}-${Date.now()}`);
+    return { ...t, prevBuffer, tmpPath };
+  });
+
+  const renamedIndices = [];
+  try {
+    for (const item of backups) {
+      fs.writeFileSync(item.tmpPath, item.text, 'utf-8');
+    }
+    for (let i = 0; i < backups.length; i++) {
+      fs.renameSync(backups[i].tmpPath, backups[i].outputPath);
+      renamedIndices.push(i);
+    }
+  } catch (err) {
+    // すでに差し替えたファイルがあれば元の内容に戻す
+    for (const idx of renamedIndices.reverse()) {
+      const item = backups[idx];
+      try {
+        if (item.prevBuffer !== null) {
+          fs.writeFileSync(item.outputPath, item.prevBuffer);
+        } else if (fs.existsSync(item.outputPath)) {
+          fs.unlinkSync(item.outputPath);
+        }
+      } catch {
+        // ロールバック失敗は無視して元のエラーを投げ直す
+      }
+    }
+    throw err;
+  } finally {
+    for (const item of backups) {
+      try {
+        if (fs.existsSync(item.tmpPath)) fs.unlinkSync(item.tmpPath);
+      } catch {
+        // 一時ファイル削除の失敗は無視
+      }
+    }
+  }
+}
+
+/**
+ * WordPress プラグインおよびテーマ脆弱性データ CLI の実行本体。例外を外に投げず終了コードを返す。
  * @param {string[]} argv
  * @param {{
  *   env?: Record<string, string | undefined>,
@@ -695,32 +900,66 @@ export async function runWordPressPlugins(argv, deps = {}) {
   const args = parseArgs(argv);
   const modeCount = (args.input !== undefined ? 1 : 0) + (args.fetch ? 1 : 0) + (args.check ? 1 : 0);
   if (args.unknown || modeCount !== 1) {
-    logError('使い方: node scripts/advisories/wordpress-plugins.mjs (--input <file> --fetched-at <iso> | --fetch | --check) [--output <file>]');
+    logError(
+      '使い方: node scripts/advisories/wordpress-plugins.mjs (--input <file> --fetched-at <iso> | --fetch | --check) [--output <file>] [--themes-output <file>]'
+    );
     return 1;
   }
 
   const outputPath = args.output ? path.resolve(args.output) : DEFAULT_OUTPUT;
+  const handleThemes = args.output === undefined || args.themesOutput !== undefined;
+  const themesOutputPath = args.themesOutput ? path.resolve(args.themesOutput) : DEFAULT_THEMES_OUTPUT;
 
   if (args.check) {
+    let hasError = false;
     try {
       if (!fs.existsSync(outputPath) || !fs.statSync(outputPath).isFile()) {
         logError(`検証対象のファイルが存在しません: ${outputPath}`);
-        return 1;
-      }
-      const text = fs.readFileSync(outputPath, 'utf-8');
-      const result = checkWordPressPluginDataText(text);
-      if (!result.ok) {
-        for (const err of result.errors) {
-          logError(`[wp-plugins][check] ${err}`);
+        hasError = true;
+      } else {
+        const text = fs.readFileSync(outputPath, 'utf-8');
+        const result = checkWordPressPluginDataText(text);
+        if (!result.ok) {
+          for (const err of result.errors) {
+            logError(`[wp-plugins][check] ${err}`);
+          }
+          hasError = true;
+        } else {
+          logInfo(`[wp-plugins][check] OK: ${outputPath}`);
         }
-        return 1;
       }
-      logInfo(`[wp-plugins][check] OK: ${outputPath}`);
-      return 0;
     } catch (err) {
       logError(`[wp-plugins][check] 検証中にエラーが発生しました: ${err instanceof Error ? err.message : '不明なエラー'}`);
-      return 1;
+      hasError = true;
     }
+
+    if (handleThemes) {
+      try {
+        if (!fs.existsSync(themesOutputPath)) {
+          logError(`検証対象のテーマファイル (themes.json) が存在しません: ${themesOutputPath}`);
+          hasError = true;
+        } else if (!fs.statSync(themesOutputPath).isFile()) {
+          logError(`検証対象のテーマファイル (themes.json) が通常ファイルではありません: ${themesOutputPath}`);
+          hasError = true;
+        } else {
+          const themeText = fs.readFileSync(themesOutputPath, 'utf-8');
+          const themeResult = checkWordPressThemeDataText(themeText);
+          if (!themeResult.ok) {
+            for (const err of themeResult.errors) {
+              logError(`[wp-themes][check] ${err}`);
+            }
+            hasError = true;
+          } else {
+            logInfo(`[wp-themes][check] OK: ${themesOutputPath}`);
+          }
+        }
+      } catch (err) {
+        logError(`[wp-themes][check] 検証中にエラーが発生しました: ${err instanceof Error ? err.message : '不明なエラー'}`);
+        hasError = true;
+      }
+    }
+
+    return hasError ? 1 : 0;
   }
 
   const hasPrevious = fs.existsSync(outputPath);
@@ -763,34 +1002,39 @@ export async function runWordPressPlugins(argv, deps = {}) {
       fetchedAt = now().toISOString();
     }
 
-    const built = buildWordPressPluginData(feed, { fetchedAt });
+    const builtPlugins = buildWordPressPluginData(feed, { fetchedAt });
+    const builtThemes = handleThemes ? buildWordPressThemeData(feed, { fetchedAt }) : null;
 
     if (hasPrevious) {
-      const prevCount = readPreviousRecordCount(outputPath);
-      if (prevCount !== null && prevCount > 0 && built.stats.recordCount < prevCount * 0.8) {
-        logError(`記録数が前回の 80% 未満のため更新を中止しました (前回: ${prevCount}, 今回: ${built.stats.recordCount})`);
+      const prevCount = readPreviousRecordCount(outputPath, 'plugins');
+      if (prevCount !== null && prevCount > 0 && builtPlugins.stats.recordCount < prevCount * 0.8) {
+        logError(`プラグインの記録数が前回の 80% 未満のため更新を中止しました (前回: ${prevCount}, 今回: ${builtPlugins.stats.recordCount})`);
         return failCode;
       }
     }
 
-    const outDir = path.dirname(outputPath);
-    fs.mkdirSync(outDir, { recursive: true });
-    const tmpPath = path.join(outDir, `.${path.basename(outputPath)}.tmp-${process.pid}-${Date.now()}`);
-    try {
-      fs.writeFileSync(tmpPath, built.text, 'utf-8');
-      fs.renameSync(tmpPath, outputPath);
-    } catch (err) {
-      try {
-        if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
-      } catch {
-        // 一時ファイル削除の失敗は無視
+    if (builtThemes && fs.existsSync(themesOutputPath)) {
+      const prevThemeCount = readPreviousRecordCount(themesOutputPath, 'themes');
+      if (prevThemeCount !== null && prevThemeCount > 0 && builtThemes.stats.recordCount < prevThemeCount * 0.8) {
+        logError(`テーマの記録数が前回の 80% 未満のため更新を中止しました (前回: ${prevThemeCount}, 今回: ${builtThemes.stats.recordCount})`);
+        return failCode;
       }
-      throw err;
     }
 
+    const targets = [{ outputPath, text: builtPlugins.text }];
+    if (builtThemes) {
+      targets.push({ outputPath: themesOutputPath, text: builtThemes.text });
+    }
+    writeOutputsAtomically(targets);
+
     logInfo(
-      `[wp-plugins] 生成完了: plugins=${built.stats.pluginCount}, records=${built.stats.recordCount}, excludedSlugs=${built.stats.excludedSlugCount}`
+      `[wp-plugins] 生成完了: plugins=${builtPlugins.stats.pluginCount}, records=${builtPlugins.stats.recordCount}, excludedSlugs=${builtPlugins.stats.excludedSlugCount}`
     );
+    if (builtThemes) {
+      logInfo(
+        `[wp-themes] 生成完了: themes=${builtThemes.stats.themeCount}, records=${builtThemes.stats.recordCount}, excludedSlugs=${builtThemes.stats.excludedSlugCount}`
+      );
+    }
     return 0;
   } catch (err) {
     logError(`[wp-plugins] 失敗: ${err instanceof Error ? err.message : '不明なエラー'}`);

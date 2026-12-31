@@ -131,7 +131,8 @@ jobs:
           WP_FETCH_FAILED: ${{ steps.wp-fetch.outputs.failed }}
         run: |
           git show origin/main:data/advisories/wordpress/plugins.json > "$RUNNER_TEMP/base-wp-plugins.json" 2>/dev/null || rm -f "$RUNNER_TEMP/base-wp-plugins.json"
-          node scripts/advisories/diff-db.mjs --base-ref origin/main --refresh-days 21 --md "$RUNNER_TEMP/db-diff.md" --json "$RUNNER_TEMP/db-diff.json" --wp-base "$RUNNER_TEMP/base-wp-plugins.json" --wp-head data/advisories/wordpress/plugins.json --wp-fetch-failed "$WP_FETCH_FAILED"
+          git show origin/main:data/advisories/wordpress/themes.json > "$RUNNER_TEMP/base-wp-themes.json" 2>/dev/null || rm -f "$RUNNER_TEMP/base-wp-themes.json"
+          node scripts/advisories/diff-db.mjs --base-ref origin/main --refresh-days 21 --md "$RUNNER_TEMP/db-diff.md" --json "$RUNNER_TEMP/db-diff.json" --wp-base "$RUNNER_TEMP/base-wp-plugins.json" --wp-head data/advisories/wordpress/plugins.json --wp-theme-base "$RUNNER_TEMP/base-wp-themes.json" --wp-theme-head data/advisories/wordpress/themes.json --wp-fetch-failed "$WP_FETCH_FAILED"
 
       - name: Bump DB revision (manifest.version 第4要素)
         id: bump

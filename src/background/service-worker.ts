@@ -26,6 +26,7 @@ import {
   deleteFindingException,
   matchFindingException,
 } from '../storage/exceptions';
+import { formatAdvisoryIdListForName } from '../shared/advisory-display';
 import { formatDistroReleaseWithConfidence } from '../shared/distro-display';
 import { generateFindingIdFromCheck } from '../shared/identity';
 import { summarizeSecurityChecks } from '../shared/security-status';
@@ -57,13 +58,30 @@ import {
   formatAdvisoryRecommendation,
   getAdvisoryProductPolicy,
 } from '../detection/advisory';
-import { assessWordPressPlugins, isWordPressPluginData } from '../detection/wordpress-advisory';
-import { createWordPressPluginDataLoader } from '../detection/wordpress-data-loader';
+import {
+  assessWordPressPlugins,
+  assessWordPressThemes,
+  isWordPressPluginData,
+  isWordPressThemeData,
+} from '../detection/wordpress-advisory';
+import {
+  extractThemeSlugFromStyleUrl,
+  parseThemeStyleHeader,
+  resolveWordPressThemes,
+  selectThemeStyleUrls,
+  ThemeStyleHeader,
+} from '../detection/wordpress-theme';
+import {
+  createWordPressPluginDataLoader,
+  createWordPressThemeDataLoader,
+} from '../detection/wordpress-data-loader';
 
-const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.7';
+const EXTENSION_VERSION = (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.()?.version) || '1.8.8';
 
 /** 同梱の WordPress プラグイン脆弱性データローダー（生成時にはグローバルへ触れない） */
 const loadBundledWordPressPluginData = createWordPressPluginDataLoader();
+/** 同梱の WordPress テーマ脆弱性データローダー（生成時にはグローバルへ触れない） */
+const loadBundledWordPressThemeData = createWordPressThemeDataLoader();
 
 /**
  * キャッシュに保持するヘッダーエントリ構造
@@ -802,6 +820,133 @@ export async function fetchRuntimeVersions(tabId: number): Promise<{
 }
 
 /**
+ * ページ内で読み込み済みのテーマ style.css をブラウザのキャッシュのみから先頭 8 KiB だけ読み取り、
+ * Version / Template ヘッダーのみを返す (v1.8.8 T01 / H1・H2)
+ */
+export async function fetchThemeStyleHeaders(
+  tabId: number,
+  urls: string[]
+): Promise<ThemeStyleHeader[]> {
+  if (!Array.isArray(urls) || urls.length === 0) {
+    return [];
+  }
+
+  try {
+    if (typeof chrome === 'undefined' || !chrome.scripting?.executeScript) {
+      return [];
+    }
+
+    const results = await chrome.scripting.executeScript({
+      target: { tabId },
+      world: 'ISOLATED',
+      func: async (targetUrls: string[]): Promise<Array<string | null>> => {
+        const HEAD_LIMIT_BYTES = 8192;
+        const PER_URL_TIMEOUT_MS = 1000;
+        const TOTAL_TIMEOUT_MS = 2000;
+        const startedAt = Date.now();
+
+        const readOne = async (targetUrl: string): Promise<string | null> => {
+          const remaining = TOTAL_TIMEOUT_MS - (Date.now() - startedAt);
+          if (remaining <= 0) {
+            return null;
+          }
+          const timeoutMs = Math.min(PER_URL_TIMEOUT_MS, remaining);
+          const controller = new AbortController();
+          const timer = setTimeout(() => {
+            try {
+              controller.abort();
+            } catch {
+              // 中断失敗は無視
+            }
+          }, timeoutMs);
+
+          try {
+            const res = await fetch(targetUrl, {
+              cache: 'only-if-cached',
+              mode: 'same-origin',
+              credentials: 'same-origin',
+              headers: {
+                accept: 'text/css,*/*;q=0.1',
+              },
+              signal: controller.signal,
+            });
+            if (!res || !res.ok || !res.body) {
+              return null;
+            }
+            const reader = res.body.getReader();
+            const chunks: Uint8Array[] = [];
+            let totalBytes = 0;
+            try {
+              while (totalBytes < HEAD_LIMIT_BYTES) {
+                const { done, value } = await reader.read();
+                if (done || !value) {
+                  break;
+                }
+                const remain = HEAD_LIMIT_BYTES - totalBytes;
+                if (value.byteLength >= remain) {
+                  chunks.push(value.subarray(0, remain));
+                  totalBytes += remain;
+                  break;
+                }
+                chunks.push(value);
+                totalBytes += value.byteLength;
+              }
+            } finally {
+              try {
+                await reader.cancel();
+              } catch {
+                // ストリームキャンセル失敗は無視
+              }
+            }
+
+            const combined = new Uint8Array(totalBytes);
+            let offset = 0;
+            for (const c of chunks) {
+              combined.set(c, offset);
+              offset += c.byteLength;
+            }
+            return new TextDecoder('utf-8', { fatal: false }).decode(combined);
+          } catch {
+            return null;
+          } finally {
+            clearTimeout(timer);
+          }
+        };
+
+        return Promise.all(targetUrls.map((u) => readOne(u)));
+      },
+      args: [urls],
+    });
+
+    if (!Array.isArray(results) || results.length === 0) {
+      return [];
+    }
+    const rawTexts = results[0]?.result;
+    if (!Array.isArray(rawTexts)) {
+      return [];
+    }
+
+    const headers: ThemeStyleHeader[] = [];
+    const count = Math.min(urls.length, rawTexts.length);
+    for (let i = 0; i < count; i++) {
+      const text = rawTexts[i];
+      if (typeof text !== 'string') {
+        continue;
+      }
+      const slug = extractThemeSlugFromStyleUrl(urls[i]);
+      if (!slug) {
+        continue;
+      }
+      const { version, template } = parseThemeStyleHeader(text);
+      headers.push({ slug, version, template });
+    }
+    return headers;
+  } catch {
+    return [];
+  }
+}
+
+/**
  * 調査処理の依存関係インターフェース (テスト容易性とモック注入用)
  */
 export interface InspectionDependencies {
@@ -816,6 +961,10 @@ export interface InspectionDependencies {
   hasWebRequestPermission?: boolean;
   /** WordPress プラグインの脆弱性データの読み込み（渡さなければ照合しない） */
   loadWordPressPluginData?: () => Promise<unknown>;
+  /** WordPress テーマの脆弱性データの読み込み（渡さなければ照合しない） */
+  loadWordPressThemeData?: () => Promise<unknown>;
+  /** WordPress テーマの style.css をキャッシュだけから読む（渡さなければ読まない） */
+  fetchThemeStyleHeaders?: (tabId: number, urls: string[]) => Promise<ThemeStyleHeader[]>;
 }
 
 /**
@@ -961,6 +1110,38 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     runtimeVersions: validatedVersions,
   });
 
+  // 4.0.5 WordPress テーマの style.css キャッシュ読み取りと版・親子関係の解決（H1〜H4）
+  const wpThemeTechs = technologies.filter(
+    (t) => t.technology === 'WordPress' && Array.isArray(t.wpThemes) && t.wpThemes.length > 0
+  );
+  if (wpThemeTechs.length > 0) {
+    const targetStyleUrls = selectThemeStyleUrls(domSignals.linkUrls || [], url);
+    let styleHeaders: ThemeStyleHeader[] = [];
+    if (targetStyleUrls.length > 0 && deps.fetchThemeStyleHeaders) {
+      try {
+        const rawHeaders = await deps.fetchThemeStyleHeaders(currentTabId, targetStyleUrls);
+        if (Array.isArray(rawHeaders)) {
+          styleHeaders = rawHeaders.filter(
+            (h): h is ThemeStyleHeader =>
+              Boolean(h) &&
+              typeof h === 'object' &&
+              typeof h.slug === 'string' &&
+              (h.version === null || typeof h.version === 'string') &&
+              (h.template === null || typeof h.template === 'string')
+          );
+        }
+      } catch {
+        styleHeaders = [];
+      }
+    }
+    const bodyClasses = (domSignals.htmlSnippets || []).flatMap((snippet) =>
+      typeof snippet === 'string' ? snippet.trim().split(/\s+/).filter(Boolean) : []
+    );
+    for (const t of wpThemeTechs) {
+      t.wpThemes = resolveWordPressThemes(t.wpThemes ?? [], { styleHeaders, bodyClasses });
+    }
+  }
+
   // 4.1 WordPress のプラグインと同梱データの照合（v1.8.6 T03 / H8・H10・H11。結果は要確認。本体の advisories には足さない）
   if (deps.loadWordPressPluginData) {
     const wpTechs = technologies.filter(
@@ -979,6 +1160,24 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
         if (data) {
           t.wpAdvisoryData = { fetchedAt: data.fetchedAt, notice: data.notice };
         }
+      }
+    }
+  }
+
+  // 4.2 WordPress のテーマと同梱データの照合（v1.8.8 T03 / H6・§5.1。style.css 解決・親子解決の後に実行）
+  if (deps.loadWordPressThemeData && wpThemeTechs.length > 0) {
+    let rawTheme: unknown = null;
+    try {
+      rawTheme = await deps.loadWordPressThemeData();
+    } catch {
+      rawTheme = null; // 読み込めなくても調査は続ける（すべて unavailable）
+    }
+    const themeData = isWordPressThemeData(rawTheme) ? rawTheme : null;
+    for (const t of wpThemeTechs) {
+      t.wpThemes = assessWordPressThemes(t.wpThemes ?? [], themeData);
+      // プラグインのデータが読めていればそちらの wpAdvisoryData を優先し、無いときだけテーマの値を設定する
+      if (themeData && !t.wpAdvisoryData) {
+        t.wpAdvisoryData = { fetchedAt: themeData.fetchedAt, notice: themeData.notice };
       }
     }
   }
@@ -1048,6 +1247,8 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
 
   // 6. ライブラリセキュリティ診断項目の生成 (EOL, CVE, バージョン不一致) (v1.7.0 T08 / SPEC-10: インスタンス単位)
   const librarySecurityChecks: SecurityCheckResult[] = [];
+  // 旧形式 (v1.6.6 以前) の許容照合用に、指摘名を短くする前の名前を保持する (v1.8.8 T05)
+  const legacyCheckNames = new Map<SecurityCheckResult, string>();
   let eolCount = 0;
   let vulnerableLibraryCount = 0;
   let mismatchCount = 0;
@@ -1199,10 +1400,21 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
             : `SEC-CVE-${tech.technology.toUpperCase()}-${instVersion || techCveCheckIdx + 1}`;
         techCveCheckIdx++;
 
+        if (productPolicy?.findingNote) {
+          tech.advisoryFindingNote = productPolicy.findingNote;
+        }
+
+        const advisoryIds = instAdvisories.map((a) => a.id);
+        const fullIdsText = advisoryIds.join(', ');
+        const displayIdsText = formatAdvisoryIdListForName(advisoryIds);
+        const legacyCveName =
+          instances.length > 1 && instVersion
+            ? `${tech.technology} (${instVersion}) 既知脆弱性 (${fullIdsText})`
+            : `${tech.technology} 既知脆弱性 (${fullIdsText})`;
         const cveName =
           instances.length > 1 && instVersion
-            ? `${tech.technology} (${instVersion}) 既知脆弱性 (${instAdvisories.map((a) => a.id).join(', ')})`
-            : `${tech.technology} 既知脆弱性 (${instAdvisories.map((a) => a.id).join(', ')})`;
+            ? `${tech.technology} (${instVersion}) 既知脆弱性 (${displayIdsText})`
+            : `${tech.technology} 既知脆弱性 (${displayIdsText})`;
         const cveFindingId = `${generateFindingIdFromCheck(
           cveCheckId,
           url,
@@ -1213,7 +1425,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
           ? `バージョン ${instVersion} に該当する記録 ${instAdvisories.length} 件（要確認。記録の最大の重大度: ${recordSeverity.toUpperCase()}${kevNote}）`
           : `バージョン ${instVersion} に該当する既知脆弱性 ${instAdvisories.length} 件 (重大度: ${severity.toUpperCase()}${kevNote})`;
 
-        librarySecurityChecks.push({
+        const cveCheck: SecurityCheckResult = {
           checkId: cveCheckId,
           category: 'library-security',
           name: cveName,
@@ -1225,7 +1437,9 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
           referenceUrls: topAdvisory.referenceUrls,
           scope: url,
           findingId: cveFindingId,
-        });
+        };
+        legacyCheckNames.set(cveCheck, legacyCveName);
+        librarySecurityChecks.push(cveCheck);
       }
     }
 
@@ -1323,6 +1537,50 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     });
   }
 
+  // 6.0.2 WordPress テーマ照合の指摘（§5.3・H7。該当のあるテーマが 1 つ以上あればサイトで 1 件）
+  const matchedWpThemes = technologies
+    .flatMap((t) => t.wpThemes || [])
+    .filter((th) => th.assessment && th.assessment.matchedCount > 0);
+  if (matchedWpThemes.length > 0) {
+    matchedWpThemes.sort((a, b) => {
+      const aLower = a.name.toLowerCase();
+      const bLower = b.name.toLowerCase();
+      return aLower < bLower ? -1 : aLower > bLower ? 1 : 0;
+    });
+    const themeCount = matchedWpThemes.length;
+    const totalMatches = matchedWpThemes.reduce(
+      (sum, th) => sum + (th.assessment?.matchedCount ?? 0),
+      0
+    );
+    const listedItems = matchedWpThemes
+      .slice(0, 5)
+      .map((th) => `${th.name} ${th.version || '版不明'}（${th.assessment?.matchedCount ?? 0} 件）`);
+    const extraSuffix = themeCount > 5 ? `、ほか ${themeCount - 5} 個` : '';
+    const resourceKey = Array.from(
+      new Set(
+        matchedWpThemes.map((th) => `${th.name.toLowerCase()}@${th.version ?? 'unknown'}`)
+      )
+    )
+      .sort()
+      .join(',');
+
+    librarySecurityChecks.push({
+      checkId: 'SEC-WP-THEME-CVE',
+      category: 'library-security',
+      name: 'WordPress テーマの既知の脆弱性（要確認）',
+      status: 'warning',
+      severity: 'low',
+      observed: `style.css かアセットの URL から取った版と同梱データの照合: 該当のあるテーマ ${themeCount} 個・該当の総数 ${totalMatches} 件（${listedItems.join('、')}${extraSuffix}）`,
+      description:
+        'テーマの版は、読み込み済みの style.css かアセットの URL から取ったもので、推定にもとづく判定であり Needs Review です。この結果だけでは脆弱性の有無を断定できません。',
+      recommendation:
+        'WordPress の管理画面でテーマの版を確かめ、該当する場合は修正版以上に更新してください。内訳と Wordfence の記録へのリンクは、WordPress の技術の詳細にあります。',
+      referenceUrls: [],
+      scope: url,
+      findingId: generateFindingIdFromCheck('SEC-WP-THEME-CVE', url, resourceKey),
+    });
+  }
+
   const allSecurityChecks = [...librarySecurityChecks, ...baseSecurityChecks];
 
   // 6.1 安定ID (FindingId) の付与と許容・除外設定 (FindingException) の照合 (Rev.2.1 IMP-10 / v1.7.0 T10 IMPL-09)
@@ -1333,7 +1591,7 @@ export async function executeInspection(deps: InspectionDependencies): Promise<I
     }
     const exMatch = matchFindingException(c.findingId, url, exceptions, {
       checkId: c.checkId,
-      name: c.name,
+      name: legacyCheckNames.get(c) ?? c.name,
     });
     c.exceptionStatus = exMatch.status;
     if (exMatch.exception) {
@@ -1499,6 +1757,8 @@ async function runInspection(tabId?: number): Promise<InspectionReport> {
     },
     hasWebRequestPermission: typeof chrome !== 'undefined' && Boolean(chrome.webRequest),
     loadWordPressPluginData: loadBundledWordPressPluginData,
+    loadWordPressThemeData: loadBundledWordPressThemeData,
+    fetchThemeStyleHeaders,
   });
 }
 

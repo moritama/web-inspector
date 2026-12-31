@@ -32,19 +32,24 @@ const WORDPRESS_NOTICE_FIELDS = [
 ];
 
 /**
- * WordPress プラグイン脆弱性データの著作権表示・許諾文を検証する
+ * WordPress プラグインまたはテーマ脆弱性データの著作権表示・許諾文を検証する
  *
- * @param {{ wordpressData: any, displayedWordPressNotice?: any, noticesText: string | null | undefined, issues: string[] }} params
+ * @param {{ wordpressData: any, displayedWordPressNotice?: any, noticesText: string | null | undefined, issues: string[], kind?: 'plugin' | 'theme' }} params
  */
-function checkWordPressNotices({ wordpressData, displayedWordPressNotice, noticesText, issues }) {
+function checkWordPressNotices({ wordpressData, displayedWordPressNotice, noticesText, issues, kind = 'plugin' }) {
+  const isTheme = kind === 'theme';
+  const fileLabel = isTheme ? 'themes.json' : 'plugins.json';
+  const dataTitle = isTheme ? 'WordPress テーマ脆弱性データ' : 'WordPress プラグイン脆弱性データ';
+  const dataShort = isTheme ? 'WordPress テーマデータ (themes.json)' : 'WordPress データ';
+
   if (typeof wordpressData !== 'object' || wordpressData === null || Array.isArray(wordpressData)) {
-    issues.push('WordPress プラグイン脆弱性データ (plugins.json) が有効なオブジェクトではありません');
+    issues.push(`${dataTitle} (${fileLabel}) が有効なオブジェクトではありません`);
     return;
   }
 
   const wpNotice = wordpressData.notice;
   if (typeof wpNotice !== 'object' || wpNotice === null || Array.isArray(wpNotice)) {
-    issues.push('WordPress プラグイン脆弱性データに notice がありません');
+    issues.push(`${dataTitle} (${fileLabel}) に notice がありません`);
     return;
   }
 
@@ -61,7 +66,7 @@ function checkWordPressNotices({ wordpressData, displayedWordPressNotice, notice
   for (const provider of WORDPRESS_NOTICE_PROVIDERS) {
     const entry = wpNotice[provider.key];
     if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
-      issues.push(`WordPress データの notice.${provider.key} (${provider.label}) がありません`);
+      issues.push(`${dataShort}の notice.${provider.key} (${provider.label}) がありません`);
       continue;
     }
 
@@ -75,17 +80,18 @@ function checkWordPressNotices({ wordpressData, displayedWordPressNotice, notice
     for (const field of WORDPRESS_NOTICE_FIELDS) {
       const value = entry[field.key];
       if (typeof value !== 'string' || value.trim().length === 0) {
-        issues.push(`WordPress データの notice.${provider.key}.${field.key} (${provider.label} の ${field.label}) が空または文字列ではありません`);
+        issues.push(`${dataShort}の notice.${provider.key}.${field.key} (${provider.label} の ${field.label}) が空または文字列ではありません`);
         continue;
       }
 
       if (typeof noticesText === 'string' && !noticesText.includes(value)) {
-        issues.push(`THIRD_PARTY_NOTICES.md に ${provider.label} の ${field.label} が一字一句一致する形で記載されていません`);
+        const prefix = isTheme ? 'テーマデータ (themes.json) の ' : '';
+        issues.push(`THIRD_PARTY_NOTICES.md に${prefix}${provider.label} の ${field.label} が一字一句一致する形で記載されていません`);
       }
 
       if (checkDisplayed && displayedIsObj && displayedEntryOk) {
         if (displayedEntry[field.key] !== value) {
-          issues.push(`画面表示用の ${provider.label} の ${field.label} が plugins.json の notice.${provider.key}.${field.key} と一致しません`);
+          issues.push(`画面表示用の ${provider.label} の ${field.label} が ${fileLabel} の notice.${provider.key}.${field.key} と一致しません`);
         }
       }
     }
@@ -93,12 +99,12 @@ function checkWordPressNotices({ wordpressData, displayedWordPressNotice, notice
 }
 
 /**
- * 同梱 DB および WordPress プラグインデータの出典・ライセンス・著作権表示を検証する
+ * 同梱 DB および WordPress プラグイン・テーマデータの出典・ライセンス・著作権表示を検証する
  *
- * @param {{ db: any, noticesText: string | null | undefined, wordpressData?: any, displayedWordPressNotice?: any }} input
+ * @param {{ db: any, noticesText: string | null | undefined, wordpressData?: any, displayedWordPressNotice?: any, wordpressThemesData?: any }} input
  * @returns {{ ok: boolean, issues: string[], warnings: string[] }}
  */
-export function checkDataSources({ db, noticesText, wordpressData, displayedWordPressNotice }) {
+export function checkDataSources({ db, noticesText, wordpressData, displayedWordPressNotice, wordpressThemesData }) {
   const issues = [];
   const warnings = [];
 
@@ -147,7 +153,10 @@ export function checkDataSources({ db, noticesText, wordpressData, displayedWord
   }
 
   if (wordpressData !== undefined) {
-    checkWordPressNotices({ wordpressData, displayedWordPressNotice, noticesText, issues });
+    checkWordPressNotices({ wordpressData, displayedWordPressNotice, noticesText, issues, kind: 'plugin' });
+  }
+  if (wordpressThemesData !== undefined) {
+    checkWordPressNotices({ wordpressData: wordpressThemesData, displayedWordPressNotice, noticesText, issues, kind: 'theme' });
   }
 
   return { ok: issues.length === 0, issues, warnings };
@@ -159,6 +168,7 @@ function parseArgs(argv) {
   let hasDbArg = false;
   let hasNoticesArg = false;
   let wordpressDataPath = null;
+  let wordpressThemesDataPath = null;
   let displayedNoticePath = null;
 
   for (let i = 2; i < argv.length; i++) {
@@ -170,22 +180,39 @@ function parseArgs(argv) {
       hasNoticesArg = true;
     } else if (argv[i] === '--wordpress-data' && argv[i + 1]) {
       wordpressDataPath = path.resolve(argv[++i]);
+    } else if (argv[i] === '--wordpress-themes-data' && argv[i + 1]) {
+      wordpressThemesDataPath = path.resolve(argv[++i]);
     } else if (argv[i] === '--displayed-notice' && argv[i + 1]) {
       displayedNoticePath = path.resolve(argv[++i]);
     }
   }
 
-  const shouldCheckWordPress = wordpressDataPath !== null || (!hasDbArg && !hasNoticesArg);
+  const isNoArgsMode =
+    wordpressDataPath === null &&
+    wordpressThemesDataPath === null &&
+    !hasDbArg &&
+    !hasNoticesArg;
+
+  const shouldCheckWordPress = wordpressDataPath !== null || wordpressThemesDataPath !== null || isNoArgsMode;
   if (shouldCheckWordPress) {
-    if (wordpressDataPath === null) {
+    if (wordpressDataPath === null && isNoArgsMode) {
       wordpressDataPath = path.join(REPO_ROOT, 'data', 'advisories', 'wordpress', 'plugins.json');
+    }
+    if (wordpressThemesDataPath === null && isNoArgsMode) {
+      wordpressThemesDataPath = path.join(REPO_ROOT, 'data', 'advisories', 'wordpress', 'themes.json');
     }
     if (displayedNoticePath === null) {
       displayedNoticePath = path.join(REPO_ROOT, 'src', 'shared', 'wordpress-data-notice.json');
     }
   }
 
-  return { dbPath, noticesPath, wordpressDataPath, displayedNoticePath };
+  return {
+    dbPath,
+    noticesPath,
+    wordpressDataPath,
+    wordpressThemesDataPath,
+    displayedNoticePath,
+  };
 }
 
 /**
@@ -210,7 +237,13 @@ function readJsonFileOrExit(filePath, label) {
 }
 
 function main() {
-  const { dbPath, noticesPath, wordpressDataPath, displayedNoticePath } = parseArgs(process.argv);
+  const {
+    dbPath,
+    noticesPath,
+    wordpressDataPath,
+    wordpressThemesDataPath,
+    displayedNoticePath,
+  } = parseArgs(process.argv);
   const db = readJsonFileOrExit(dbPath, 'DB ファイル');
 
   let noticesText = null;
@@ -219,13 +252,19 @@ function main() {
   }
 
   let wordpressData;
+  let wordpressThemesData;
   let displayedWordPressNotice;
   if (wordpressDataPath !== null) {
     wordpressData = readJsonFileOrExit(wordpressDataPath, 'WordPress プラグインデータファイル');
+  }
+  if (wordpressThemesDataPath !== null) {
+    wordpressThemesData = readJsonFileOrExit(wordpressThemesDataPath, 'WordPress テーマデータファイル (themes.json)');
+  }
+  if ((wordpressData !== undefined || wordpressThemesData !== undefined) && displayedNoticePath !== null) {
     displayedWordPressNotice = readJsonFileOrExit(displayedNoticePath, 'WordPress 画面表示用著作権ファイル');
   }
 
-  const result = checkDataSources({ db, noticesText, wordpressData, displayedWordPressNotice });
+  const result = checkDataSources({ db, noticesText, wordpressData, displayedWordPressNotice, wordpressThemesData });
 
   for (const w of result.warnings) {
     console.warn(`[check-data-sources] [warn] ${w}`);

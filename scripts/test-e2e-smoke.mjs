@@ -1633,6 +1633,29 @@ export async function runSmokeTest() {
         return { ok: false, error: '技術一覧に jQuery UI の行が見つかりません' };
       }
 
+      const checkModalCardsAndOverflow = (label) => {
+        if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+          return `${label} 詳細モーダルで #modalBody が横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})`;
+        }
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+          return `${label} 詳細モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})`;
+        }
+        // 各 .advisory-card 内で、前後の空白を除いて同じ文を持つ div が 2 つ以上ないことを確かめる (v1.8.8 T05)
+        for (const card of Array.from(modalBody.querySelectorAll('.advisory-card'))) {
+          const seenTexts = new Set();
+          for (const div of Array.from(card.querySelectorAll('div'))) {
+            if (div.querySelector('div')) continue;
+            const text = (div.textContent || '').trim();
+            if (!text) continue;
+            if (seenTexts.has(text)) {
+              return `${label} 詳細モーダルの .advisory-card 内に同じ文の div が重複しています: ${text}`;
+            }
+            seenTexts.add(text);
+          }
+        }
+        return null;
+      };
+
       // Axios の詳細モーダルを確認
       axiosRow.click();
       const modalBody = document.getElementById('modalBody');
@@ -1642,11 +1665,9 @@ export async function runSmokeTest() {
       if (!(modalBody.textContent || '').includes('要確認')) {
         return { ok: false, error: 'Axios の詳細モーダルに「要確認」が見つかりません' };
       }
-      if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
-        return { ok: false, error: `Axios 詳細モーダルで #modalBody が横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
-      }
-      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
-        return { ok: false, error: `Axios 詳細モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      const axiosModalErr = checkModalCardsAndOverflow('Axios');
+      if (axiosModalErr) {
+        return { ok: false, error: axiosModalErr };
       }
       document.getElementById('closeModalBtn')?.click();
 
@@ -1654,6 +1675,10 @@ export async function runSmokeTest() {
       jquiRow.click();
       if (!/(CVE|GHSA)-/.test(modalBody.textContent || '')) {
         return { ok: false, error: 'jQuery UI の詳細モーダルに既知の脆弱性 ID (CVE / GHSA) が見つかりません' };
+      }
+      const jquiModalErr = checkModalCardsAndOverflow('jQuery UI');
+      if (jquiModalErr) {
+        return { ok: false, error: jquiModalErr };
       }
       document.getElementById('closeModalBtn')?.click();
 
@@ -1669,7 +1694,25 @@ export async function runSmokeTest() {
     await jsLibsPopupPage.waitForSelector('#securityList .item-row', { timeout: 10000 });
 
     const jsLibsSecEval = await jsLibsPopupPage.evaluate(() => {
+      const securityList = document.getElementById('securityList');
+      if (!securityList) {
+        return { ok: false, error: '#securityList が見つかりません' };
+      }
+      if (securityList.scrollWidth > securityList.clientWidth + 1) {
+        return { ok: false, error: `#securityList が横にはみ出しています (scrollWidth: ${securityList.scrollWidth}, clientWidth: ${securityList.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `セキュリティ一覧表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+
       const rows = Array.from(document.querySelectorAll('#securityList .item-row'));
+      // 既知脆弱性の指摘名でかっこの中の ID が 4 件以上並ばないことを確かめる (v1.8.8 T05)
+      for (const r of rows) {
+        const nameText = (r.querySelector('.item-name')?.textContent || '').trim();
+        if (nameText.includes('既知脆弱性') && /(?:(?:CVE|GHSA)-[^,)]+, ){3}(?:CVE|GHSA)-/.test(nameText)) {
+          return { ok: false, error: `既知脆弱性の指摘名に ID が 4 件以上並んでいます: ${nameText}` };
+        }
+      }
       const axiosCheckRow = rows.find((r) => {
         const nameText = r.querySelector('.item-name')?.textContent || '';
         return nameText.includes('Axios') && nameText.includes('既知脆弱性');
@@ -1703,6 +1746,179 @@ export async function runSmokeTest() {
 
     await jsLibsPopupPage.close();
     console.log('  ✓ JS ライブラリ照合 (/js-libraries) ポップアップ表示検証合格 (要確認・low バッジ・jQuery UI 内訳・横はみ出しなし)');
+
+    // -------------------------------------------------------------
+    // 検証 16: WordPress テーマの style.css キャッシュ読み取り (/wp-themes・/wp-themes-nostore)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [16] WordPress テーマの style.css 読み取り (/wp-themes, /wp-themes-nostore) を検証中...');
+    const readStyleRequestCount = async () => {
+      const res = await fetch('http://localhost:3000/__wp-themes/style-requests');
+      if (!res.ok) {
+        throw new Error(`/__wp-themes/style-requests の取得に失敗しました: ${res.status}`);
+      }
+      const data = await res.json();
+      return data.count;
+    };
+
+    await page.goto('http://localhost:3000/wp-themes', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const wpThemeCountBefore = await readStyleRequestCount();
+    const wpThemesReport = await inspectCurrentTabAgain();
+    const wpThemeCountAfter = await readStyleRequestCount();
+    if (wpThemeCountAfter !== wpThemeCountBefore) {
+      throw new Error(
+        `/wp-themes: 調査の間に style.css への通信が増えました (調査前: ${wpThemeCountBefore}, 調査後: ${wpThemeCountAfter})`
+      );
+    }
+
+    const wpTechThemes = wpThemesReport?.technologies?.find((t) => t.technology === 'WordPress');
+    const astraTheme = wpTechThemes?.wpThemes?.find((th) => th.name.toLowerCase() === 'astra');
+    const childTheme = wpTechThemes?.wpThemes?.find((th) => th.name.toLowerCase() === 'wpi-child-theme');
+    if (!astraTheme || astraTheme.version !== '4.0.0' || astraTheme.versionSource !== 'style-css') {
+      throw new Error(`/wp-themes: astra が 4.0.0 (style-css) ではありません (実際: ${JSON.stringify(astraTheme)})`);
+    }
+    if (!childTheme || childTheme.version !== '1.2.0' || childTheme.parentTheme !== 'astra') {
+      throw new Error(
+        `/wp-themes: wpi-child-theme が 1.2.0 / 親 astra ではありません (実際: ${JSON.stringify(childTheme)})`
+      );
+    }
+    if (JSON.stringify(wpThemesReport).includes('WPI-THEME-STYLE-BODY-MARKER')) {
+      throw new Error('/wp-themes: レポートの JSON に style.css 本文の目印が含まれています');
+    }
+
+    await page.goto('http://localhost:3000/wp-themes-nostore', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const wpNoStoreCountBefore = await readStyleRequestCount();
+    const wpNoStoreReport = await inspectCurrentTabAgain();
+    const wpNoStoreCountAfter = await readStyleRequestCount();
+    if (wpNoStoreCountAfter !== wpNoStoreCountBefore) {
+      throw new Error(
+        `/wp-themes-nostore: 調査の間に style.css への通信が増えました (調査前: ${wpNoStoreCountBefore}, 調査後: ${wpNoStoreCountAfter})`
+      );
+    }
+
+    const wpTechNoStore = wpNoStoreReport?.technologies?.find((t) => t.technology === 'WordPress');
+    const astraNoStore = wpTechNoStore?.wpThemes?.find((th) => th.name.toLowerCase() === 'astra');
+    if (!astraNoStore || astraNoStore.versionStatus !== 'unknown' || astraNoStore.version) {
+      throw new Error(`/wp-themes-nostore: astra が版不明ではありません (実際: ${JSON.stringify(astraNoStore)})`);
+    }
+    console.log('  ✓ WordPress テーマの style.css キャッシュ読み取り (/wp-themes, /wp-themes-nostore) 合格 (追加通信 0 回・親子解決・no-store 版不明)');
+
+    // -------------------------------------------------------------
+    // 検証 17: WordPress テーマ照合の 450px 表示検証 (v1.8.8 T04)
+    // -------------------------------------------------------------
+    console.log('[e2e-smoke] [17] WordPress テーマ照合 (/wp-themes) 450px 表示検証 (v1.8.8 T04) を検証中...');
+    const wpThemeDisplayReport = await inspectUrl('http://localhost:3000/wp-themes');
+    const wpThemeDisplayTech = wpThemeDisplayReport?.technologies?.find((t) => t.technology === 'WordPress');
+    const astraDisplay = wpThemeDisplayTech?.wpThemes?.find((th) => th.name.toLowerCase() === 'astra');
+    const childDisplay = wpThemeDisplayTech?.wpThemes?.find((th) => th.name.toLowerCase() === 'wpi-child-theme');
+    if (!astraDisplay || astraDisplay.assessment?.status !== 'needs-review') {
+      throw new Error(`/wp-themes: astra の assessment.status が needs-review ではありません (実際: ${JSON.stringify(astraDisplay)})`);
+    }
+    if (!childDisplay || childDisplay.parentTheme !== 'astra') {
+      throw new Error(`/wp-themes: wpi-child-theme の parentTheme が astra ではありません (実際: ${JSON.stringify(childDisplay)})`);
+    }
+    const wpThemeChecks = (wpThemeDisplayReport.securityChecks || []).filter((c) => c.checkId === 'SEC-WP-THEME-CVE');
+    const wpThemePluginChecks = (wpThemeDisplayReport.securityChecks || []).filter((c) => c.checkId === 'SEC-WP-PLUGIN-CVE');
+    if (wpThemeChecks.length !== 1 || wpThemeChecks[0].severity !== 'low') {
+      throw new Error(
+        `/wp-themes: SEC-WP-THEME-CVE がちょうど 1 件 (low) ではありません (実際: ${JSON.stringify(wpThemeChecks)})`
+      );
+    }
+    if (wpThemePluginChecks.length !== 0) {
+      throw new Error(`/wp-themes: SEC-WP-PLUGIN-CVE が存在しています (実際: ${JSON.stringify(wpThemePluginChecks)})`);
+    }
+
+    const wpThemeTabId = await serviceWorker.evaluate(async () => {
+      const tabs = await chrome.tabs.query({ url: '*://localhost/*' });
+      return tabs.length > 0 ? tabs[0].id : null;
+    });
+
+    const wpThemePopupPage = await context.newPage();
+    await wpThemePopupPage.goto(`chrome-extension://${extensionId}/popup.html`, { waitUntil: 'networkidle' });
+    await wpThemePopupPage.evaluate((tId) => {
+      const origSendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
+      chrome.runtime.sendMessage = function (message, ...args) {
+        if (message && message.type === 'INSPECT_CURRENT_TAB' && message.tabId === undefined) {
+          message.tabId = tId;
+        }
+        return origSendMessage(message, ...args);
+      };
+    }, wpThemeTabId);
+
+    await wpThemePopupPage.click('#rescanBtn');
+    await wpThemePopupPage.waitForSelector('#techsList .item-row', { timeout: 10000 });
+
+    const wpThemeModalEval = await wpThemePopupPage.evaluate(() => {
+      const bodyWidth = document.body.getBoundingClientRect().width;
+      if (Math.abs(bodyWidth - 450) > 1) {
+        return { ok: false, error: `body幅が450pxではありません (実測: ${bodyWidth})` };
+      }
+      const rows = Array.from(document.querySelectorAll('#techsList .item-row'));
+      const wpRow = rows.find((r) => (r.querySelector('.item-name')?.textContent || '').trim() === 'WordPress');
+      if (!wpRow) {
+        return { ok: false, error: '技術一覧に WordPress の行が見つかりません' };
+      }
+      wpRow.click();
+
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) {
+        return { ok: false, error: '#modalBody が見つかりません' };
+      }
+      const text = (modalBody.textContent || '').replace(/\s+/g, '');
+      for (const phrase of ['要確認', 'style.cssの版', '親テーマ']) {
+        if (!text.includes(phrase)) {
+          return { ok: false, error: `#modalBody に「${phrase}」が見つかりません` };
+        }
+      }
+      const recordLinks = Array.from(modalBody.querySelectorAll('a[href]')).filter((a) =>
+        (a.getAttribute('href') || '').startsWith('https://www.wordfence.com/threat-intel/vulnerabilities/id/')
+      );
+      if (recordLinks.length === 0) {
+        return { ok: false, error: '#modalBody に Wordfence の記録へのリンクが見つかりません' };
+      }
+      if (!recordLinks.every((a) => a.getAttribute('target') === '_blank')) {
+        return { ok: false, error: 'Wordfence の記録へのリンクに target="_blank" が付いていません' };
+      }
+      if (modalBody.scrollWidth > modalBody.clientWidth + 1) {
+        return { ok: false, error: `#modalBody で横にはみ出しています (scrollWidth: ${modalBody.scrollWidth}, clientWidth: ${modalBody.clientWidth})` };
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        return { ok: false, error: `モーダル表示中に documentElement が横にはみ出しています (scrollWidth: ${document.documentElement.scrollWidth}, clientWidth: ${document.documentElement.clientWidth})` };
+      }
+      return { ok: true };
+    });
+
+    if (!wpThemeModalEval.ok) {
+      await wpThemePopupPage.close();
+      throw new Error(`[WordPress テーマ照合 450px 検証エラー] ${wpThemeModalEval.error}`);
+    }
+
+    await wpThemePopupPage.click('#closeModalBtn');
+    await wpThemePopupPage.click('[data-tab="securityTab"]');
+    await wpThemePopupPage.waitForSelector('#securityList .item-row', { timeout: 10000 });
+
+    const wpThemeSecEval = await wpThemePopupPage.evaluate(() => {
+      const rows = Array.from(document.querySelectorAll('#securityList .item-row'));
+      const matched = rows.filter((r) =>
+        (r.querySelector('.item-name')?.textContent || '').includes('WordPress テーマの既知の脆弱性（要確認）')
+      );
+      if (matched.length !== 1) {
+        return { ok: false, error: `セキュリティ一覧の「WordPress テーマの既知の脆弱性（要確認）」が 1 件ではありません (実測: ${matched.length})` };
+      }
+      if (!matched[0].querySelector('.badge.sev-low')) {
+        return { ok: false, error: '指摘の重大度バッジが low (.sev-low) ではありません' };
+      }
+      return { ok: true };
+    });
+
+    if (!wpThemeSecEval.ok) {
+      await wpThemePopupPage.close();
+      throw new Error(`[WordPress テーマ照合セキュリティ一覧検証エラー] ${wpThemeSecEval.error}`);
+    }
+
+    await wpThemePopupPage.close();
+    console.log('  ✓ WordPress テーマ照合 (/wp-themes) 450px 表示検証合格 (詳細モーダル・記録リンク・横はみ出しなし・SEC-WP-THEME-CVE 1件 low)');
 
     console.log('[e2e-smoke] ✅ 包括的スモークE2Eテスト完全合格！全検証（肯定/否定/エッジケース/CVE文言assert/エクスポート保存/Canary保護）が実機で確認されました。');
   } finally {

@@ -17,6 +17,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { build } from 'vite';
 import { REPO_ROOT } from './helpers/release-version';
+import { canonicalThemeText, mkThemeData, tuple } from './helpers/wp-theme-data';
 // @ts-expect-error scripts/ci/check-size.mjs は型定義を持たない .mjs モジュール
 import { checkSizes, SIZE_LIMITS } from '../scripts/ci/check-size.mjs';
 
@@ -202,6 +203,8 @@ function makeChunksDist(files: Record<string, string | null> = {}): { distDir: s
     'background/service-worker.js':
       'import{D as d}from"../assets/db-c.js";import{s as x}from"../assets/shared-b.js";x(d);fetch(chrome.runtime.getURL("data/wordpress-plugins.json"));\n',
     'data/wordpress-plugins.json': fs.readFileSync(WP_FIXTURE, 'utf-8'),
+    // v1.8.8 T03: check-db-chunks は dist/data/wordpress-themes.json があることも確かめる（合格する形に、合成のテーマのデータを足す）
+    'data/wordpress-themes.json': canonicalThemeText(mkThemeData({ 'synthetic-theme': [tuple(950)] })),
   };
   for (const [rel, content] of Object.entries({ ...defaults, ...files })) {
     if (content === null) continue;
@@ -317,7 +320,11 @@ describe('T02 H4・§4.4: ビルドで dist/data/wordpress-plugins.json に写�
       }
     };
     walk(outDir);
-    expect(dist?.bytes).toBe(total - fs.statSync(WP_FIXTURE).size);
+    // v1.8.8 T02: テーマ用のファイル（dist/data/wordpress-themes.json）も dist から除かれる。
+    // T02 のデータのコミット（themes.json）の後は、このビルドでも既定の themes.json が写されるので、あればその分も引く
+    const themesInDist = path.join(outDir, 'data', 'wordpress-themes.json');
+    const themesBytes = fs.existsSync(themesInDist) ? fs.statSync(themesInDist).size : 0;
+    expect(dist?.bytes).toBe(total - fs.statSync(WP_FIXTURE).size - themesBytes);
   });
 
   it('元のデータが無ければビルドが失敗すること（陰性: データの無い拡張機能を作らない）', async () => {
